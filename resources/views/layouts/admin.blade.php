@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -18,6 +18,7 @@
         });
     </script>
     <link href="{{ asset('assets/dist/css/base.css') }}" rel="stylesheet" type="text/css"/>
+    <link href="{{ asset('assets/flag-icon/css/flag-icon.min.css') }}" rel="stylesheet" type="text/css"/>
     @stack('css')
     <link href="{{ asset('assets/dist/css/component_ui.min.css') }}" rel="stylesheet" type="text/css"/>
     <link id="defaultTheme" href="{{ asset('assets/dist/css/skins/skin-dark-1.min.css') }}" rel="stylesheet" type="text/css"/>
@@ -43,7 +44,7 @@
                         <h1>{{ $headerTitle ?? ($title ?? '') }}</h1>
                         <small>{{ $headerSubtitle ?? '' }}</small>
                         <ol class="breadcrumb">
-                            <li><a href="{{ url('/') }}"><i class="pe-7s-home"></i> Home</a></li>
+                            <li><a href="{{ url('/') }}"><i class="pe-7s-home"></i> {{ __('common.home') }}</a></li>
                             <li class="active">{{ $breadcrumb ?? '' }}</li>
                         </ol>
                     </div>

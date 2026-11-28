@@ -1,25 +1,16 @@
 <div class="sidebar" role="navigation">
     <div class="sidebar-nav navbar-collapse">
-        @auth
-        <div class="sidebar-user-panel" style="padding: 15px; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.1);">
-            <a href="{{ route('profile.edit') }}" title="Update Profile" style="display: block; color: inherit;">
-                <img src="{{ asset('assets/dist/img/avatar.png') }}" class="img-circle" alt="{{ auth()->user()->name }}" style="width: 50px; height: 50px;">
-                <div style="margin-top: 8px; font-weight: 600;">{{ auth()->user()->name }}</div>
-                <small>{{ auth()->user()->email }}</small>
-            </a>
-        </div>
-        @endauth
         <ul class="nav" id="side-menu">
             <li class="nav-heading "> <span>Main Navigation&nbsp;&nbsp;&nbsp;&nbsp;------</span></li>
-            <li class="{{ request()->routeIs('dashboard') ? 'active' : '' }}"><a href="{{ route('dashboard') }}" class="material-ripple"><i class="material-icons">home</i> Dashboard</a></li>
+            <li class="{{ request()->routeIs('dashboard') ? 'active' : '' }}"><a href="{{ route('dashboard') }}" class="material-ripple"><i class="material-icons">home</i> {{ __('common.dashboard') }}</a></li>
             <li>
-                <a href="#" class="material-ripple"><i class="material-icons">list</i> Master Data<span class="fa arrow"></span></a>
+                <a href="#" class="material-ripple"><i class="material-icons">list</i> {{ __('common.master_data_menu') }}<span class="fa arrow"></span></a>
                 <ul class="nav nav-second-level">
-                    <li class="{{ request()->routeIs('master-data.countries') ? 'active' : '' }}"><a href="{{ route('master-data.countries') }}">Country</a></li>
-                    <li class="{{ request()->routeIs('master-data.provinces') ? 'active' : '' }}"><a href="{{ route('master-data.provinces') }}">Province</a></li>
-                    <li class="{{ request()->routeIs('master-data.cities') ? 'active' : '' }}"><a href="{{ route('master-data.cities') }}">City</a></li>
-                    <li class="{{ request()->routeIs('master-data.outlets') ? 'active' : '' }}"><a href="{{ route('master-data.outlets') }}">Outlet</a></li>
-                    <li class="{{ request()->routeIs('master-data.organization-units') ? 'active' : '' }}"><a href="{{ route('master-data.organization-units') }}">Organization Unit</a></li>
+                    <li class="{{ request()->routeIs('master-data.countries') ? 'active' : '' }}"><a href="{{ route('master-data.countries') }}">{{ __('master-data.countries.entity') }}</a></li>
+                    <li class="{{ request()->routeIs('master-data.provinces') ? 'active' : '' }}"><a href="{{ route('master-data.provinces') }}">{{ __('master-data.provinces.entity') }}</a></li>
+                    <li class="{{ request()->routeIs('master-data.cities') ? 'active' : '' }}"><a href="{{ route('master-data.cities') }}">{{ __('master-data.cities.entity') }}</a></li>
+                    <li class="{{ request()->routeIs('master-data.outlets') ? 'active' : '' }}"><a href="{{ route('master-data.outlets') }}">{{ __('master-data.outlets.entity') }}</a></li>
+                    <li class="{{ request()->routeIs('master-data.organization-units') ? 'active' : '' }}"><a href="{{ route('master-data.organization-units') }}">{{ __('master-data.organization_units.entity') }}</a></li>
                 </ul>
             </li>
             <li>

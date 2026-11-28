@@ -13,6 +13,12 @@ return [
     |
     */
 
+    'home' => 'Beranda',
+    'dashboard' => 'Dasbor',
+    'master_data_menu' => 'Data Master',
+    'my_profile' => 'Profil Saya',
+    'edit_profile' => 'Edit Profil',
+
     'add' => 'Tambah :entity',
     'edit' => 'Edit :entity',
     'edit_with_id' => 'Edit :entity #:id',

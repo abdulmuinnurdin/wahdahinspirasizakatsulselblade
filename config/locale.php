@@ -24,11 +24,16 @@ return [
     | Tambah bahasa baru = tambah satu entry di sini + satu folder
     | resources/lang/{locale}/. Jangan hardcode daftar ini di tempat lain.
     |
+    | `flag` adalah kode negara ISO 3166-1 alpha-2 untuk class `flag-icon-{kode}`
+    | dari library flag-icon-css (public/icons_flag.html) yang dipakai di
+    | language switcher navbar. Verifikasi dulu kode-nya ada di
+    | public/icons_flag.html sebelum menambah bahasa baru.
+    |
     */
 
     'available' => [
-        'id' => ['native' => 'Bahasa Indonesia'],
-        'en' => ['native' => 'English'],
+        'id' => ['native' => 'Bahasa Indonesia', 'flag' => 'id'],
+        'en' => ['native' => 'English', 'flag' => 'gb'],
     ],
 
 ];
