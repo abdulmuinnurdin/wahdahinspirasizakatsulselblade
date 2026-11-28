@@ -16,6 +16,10 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->append(\App\Http\Middleware\AssignTraceId::class);
+
+        // Multi-bahasa khusus halaman Blade (bukan API). Lihat
+        // ./.claude/skills/msd-laravel-i18n/SKILL.md bagian 5.
+        $middleware->web(append: [\App\Http\Middleware\SetLocale::class]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

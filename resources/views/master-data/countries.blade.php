@@ -1,13 +1,14 @@
 @extends('layouts.admin', [
-    'title' => 'Adminpage - Country',
-    'headerTitle' => 'Country',
-    'headerSubtitle' => 'Master data negara',
-    'breadcrumb' => 'Country',
+    'title' => 'Adminpage - '.__('master-data.countries.entity'),
+    'headerTitle' => __('master-data.countries.entity'),
+    'headerSubtitle' => __('master-data.countries.subtitle'),
+    'breadcrumb' => __('master-data.countries.entity'),
     'headerIcon' => 'pe-7s-map-2',
 ])
 
 @push('css')
     <link href="{{ asset('assets/plugins/footable-bootstrap/css/footable.core.min.css') }}" rel="stylesheet" type="text/css"/>
+    <link href="{{ asset('assets/plugins/toastr/toastr.css') }}" rel="stylesheet" type="text/css"/>
 @endpush
 
 @section('content')
@@ -16,7 +17,7 @@
         <div class="panel panel-bd lobidrag">
             <div class="panel-heading">
                 <div class="panel-title">
-                    <h4 id="md-form-title">Tambah Country</h4>
+                    <h4 id="md-form-title"><i class="fa fa-plus-circle m-r-5"></i>{{ __('common.add', ['entity' => __('master-data.countries.entity')]) }}</h4>
                 </div>
             </div>
             <div class="panel-body">
@@ -26,29 +27,29 @@
                     <input type="hidden" id="md-id" value="">
 
                     <div class="form-group row">
-                        <label for="md-code" class="col-sm-4 col-form-label">Code</label>
+                        <label for="md-code" class="col-sm-4 col-form-label">{{ __('common.code_column') }}</label>
                         <div class="col-sm-8">
-                            <input type="text" class="form-control" id="md-code" placeholder="Kode negara" required>
+                            <input type="text" class="form-control" id="md-code" placeholder="{{ __('common.code_placeholder', ['entity' => __('master-data.countries.entity')]) }}" required>
                         </div>
                     </div>
 
                     <div class="form-group row">
-                        <label for="md-name" class="col-sm-4 col-form-label">Name</label>
+                        <label for="md-name" class="col-sm-4 col-form-label">{{ __('common.name_column') }}</label>
                         <div class="col-sm-8">
-                            <input type="text" class="form-control" id="md-name" placeholder="Nama negara" required>
+                            <input type="text" class="form-control" id="md-name" placeholder="{{ __('common.name_placeholder', ['entity' => __('master-data.countries.entity')]) }}" required>
                         </div>
                     </div>
 
                     <div class="form-group row">
                         <div class="col-sm-8 col-sm-offset-4">
                             <label class="form-check-label">
-                                <input type="checkbox" id="md-is-active" checked> Aktif
+                                <input type="checkbox" id="md-is-active" checked> {{ __('common.active') }}
                             </label>
                         </div>
                     </div>
 
-                    <button type="submit" class="btn btn-primary" id="md-submit">Simpan</button>
-                    <button type="button" class="btn btn-default" id="md-cancel" style="display:none;">Batal Edit</button>
+                    <button type="submit" class="btn btn-primary" id="md-submit"><i class="fa fa-floppy-o m-r-5"></i>{{ __('common.save') }}</button>
+                    <button type="button" class="btn btn-default" id="md-cancel" style="display:none;"><i class="fa fa-times m-r-5"></i>{{ __('common.cancel_edit') }}</button>
                 </form>
             </div>
         </div>
@@ -58,24 +59,27 @@
         <div class="panel panel-bd lobidrag">
             <div class="panel-heading">
                 <div class="panel-title">
-                    <h4>Daftar Country</h4>
+                    <h4><i class="fa fa-globe m-r-5"></i>{{ __('common.list', ['entity' => __('master-data.countries.entity')]) }}</h4>
                 </div>
             </div>
             <div class="panel-body">
                 <div class="table-responsive">
-                    <input type="text" class="form-control input-sm m-b-15" id="md-filter" placeholder="Cari di halaman ini">
-                    <table id="md-table" class="footable table table-bordered toggle-arrow-tiny" data-filter="#md-filter">
+                    <div class="input-group m-b-15">
+                        <span class="input-group-addon"><i class="fa fa-search"></i></span>
+                        <input type="text" class="form-control input-sm" id="md-filter" placeholder="{{ __('common.search_by_name_or_code') }}">
+                    </div>
+                    <table id="md-table" class="footable table table-bordered toggle-arrow-tiny">
                         <thead>
                             <tr>
-                                <th>ID</th>
-                                <th>Name</th>
-                                <th>Code</th>
-                                <th>Status</th>
-                                <th data-hide="all">Aksi</th>
+                                <th><i class="fa fa-hashtag"></i> {{ __('common.id_column') }}</th>
+                                <th><i class="fa fa-globe"></i> {{ __('common.name_column') }}</th>
+                                <th><i class="fa fa-tag"></i> {{ __('common.code_column') }}</th>
+                                <th><i class="fa fa-toggle-on"></i> {{ __('common.status_column') }}</th>
+                                <th data-hide="all"><i class="fa fa-cogs"></i> {{ __('common.actions_column') }}</th>
                             </tr>
                         </thead>
                         <tbody id="md-table-body">
-                            <tr><td colspan="5">Memuat data...</td></tr>
+                            <tr><td colspan="5">{{ __('common.loading') }}</td></tr>
                         </tbody>
                         <tfoot>
                             <tr>
@@ -94,17 +98,47 @@
 
 @push('scripts')
     <script src="{{ asset('assets/plugins/footable-bootstrap/js/footable.all.min.js') }}"></script>
+    <script src="{{ asset('assets/plugins/toastr/toastr.min.js') }}"></script>
     <script>
         (function ($) {
             'use strict';
 
+            toastr.options = {
+                closeButton: true,
+                progressBar: true,
+                positionClass: 'toast-top-right',
+                timeOut: 3000,
+            };
+
             var API_RESOURCE = '/countries';
             var API_BASE = '/api/v1';
             var MEDIA_TYPE = 'application/vnd.api+json';
-            var PAGE_SIZE = 10;
+            var PAGE_SIZE = {{ (int) $pageSize }};
             var csrfToken = $('meta[name="csrf-token"]').attr('content');
 
-            var state = { page: 1, totalPages: 1, editingId: null };
+            var I18N = @json([
+                'formTitleAdd' => __('common.add', ['entity' => __('master-data.countries.entity')]),
+                'formTitleEditPrefix' => __('common.edit', ['entity' => __('master-data.countries.entity')]),
+                'submitSave' => __('common.save'),
+                'submitUpdate' => __('common.update'),
+                'active' => __('common.active'),
+                'inactive' => __('common.inactive'),
+                'editLabel' => __('common.edit_label'),
+                'activate' => __('common.activate'),
+                'deactivate' => __('common.deactivate'),
+                'noData' => __('common.no_data'),
+                'loadFailed' => __('common.load_failed'),
+                'loadEntityFailed' => __('common.load_entity_failed', ['entity' => __('master-data.countries.entity')]),
+                'saveFailed' => __('common.save_failed'),
+                'statusChangeFailed' => __('common.status_change_failed', ['entity' => __('master-data.countries.entity')]),
+                'entityActivated' => __('common.entity_activated', ['entity' => __('master-data.countries.entity')]),
+                'entityDeactivated' => __('common.entity_deactivated', ['entity' => __('master-data.countries.entity')]),
+                'entityCreated' => __('common.entity_created', ['entity' => __('master-data.countries.entity')]),
+                'entityUpdated' => __('common.entity_updated', ['entity' => __('master-data.countries.entity')]),
+            ]);
+
+            var state = { page: 1, totalPages: 1, editingId: null, search: '' };
+            var searchDebounce = null;
 
             function apiHeaders(extra) {
                 return $.extend({
@@ -139,30 +173,31 @@
                 state.editingId = null;
                 $('#md-form')[0].reset();
                 $('#md-id').val('');
-                $('#md-form-title').text('Tambah Country');
-                $('#md-submit').text('Simpan');
+                $('#md-form-title').html('<i class="fa fa-plus-circle m-r-5"></i>' + I18N.formTitleAdd);
+                $('#md-submit').html('<i class="fa fa-floppy-o m-r-5"></i>' + I18N.submitSave);
                 $('#md-cancel').hide();
                 hideFormError();
             }
 
             function statusBadge(isActive) {
                 return isActive
-                    ? '<span class="label label-success">Aktif</span>'
-                    : '<span class="label label-default">Nonaktif</span>';
+                    ? '<span class="label label-success">' + I18N.active + '</span>'
+                    : '<span class="label label-default">' + I18N.inactive + '</span>';
             }
 
             function renderRows(items) {
                 var $body = $('#md-table-body').empty();
 
                 if (items.length === 0) {
-                    $body.append('<tr><td colspan="5">Belum ada data.</td></tr>');
+                    $body.append('<tr><td colspan="5">' + I18N.noData + '</td></tr>');
 
                     return;
                 }
 
                 items.forEach(function (resource) {
                     var attrs = resource.attributes;
-                    var toggleLabel = attrs.is_active ? 'Nonaktifkan' : 'Aktifkan';
+                    var toggleLabel = attrs.is_active ? I18N.deactivate : I18N.activate;
+                    var toggleIcon = attrs.is_active ? 'fa-ban' : 'fa-check-circle';
                     var toggleAction = attrs.is_active ? 'deactivate' : 'activate';
 
                     var $row = $('<tr>');
@@ -172,9 +207,11 @@
                     $row.append($('<td>').html(statusBadge(attrs.is_active)));
                     $row.append(
                         $('<td>').append(
-                            $('<button>').addClass('btn btn-xs btn-info m-r-5').text('Edit')
+                            $('<button>').addClass('btn btn-xs btn-info m-r-5')
+                                .html('<i class="fa fa-edit m-r-5"></i>' + I18N.editLabel)
                                 .on('click', function () { editRow(resource.id); }),
-                            $('<button>').addClass('btn btn-xs btn-warning').text(toggleLabel)
+                            $('<button>').addClass('btn btn-xs btn-warning')
+                                .html('<i class="fa ' + toggleIcon + ' m-r-5"></i>' + toggleLabel)
                                 .on('click', function () { toggleActive(resource.id, toggleAction); })
                         )
                     );
@@ -211,10 +248,16 @@
             function loadTable(page) {
                 state.page = page || 1;
 
-                apiRequest('GET', API_RESOURCE + '?page[number]=' + state.page + '&page[size]=' + PAGE_SIZE)
+                var url = API_RESOURCE + '?page[number]=' + state.page + '&page[size]=' + PAGE_SIZE;
+                if (state.search) {
+                    url += '&filter[search]=' + encodeURIComponent(state.search);
+                }
+
+                apiRequest('GET', url)
                     .then(function (result) {
                         if (!result.ok) {
-                            $('#md-table-body').html('<tr><td colspan="5">Gagal memuat data.</td></tr>');
+                            $('#md-table-body').html('<tr><td colspan="5">' + I18N.loadFailed + '</td></tr>');
+                            toastr.error(I18N.loadEntityFailed);
 
                             return;
                         }
@@ -237,8 +280,8 @@
                     $('#md-name').val(attrs.name);
                     $('#md-is-active').prop('checked', !!attrs.is_active);
 
-                    $('#md-form-title').text('Edit Country #' + id);
-                    $('#md-submit').text('Update');
+                    $('#md-form-title').html('<i class="fa fa-edit m-r-5"></i>' + I18N.formTitleEditPrefix + ' #' + id);
+                    $('#md-submit').html('<i class="fa fa-check m-r-5"></i>' + I18N.submitUpdate);
                     $('#md-cancel').show();
                     hideFormError();
                 });
@@ -247,8 +290,13 @@
             function toggleActive(id, action) {
                 apiRequest('POST', API_RESOURCE + '/' + id + '/' + action).then(function (result) {
                     if (result.ok) {
+                        toastr.success(action === 'activate' ? I18N.entityActivated : I18N.entityDeactivated);
                         loadTable(state.page);
+
+                        return;
                     }
+
+                    toastr.error(I18N.statusChangeFailed);
                 });
             }
 
@@ -257,6 +305,16 @@
                     return error.detail || error.title;
                 }).join(' ');
             }
+
+            $('#md-filter').on('input', function () {
+                var value = $(this).val();
+
+                clearTimeout(searchDebounce);
+                searchDebounce = setTimeout(function () {
+                    state.search = value;
+                    loadTable(1);
+                }, 300);
+            });
 
             $('#md-cancel').on('click', resetForm);
 
@@ -282,6 +340,7 @@
                 apiRequest(method, url, { data: { type: 'countries', attributes: attributes } })
                     .then(function (result) {
                         if (result.ok) {
+                            toastr.success(isEditing ? I18N.entityUpdated : I18N.entityCreated);
                             resetForm();
                             loadTable(state.page);
 
@@ -289,7 +348,9 @@
                         }
 
                         var errors = result.data && result.data.errors;
-                        showFormError(errors ? formatErrors(errors) : 'Gagal menyimpan data.');
+                        var message = errors ? formatErrors(errors) : I18N.saveFailed;
+                        showFormError(message);
+                        toastr.error(message);
                     });
             });
 

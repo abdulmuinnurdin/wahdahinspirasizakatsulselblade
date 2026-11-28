@@ -10,6 +10,11 @@ Auth::routes();
 
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 
+// Language switcher (./.claude/skills/msd-laravel-i18n/SKILL.md). Diakses guest maupun
+// user login, jadi sengaja di luar middleware 'auth'.
+Route::post('/locale/{locale}', [App\Http\Controllers\LocaleController::class, 'switch'])
+    ->name('locale.switch');
+
 Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [App\Http\Controllers\DashboardController::class, 'index'])->name('dashboard');
     Route::get('/profile', [App\Http\Controllers\ProfileController::class, 'edit'])->name('profile.edit');

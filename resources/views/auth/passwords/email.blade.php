@@ -25,7 +25,7 @@
 
                     <x-admin.input
                         name="email"
-                        label="Email Address"
+                        :label="__('Email Address')"
                         type="email"
                         :value="old('email')"
                         placeholder="you@example.com"
