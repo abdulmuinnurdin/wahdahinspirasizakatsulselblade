@@ -2,22 +2,26 @@
 
 namespace App\JsonApi;
 
+use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\App;
 use Illuminate\Validation\ValidationException;
+use Symfony\Component\HttpFoundation\Response as SymfonyResponse;
+use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Throwable;
 
 final class JsonApiErrors
 {
-    public static function render(Throwable $e): ?JsonResponse
+    public static function render(Throwable $e): JsonResponse
     {
         if ($e instanceof ValidationException) {
             $errors = [];
             foreach ($e->errors() as $field => $messages) {
                 foreach ($messages as $message) {
-                    $errors[] = JsonApi::error(422, 'Invalid Attribute', $message, '/'.str_replace('.', '/', $field));
+                    $errors[] = JsonApi::error(422, 'Invalid Attribute', $message, '/'.str_replace('.', '/', $field), code: 'validation_failed');
                 }
             }
 
@@ -30,10 +34,28 @@ final class JsonApiErrors
             ]], 401);
         }
 
+        if ($e instanceof AuthorizationException) {
+            return JsonApi::response(['errors' => [
+                JsonApi::error(403, 'Forbidden', $e->getMessage() ?: 'Anda tidak berhak mengakses resource ini.'),
+            ]], 403);
+        }
+
         if ($e instanceof ModelNotFoundException || $e instanceof NotFoundHttpException) {
             return JsonApi::response(['errors' => [JsonApi::error(404, 'Not Found')]], 404);
         }
 
-        return null;
+        $status = $e instanceof HttpExceptionInterface ? $e->getStatusCode() : 500;
+
+        $error = JsonApi::error(
+            $status,
+            SymfonyResponse::$statusTexts[$status] ?? 'Error',
+            $status === 500 && App::isProduction() ? 'Terjadi kesalahan pada server.' : $e->getMessage(),
+        );
+
+        if (! App::isProduction()) {
+            $error['meta'] = ['exception' => $e::class];
+        }
+
+        return JsonApi::response(['errors' => [$error]], $status);
     }
 }

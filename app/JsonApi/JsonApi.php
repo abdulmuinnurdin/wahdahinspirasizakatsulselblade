@@ -3,6 +3,7 @@
 namespace App\JsonApi;
 
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Str;
 
 final class JsonApi
 {
@@ -18,9 +19,9 @@ final class JsonApi
         return response()->json($document, $status, ['Content-Type' => self::MEDIA_TYPE] + $headers);
     }
 
-    public static function error(int $status, string $title, ?string $detail = null, ?string $pointer = null, ?string $parameter = null): array
+    public static function error(int $status, string $title, ?string $detail = null, ?string $pointer = null, ?string $parameter = null, ?string $code = null): array
     {
-        $error = ['status' => (string) $status, 'title' => $title];
+        $error = ['status' => (string) $status, 'code' => $code ?? Str::snake($title), 'title' => $title];
 
         if ($detail !== null) {
             $error['detail'] = $detail;
