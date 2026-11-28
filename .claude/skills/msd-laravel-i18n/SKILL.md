@@ -54,6 +54,7 @@ resources/lang/
 Aturan wajib:
 - Key di `id/*.php` dan `en/*.php` harus **1:1 sama** — tidak boleh ada key yang ada di satu bahasa tapi hilang di bahasa lain. Kalau belum ada terjemahan final, isi dulu dengan padanan Inggris apa adanya, jangan dibiarkan kosong/missing key.
 - Setiap modul/menu baru (lihat `msd-laravel-folder` bagian 6 — controller halaman dikelompokkan per menu sidebar) **wajib** punya file lang baru dengan nama yang sama di kedua bahasa, contoh: menu baru `outlets` → key-nya masuk ke sub-array `master-data.php` (`'outlets' => [...]`) atau file sendiri `outlets.php` kalau sudah besar.
+- **Pengecualian:** halaman auth bawaan `laravel/ui` (`login`, `register`, `passwords/*`, `verify`) sudah lebih dulu pakai pola `__('Literal String')` (short-key, dicocokkan ke `resources/lang/{locale}.json`), bukan dot-notation. Jangan tulis ulang Blade-nya ke dot-notation hanya demi konsistensi — cukup lengkapi `resources/lang/id.json` dan `resources/lang/en.json` dengan key string literalnya. Modul baru di luar grup auth ini tetap wajib dot-notation PHP array seperti di atas.
 
 ## 3. Wajib Pakai Helper Translasi — Tidak Ada Hardcode Teks di Blade
 
@@ -79,6 +80,23 @@ public function attributes(): array
     ];
 }
 ```
+
+**Waspada bug direktif `@json()` bawaan Blade untuk array literal multi-key.** `Illuminate\View\Compilers\Concerns\CompilesJson::compileJson()` memecah isi `@json(...)` dengan `explode(',', ...)` lalu hanya memakai 3 bagian pertama (data, options, depth) — array literal dengan lebih dari ~2 koma di level manapun di dalamnya (termasuk koma dari argumen kedua `__('key', [...])` di dalamnya) akan **terpotong diam-diam tanpa error yang jelas** (gagal baru muncul sebagai syntax error aneh di compiled view, jauh dari lokasi sumbernya). Pola aman yang WAJIB dipakai untuk kirim data i18n ke JS di halaman dengan banyak key terjemahan: hitung dulu ke variable lewat `@php ... @endphp`, baru `@json($variable)` (expression tanpa koma di level direktif):
+
+```blade
+@php
+    $i18n = [
+        'save' => __('common.save'),
+        'cancel' => __('common.cancel_edit'),
+        // ... banyak key lain, aman karena di dalam variable, bukan di level @json()
+    ];
+@endphp
+<script>
+    var I18N = @json($i18n);
+</script>
+```
+
+Jangan pernah tulis `@json([...banyak key...])` langsung di template. Lihat contoh lengkap di `resources/views/master-data/countries.blade.php`.
 
 ## 4. Kolom Preferensi Bahasa di `users`
 
