@@ -23,13 +23,15 @@ class CountryControllerTest extends TestCase
     {
         $user = User::factory()->create();
 
+        $payload = [
+            'data' => [
+                'type' => 'countries',
+                'attributes' => ['code' => 'ID', 'name' => 'Indonesia'],
+            ],
+        ];
+
         $response = $this->actingAs($user, 'sanctum')
-            ->postJson('/api/v1/countries', [
-                'data' => [
-                    'type' => 'countries',
-                    'attributes' => ['code' => 'ID', 'name' => 'Indonesia'],
-                ],
-            ], ['Content-Type' => self::MEDIA_TYPE, 'Accept' => self::MEDIA_TYPE]);
+            ->postJson('/api/v1/countries', $payload, ['Content-Type' => self::MEDIA_TYPE, 'Accept' => self::MEDIA_TYPE]);
 
         $response->assertStatus(201)
             ->assertHeader('Content-Type', self::MEDIA_TYPE)
@@ -38,6 +40,8 @@ class CountryControllerTest extends TestCase
             ->assertJsonPath('data.attributes.code', 'ID');
 
         $this->assertDatabaseHas('countries', ['code' => 'ID', 'name' => 'Indonesia']);
+
+        $this->recordApiExample('v1', 'Countries', 'Create Country', 'POST', '/api/v1/countries', $response, $payload);
     }
 
     public function test_duplicate_code_is_rejected_with_pointer(): void
@@ -55,6 +59,43 @@ class CountryControllerTest extends TestCase
 
         $response->assertStatus(422)
             ->assertJsonPath('errors.0.source.pointer', '/data/attributes/code');
+    }
+
+    public function test_default_page_size_follows_config(): void
+    {
+        config(['masterdata.page_size.countries' => 5]);
+
+        $user = User::factory()->create();
+        Country::factory()->count(7)->create();
+
+        $response = $this->actingAs($user, 'sanctum')
+            ->getJson('/api/v1/countries', ['Accept' => self::MEDIA_TYPE]);
+
+        $response->assertStatus(200)
+            ->assertJsonCount(5, 'data')
+            ->assertJsonPath('meta.total', 7);
+    }
+
+    public function test_search_filter_matches_name_or_code(): void
+    {
+        $user = User::factory()->create();
+        Country::factory()->create(['code' => 'ID', 'name' => 'Indonesia']);
+        Country::factory()->create(['code' => 'MY', 'name' => 'Malaysia']);
+        Country::factory()->create(['code' => 'SG', 'name' => 'Singapura']);
+
+        $response = $this->actingAs($user, 'sanctum')
+            ->getJson('/api/v1/countries?filter[search]=indo', ['Accept' => self::MEDIA_TYPE]);
+
+        $response->assertStatus(200)
+            ->assertJsonCount(1, 'data')
+            ->assertJsonPath('data.0.attributes.code', 'ID');
+
+        $responseByCode = $this->actingAs($user, 'sanctum')
+            ->getJson('/api/v1/countries?filter[search]=MY', ['Accept' => self::MEDIA_TYPE]);
+
+        $responseByCode->assertStatus(200)
+            ->assertJsonCount(1, 'data')
+            ->assertJsonPath('data.0.attributes.code', 'MY');
     }
 
     public function test_deactivate_and_activate_toggle_status(): void
