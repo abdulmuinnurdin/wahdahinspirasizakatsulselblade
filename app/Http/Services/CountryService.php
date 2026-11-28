@@ -19,13 +19,22 @@ class CountryService
      */
     protected $channelLog = 'frontend';
 
-    /** @param array{is_active?: bool|null} $filters */
+    /** @param array{is_active?: bool|null, search?: string|null} $filters */
     public function list(array $filters, int $size, int $page): LengthAwarePaginator
     {
         $query = Country::query();
 
         if (array_key_exists('is_active', $filters) && $filters['is_active'] !== null) {
             $query->where('is_active', $filters['is_active']);
+        }
+
+        if (array_key_exists('search', $filters) && filled($filters['search'])) {
+            $search = $filters['search'];
+
+            $query->where(function ($query) use ($search) {
+                $query->where('name', 'like', "%{$search}%")
+                    ->orWhere('code', 'like', "%{$search}%");
+            });
         }
 
         return $query->orderBy('name')->paginate($size, ['*'], 'page', $page);

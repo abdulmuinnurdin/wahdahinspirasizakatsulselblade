@@ -16,11 +16,15 @@ class CountryController extends Controller
 {
     public function index(Request $request, CountryService $service)
     {
-        $size = min($request->integer('page.size', 15), 100);
+        $size = min(
+            $request->integer('page.size', config('masterdata.page_size.countries')),
+            config('masterdata.max_page_size'),
+        );
         $page = max($request->integer('page.number', 1), 1);
 
         $paginator = $service->list([
             'is_active' => $request->has('filter.is_active') ? $request->boolean('filter.is_active') : null,
+            'search' => $request->string('filter.search')->toString() ?: null,
         ], $size, $page);
 
         return JsonApi::response(JsonApi::document(
