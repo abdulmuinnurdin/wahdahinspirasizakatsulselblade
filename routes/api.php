@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\V1\AuthController;
+use App\Http\Controllers\Api\V1\MasterData\CityController;
 use App\Http\Controllers\Api\V1\MasterData\CountryController;
 use App\Http\Controllers\Api\V1\MasterData\ProvinceController;
 use App\Http\Middleware\EnforceJsonApi;
@@ -27,5 +28,12 @@ Route::middleware(EnforceJsonApi::class)
             Route::patch('/provinces/{province}', [ProvinceController::class, 'update']);
             Route::post('/provinces/{province}/activate', [ProvinceController::class, 'activate']);
             Route::post('/provinces/{province}/deactivate', [ProvinceController::class, 'deactivate']);
+
+            Route::get('/cities', [CityController::class, 'index']);
+            Route::post('/cities', [CityController::class, 'store']);
+            Route::get('/cities/{city}', [CityController::class, 'show']);
+            Route::patch('/cities/{city}', [CityController::class, 'update']);
+            Route::post('/cities/{city}/activate', [CityController::class, 'activate']);
+            Route::post('/cities/{city}/deactivate', [CityController::class, 'deactivate']);
         });
     });
