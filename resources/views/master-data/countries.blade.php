@@ -22,6 +22,8 @@ $i18n = [
 'editLabel' => __('common.edit_label'),
 'activate' => __('common.activate'),
 'deactivate' => __('common.deactivate'),
+'loading' => __('common.loading'),
+'processing' => __('common.processing'),
 'noData' => __('common.no_data'),
 'loadFailed' => __('common.load_failed'),
 'loadEntityFailed' => __('common.load_entity_failed', ['entity' => __('master-data.countries.entity')]),
@@ -160,7 +162,9 @@ $i18n = [
         }
 
         function apiRequest(method, url, body) {
-            return $.ajax({
+            var deferred = $.Deferred();
+
+            $.ajax({
                 method: method,
                 url: API_BASE + url,
                 headers: apiHeaders(),
@@ -169,20 +173,15 @@ $i18n = [
                     withCredentials: true
                 },
             }).then(
-                function(data) {
-                    return {
-                        ok: true,
-                        data: data
-                    };
-                },
-                function(xhr) {
-                    return {
-                        ok: false,
-                        status: xhr.status,
-                        data: xhr.responseJSON
-                    };
-                }
+                function(data) { deferred.resolve({ ok: true, data: data }); },
+                function(xhr) { deferred.resolve({ ok: false, status: xhr.status, data: xhr.responseJSON }); }
             );
+
+            // jQuery < 3.0: .then(doneFilter, failFilter) TETAP reject kalau request asli gagal,
+            // meski failFilter mengembalikan value biasa (beda dari Promise/A+ native). Makanya
+            // deferred terpisah ini dipakai supaya promise yang dikembalikan SELALU resolve,
+            // agar .then(function(result){...}) pemanggil (tanpa reject handler) pasti terpanggil.
+            return deferred.promise();
         }
 
         function showFormError(message) {
@@ -225,7 +224,7 @@ $i18n = [
             $('#md-form')[0].reset();
             $('#md-id').val('');
             $('#md-form-title').html('<i class="fa fa-plus-circle m-r-5"></i>' + I18N.formTitleAdd);
-            $('#md-submit').html('<i class="fa fa-floppy-o m-r-5"></i>' + I18N.submitSave);
+            $('#md-submit').prop('disabled', false).html('<i class="fa fa-floppy-o m-r-5"></i>' + I18N.submitSave);
             $('#md-cancel').hide();
             hideFormError();
         }
@@ -266,7 +265,7 @@ $i18n = [
                         $('<button>').addClass('btn btn-xs btn-warning')
                         .html('<i class="fa ' + toggleIcon + ' m-r-5"></i>' + toggleLabel)
                         .on('click', function() {
-                            toggleActive(resource.id, toggleAction);
+                            toggleActive(resource.id, toggleAction, $(this));
                         })
                     )
                 );
@@ -327,6 +326,8 @@ $i18n = [
                 url += '&filter[search]=' + encodeURIComponent(state.search);
             }
 
+            $('#md-table-body').html('<tr><td colspan="5"><i class="fa fa-spinner fa-spin m-r-5"></i>' + I18N.loading + '</td></tr>');
+
             apiRequest('GET', url)
                 .then(function(result) {
                     if (!result.ok) {
@@ -363,7 +364,10 @@ $i18n = [
             });
         }
 
-        function toggleActive(id, action) {
+        function toggleActive(id, action, $button) {
+            var originalHtml = $button.html();
+            $button.prop('disabled', true).html('<i class="fa fa-spinner fa-spin m-r-5"></i>' + I18N.processing);
+
             apiRequest('POST', API_RESOURCE + '/' + id + '/' + action).then(function(result) {
                 if (result.ok) {
                     toastr.success(action === 'activate' ? I18N.entityActivated : I18N.entityDeactivated);
@@ -372,6 +376,7 @@ $i18n = [
                     return;
                 }
 
+                $button.prop('disabled', false).html(originalHtml);
                 toastr.error(I18N.statusChangeFailed);
             });
         }
@@ -413,6 +418,10 @@ $i18n = [
                 method = 'PATCH';
             }
 
+            var $submit = $('#md-submit');
+            var originalSubmitHtml = $submit.html();
+            $submit.prop('disabled', true).html('<i class="fa fa-spinner fa-spin m-r-5"></i>' + (isEditing ? I18N.submitUpdate : I18N.submitSave));
+
             apiRequest(method, url, {
                     data: {
                         type: 'countries',
@@ -427,6 +436,8 @@ $i18n = [
 
                         return;
                     }
+
+                    $submit.prop('disabled', false).html(originalSubmitHtml);
 
                     var errors = result.data && result.data.errors;
                     var message = errors ? formatErrors(errors) : I18N.saveFailed;

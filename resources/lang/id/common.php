@@ -54,6 +54,7 @@ return [
     'select_province_first' => '-- pilih provinsi dahulu --',
 
     'loading' => 'Memuat data...',
+    'processing' => 'Memproses...',
     'no_data' => 'Belum ada data.',
     'load_failed' => 'Gagal memuat data.',
     'load_entity_failed' => 'Gagal memuat data :entity.',

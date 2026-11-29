@@ -53,6 +53,7 @@ return [
     'select_province_first' => '-- select province first --',
 
     'loading' => 'Loading data...',
+    'processing' => 'Processing...',
     'no_data' => 'No data yet.',
     'load_failed' => 'Failed to load data.',
     'load_entity_failed' => 'Failed to load :entity data.',
