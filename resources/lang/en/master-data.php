@@ -1,0 +1,40 @@
+<?php
+
+return [
+
+    /*
+    |--------------------------------------------------------------------------
+    | Master Data Module Strings
+    |--------------------------------------------------------------------------
+    |
+    | Key wajib 1:1 sama dengan resources/lang/id/master-data.php sesuai
+    | ./.claude/skills/msd-laravel-i18n/SKILL.md bagian 2.
+    |
+    */
+
+    'countries' => [
+        'entity' => 'Country',
+        'subtitle' => 'Country master data',
+    ],
+
+    'provinces' => [
+        'entity' => 'Province',
+        'subtitle' => 'Province master data',
+    ],
+
+    'cities' => [
+        'entity' => 'City',
+        'subtitle' => 'City/regency master data',
+    ],
+
+    'outlets' => [
+        'entity' => 'Outlet',
+        'subtitle' => 'Outlet master data',
+    ],
+
+    'organization_units' => [
+        'entity' => 'Organization Unit',
+        'subtitle' => 'Organization structure: :countries, :provinces, :cities, :outlets',
+    ],
+
+];

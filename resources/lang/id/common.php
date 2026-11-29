@@ -1,0 +1,67 @@
+<?php
+
+return [
+
+    /*
+    |--------------------------------------------------------------------------
+    | Common UI Strings
+    |--------------------------------------------------------------------------
+    |
+    | Tombol/label/pesan lintas modul (CRUD master data dkk). Key wajib 1:1
+    | sama dengan resources/lang/en/common.php sesuai
+    | ./.claude/skills/msd-laravel-i18n/SKILL.md bagian 2.
+    |
+    */
+
+    'home' => 'Beranda',
+    'dashboard' => 'Dasbor',
+    'master_data_menu' => 'Data Master',
+    'my_profile' => 'Profil Saya',
+    'edit_profile' => 'Edit Profil',
+
+    'add' => 'Tambah :entity',
+    'edit' => 'Edit :entity',
+    'edit_with_id' => 'Edit :entity #:id',
+    'list' => 'Daftar :entity',
+
+    'save' => 'Simpan',
+    'update' => 'Update',
+    'cancel_edit' => 'Batal Edit',
+    'edit_label' => 'Edit',
+    'activate' => 'Aktifkan',
+    'deactivate' => 'Nonaktifkan',
+    'active' => 'Aktif',
+    'inactive' => 'Nonaktif',
+
+    'id_column' => 'ID',
+    'name_column' => 'Nama',
+    'code_column' => 'Kode',
+    'status_column' => 'Status',
+    'actions_column' => 'Aksi',
+    'parent_column' => 'Induk',
+    'unit_type_column' => 'Tipe Unit',
+
+    'name_placeholder' => 'Nama :entity',
+    'code_placeholder' => 'Kode :entity',
+    'search_by_name_or_code' => 'Cari nama atau code...',
+    'search_this_page' => 'Cari di halaman ini',
+    'select_placeholder' => '-- pilih :entity --',
+    'select_loading' => '-- memuat --',
+    'select_choose' => '-- Pilih --',
+    'select_parent_placeholder' => '-- pilih induk --',
+    'no_parent_root' => '-- tanpa induk (root) --',
+    'select_unit_type_first' => '-- pilih tipe unit dahulu --',
+    'unit_type_required' => 'Tipe Unit wajib dipilih.',
+
+    'loading' => 'Memuat data...',
+    'no_data' => 'Belum ada data.',
+    'load_failed' => 'Gagal memuat data.',
+    'load_entity_failed' => 'Gagal memuat data :entity.',
+    'save_failed' => 'Gagal menyimpan data.',
+    'status_change_failed' => 'Gagal mengubah status :entity.',
+    'entity_activated' => ':entity berhasil diaktifkan.',
+    'entity_deactivated' => ':entity berhasil dinonaktifkan.',
+    'entity_created' => ':entity berhasil disimpan.',
+    'entity_updated' => ':entity berhasil diupdate.',
+
+];

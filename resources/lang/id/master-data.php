@@ -1,0 +1,42 @@
+<?php
+
+return [
+
+    /*
+    |--------------------------------------------------------------------------
+    | Master Data Module Strings
+    |--------------------------------------------------------------------------
+    |
+    | Dikelompokkan per sub-array sesuai modul (countries, provinces, cities,
+    | outlets, organization_units). Key wajib 1:1 sama dengan
+    | resources/lang/en/master-data.php sesuai
+    | ./.claude/skills/msd-laravel-i18n/SKILL.md bagian 2.
+    |
+    */
+
+    'countries' => [
+        'entity' => 'Negara',
+        'subtitle' => 'Master data negara',
+    ],
+
+    'provinces' => [
+        'entity' => 'Provinsi',
+        'subtitle' => 'Master data provinsi',
+    ],
+
+    'cities' => [
+        'entity' => 'Kota',
+        'subtitle' => 'Master data kota/kabupaten',
+    ],
+
+    'outlets' => [
+        'entity' => 'Outlet',
+        'subtitle' => 'Master data gerai/outlet',
+    ],
+
+    'organization_units' => [
+        'entity' => 'Unit Organisasi',
+        'subtitle' => 'Struktur organisasi: :countries, :provinces, :cities, :outlets',
+    ],
+
+];

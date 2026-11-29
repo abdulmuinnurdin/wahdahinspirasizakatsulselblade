@@ -21,7 +21,7 @@
 
                     <x-admin.input
                         name="password"
-                        label="Password"
+                        :label="__('Password')"
                         type="password"
                         placeholder="******"
                         icon="fa fa-key"

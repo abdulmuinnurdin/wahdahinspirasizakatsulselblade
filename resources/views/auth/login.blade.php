@@ -25,7 +25,7 @@
 
                     <x-admin.input
                         name="email"
-                        label="Email Address"
+                        :label="__('Email Address')"
                         type="email"
                         :value="old('email')"
                         placeholder="you@example.com"
@@ -37,7 +37,7 @@
 
                     <x-admin.input
                         name="password"
-                        label="Password"
+                        :label="__('Password')"
                         type="password"
                         placeholder="******"
                         icon="fa fa-key"
