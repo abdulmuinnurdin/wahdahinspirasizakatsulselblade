@@ -169,16 +169,24 @@
             }
 
             function apiRequest(method, url, body) {
-                return $.ajax({
+                var deferred = $.Deferred();
+
+                $.ajax({
                     method: method,
                     url: API_BASE + url,
                     headers: apiHeaders(),
                     data: body ? JSON.stringify(body) : undefined,
                     xhrFields: { withCredentials: true },
                 }).then(
-                    function (data) { return { ok: true, data: data }; },
-                    function (xhr) { return { ok: false, status: xhr.status, data: xhr.responseJSON }; }
+                    function (data) { deferred.resolve({ ok: true, data: data }); },
+                    function (xhr) { deferred.resolve({ ok: false, status: xhr.status, data: xhr.responseJSON }); }
                 );
+
+                // jQuery < 3.0: .then(doneFilter, failFilter) TETAP reject kalau request asli gagal,
+                // meski failFilter mengembalikan value biasa (beda dari Promise/A+ native). Makanya
+                // deferred terpisah ini dipakai supaya promise yang dikembalikan SELALU resolve,
+                // agar .then(function(result){...}) pemanggil (tanpa reject handler) pasti terpanggil.
+                return deferred.promise();
             }
 
             function showFormError(message) {
@@ -187,6 +195,32 @@
 
             function hideFormError() {
                 $('#md-form-alert').hide().text('');
+                clearFieldErrors();
+            }
+
+            function fieldSelectorForPointer(pointer) {
+                var field = pointer ? pointer.replace('/data/attributes/', '') : null;
+                var map = { code: '#md-code', name: '#md-name', is_active: '#md-is-active' };
+                map[PARENT_COLUMN] = '#md-parent';
+
+                return field && map[field] ? map[field] : null;
+            }
+
+            function clearFieldErrors() {
+                $('#md-form .form-group').removeClass('has-error');
+                $('#md-form .help-block').remove();
+            }
+
+            function applyFieldErrors(errors) {
+                (errors || []).forEach(function (error) {
+                    var selector = fieldSelectorForPointer(error.source && error.source.pointer);
+
+                    if (!selector) { return; }
+
+                    var $field = $(selector);
+                    $field.closest('.form-group').addClass('has-error');
+                    $field.after('<span class="help-block">' + (error.detail || error.title) + '</span>');
+                });
             }
 
             function parentId(resource) {
@@ -405,6 +439,7 @@
 
                         var errors = result.data && result.data.errors;
                         var message = errors ? formatErrors(errors) : I18N.saveFailed;
+                        applyFieldErrors(errors);
                         showFormError(message);
                         toastr.error(message);
                     });

@@ -163,6 +163,65 @@ class ProvinceControllerTest extends TestCase
             ->assertJsonPath('meta.total', 7);
     }
 
+    public function test_include_country_adds_compound_document_on_list(): void
+    {
+        $user = User::factory()->create();
+        $country = Country::factory()->create(['name' => 'Indonesia']);
+        $province = Province::factory()->create(['country_id' => $country->id, 'name' => 'Sulawesi Selatan']);
+
+        $response = $this->actingAs($user, 'sanctum')
+            ->getJson('/api/v1/provinces?include=country', ['Accept' => self::MEDIA_TYPE]);
+
+        $response->assertStatus(200)
+            ->assertJsonCount(1, 'included')
+            ->assertJsonPath('included.0.type', 'countries')
+            ->assertJsonPath('included.0.id', (string) $country->id)
+            ->assertJsonPath('included.0.attributes.name', 'Indonesia');
+
+        $this->recordApiExample('v1', 'Provinces', 'List Provinces With Included Country', 'GET', '/api/v1/provinces', $response);
+    }
+
+    public function test_include_country_adds_compound_document_on_show(): void
+    {
+        $user = User::factory()->create();
+        $country = Country::factory()->create(['name' => 'Indonesia']);
+        $province = Province::factory()->create(['country_id' => $country->id]);
+
+        $response = $this->actingAs($user, 'sanctum')
+            ->getJson("/api/v1/provinces/{$province->id}?include=country", ['Accept' => self::MEDIA_TYPE]);
+
+        $response->assertStatus(200)
+            ->assertJsonCount(1, 'included')
+            ->assertJsonPath('included.0.type', 'countries')
+            ->assertJsonPath('included.0.id', (string) $country->id);
+    }
+
+    public function test_included_countries_are_not_duplicated_for_same_country(): void
+    {
+        $user = User::factory()->create();
+        $country = Country::factory()->create();
+        Province::factory()->count(2)->create(['country_id' => $country->id]);
+
+        $response = $this->actingAs($user, 'sanctum')
+            ->getJson('/api/v1/provinces?include=country', ['Accept' => self::MEDIA_TYPE]);
+
+        $response->assertStatus(200)
+            ->assertJsonCount(1, 'included');
+    }
+
+    public function test_without_include_param_response_has_no_included_member(): void
+    {
+        $user = User::factory()->create();
+        $country = Country::factory()->create();
+        Province::factory()->create(['country_id' => $country->id]);
+
+        $response = $this->actingAs($user, 'sanctum')
+            ->getJson('/api/v1/provinces', ['Accept' => self::MEDIA_TYPE]);
+
+        $response->assertStatus(200)
+            ->assertJsonMissingPath('included');
+    }
+
     public function test_search_filter_matches_name_or_code(): void
     {
         $user = User::factory()->create();
