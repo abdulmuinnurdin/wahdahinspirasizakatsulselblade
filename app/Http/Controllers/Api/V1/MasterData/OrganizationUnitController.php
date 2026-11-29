@@ -1,0 +1,94 @@
+<?php
+
+namespace App\Http\Controllers\Api\V1\MasterData;
+
+use App\Http\Controllers\Controller;
+use App\Http\Requests\Api\StoreOrganizationUnitRequest;
+use App\Http\Requests\Api\UpdateOrganizationUnitRequest;
+use App\Http\Services\OrganizationUnitService;
+use App\JsonApi\JsonApi;
+use App\JsonApi\Serializers\OrganizationUnitSerializer;
+use App\Models\OrganizationUnit\OrganizationUnit;
+use Illuminate\Http\Request;
+
+class OrganizationUnitController extends Controller
+{
+    public function index(Request $request, OrganizationUnitService $service)
+    {
+        $size = min(
+            $request->integer('page.size', config('masterdata.page_size.organization_units')),
+            config('masterdata.max_page_size'),
+        );
+        $page = max($request->integer('page.number', 1), 1);
+
+        $paginator = $service->list([
+            'unit_type' => $request->input('filter.unit_type'),
+            'parent_id' => $request->input('filter.parent_id'),
+            'is_active' => $request->has('filter.is_active') ? $request->boolean('filter.is_active') : null,
+        ], $size, $page);
+
+        return JsonApi::response(JsonApi::document(
+            OrganizationUnitSerializer::collection($paginator->getCollection()),
+            ['meta' => ['total' => $paginator->total()]],
+        ));
+    }
+
+    public function show(OrganizationUnit $organizationUnit, OrganizationUnitService $service)
+    {
+        return JsonApi::response(JsonApi::document(
+            OrganizationUnitSerializer::resource($service->show($organizationUnit)),
+        ));
+    }
+
+    public function store(StoreOrganizationUnitRequest $request, OrganizationUnitService $service)
+    {
+        $unit = $service->create($request->validated('data.attributes'));
+
+        return JsonApi::response(
+            JsonApi::document(OrganizationUnitSerializer::resource($unit)),
+            201,
+            ['Location' => url("/api/v1/organization-units/{$unit->id}")],
+        );
+    }
+
+    public function update(UpdateOrganizationUnitRequest $request, OrganizationUnit $organizationUnit, OrganizationUnitService $service)
+    {
+        $unit = $service->update($organizationUnit, $request->validated('data.attributes', []));
+
+        return JsonApi::response(JsonApi::document(
+            OrganizationUnitSerializer::resource($unit),
+        ));
+    }
+
+    public function activate(OrganizationUnit $organizationUnit, OrganizationUnitService $service)
+    {
+        $unit = $service->activate($organizationUnit);
+
+        return JsonApi::response(JsonApi::document(
+            OrganizationUnitSerializer::resource($unit),
+        ));
+    }
+
+    public function deactivate(OrganizationUnit $organizationUnit, OrganizationUnitService $service)
+    {
+        $unit = $service->deactivate($organizationUnit);
+
+        return JsonApi::response(JsonApi::document(
+            OrganizationUnitSerializer::resource($unit),
+        ));
+    }
+
+    public function ancestors(OrganizationUnit $organizationUnit, OrganizationUnitService $service)
+    {
+        return JsonApi::response(JsonApi::document(
+            OrganizationUnitSerializer::collection($service->ancestorsOf($organizationUnit)),
+        ));
+    }
+
+    public function descendants(OrganizationUnit $organizationUnit, OrganizationUnitService $service)
+    {
+        return JsonApi::response(JsonApi::document(
+            OrganizationUnitSerializer::collection($service->descendantsOf($organizationUnit)),
+        ));
+    }
+}
