@@ -1,0 +1,187 @@
+<?php
+
+namespace Tests\Feature\Api\V1\MasterData;
+
+use App\Models\Country\Country;
+use App\Models\Province\Province;
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+class ProvinceControllerTest extends TestCase
+{
+    use RefreshDatabase;
+
+    private const MEDIA_TYPE = 'application/vnd.api+json';
+
+    public function test_authenticated_user_can_create_province(): void
+    {
+        $user = User::factory()->create();
+        $country = Country::factory()->create();
+
+        $payload = [
+            'data' => [
+                'type' => 'provinces',
+                'attributes' => ['country_id' => $country->id, 'code' => 'SS', 'name' => 'Sulawesi Selatan'],
+            ],
+        ];
+
+        $response = $this->actingAs($user, 'sanctum')
+            ->postJson('/api/v1/provinces', $payload, ['Content-Type' => self::MEDIA_TYPE, 'Accept' => self::MEDIA_TYPE]);
+
+        $response->assertStatus(201)
+            ->assertJsonPath('data.relationships.country.data.id', (string) $country->id);
+
+        $this->assertDatabaseHas('provinces', ['code' => 'SS', 'country_id' => $country->id]);
+
+        $this->recordApiExample('v1', 'Provinces', 'Create Province', 'POST', '/api/v1/provinces', $response, $payload);
+    }
+
+    public function test_authenticated_user_can_list_provinces(): void
+    {
+        $user = User::factory()->create();
+        $country = Country::factory()->create();
+        Province::factory()->create(['country_id' => $country->id, 'code' => 'SS', 'name' => 'Sulawesi Selatan']);
+
+        $response = $this->actingAs($user, 'sanctum')
+            ->getJson('/api/v1/provinces', ['Accept' => self::MEDIA_TYPE]);
+
+        $response->assertStatus(200)
+            ->assertJsonPath('meta.total', 1);
+
+        $this->recordApiExample('v1', 'Provinces', 'List Provinces', 'GET', '/api/v1/provinces', $response);
+    }
+
+    public function test_authenticated_user_can_show_province(): void
+    {
+        $user = User::factory()->create();
+        $country = Country::factory()->create();
+        $province = Province::factory()->create(['country_id' => $country->id, 'code' => 'SS', 'name' => 'Sulawesi Selatan']);
+
+        $response = $this->actingAs($user, 'sanctum')
+            ->getJson("/api/v1/provinces/{$province->id}", ['Accept' => self::MEDIA_TYPE]);
+
+        $response->assertStatus(200)
+            ->assertJsonPath('data.id', (string) $province->id);
+
+        $this->recordApiExample('v1', 'Provinces', 'Show Province', 'GET', '/api/v1/provinces/{id}', $response);
+    }
+
+    public function test_authenticated_user_can_update_province(): void
+    {
+        $user = User::factory()->create();
+        $country = Country::factory()->create();
+        $province = Province::factory()->create(['country_id' => $country->id, 'code' => 'SS', 'name' => 'Sulawesi Selatan']);
+
+        $payload = [
+            'data' => [
+                'type' => 'provinces',
+                'attributes' => ['name' => 'Sulawesi Selatan Baru'],
+            ],
+        ];
+
+        $response = $this->actingAs($user, 'sanctum')
+            ->patchJson("/api/v1/provinces/{$province->id}", $payload, ['Content-Type' => self::MEDIA_TYPE, 'Accept' => self::MEDIA_TYPE]);
+
+        $response->assertStatus(200)
+            ->assertJsonPath('data.attributes.name', 'Sulawesi Selatan Baru');
+
+        $this->recordApiExample('v1', 'Provinces', 'Update Province', 'PATCH', '/api/v1/provinces/{id}', $response, $payload);
+    }
+
+    public function test_authenticated_user_can_deactivate_and_activate_province(): void
+    {
+        $user = User::factory()->create();
+        $country = Country::factory()->create();
+        $province = Province::factory()->create(['country_id' => $country->id, 'is_active' => true]);
+
+        $deactivateResponse = $this->actingAs($user, 'sanctum')
+            ->postJson("/api/v1/provinces/{$province->id}/deactivate", [], ['Content-Type' => self::MEDIA_TYPE, 'Accept' => self::MEDIA_TYPE]);
+
+        $deactivateResponse->assertStatus(200)
+            ->assertJsonPath('data.attributes.is_active', false);
+
+        $this->recordApiExample('v1', 'Provinces', 'Deactivate Province', 'POST', '/api/v1/provinces/{id}/deactivate', $deactivateResponse);
+
+        $activateResponse = $this->actingAs($user, 'sanctum')
+            ->postJson("/api/v1/provinces/{$province->id}/activate", [], ['Content-Type' => self::MEDIA_TYPE, 'Accept' => self::MEDIA_TYPE]);
+
+        $activateResponse->assertStatus(200)
+            ->assertJsonPath('data.attributes.is_active', true);
+
+        $this->recordApiExample('v1', 'Provinces', 'Activate Province', 'POST', '/api/v1/provinces/{id}/activate', $activateResponse);
+    }
+
+    public function test_duplicate_code_within_same_country_is_rejected(): void
+    {
+        $user = User::factory()->create();
+        $country = Country::factory()->create();
+        Province::factory()->create(['country_id' => $country->id, 'code' => 'SS']);
+
+        $response = $this->actingAs($user, 'sanctum')
+            ->postJson('/api/v1/provinces', [
+                'data' => [
+                    'type' => 'provinces',
+                    'attributes' => ['country_id' => $country->id, 'code' => 'SS', 'name' => 'Duplikat'],
+                ],
+            ], ['Content-Type' => self::MEDIA_TYPE, 'Accept' => self::MEDIA_TYPE]);
+
+        $response->assertStatus(422);
+    }
+
+    public function test_same_code_allowed_for_different_country(): void
+    {
+        $user = User::factory()->create();
+        $countryA = Country::factory()->create();
+        $countryB = Country::factory()->create();
+        Province::factory()->create(['country_id' => $countryA->id, 'code' => 'SS']);
+
+        $response = $this->actingAs($user, 'sanctum')
+            ->postJson('/api/v1/provinces', [
+                'data' => [
+                    'type' => 'provinces',
+                    'attributes' => ['country_id' => $countryB->id, 'code' => 'SS', 'name' => 'Sulawesi Selatan 2'],
+                ],
+            ], ['Content-Type' => self::MEDIA_TYPE, 'Accept' => self::MEDIA_TYPE]);
+
+        $response->assertStatus(201);
+    }
+
+    public function test_default_page_size_follows_config(): void
+    {
+        config(['masterdata.page_size.provinces' => 5]);
+
+        $user = User::factory()->create();
+        $country = Country::factory()->create();
+        Province::factory()->count(7)->create(['country_id' => $country->id]);
+
+        $response = $this->actingAs($user, 'sanctum')
+            ->getJson('/api/v1/provinces', ['Accept' => self::MEDIA_TYPE]);
+
+        $response->assertStatus(200)
+            ->assertJsonCount(5, 'data')
+            ->assertJsonPath('meta.total', 7);
+    }
+
+    public function test_search_filter_matches_name_or_code(): void
+    {
+        $user = User::factory()->create();
+        $country = Country::factory()->create();
+        Province::factory()->create(['country_id' => $country->id, 'code' => 'SS', 'name' => 'Sulawesi Selatan']);
+        Province::factory()->create(['country_id' => $country->id, 'code' => 'SB', 'name' => 'Sulawesi Barat']);
+
+        $response = $this->actingAs($user, 'sanctum')
+            ->getJson('/api/v1/provinces?filter[search]=selatan', ['Accept' => self::MEDIA_TYPE]);
+
+        $response->assertStatus(200)
+            ->assertJsonCount(1, 'data')
+            ->assertJsonPath('data.0.attributes.code', 'SS');
+
+        $responseByCode = $this->actingAs($user, 'sanctum')
+            ->getJson('/api/v1/provinces?filter[search]=SB', ['Accept' => self::MEDIA_TYPE]);
+
+        $responseByCode->assertStatus(200)
+            ->assertJsonCount(1, 'data')
+            ->assertJsonPath('data.0.attributes.code', 'SB');
+    }
+}

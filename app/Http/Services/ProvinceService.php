@@ -1,0 +1,103 @@
+<?php
+
+namespace App\Http\Services;
+
+use App\Models\Province\Province;
+use App\Support\TraceId;
+use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Facades\Log;
+
+class ProvinceService
+{
+    /**
+     * @var string
+     */
+    protected $headerLog = '[ProvinceService] => ';
+
+    /**
+     * @var string
+     */
+    protected $channelLog = 'frontend';
+
+    /** @param array{country_id?: int|string|null, is_active?: bool|null, search?: string|null} $filters */
+    public function list(array $filters, int $size, int $page): LengthAwarePaginator
+    {
+        $query = Province::query();
+
+        if (array_key_exists('country_id', $filters) && $filters['country_id'] !== null) {
+            $query->where('country_id', $filters['country_id']);
+        }
+
+        if (array_key_exists('is_active', $filters) && $filters['is_active'] !== null) {
+            $query->where('is_active', $filters['is_active']);
+        }
+
+        if (array_key_exists('search', $filters) && filled($filters['search'])) {
+            $search = $filters['search'];
+
+            $query->where(function ($query) use ($search) {
+                $query->where('name', 'like', "%{$search}%")
+                    ->orWhere('code', 'like', "%{$search}%");
+            });
+        }
+
+        return $query->orderBy('name')->paginate($size, ['*'], 'page', $page);
+    }
+
+    public function show(Province $province): Province
+    {
+        return $province;
+    }
+
+    public function create(array $attributes): Province
+    {
+        $traceId = TraceId::current();
+
+        $province = Province::query()->create($attributes);
+
+        Log::channel($this->channelLog)->info(
+            $this->headerLog.'CREATE => '.$traceId.' => create : SUCCESS',
+            ['trace_id' => $traceId, 'province_id' => $province->id]
+        );
+
+        return $province;
+    }
+
+    public function update(Province $province, array $attributes): Province
+    {
+        $traceId = TraceId::current();
+
+        $province->update($attributes);
+
+        Log::channel($this->channelLog)->info(
+            $this->headerLog.'UPDATE => '.$traceId.' => update : SUCCESS',
+            ['trace_id' => $traceId, 'province_id' => $province->id]
+        );
+
+        return $province;
+    }
+
+    public function activate(Province $province): Province
+    {
+        return $this->setActive($province, true);
+    }
+
+    public function deactivate(Province $province): Province
+    {
+        return $this->setActive($province, false);
+    }
+
+    private function setActive(Province $province, bool $isActive): Province
+    {
+        $traceId = TraceId::current();
+
+        $province->update(['is_active' => $isActive]);
+
+        Log::channel($this->channelLog)->info(
+            $this->headerLog.($isActive ? 'ACTIVATE' : 'DEACTIVATE').' => '.$traceId.' => setActive : SUCCESS',
+            ['trace_id' => $traceId, 'province_id' => $province->id, 'is_active' => $isActive]
+        );
+
+        return $province;
+    }
+}
