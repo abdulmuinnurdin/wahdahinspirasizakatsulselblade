@@ -191,6 +191,33 @@ $i18n = [
 
         function hideFormError() {
             $('#md-form-alert').hide().text('');
+            clearFieldErrors();
+        }
+
+        function fieldSelectorForPointer(pointer) {
+            var field = pointer ? pointer.replace('/data/attributes/', '') : null;
+            var map = { code: '#md-code', name: '#md-name', is_active: '#md-is-active' };
+
+            return field && map[field] ? map[field] : null;
+        }
+
+        function clearFieldErrors() {
+            $('#md-form .form-group').removeClass('has-error');
+            $('#md-form .help-block').remove();
+        }
+
+        function applyFieldErrors(errors) {
+            (errors || []).forEach(function(error) {
+                var selector = fieldSelectorForPointer(error.source && error.source.pointer);
+
+                if (!selector) {
+                    return;
+                }
+
+                var $field = $(selector);
+                $field.closest('.form-group').addClass('has-error');
+                $field.after('<span class="help-block">' + (error.detail || error.title) + '</span>');
+            });
         }
 
         function resetForm() {
@@ -403,6 +430,7 @@ $i18n = [
 
                     var errors = result.data && result.data.errors;
                     var message = errors ? formatErrors(errors) : I18N.saveFailed;
+                    applyFieldErrors(errors);
                     showFormError(message);
                     toastr.error(message);
                 });
