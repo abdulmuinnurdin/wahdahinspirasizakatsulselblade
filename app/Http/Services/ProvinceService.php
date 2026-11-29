@@ -19,10 +19,17 @@ class ProvinceService
      */
     protected $channelLog = 'frontend';
 
-    /** @param array{country_id?: int|string|null, is_active?: bool|null, search?: string|null} $filters */
-    public function list(array $filters, int $size, int $page): LengthAwarePaginator
+    /**
+     * @param array{country_id?: int|string|null, is_active?: bool|null, search?: string|null} $filters
+     * @param array<int, string> $with
+     */
+    public function list(array $filters, int $size, int $page, array $with = []): LengthAwarePaginator
     {
         $query = Province::query();
+
+        if ($with !== []) {
+            $query->with($with);
+        }
 
         if (array_key_exists('country_id', $filters) && $filters['country_id'] !== null) {
             $query->where('country_id', $filters['country_id']);
@@ -44,8 +51,13 @@ class ProvinceService
         return $query->orderBy('name')->paginate($size, ['*'], 'page', $page);
     }
 
-    public function show(Province $province): Province
+    /** @param array<int, string> $with */
+    public function show(Province $province, array $with = []): Province
     {
+        if ($with !== []) {
+            $province->load($with);
+        }
+
         return $province;
     }
 
