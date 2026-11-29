@@ -38,10 +38,13 @@ class AuthControllerTest extends TestCase
             'password' => Hash::make('secret123'),
         ]);
 
-        $response = $this->postJsonApi('/api/v1/auth/login', $this->loginPayload([
+        $payload = $this->loginPayload([
             'email' => 'amil@example.test',
             'password' => 'secret123',
-        ]));
+            'device_name' => 'phpunit',
+        ]);
+
+        $response = $this->postJsonApi('/api/v1/auth/login', $payload);
 
         $response->assertStatus(200)
             ->assertHeader('Content-Type', 'application/vnd.api+json')
@@ -51,6 +54,8 @@ class AuthControllerTest extends TestCase
             ])
             ->assertJsonPath('data.type', 'users')
             ->assertJsonPath('data.id', (string) $user->id);
+
+        $this->recordApiExample('v1', 'Auth', 'Login', 'POST', '/api/v1/auth/login', $response, $payload);
     }
 
     public function test_login_fails_with_invalid_credentials(): void
@@ -101,15 +106,21 @@ class AuthControllerTest extends TestCase
 
         $token = $user->createToken('test-device')->plainTextToken;
 
-        $this->withHeader('Authorization', 'Bearer '.$token)
-            ->getJson('/api/v1/auth/me')
-            ->assertStatus(200)
+        $meResponse = $this->withHeader('Authorization', 'Bearer '.$token)
+            ->getJson('/api/v1/auth/me');
+
+        $meResponse->assertStatus(200)
             ->assertJsonPath('data.id', (string) $user->id)
             ->assertJsonPath('data.attributes.email', $user->email);
 
-        $this->withHeader('Authorization', 'Bearer '.$token)
-            ->deleteJson('/api/v1/auth/logout')
-            ->assertStatus(204);
+        $this->recordApiExample('v1', 'Auth', 'Me', 'GET', '/api/v1/auth/me', $meResponse);
+
+        $logoutResponse = $this->withHeader('Authorization', 'Bearer '.$token)
+            ->deleteJson('/api/v1/auth/logout');
+
+        $logoutResponse->assertStatus(204);
+
+        $this->recordApiExample('v1', 'Auth', 'Logout', 'DELETE', '/api/v1/auth/logout', $logoutResponse);
 
         $this->app['auth']->forgetGuards();
 
