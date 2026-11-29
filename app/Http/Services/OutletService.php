@@ -1,0 +1,103 @@
+<?php
+
+namespace App\Http\Services;
+
+use App\Models\Outlet\Outlet;
+use App\Support\TraceId;
+use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Facades\Log;
+
+class OutletService
+{
+    /**
+     * @var string
+     */
+    protected $headerLog = '[OutletService] => ';
+
+    /**
+     * @var string
+     */
+    protected $channelLog = 'frontend';
+
+    /** @param array{city_id?: int|string|null, is_active?: bool|null, search?: string|null} $filters */
+    public function list(array $filters, int $size, int $page): LengthAwarePaginator
+    {
+        $query = Outlet::query();
+
+        if (array_key_exists('city_id', $filters) && $filters['city_id'] !== null) {
+            $query->where('city_id', $filters['city_id']);
+        }
+
+        if (array_key_exists('is_active', $filters) && $filters['is_active'] !== null) {
+            $query->where('is_active', $filters['is_active']);
+        }
+
+        if (array_key_exists('search', $filters) && filled($filters['search'])) {
+            $search = $filters['search'];
+
+            $query->where(function ($query) use ($search) {
+                $query->where('name', 'like', "%{$search}%")
+                    ->orWhere('code', 'like', "%{$search}%");
+            });
+        }
+
+        return $query->orderBy('name')->paginate($size, ['*'], 'page', $page);
+    }
+
+    public function show(Outlet $outlet): Outlet
+    {
+        return $outlet;
+    }
+
+    public function create(array $attributes): Outlet
+    {
+        $traceId = TraceId::current();
+
+        $outlet = Outlet::query()->create($attributes);
+
+        Log::channel($this->channelLog)->info(
+            $this->headerLog.'CREATE => '.$traceId.' => create : SUCCESS',
+            ['trace_id' => $traceId, 'outlet_id' => $outlet->id]
+        );
+
+        return $outlet;
+    }
+
+    public function update(Outlet $outlet, array $attributes): Outlet
+    {
+        $traceId = TraceId::current();
+
+        $outlet->update($attributes);
+
+        Log::channel($this->channelLog)->info(
+            $this->headerLog.'UPDATE => '.$traceId.' => update : SUCCESS',
+            ['trace_id' => $traceId, 'outlet_id' => $outlet->id]
+        );
+
+        return $outlet;
+    }
+
+    public function activate(Outlet $outlet): Outlet
+    {
+        return $this->setActive($outlet, true);
+    }
+
+    public function deactivate(Outlet $outlet): Outlet
+    {
+        return $this->setActive($outlet, false);
+    }
+
+    private function setActive(Outlet $outlet, bool $isActive): Outlet
+    {
+        $traceId = TraceId::current();
+
+        $outlet->update(['is_active' => $isActive]);
+
+        Log::channel($this->channelLog)->info(
+            $this->headerLog.($isActive ? 'ACTIVATE' : 'DEACTIVATE').' => '.$traceId.' => setActive : SUCCESS',
+            ['trace_id' => $traceId, 'outlet_id' => $outlet->id, 'is_active' => $isActive]
+        );
+
+        return $outlet;
+    }
+}

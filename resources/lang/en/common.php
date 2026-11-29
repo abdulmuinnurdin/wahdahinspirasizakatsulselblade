@@ -49,6 +49,8 @@ return [
     'no_parent_root' => '-- no parent (root) --',
     'select_unit_type_first' => '-- select unit type first --',
     'unit_type_required' => 'Unit Type is required.',
+    'select_country_first' => '-- select country first --',
+    'select_province_first' => '-- select province first --',
 
     'loading' => 'Loading data...',
     'no_data' => 'No data yet.',

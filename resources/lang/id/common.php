@@ -50,6 +50,8 @@ return [
     'no_parent_root' => '-- tanpa induk (root) --',
     'select_unit_type_first' => '-- pilih tipe unit dahulu --',
     'unit_type_required' => 'Tipe Unit wajib dipilih.',
+    'select_country_first' => '-- pilih negara dahulu --',
+    'select_province_first' => '-- pilih provinsi dahulu --',
 
     'loading' => 'Memuat data...',
     'no_data' => 'Belum ada data.',
