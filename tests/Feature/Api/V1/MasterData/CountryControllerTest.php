@@ -61,6 +61,55 @@ class CountryControllerTest extends TestCase
             ->assertJsonPath('errors.0.source.pointer', '/data/attributes/code');
     }
 
+    public function test_authenticated_user_can_list_countries(): void
+    {
+        $user = User::factory()->create();
+        Country::factory()->create(['code' => 'ID', 'name' => 'Indonesia']);
+
+        $response = $this->actingAs($user, 'sanctum')
+            ->getJson('/api/v1/countries', ['Accept' => self::MEDIA_TYPE]);
+
+        $response->assertStatus(200)
+            ->assertJsonPath('meta.total', 1);
+
+        $this->recordApiExample('v1', 'Countries', 'List Countries', 'GET', '/api/v1/countries', $response);
+    }
+
+    public function test_authenticated_user_can_show_country(): void
+    {
+        $user = User::factory()->create();
+        $country = Country::factory()->create(['code' => 'ID', 'name' => 'Indonesia']);
+
+        $response = $this->actingAs($user, 'sanctum')
+            ->getJson("/api/v1/countries/{$country->id}", ['Accept' => self::MEDIA_TYPE]);
+
+        $response->assertStatus(200)
+            ->assertJsonPath('data.id', (string) $country->id);
+
+        $this->recordApiExample('v1', 'Countries', 'Show Country', 'GET', '/api/v1/countries/{id}', $response);
+    }
+
+    public function test_authenticated_user_can_update_country(): void
+    {
+        $user = User::factory()->create();
+        $country = Country::factory()->create(['code' => 'ID', 'name' => 'Indonesia']);
+
+        $payload = [
+            'data' => [
+                'type' => 'countries',
+                'attributes' => ['name' => 'Republik Indonesia'],
+            ],
+        ];
+
+        $response = $this->actingAs($user, 'sanctum')
+            ->patchJson("/api/v1/countries/{$country->id}", $payload, ['Content-Type' => self::MEDIA_TYPE, 'Accept' => self::MEDIA_TYPE]);
+
+        $response->assertStatus(200)
+            ->assertJsonPath('data.attributes.name', 'Republik Indonesia');
+
+        $this->recordApiExample('v1', 'Countries', 'Update Country', 'PATCH', '/api/v1/countries/{id}', $response, $payload);
+    }
+
     public function test_default_page_size_follows_config(): void
     {
         config(['masterdata.page_size.countries' => 5]);
@@ -103,18 +152,24 @@ class CountryControllerTest extends TestCase
         $user = User::factory()->create();
         $country = Country::factory()->create(['is_active' => true]);
 
-        $this->actingAs($user, 'sanctum')
+        $deactivateResponse = $this->actingAs($user, 'sanctum')
             ->postJson("/api/v1/countries/{$country->id}/deactivate", [], [
                 'Content-Type' => self::MEDIA_TYPE, 'Accept' => self::MEDIA_TYPE,
-            ])
-            ->assertStatus(200)
+            ]);
+
+        $deactivateResponse->assertStatus(200)
             ->assertJsonPath('data.attributes.is_active', false);
 
-        $this->actingAs($user, 'sanctum')
+        $this->recordApiExample('v1', 'Countries', 'Deactivate Country', 'POST', '/api/v1/countries/{id}/deactivate', $deactivateResponse);
+
+        $activateResponse = $this->actingAs($user, 'sanctum')
             ->postJson("/api/v1/countries/{$country->id}/activate", [], [
                 'Content-Type' => self::MEDIA_TYPE, 'Accept' => self::MEDIA_TYPE,
-            ])
-            ->assertStatus(200)
+            ]);
+
+        $activateResponse->assertStatus(200)
             ->assertJsonPath('data.attributes.is_active', true);
+
+        $this->recordApiExample('v1', 'Countries', 'Activate Country', 'POST', '/api/v1/countries/{id}/activate', $activateResponse);
     }
 }

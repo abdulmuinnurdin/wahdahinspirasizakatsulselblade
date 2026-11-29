@@ -15,8 +15,6 @@ return [
     'home' => 'Home',
     'dashboard' => 'Dashboard',
     'master_data_menu' => 'Master Data',
-    'my_profile' => 'My Profile',
-    'edit_profile' => 'Edit Profile',
 
     'add' => 'Add :entity',
     'edit' => 'Edit :entity',
