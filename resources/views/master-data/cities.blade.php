@@ -33,6 +33,8 @@
         'entityUpdated' => __('common.entity_updated', ['entity' => __('master-data.cities.entity')]),
         'selectLoading' => __('common.select_loading'),
         'selectParentPlaceholder' => __('common.select_placeholder', ['entity' => __('master-data.provinces.entity')]),
+        'selectCountryPlaceholder' => __('common.select_placeholder', ['entity' => __('master-data.countries.entity')]),
+        'selectCountryFirst' => __('common.select_country_first'),
     ];
 @endphp
 
@@ -52,10 +54,19 @@
                     <input type="hidden" id="md-id" value="">
 
                     <div class="form-group row">
+                        <label for="md-country" class="col-sm-4 col-form-label">{{ __('master-data.countries.entity') }}</label>
+                        <div class="col-sm-8">
+                            <select class="form-control" id="md-country" required>
+                                <option value="">{{ __('common.select_placeholder', ['entity' => __('master-data.countries.entity')]) }}</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group row">
                         <label for="md-parent" class="col-sm-4 col-form-label">{{ __('master-data.provinces.entity') }}</label>
                         <div class="col-sm-8">
-                            <select class="form-control" id="md-parent" required>
-                                <option value="">{{ __('common.select_placeholder', ['entity' => __('master-data.provinces.entity')]) }}</option>
+                            <select class="form-control" id="md-parent" required disabled>
+                                <option value="">{{ __('common.select_country_first') }}</option>
                             </select>
                         </div>
                     </div>
@@ -149,6 +160,7 @@
             var PARENT_RESOURCE = '/provinces';
             var PARENT_RELATIONSHIP = 'province';
             var PARENT_COLUMN = 'province_id';
+            var COUNTRY_RESOURCE = '/countries';
             var API_BASE = '/api/v1';
             var MEDIA_TYPE = 'application/vnd.api+json';
             var PAGE_SIZE = {{ (int) $pageSize }};
@@ -235,22 +247,22 @@
                 return id && parentNameCache[id] ? parentNameCache[id] : (id || '-');
             }
 
-            function provinceDisplayName(resource, countryNameById) {
-                var countryId = resource.relationships && resource.relationships.country && resource.relationships.country.data
+            function countryIdOfProvince(resource) {
+                return resource.relationships && resource.relationships.country && resource.relationships.country.data
                     ? resource.relationships.country.data.id
                     : null;
+            }
+
+            function provinceDisplayName(resource, countryNameById) {
+                var countryId = countryIdOfProvince(resource);
                 var countryName = countryId ? countryNameById[countryId] : null;
 
                 return countryName ? resource.attributes.name + ' (' + countryName + ')' : resource.attributes.name;
             }
 
-            function loadParentOptions(selectedId) {
-                var $select = $('#md-parent');
-                $select.empty().append('<option value="">' + I18N.selectLoading + '</option>');
-
+            /** Dipakai untuk kolom tabel (parentName()) — selalu muat semua provinsi aktif + nama negaranya, lepas dari state cascading select di form. */
+            function loadParentNameCache() {
                 return apiRequest('GET', PARENT_RESOURCE + '?filter[is_active]=1&include=country').then(function (result) {
-                    $select.empty().append('<option value="">' + I18N.selectParentPlaceholder + '</option>');
-
                     if (!result.ok) { return; }
 
                     var countryNameById = {};
@@ -261,12 +273,49 @@
                     });
 
                     result.data.data.forEach(function (resource) {
-                        var displayName = provinceDisplayName(resource, countryNameById);
-                        parentNameCache[resource.id] = displayName;
-                        $select.append($('<option>').val(resource.id).text(displayName));
+                        parentNameCache[resource.id] = provinceDisplayName(resource, countryNameById);
+                    });
+                });
+            }
+
+            function loadCountryOptions(selectedId) {
+                var $select = $('#md-country');
+                $select.empty().append('<option value="">' + I18N.selectLoading + '</option>');
+
+                return apiRequest('GET', COUNTRY_RESOURCE + '?filter[is_active]=1').then(function (result) {
+                    $select.empty().append('<option value="">' + I18N.selectCountryPlaceholder + '</option>');
+
+                    if (!result.ok) { return; }
+
+                    result.data.data.forEach(function (resource) {
+                        $select.append($('<option>').val(resource.id).text(resource.attributes.name));
                     });
 
                     if (selectedId) { $select.val(selectedId); }
+                });
+            }
+
+            function loadProvinceOptionsForCountry(countryId, selectedProvinceId) {
+                var $select = $('#md-parent');
+
+                if (!countryId) {
+                    $select.prop('disabled', true).empty().append('<option value="">' + I18N.selectCountryFirst + '</option>');
+
+                    return $.Deferred().resolve().promise();
+                }
+
+                $select.prop('disabled', false).empty().append('<option value="">' + I18N.selectLoading + '</option>');
+
+                return apiRequest('GET', PARENT_RESOURCE + '?filter[is_active]=1&filter[country_id]=' + countryId).then(function (result) {
+                    $select.empty().append('<option value="">' + I18N.selectParentPlaceholder + '</option>');
+
+                    if (!result.ok) { return; }
+
+                    result.data.data.forEach(function (resource) {
+                        $select.append($('<option>').val(resource.id).text(resource.attributes.name));
+                    });
+
+                    if (selectedProvinceId) { $select.val(selectedProvinceId); }
                 });
             }
 
@@ -278,8 +327,9 @@
                 $('#md-submit').html('<i class="fa fa-floppy-o m-r-5"></i>' + I18N.submitSave);
                 $('#md-cancel').hide();
                 hideFormError();
+                loadProvinceOptionsForCountry(null, null);
 
-                return loadParentOptions(null);
+                return loadCountryOptions(null);
             }
 
             function statusBadge(isActive) {
@@ -378,13 +428,25 @@
 
                     var resource = result.data.data;
                     var attrs = resource.attributes;
+                    var provinceId = parentId(resource);
 
                     state.editingId = id;
                     $('#md-id').val(id);
                     $('#md-code').val(attrs.code);
                     $('#md-name').val(attrs.name);
                     $('#md-is-active').prop('checked', !!attrs.is_active);
-                    loadParentOptions(parentId(resource));
+
+                    var provinceLookup = provinceId
+                        ? apiRequest('GET', PARENT_RESOURCE + '/' + provinceId + '?include=country')
+                        : $.Deferred().resolve({ ok: false }).promise();
+
+                    provinceLookup.then(function (provinceResult) {
+                        var countryId = provinceResult.ok ? countryIdOfProvince(provinceResult.data.data) : null;
+
+                        loadCountryOptions(countryId).then(function () {
+                            loadProvinceOptionsForCountry(countryId, provinceId);
+                        });
+                    });
 
                     $('#md-form-title').html('<i class="fa fa-edit m-r-5"></i>' + I18N.formTitleEditPrefix + ' #' + id);
                     $('#md-submit').html('<i class="fa fa-check m-r-5"></i>' + I18N.submitUpdate);
@@ -420,6 +482,10 @@
                     state.search = value;
                     loadTable(1);
                 }, 300);
+            });
+
+            $('#md-country').on('change', function () {
+                loadProvinceOptionsForCountry($(this).val(), null);
             });
 
             $('#md-cancel').on('click', resetForm);
@@ -462,7 +528,7 @@
                     });
             });
 
-            resetForm().then(function () {
+            $.when(resetForm(), loadParentNameCache()).then(function () {
                 loadTable(1);
             });
         })(jQuery);
