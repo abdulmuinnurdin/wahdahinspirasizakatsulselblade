@@ -15,6 +15,9 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // Supaya halaman Blade (session login) bisa panggil /api/v1/* lewat cookie,
+        // bukan hanya Bearer token. Lihat 00PRD/features/01-master-organization.md.
+        $middleware->statefulApi();
         $middleware->append(\App\Http\Middleware\AssignTraceId::class);
 
         // Multi-bahasa khusus halaman Blade (bukan API). Lihat

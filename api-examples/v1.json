@@ -1,0 +1,1637 @@
+{
+    "version": "v1",
+    "generated_at": "2026-11-28T15:24:07+00:00",
+    "examples": {
+        "Auth > Login": {
+            "group": "Auth",
+            "name": "Login",
+            "method": "POST",
+            "uri": "/api/v1/auth/login",
+            "status": 200,
+            "request": {
+                "data": {
+                    "type": "logins",
+                    "attributes": {
+                        "email": "amil@example.test",
+                        "password": "[REDACTED]",
+                        "device_name": "phpunit"
+                    }
+                }
+            },
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": {
+                        "type": "users",
+                        "id": "1",
+                        "attributes": {
+                            "name": "Braulio Thiel",
+                            "email": "amil@example.test"
+                        },
+                        "meta": {
+                            "token": "[REDACTED]",
+                            "token_type": "Bearer"
+                        }
+                    }
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\AuthControllerTest::test_user_can_login_with_valid_credentials",
+            "captured_at": "2026-11-28T15:17:34+00:00"
+        },
+        "Auth > Logout": {
+            "group": "Auth",
+            "name": "Logout",
+            "method": "DELETE",
+            "uri": "/api/v1/auth/logout",
+            "status": 204,
+            "request": null,
+            "response": {
+                "headers": {
+                    "Content-Type": null
+                },
+                "body": null
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\AuthControllerTest::test_authenticated_user_can_fetch_profile_and_logout",
+            "captured_at": "2026-11-28T15:17:34+00:00"
+        },
+        "Auth > Me": {
+            "group": "Auth",
+            "name": "Me",
+            "method": "GET",
+            "uri": "/api/v1/auth/me",
+            "status": 200,
+            "request": null,
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": {
+                        "type": "users",
+                        "id": "1",
+                        "attributes": {
+                            "name": "Stanley O'Keefe DVM",
+                            "email": "emarvin@example.org"
+                        }
+                    }
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\AuthControllerTest::test_authenticated_user_can_fetch_profile_and_logout",
+            "captured_at": "2026-11-28T15:17:34+00:00"
+        },
+        "Cities > Activate City": {
+            "group": "Cities",
+            "name": "Activate City",
+            "method": "POST",
+            "uri": "/api/v1/cities/{id}/activate",
+            "status": 200,
+            "request": null,
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": {
+                        "type": "cities",
+                        "id": "1",
+                        "attributes": {
+                            "code": "CT-vyne",
+                            "name": "North Romaineland",
+                            "is_active": true
+                        },
+                        "relationships": {
+                            "province": {
+                                "data": {
+                                    "type": "provinces",
+                                    "id": "1"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\MasterData\\CityControllerTest::test_authenticated_user_can_deactivate_and_activate_city",
+            "captured_at": "2026-11-28T15:17:35+00:00"
+        },
+        "Cities > Create City": {
+            "group": "Cities",
+            "name": "Create City",
+            "method": "POST",
+            "uri": "/api/v1/cities",
+            "status": 201,
+            "request": {
+                "data": {
+                    "type": "cities",
+                    "attributes": {
+                        "province_id": 1,
+                        "code": "MKS",
+                        "name": "Makassar"
+                    }
+                }
+            },
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": {
+                        "type": "cities",
+                        "id": "1",
+                        "attributes": {
+                            "code": "MKS",
+                            "name": "Makassar",
+                            "is_active": null
+                        },
+                        "relationships": {
+                            "province": {
+                                "data": {
+                                    "type": "provinces",
+                                    "id": "1"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\MasterData\\CityControllerTest::test_authenticated_user_can_create_city",
+            "captured_at": "2026-11-28T15:17:35+00:00"
+        },
+        "Cities > Deactivate City": {
+            "group": "Cities",
+            "name": "Deactivate City",
+            "method": "POST",
+            "uri": "/api/v1/cities/{id}/deactivate",
+            "status": 200,
+            "request": null,
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": {
+                        "type": "cities",
+                        "id": "1",
+                        "attributes": {
+                            "code": "CT-vyne",
+                            "name": "North Romaineland",
+                            "is_active": false
+                        },
+                        "relationships": {
+                            "province": {
+                                "data": {
+                                    "type": "provinces",
+                                    "id": "1"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\MasterData\\CityControllerTest::test_authenticated_user_can_deactivate_and_activate_city",
+            "captured_at": "2026-11-28T15:17:35+00:00"
+        },
+        "Cities > List Cities": {
+            "group": "Cities",
+            "name": "List Cities",
+            "method": "GET",
+            "uri": "/api/v1/cities",
+            "status": 200,
+            "request": null,
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": [
+                        {
+                            "type": "cities",
+                            "id": "1",
+                            "attributes": {
+                                "code": "MKS",
+                                "name": "Makassar",
+                                "is_active": true
+                            },
+                            "relationships": {
+                                "province": {
+                                    "data": {
+                                        "type": "provinces",
+                                        "id": "1"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "meta": {
+                        "total": 1
+                    }
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\MasterData\\CityControllerTest::test_authenticated_user_can_list_cities",
+            "captured_at": "2026-11-28T15:17:35+00:00"
+        },
+        "Cities > Show City": {
+            "group": "Cities",
+            "name": "Show City",
+            "method": "GET",
+            "uri": "/api/v1/cities/{id}",
+            "status": 200,
+            "request": null,
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": {
+                        "type": "cities",
+                        "id": "1",
+                        "attributes": {
+                            "code": "MKS",
+                            "name": "Makassar",
+                            "is_active": true
+                        },
+                        "relationships": {
+                            "province": {
+                                "data": {
+                                    "type": "provinces",
+                                    "id": "1"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\MasterData\\CityControllerTest::test_authenticated_user_can_show_city",
+            "captured_at": "2026-11-28T15:17:35+00:00"
+        },
+        "Cities > Update City": {
+            "group": "Cities",
+            "name": "Update City",
+            "method": "PATCH",
+            "uri": "/api/v1/cities/{id}",
+            "status": 200,
+            "request": {
+                "data": {
+                    "type": "cities",
+                    "attributes": {
+                        "name": "Kota Makassar"
+                    }
+                }
+            },
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": {
+                        "type": "cities",
+                        "id": "1",
+                        "attributes": {
+                            "code": "MKS",
+                            "name": "Kota Makassar",
+                            "is_active": true
+                        },
+                        "relationships": {
+                            "province": {
+                                "data": {
+                                    "type": "provinces",
+                                    "id": "1"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\MasterData\\CityControllerTest::test_authenticated_user_can_update_city",
+            "captured_at": "2026-11-28T15:17:35+00:00"
+        },
+        "Countries > Activate Country": {
+            "group": "Countries",
+            "name": "Activate Country",
+            "method": "POST",
+            "uri": "/api/v1/countries/{id}/activate",
+            "status": 200,
+            "request": null,
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": {
+                        "type": "countries",
+                        "id": "1",
+                        "attributes": {
+                            "code": "VE",
+                            "name": "Cameroon",
+                            "is_active": true
+                        }
+                    }
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\MasterData\\CountryControllerTest::test_deactivate_and_activate_toggle_status",
+            "captured_at": "2026-11-28T15:17:36+00:00"
+        },
+        "Countries > Create Country": {
+            "group": "Countries",
+            "name": "Create Country",
+            "method": "POST",
+            "uri": "/api/v1/countries",
+            "status": 201,
+            "request": {
+                "data": {
+                    "type": "countries",
+                    "attributes": {
+                        "code": "ID",
+                        "name": "Indonesia"
+                    }
+                }
+            },
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": {
+                        "type": "countries",
+                        "id": "1",
+                        "attributes": {
+                            "code": "ID",
+                            "name": "Indonesia",
+                            "is_active": null
+                        }
+                    }
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\MasterData\\CountryControllerTest::test_authenticated_user_can_create_country",
+            "captured_at": "2026-11-28T15:17:35+00:00"
+        },
+        "Countries > Deactivate Country": {
+            "group": "Countries",
+            "name": "Deactivate Country",
+            "method": "POST",
+            "uri": "/api/v1/countries/{id}/deactivate",
+            "status": 200,
+            "request": null,
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": {
+                        "type": "countries",
+                        "id": "1",
+                        "attributes": {
+                            "code": "VE",
+                            "name": "Cameroon",
+                            "is_active": false
+                        }
+                    }
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\MasterData\\CountryControllerTest::test_deactivate_and_activate_toggle_status",
+            "captured_at": "2026-11-28T15:17:36+00:00"
+        },
+        "Countries > List Countries": {
+            "group": "Countries",
+            "name": "List Countries",
+            "method": "GET",
+            "uri": "/api/v1/countries",
+            "status": 200,
+            "request": null,
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": [
+                        {
+                            "type": "countries",
+                            "id": "1",
+                            "attributes": {
+                                "code": "ID",
+                                "name": "Indonesia",
+                                "is_active": true
+                            }
+                        }
+                    ],
+                    "meta": {
+                        "total": 1
+                    }
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\MasterData\\CountryControllerTest::test_authenticated_user_can_list_countries",
+            "captured_at": "2026-11-28T15:17:35+00:00"
+        },
+        "Countries > Show Country": {
+            "group": "Countries",
+            "name": "Show Country",
+            "method": "GET",
+            "uri": "/api/v1/countries/{id}",
+            "status": 200,
+            "request": null,
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": {
+                        "type": "countries",
+                        "id": "1",
+                        "attributes": {
+                            "code": "ID",
+                            "name": "Indonesia",
+                            "is_active": true
+                        }
+                    }
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\MasterData\\CountryControllerTest::test_authenticated_user_can_show_country",
+            "captured_at": "2026-11-28T15:17:35+00:00"
+        },
+        "Countries > Update Country": {
+            "group": "Countries",
+            "name": "Update Country",
+            "method": "PATCH",
+            "uri": "/api/v1/countries/{id}",
+            "status": 200,
+            "request": {
+                "data": {
+                    "type": "countries",
+                    "attributes": {
+                        "name": "Republik Indonesia"
+                    }
+                }
+            },
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": {
+                        "type": "countries",
+                        "id": "1",
+                        "attributes": {
+                            "code": "ID",
+                            "name": "Republik Indonesia",
+                            "is_active": true
+                        }
+                    }
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\MasterData\\CountryControllerTest::test_authenticated_user_can_update_country",
+            "captured_at": "2026-11-28T15:17:35+00:00"
+        },
+        "Organization Units > Activate Organization Unit": {
+            "group": "Organization Units",
+            "name": "Activate Organization Unit",
+            "method": "POST",
+            "uri": "/api/v1/organization-units/{id}/activate",
+            "status": 200,
+            "request": null,
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": {
+                        "type": "organization-units",
+                        "id": "1",
+                        "attributes": {
+                            "unit_type": "country",
+                            "code": null,
+                            "name": "Indonesia",
+                            "is_active": true
+                        },
+                        "relationships": {
+                            "parent": {
+                                "data": null
+                            },
+                            "country": {
+                                "data": {
+                                    "type": "countries",
+                                    "id": "1"
+                                }
+                            },
+                            "province": {
+                                "data": null
+                            },
+                            "city": {
+                                "data": null
+                            },
+                            "outlet": {
+                                "data": null
+                            }
+                        }
+                    }
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\MasterData\\OrganizationUnitControllerTest::test_authenticated_user_can_activate_organization_unit",
+            "captured_at": "2026-11-28T15:17:36+00:00"
+        },
+        "Organization Units > Ancestors": {
+            "group": "Organization Units",
+            "name": "Ancestors",
+            "method": "GET",
+            "uri": "/api/v1/organization-units/{id}/ancestors",
+            "status": 200,
+            "request": null,
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": [
+                        {
+                            "type": "organization-units",
+                            "id": "1",
+                            "attributes": {
+                                "unit_type": "country",
+                                "code": null,
+                                "name": "Indonesia",
+                                "is_active": true
+                            },
+                            "relationships": {
+                                "parent": {
+                                    "data": null
+                                },
+                                "country": {
+                                    "data": {
+                                        "type": "countries",
+                                        "id": "1"
+                                    }
+                                },
+                                "province": {
+                                    "data": null
+                                },
+                                "city": {
+                                    "data": null
+                                },
+                                "outlet": {
+                                    "data": null
+                                }
+                            }
+                        }
+                    ]
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\MasterData\\OrganizationUnitControllerTest::test_authenticated_user_can_list_ancestors_and_descendants",
+            "captured_at": "2026-11-28T15:17:36+00:00"
+        },
+        "Organization Units > Create Organization Unit": {
+            "group": "Organization Units",
+            "name": "Create Organization Unit",
+            "method": "POST",
+            "uri": "/api/v1/organization-units",
+            "status": 201,
+            "request": {
+                "data": {
+                    "type": "organization-units",
+                    "attributes": {
+                        "unit_type": "country",
+                        "name": "Indonesia",
+                        "country_id": 1
+                    }
+                }
+            },
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": {
+                        "type": "organization-units",
+                        "id": "1",
+                        "attributes": {
+                            "unit_type": "country",
+                            "code": null,
+                            "name": "Indonesia",
+                            "is_active": null
+                        },
+                        "relationships": {
+                            "parent": {
+                                "data": null
+                            },
+                            "country": {
+                                "data": {
+                                    "type": "countries",
+                                    "id": "1"
+                                }
+                            },
+                            "province": {
+                                "data": null
+                            },
+                            "city": {
+                                "data": null
+                            },
+                            "outlet": {
+                                "data": null
+                            }
+                        }
+                    }
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\MasterData\\OrganizationUnitControllerTest::test_authenticated_user_can_create_country_unit",
+            "captured_at": "2026-11-28T15:17:36+00:00"
+        },
+        "Organization Units > Deactivate Organization Unit": {
+            "group": "Organization Units",
+            "name": "Deactivate Organization Unit",
+            "method": "POST",
+            "uri": "/api/v1/organization-units/{id}/deactivate",
+            "status": 200,
+            "request": null,
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": {
+                        "type": "organization-units",
+                        "id": "1",
+                        "attributes": {
+                            "unit_type": "country",
+                            "code": null,
+                            "name": "Indonesia",
+                            "is_active": false
+                        },
+                        "relationships": {
+                            "parent": {
+                                "data": null
+                            },
+                            "country": {
+                                "data": {
+                                    "type": "countries",
+                                    "id": "1"
+                                }
+                            },
+                            "province": {
+                                "data": null
+                            },
+                            "city": {
+                                "data": null
+                            },
+                            "outlet": {
+                                "data": null
+                            }
+                        }
+                    }
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\MasterData\\OrganizationUnitControllerTest::test_deactivate_endpoint_sets_is_active_false",
+            "captured_at": "2026-11-28T15:17:36+00:00"
+        },
+        "Organization Units > Descendants": {
+            "group": "Organization Units",
+            "name": "Descendants",
+            "method": "GET",
+            "uri": "/api/v1/organization-units/{id}/descendants",
+            "status": 200,
+            "request": null,
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": [
+                        {
+                            "type": "organization-units",
+                            "id": "2",
+                            "attributes": {
+                                "unit_type": "province",
+                                "code": null,
+                                "name": "Sulawesi Selatan",
+                                "is_active": true
+                            },
+                            "relationships": {
+                                "parent": {
+                                    "data": {
+                                        "type": "organization-units",
+                                        "id": "1"
+                                    }
+                                },
+                                "country": {
+                                    "data": null
+                                },
+                                "province": {
+                                    "data": {
+                                        "type": "provinces",
+                                        "id": "1"
+                                    }
+                                },
+                                "city": {
+                                    "data": null
+                                },
+                                "outlet": {
+                                    "data": null
+                                }
+                            }
+                        }
+                    ]
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\MasterData\\OrganizationUnitControllerTest::test_authenticated_user_can_list_ancestors_and_descendants",
+            "captured_at": "2026-11-28T15:17:36+00:00"
+        },
+        "Organization Units > List Organization Units": {
+            "group": "Organization Units",
+            "name": "List Organization Units",
+            "method": "GET",
+            "uri": "/api/v1/organization-units",
+            "status": 200,
+            "request": null,
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": [
+                        {
+                            "type": "organization-units",
+                            "id": "1",
+                            "attributes": {
+                                "unit_type": "country",
+                                "code": null,
+                                "name": "Indonesia",
+                                "is_active": true
+                            },
+                            "relationships": {
+                                "parent": {
+                                    "data": null
+                                },
+                                "country": {
+                                    "data": {
+                                        "type": "countries",
+                                        "id": "1"
+                                    }
+                                },
+                                "province": {
+                                    "data": null
+                                },
+                                "city": {
+                                    "data": null
+                                },
+                                "outlet": {
+                                    "data": null
+                                }
+                            }
+                        }
+                    ],
+                    "meta": {
+                        "total": 1
+                    }
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\MasterData\\OrganizationUnitControllerTest::test_authenticated_user_can_list_organization_units",
+            "captured_at": "2026-11-28T15:17:36+00:00"
+        },
+        "Organization Units > Show Organization Unit": {
+            "group": "Organization Units",
+            "name": "Show Organization Unit",
+            "method": "GET",
+            "uri": "/api/v1/organization-units/{id}",
+            "status": 200,
+            "request": null,
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": {
+                        "type": "organization-units",
+                        "id": "1",
+                        "attributes": {
+                            "unit_type": "country",
+                            "code": null,
+                            "name": "Indonesia",
+                            "is_active": true
+                        },
+                        "relationships": {
+                            "parent": {
+                                "data": null
+                            },
+                            "country": {
+                                "data": {
+                                    "type": "countries",
+                                    "id": "1"
+                                }
+                            },
+                            "province": {
+                                "data": null
+                            },
+                            "city": {
+                                "data": null
+                            },
+                            "outlet": {
+                                "data": null
+                            }
+                        }
+                    }
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\MasterData\\OrganizationUnitControllerTest::test_show_returns_single_organization_unit",
+            "captured_at": "2026-11-28T15:17:36+00:00"
+        },
+        "Organization Units > Update Organization Unit": {
+            "group": "Organization Units",
+            "name": "Update Organization Unit",
+            "method": "PATCH",
+            "uri": "/api/v1/organization-units/{id}",
+            "status": 200,
+            "request": {
+                "data": {
+                    "type": "organization-units",
+                    "attributes": {
+                        "name": "Republik Indonesia",
+                        "is_active": false
+                    }
+                }
+            },
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": {
+                        "type": "organization-units",
+                        "id": "1",
+                        "attributes": {
+                            "unit_type": "country",
+                            "code": null,
+                            "name": "Republik Indonesia",
+                            "is_active": false
+                        },
+                        "relationships": {
+                            "parent": {
+                                "data": null
+                            },
+                            "country": {
+                                "data": {
+                                    "type": "countries",
+                                    "id": "1"
+                                }
+                            },
+                            "province": {
+                                "data": null
+                            },
+                            "city": {
+                                "data": null
+                            },
+                            "outlet": {
+                                "data": null
+                            }
+                        }
+                    }
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\MasterData\\OrganizationUnitControllerTest::test_authenticated_user_can_update_organization_unit",
+            "captured_at": "2026-11-28T15:17:36+00:00"
+        },
+        "Outlets > Activate Outlet": {
+            "group": "Outlets",
+            "name": "Activate Outlet",
+            "method": "POST",
+            "uri": "/api/v1/outlets/{id}/activate",
+            "status": 200,
+            "request": null,
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": {
+                        "type": "outlets",
+                        "id": "1",
+                        "attributes": {
+                            "code": "OT-kzsd",
+                            "name": "Huels PLC",
+                            "is_active": true
+                        },
+                        "relationships": {
+                            "city": {
+                                "data": {
+                                    "type": "cities",
+                                    "id": "1"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\MasterData\\OutletControllerTest::test_authenticated_user_can_deactivate_and_activate_outlet",
+            "captured_at": "2026-11-28T15:17:37+00:00"
+        },
+        "Outlets > Create Outlet": {
+            "group": "Outlets",
+            "name": "Create Outlet",
+            "method": "POST",
+            "uri": "/api/v1/outlets",
+            "status": 201,
+            "request": {
+                "data": {
+                    "type": "outlets",
+                    "attributes": {
+                        "city_id": 1,
+                        "code": "OUT01",
+                        "name": "Outlet Makassar 01"
+                    }
+                }
+            },
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": {
+                        "type": "outlets",
+                        "id": "1",
+                        "attributes": {
+                            "code": "OUT01",
+                            "name": "Outlet Makassar 01",
+                            "is_active": null
+                        },
+                        "relationships": {
+                            "city": {
+                                "data": {
+                                    "type": "cities",
+                                    "id": "1"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\MasterData\\OutletControllerTest::test_authenticated_user_can_create_outlet",
+            "captured_at": "2026-11-28T15:17:37+00:00"
+        },
+        "Outlets > Deactivate Outlet": {
+            "group": "Outlets",
+            "name": "Deactivate Outlet",
+            "method": "POST",
+            "uri": "/api/v1/outlets/{id}/deactivate",
+            "status": 200,
+            "request": null,
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": {
+                        "type": "outlets",
+                        "id": "1",
+                        "attributes": {
+                            "code": "OT-kzsd",
+                            "name": "Huels PLC",
+                            "is_active": false
+                        },
+                        "relationships": {
+                            "city": {
+                                "data": {
+                                    "type": "cities",
+                                    "id": "1"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\MasterData\\OutletControllerTest::test_authenticated_user_can_deactivate_and_activate_outlet",
+            "captured_at": "2026-11-28T15:17:37+00:00"
+        },
+        "Outlets > List Outlets": {
+            "group": "Outlets",
+            "name": "List Outlets",
+            "method": "GET",
+            "uri": "/api/v1/outlets",
+            "status": 200,
+            "request": null,
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": [
+                        {
+                            "type": "outlets",
+                            "id": "1",
+                            "attributes": {
+                                "code": "OUT01",
+                                "name": "Outlet Makassar 01",
+                                "is_active": true
+                            },
+                            "relationships": {
+                                "city": {
+                                    "data": {
+                                        "type": "cities",
+                                        "id": "1"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "meta": {
+                        "total": 1
+                    }
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\MasterData\\OutletControllerTest::test_authenticated_user_can_list_outlets",
+            "captured_at": "2026-11-28T15:17:37+00:00"
+        },
+        "Outlets > Show Outlet": {
+            "group": "Outlets",
+            "name": "Show Outlet",
+            "method": "GET",
+            "uri": "/api/v1/outlets/{id}",
+            "status": 200,
+            "request": null,
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": {
+                        "type": "outlets",
+                        "id": "1",
+                        "attributes": {
+                            "code": "OUT01",
+                            "name": "Outlet Makassar 01",
+                            "is_active": true
+                        },
+                        "relationships": {
+                            "city": {
+                                "data": {
+                                    "type": "cities",
+                                    "id": "1"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\MasterData\\OutletControllerTest::test_authenticated_user_can_show_outlet",
+            "captured_at": "2026-11-28T15:17:37+00:00"
+        },
+        "Outlets > Update Outlet": {
+            "group": "Outlets",
+            "name": "Update Outlet",
+            "method": "PATCH",
+            "uri": "/api/v1/outlets/{id}",
+            "status": 200,
+            "request": {
+                "data": {
+                    "type": "outlets",
+                    "attributes": {
+                        "name": "Outlet Makassar Pusat"
+                    }
+                }
+            },
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": {
+                        "type": "outlets",
+                        "id": "1",
+                        "attributes": {
+                            "code": "OUT01",
+                            "name": "Outlet Makassar Pusat",
+                            "is_active": true
+                        },
+                        "relationships": {
+                            "city": {
+                                "data": {
+                                    "type": "cities",
+                                    "id": "1"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\MasterData\\OutletControllerTest::test_authenticated_user_can_update_outlet",
+            "captured_at": "2026-11-28T15:17:37+00:00"
+        },
+        "Positions > Activate Position": {
+            "group": "Positions",
+            "name": "Activate Position",
+            "method": "POST",
+            "uri": "/api/v1/positions/{id}/activate",
+            "status": 200,
+            "request": null,
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": {
+                        "type": "positions",
+                        "id": "1",
+                        "attributes": {
+                            "code": "POS-itqo",
+                            "name": "Municipal Clerk",
+                            "is_active": true
+                        }
+                    }
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\MasterData\\PositionControllerTest::test_deactivate_and_activate_toggle_status",
+            "captured_at": "2026-11-28T15:24:07+00:00"
+        },
+        "Positions > Create Position": {
+            "group": "Positions",
+            "name": "Create Position",
+            "method": "POST",
+            "uri": "/api/v1/positions",
+            "status": 201,
+            "request": {
+                "data": {
+                    "type": "positions",
+                    "attributes": {
+                        "code": "KETUA",
+                        "name": "Ketua"
+                    }
+                }
+            },
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": {
+                        "type": "positions",
+                        "id": "1",
+                        "attributes": {
+                            "code": "KETUA",
+                            "name": "Ketua",
+                            "is_active": null
+                        }
+                    }
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\MasterData\\PositionControllerTest::test_authenticated_user_can_create_position",
+            "captured_at": "2026-11-28T15:24:07+00:00"
+        },
+        "Positions > Deactivate Position": {
+            "group": "Positions",
+            "name": "Deactivate Position",
+            "method": "POST",
+            "uri": "/api/v1/positions/{id}/deactivate",
+            "status": 200,
+            "request": null,
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": {
+                        "type": "positions",
+                        "id": "1",
+                        "attributes": {
+                            "code": "POS-itqo",
+                            "name": "Municipal Clerk",
+                            "is_active": false
+                        }
+                    }
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\MasterData\\PositionControllerTest::test_deactivate_and_activate_toggle_status",
+            "captured_at": "2026-11-28T15:24:07+00:00"
+        },
+        "Positions > List Positions": {
+            "group": "Positions",
+            "name": "List Positions",
+            "method": "GET",
+            "uri": "/api/v1/positions",
+            "status": 200,
+            "request": null,
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": [
+                        {
+                            "type": "positions",
+                            "id": "1",
+                            "attributes": {
+                                "code": "KETUA",
+                                "name": "Ketua",
+                                "is_active": true
+                            }
+                        }
+                    ],
+                    "meta": {
+                        "total": 1
+                    }
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\MasterData\\PositionControllerTest::test_authenticated_user_can_list_positions",
+            "captured_at": "2026-11-28T15:24:07+00:00"
+        },
+        "Positions > Show Position": {
+            "group": "Positions",
+            "name": "Show Position",
+            "method": "GET",
+            "uri": "/api/v1/positions/{id}",
+            "status": 200,
+            "request": null,
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": {
+                        "type": "positions",
+                        "id": "1",
+                        "attributes": {
+                            "code": "KETUA",
+                            "name": "Ketua",
+                            "is_active": true
+                        }
+                    }
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\MasterData\\PositionControllerTest::test_authenticated_user_can_show_position",
+            "captured_at": "2026-11-28T15:24:07+00:00"
+        },
+        "Positions > Update Position": {
+            "group": "Positions",
+            "name": "Update Position",
+            "method": "PATCH",
+            "uri": "/api/v1/positions/{id}",
+            "status": 200,
+            "request": {
+                "data": {
+                    "type": "positions",
+                    "attributes": {
+                        "name": "Ketua Umum"
+                    }
+                }
+            },
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": {
+                        "type": "positions",
+                        "id": "1",
+                        "attributes": {
+                            "code": "KETUA",
+                            "name": "Ketua Umum",
+                            "is_active": true
+                        }
+                    }
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\MasterData\\PositionControllerTest::test_authenticated_user_can_update_position",
+            "captured_at": "2026-11-28T15:24:07+00:00"
+        },
+        "Provinces > Activate Province": {
+            "group": "Provinces",
+            "name": "Activate Province",
+            "method": "POST",
+            "uri": "/api/v1/provinces/{id}/activate",
+            "status": 200,
+            "request": null,
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": {
+                        "type": "provinces",
+                        "id": "1",
+                        "attributes": {
+                            "code": "PR-nbcz",
+                            "name": "Pennsylvania",
+                            "is_active": true
+                        },
+                        "relationships": {
+                            "country": {
+                                "data": {
+                                    "type": "countries",
+                                    "id": "1"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\MasterData\\ProvinceControllerTest::test_authenticated_user_can_deactivate_and_activate_province",
+            "captured_at": "2026-11-28T15:17:37+00:00"
+        },
+        "Provinces > Create Province": {
+            "group": "Provinces",
+            "name": "Create Province",
+            "method": "POST",
+            "uri": "/api/v1/provinces",
+            "status": 201,
+            "request": {
+                "data": {
+                    "type": "provinces",
+                    "attributes": {
+                        "country_id": 1,
+                        "code": "SS",
+                        "name": "Sulawesi Selatan"
+                    }
+                }
+            },
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": {
+                        "type": "provinces",
+                        "id": "1",
+                        "attributes": {
+                            "code": "SS",
+                            "name": "Sulawesi Selatan",
+                            "is_active": null
+                        },
+                        "relationships": {
+                            "country": {
+                                "data": {
+                                    "type": "countries",
+                                    "id": "1"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\MasterData\\ProvinceControllerTest::test_authenticated_user_can_create_province",
+            "captured_at": "2026-11-28T15:17:37+00:00"
+        },
+        "Provinces > Deactivate Province": {
+            "group": "Provinces",
+            "name": "Deactivate Province",
+            "method": "POST",
+            "uri": "/api/v1/provinces/{id}/deactivate",
+            "status": 200,
+            "request": null,
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": {
+                        "type": "provinces",
+                        "id": "1",
+                        "attributes": {
+                            "code": "PR-nbcz",
+                            "name": "Pennsylvania",
+                            "is_active": false
+                        },
+                        "relationships": {
+                            "country": {
+                                "data": {
+                                    "type": "countries",
+                                    "id": "1"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\MasterData\\ProvinceControllerTest::test_authenticated_user_can_deactivate_and_activate_province",
+            "captured_at": "2026-11-28T15:17:37+00:00"
+        },
+        "Provinces > List Provinces": {
+            "group": "Provinces",
+            "name": "List Provinces",
+            "method": "GET",
+            "uri": "/api/v1/provinces",
+            "status": 200,
+            "request": null,
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": [
+                        {
+                            "type": "provinces",
+                            "id": "1",
+                            "attributes": {
+                                "code": "SS",
+                                "name": "Sulawesi Selatan",
+                                "is_active": true
+                            },
+                            "relationships": {
+                                "country": {
+                                    "data": {
+                                        "type": "countries",
+                                        "id": "1"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "meta": {
+                        "total": 1
+                    }
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\MasterData\\ProvinceControllerTest::test_authenticated_user_can_list_provinces",
+            "captured_at": "2026-11-28T15:17:37+00:00"
+        },
+        "Provinces > Show Province": {
+            "group": "Provinces",
+            "name": "Show Province",
+            "method": "GET",
+            "uri": "/api/v1/provinces/{id}",
+            "status": 200,
+            "request": null,
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": {
+                        "type": "provinces",
+                        "id": "1",
+                        "attributes": {
+                            "code": "SS",
+                            "name": "Sulawesi Selatan",
+                            "is_active": true
+                        },
+                        "relationships": {
+                            "country": {
+                                "data": {
+                                    "type": "countries",
+                                    "id": "1"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\MasterData\\ProvinceControllerTest::test_authenticated_user_can_show_province",
+            "captured_at": "2026-11-28T15:17:37+00:00"
+        },
+        "Provinces > Update Province": {
+            "group": "Provinces",
+            "name": "Update Province",
+            "method": "PATCH",
+            "uri": "/api/v1/provinces/{id}",
+            "status": 200,
+            "request": {
+                "data": {
+                    "type": "provinces",
+                    "attributes": {
+                        "name": "Sulawesi Selatan Baru"
+                    }
+                }
+            },
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": {
+                        "type": "provinces",
+                        "id": "1",
+                        "attributes": {
+                            "code": "SS",
+                            "name": "Sulawesi Selatan Baru",
+                            "is_active": true
+                        },
+                        "relationships": {
+                            "country": {
+                                "data": {
+                                    "type": "countries",
+                                    "id": "1"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\MasterData\\ProvinceControllerTest::test_authenticated_user_can_update_province",
+            "captured_at": "2026-11-28T15:17:37+00:00"
+        }
+    }
+}

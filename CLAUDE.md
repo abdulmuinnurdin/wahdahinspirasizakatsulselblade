@@ -14,6 +14,16 @@
 - Untuk setiap task membuat fitur import/insert data dalam jumlah banyak (bulk insert, chunking), WAJIB baca dan terapkan `./.claude/skills/msd-laravel-bulk-insert/SKILL.md` sebelum menulis kode.
 - Untuk setiap task membuat job/command deteksi drift data finansial (rekonsiliasi saldo), WAJIB baca dan terapkan `./.claude/skills/msd-laravel-balance-reconciliation/SKILL.md` sebelum menulis kode.
 - Untuk setiap task membuat/mengubah halaman Blade (view, layout, partial, component) atau teks yang tampil ke user, WAJIB baca dan terapkan `./.claude/skills/msd-laravel-i18n/SKILL.md` sebelum menulis kode.
+- Untuk setiap task yang menyentuh mekanisme storage atau upload file (simpan file, validasi mime/size, hapus file lama, download dokumen privat), WAJIB baca dan terapkan `./.claude/skills/msd-laravel-upload/SKILL.md` sebelum menulis kode.
+- Untuk setiap task yang mengubah/membuat model data finansial atau sensitif (jejak siapa mengubah apa), WAJIB baca dan terapkan `./.claude/skills/msd-laravel-audit-trail/SKILL.md` sebelum menulis kode.
+- Untuk setiap task membuat/mengubah fitur cetak atau download PDF (kwitansi, sertifikat, invoice), WAJIB baca dan terapkan `./.claude/skills/msd-laravel-pdf-generation/SKILL.md` sebelum menulis kode.
+- Untuk setiap task mengirim notifikasi ke user (email, WhatsApp, SMS, OTP, reminder), WAJIB baca dan terapkan `./.claude/skills/msd-laravel-notification/SKILL.md` sebelum menulis kode.
+- Untuk setiap task yang memakai broadcasting/real-time (websocket, Reverb, live dashboard), WAJIB baca dan terapkan `./.claude/skills/msd-laravel-broadcasting/SKILL.md` sebelum menulis kode.
+- Untuk setiap task yang memakai cache (`Cache::remember`/`get`/`put`, cache master data atau query berat), WAJIB baca dan terapkan `./.claude/skills/msd-laravel-caching/SKILL.md` sebelum menulis kode.
+- Untuk setiap task integrasi payment gateway (webhook/callback pembayaran, status transaksi), WAJIB baca dan terapkan `./.claude/skills/msd-laravel-payment-gateway/SKILL.md` sebelum menulis kode.
+- Untuk setiap task terkait role/permission/hak akses/Policy, WAJIB baca dan terapkan `./.claude/skills/msd-laravel-authorization/SKILL.md` sebelum menulis kode.
+- Untuk setiap task yang menyentuh data hierarkis/tree (Organization Unit, parent-child, closure table, ancestor/descendant), WAJIB baca dan terapkan `./.claude/skills/msd-laravel-hierarchical-data/SKILL.md` sebelum menulis kode.
+- Untuk setiap task membuat/mengubah fitur export Excel/CSV, WAJIB baca dan terapkan `./.claude/skills/msd-laravel-export/SKILL.md` sebelum menulis kode.
 - Di awal jawaban, sebutkan skill yang dipakai.
 
 ## Gaya jawaban

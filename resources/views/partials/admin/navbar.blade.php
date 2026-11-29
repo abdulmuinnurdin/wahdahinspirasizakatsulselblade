@@ -13,23 +13,14 @@
         <!-- /.navbar-header -->
         <ul class="nav navbar-nav hidden-xs">
             @auth
-            <li class="dropdown">
-                <a class="dropdown-toggle" data-toggle="dropdown" href="#" title="{{ __('common.my_profile') }}">
-                    <i class="material-icons">account_circle</i>
-                </a>
-                <ul class="dropdown-menu dropdown-messages">
-                    <li class="rad-dropmenu-header"><a href="#">{{ __('common.my_profile') }}</a></li>
-                    <li>
-                        <a href="{{ route('profile.edit') }}" class="rad-content">
-                            <div class="inbox-item">
-                                <div class="inbox-item-img"><img src="{{ asset('assets/dist/img/avatar.png') }}" class="img-circle" alt="{{ auth()->user()->name }}"></div>
-                                <strong class="inbox-item-author">{{ auth()->user()->name }}</strong>
-                                <p class="inbox-item-text">{{ auth()->user()->email }}</p>
-                            </div>
-                        </a>
-                    </li>
-                    <li class="rad-dropmenu-footer"><a href="{{ route('profile.edit') }}">{{ __('common.edit_profile') }}</a></li>
-                </ul>
+            <li>
+                <div class="inbox-item">
+                    <div class="inbox-item-img"><img src="{{ asset('assets/dist/img/avatar.png') }}" class="img-circle" alt="{{ auth()->user()->name }}"></div>
+                    <div class="inbox-item-body">
+                        <strong class="inbox-item-author">{{ auth()->user()->name }}</strong>
+                        <p class="inbox-item-text">{{ auth()->user()->email }}</p>
+                    </div>
+                </div>
             </li><!-- /.Profile -->
             @endauth
             <li><a id="fullscreen" href="#"><i class="material-icons">fullscreen</i> </a></li>
@@ -55,6 +46,29 @@
                     @endforeach
                 </ul>
             </li><!-- /.Dropdown -->
+            <li class="dropdown">
+                <a class="dropdown-toggle" data-toggle="dropdown" href="#">
+                    <i class="material-icons">person_add</i>
+                </a>
+                <ul class="dropdown-menu dropdown-user">
+                    <!-- /.Update Profile -->
+                    <li><a href="{{ route('profile.edit') }}"><i class="ti-user"></i>&nbsp; Profile</a></li>
+                    <li>
+                        <a href="{{ route('logout') }}"
+                            onclick="event.preventDefault(); document.getElementById('logout-form-dropdown').submit();">
+                            <i class="ti-layout-sidebar-left"></i>&nbsp; Logout
+                        </a>
+                        <form id="logout-form-dropdown" action="{{ route('logout') }}" method="POST" class="hidden">
+                            @csrf
+                        </form>
+                    </li>
+                </ul><!-- /.dropdown-user -->
+            </li><!-- /.Dropdown -->
+            <!-- <li>
+                <a href="{{ route('profile.edit') }}" title="Update Profile">
+                    <i class="material-icons">account_circle</i>
+                </a>
+            </li>/.Update Profile -->
             <li class="log_out">
                 <a href="{{ route('logout') }}"
                     onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
