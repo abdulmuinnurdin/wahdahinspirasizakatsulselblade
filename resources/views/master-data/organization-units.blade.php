@@ -221,6 +221,7 @@
 
         var state = { page: 1, totalPages: 1, editingId: null, search: '' };
         var searchDebounce = null;
+        var parentNameCache = {};
 
         var EXPECTED_PARENT_TYPE = {
             country: null,
@@ -433,7 +434,7 @@
             });
         }
 
-        function loadParentOptions(unitType) {
+        function loadParentOptions(unitType, selectedParentId) {
             var $select = $('#ou-parent');
             var expectedParentType = unitType ? EXPECTED_PARENT_TYPE[unitType] : null;
 
@@ -441,13 +442,13 @@
                 $select.empty().append('<option value="">' + I18N.noParentRoot + '</option>');
                 $select.prop('disabled', unitType === 'country');
 
-                return;
+                return $.Deferred().resolve().promise();
             }
 
             $select.prop('disabled', false);
             $select.empty().append('<option value="">' + I18N.selectLoading + '</option>');
 
-            apiRequest('GET', API_RESOURCE + '?filter[unit_type]=' + expectedParentType + '&filter[is_active]=1&page[size]=100')
+            return apiRequest('GET', API_RESOURCE + '?filter[unit_type]=' + expectedParentType + '&filter[is_active]=1&page[size]=100')
                 .then(function (result) {
                     $select.empty().append('<option value="">' + I18N.selectParentPlaceholder + '</option>');
 
@@ -456,6 +457,8 @@
                     result.data.data.forEach(function (resource) {
                         $select.append($('<option>').val(resource.id).text(resource.attributes.name));
                     });
+
+                    if (selectedParentId) { $select.val(selectedParentId); }
                 });
         }
 
@@ -463,6 +466,23 @@
             return isActive
                 ? '<span class="label label-success">' + I18N.active + '</span>'
                 : '<span class="label label-default">' + I18N.inactive + '</span>';
+        }
+
+        function parentNameFor(resource) {
+            var id = relationshipId(resource, 'parent');
+
+            return id && parentNameCache[id] ? parentNameCache[id] : (id || '-');
+        }
+
+        /** Dipakai untuk kolom tabel (parentNameFor()) — selalu muat semua unit aktif, lepas dari state form. */
+        function loadParentNameCache() {
+            return apiRequest('GET', API_RESOURCE + '?filter[is_active]=1&page[size]=100').then(function (result) {
+                if (!result.ok) { return; }
+
+                result.data.data.forEach(function (resource) {
+                    parentNameCache[resource.id] = resource.attributes.name;
+                });
+            });
         }
 
         function renderRows(units) {
@@ -485,7 +505,7 @@
                 $row.append($('<td>').text(attrs.name));
                 $row.append($('<td>').text(attrs.unit_type));
                 $row.append($('<td>').text(attrs.code || '-'));
-                $row.append($('<td>').text(attrs.parent_id || '-'));
+                $row.append($('<td>').text(parentNameFor(resource)));
                 $row.append($('<td>').html(statusBadge(attrs.is_active)));
                 $row.append(
                     $('<td>').append(
@@ -556,7 +576,9 @@
             apiRequest('GET', API_RESOURCE + '/' + id).then(function (result) {
                 if (!result.ok) { return; }
 
-                var attrs = result.data.data.attributes;
+                var resource = result.data.data;
+                var attrs = resource.attributes;
+                var parentId = relationshipId(resource, 'parent');
 
                 state.editingId = id;
                 $('#ou-id').val(id);
@@ -567,8 +589,7 @@
                 $('#ou-geography').prop('disabled', true);
                 $('#ou-geography-wrapper').hide();
 
-                loadParentOptions(attrs.unit_type);
-                $('#ou-parent').val(attrs.parent_id || '');
+                loadParentOptions(attrs.unit_type, parentId);
 
                 $('#ou-form-title').html('<i class="fa fa-edit m-r-5"></i>' + I18N.formTitleEditPrefix + ' #' + id);
                 $('#ou-submit').html('<i class="fa fa-check m-r-5"></i>' + I18N.submitUpdate);
@@ -659,6 +680,7 @@
                     if (result.ok) {
                         toastr.success(isEditing ? I18N.entityUpdated : I18N.entityCreated);
                         resetForm();
+                        loadParentNameCache();
                         loadTable(state.page);
 
                         return;
@@ -675,7 +697,9 @@
         });
 
         resetForm();
-        loadTable(1);
+        loadParentNameCache().then(function () {
+            loadTable(1);
+        });
     })(jQuery);
 </script>
 @endpush
