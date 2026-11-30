@@ -39,4 +39,12 @@ return [
         'subtitle' => 'Struktur organisasi: :countries, :provinces, :cities, :outlets',
     ],
 
+    'positions' => [
+        'entity' => 'Jabatan',
+        'subtitle' => 'Master data jabatan/amanah',
+        'eligibility_label' => 'Eligibility Level Unit',
+        'eligibility_hint' => 'Kosongkan semua agar jabatan ini bisa dipakai di semua level unit organisasi.',
+        'eligibility_all_levels' => 'Semua level',
+    ],
+
 ];

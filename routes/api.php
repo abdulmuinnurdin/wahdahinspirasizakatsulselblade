@@ -5,6 +5,7 @@ use App\Http\Controllers\Api\V1\MasterData\CityController;
 use App\Http\Controllers\Api\V1\MasterData\CountryController;
 use App\Http\Controllers\Api\V1\MasterData\OrganizationUnitController;
 use App\Http\Controllers\Api\V1\MasterData\OutletController;
+use App\Http\Controllers\Api\V1\MasterData\PositionController;
 use App\Http\Controllers\Api\V1\MasterData\ProvinceController;
 use App\Http\Middleware\EnforceJsonApi;
 use Illuminate\Support\Facades\Route;
@@ -58,5 +59,13 @@ Route::middleware(EnforceJsonApi::class)
             Route::patch('/outlets/{outlet}', [OutletController::class, 'update']);
             Route::post('/outlets/{outlet}/activate', [OutletController::class, 'activate']);
             Route::post('/outlets/{outlet}/deactivate', [OutletController::class, 'deactivate']);
+
+            // Master jabatan/amanah (.prd/feature/02-master-position.md): tanpa delete, hanya activate/deactivate.
+            Route::get('/positions', [PositionController::class, 'index']);
+            Route::post('/positions', [PositionController::class, 'store']);
+            Route::get('/positions/{position}', [PositionController::class, 'show']);
+            Route::patch('/positions/{position}', [PositionController::class, 'update']);
+            Route::post('/positions/{position}/activate', [PositionController::class, 'activate']);
+            Route::post('/positions/{position}/deactivate', [PositionController::class, 'deactivate']);
         });
     });
