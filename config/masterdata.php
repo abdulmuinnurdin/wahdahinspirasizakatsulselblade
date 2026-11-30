@@ -22,6 +22,7 @@ return [
         'cities' => env('MASTERDATA_CITY_PAGE_SIZE', 10),
         'outlets' => env('MASTERDATA_OUTLET_PAGE_SIZE', 10),
         'organization_units' => env('MASTERDATA_ORGANIZATION_UNIT_PAGE_SIZE', 25),
+        'positions' => env('MASTERDATA_POSITION_PAGE_SIZE', 10),
     ],
 
 ];

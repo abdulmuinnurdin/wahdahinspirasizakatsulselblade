@@ -1,5 +1,15 @@
 <?php
 
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\LocaleController;
+use App\Http\Controllers\MasterData\CityController;
+use App\Http\Controllers\MasterData\CountryController;
+use App\Http\Controllers\MasterData\OrganizationUnitController;
+use App\Http\Controllers\MasterData\OutletController;
+use App\Http\Controllers\MasterData\PositionController;
+use App\Http\Controllers\MasterData\ProvinceController;
+use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -8,31 +18,33 @@ Route::get('/', function () {
 
 Auth::routes();
 
-Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+Route::get('/home', [HomeController::class, 'index'])->name('home');
 
 // Language switcher (./.claude/skills/msd-laravel-i18n/SKILL.md). Diakses guest maupun
 // user login, jadi sengaja di luar middleware 'auth'.
-Route::post('/locale/{locale}', [App\Http\Controllers\LocaleController::class, 'switch'])
+Route::post('/locale/{locale}', [LocaleController::class, 'switch'])
     ->name('locale.switch');
 
 Route::middleware('auth')->group(function () {
-    Route::get('/dashboard', [App\Http\Controllers\DashboardController::class, 'index'])->name('dashboard');
-    Route::get('/profile', [App\Http\Controllers\ProfileController::class, 'edit'])->name('profile.edit');
-    Route::put('/profile', [App\Http\Controllers\ProfileController::class, 'update'])->name('profile.update');
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
 
     // Master Data (00PRD/features/01-master-organization.md). Digating auth, berbeda
     // dari halaman /admin-ui/* demo lain yang masih terbuka publik.
     Route::prefix('master-data')->name('master-data.')->group(function () {
-        Route::get('/countries', [App\Http\Controllers\MasterData\CountryController::class, 'index'])
+        Route::get('/countries', [CountryController::class, 'index'])
             ->name('countries');
-        Route::get('/provinces', [App\Http\Controllers\MasterData\ProvinceController::class, 'index'])
+        Route::get('/provinces', [ProvinceController::class, 'index'])
             ->name('provinces');
-        Route::get('/cities', [App\Http\Controllers\MasterData\CityController::class, 'index'])
+        Route::get('/cities', [CityController::class, 'index'])
             ->name('cities');
-        Route::get('/outlets', [App\Http\Controllers\MasterData\OutletController::class, 'index'])
+        Route::get('/outlets', [OutletController::class, 'index'])
             ->name('outlets');
-        Route::get('/organization-units', [App\Http\Controllers\MasterData\OrganizationUnitController::class, 'index'])
+        Route::get('/organization-units', [OrganizationUnitController::class, 'index'])
             ->name('organization-units');
+        Route::get('/positions', [PositionController::class, 'index'])
+            ->name('positions');
     });
 });
 

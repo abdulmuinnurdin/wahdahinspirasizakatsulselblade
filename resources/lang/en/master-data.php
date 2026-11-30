@@ -37,4 +37,12 @@ return [
         'subtitle' => 'Organization structure: :countries, :provinces, :cities, :outlets',
     ],
 
+    'positions' => [
+        'entity' => 'Position',
+        'subtitle' => 'Position/duty master data',
+        'eligibility_label' => 'Eligible Unit Levels',
+        'eligibility_hint' => 'Leave all unchecked to allow this position at every organization unit level.',
+        'eligibility_all_levels' => 'All levels',
+    ],
+
 ];
