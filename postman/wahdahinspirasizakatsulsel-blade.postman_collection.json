@@ -1,0 +1,1128 @@
+{
+    "info": {
+        "name": "wahdahinspirasizakatsulsel-blade",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+        "description": "Auto-generated oleh skill msd-laravel-extract-postman dari routes/api.php, FormRequest, dan Serializer project ini. Regenerate penuh setiap kali endpoint berubah — jangan edit manual di Postman."
+    },
+    "item": [
+        {
+            "name": "Auth",
+            "item": [
+                {
+                    "name": "Login",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            { "key": "Content-Type", "value": "application/vnd.api+json" },
+                            { "key": "Accept", "value": "application/vnd.api+json" }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"data\": {\n    \"type\": \"logins\",\n    \"attributes\": {\n      \"email\": \"user@example.com\",\n      \"password\": \"secret\",\n      \"device_name\": \"postman\"\n    }\n  }\n}",
+                            "options": { "raw": { "language": "json" } }
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/auth/login",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "v1", "auth", "login"]
+                        }
+                    },
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                    "const json = pm.response.json();",
+                                    "if (json?.data?.meta?.token) { pm.environment.set(\"token\", json.data.meta.token); }"
+                                ]
+                            }
+                        }
+                    ],
+                    "response": [
+                        {
+                            "name": "Example",
+                            "originalRequest": {
+                                "method": "POST",
+                                "header": [
+                                    { "key": "Content-Type", "value": "application/vnd.api+json" },
+                                    { "key": "Accept", "value": "application/vnd.api+json" }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n  \"data\": {\n    \"type\": \"logins\",\n    \"attributes\": {\n      \"email\": \"user@example.com\",\n      \"password\": \"secret\",\n      \"device_name\": \"postman\"\n    }\n  }\n}"
+                                },
+                                "url": {
+                                    "raw": "{{base_url}}/api/v1/auth/login",
+                                    "host": ["{{base_url}}"],
+                                    "path": ["api", "v1", "auth", "login"]
+                                }
+                            },
+                            "status": "OK",
+                            "code": 200,
+                            "header": [
+                                { "key": "Content-Type", "value": "application/vnd.api+json" }
+                            ],
+                            "body": "{\n    \"jsonapi\": {\n        \"version\": \"1.1\"\n    },\n    \"data\": {\n        \"type\": \"users\",\n        \"id\": \"1\",\n        \"attributes\": {\n            \"name\": \"Ismael Stiedemann\",\n            \"email\": \"amil@example.test\"\n        },\n        \"meta\": {\n            \"token\": \"[REDACTED]\",\n            \"token_type\": \"Bearer\"\n        }\n    }\n}",
+                            "_postman_previewlanguage": "json"
+                        }
+                    ]
+                },
+                {
+                    "name": "Me",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            { "key": "Accept", "value": "application/vnd.api+json" },
+                            { "key": "Authorization", "value": "Bearer {{token}}" }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/auth/me",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "v1", "auth", "me"]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Logout",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [
+                            { "key": "Accept", "value": "application/vnd.api+json" },
+                            { "key": "Authorization", "value": "Bearer {{token}}" }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/auth/logout",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "v1", "auth", "logout"]
+                        }
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
+            "name": "Organization Units",
+            "item": [
+                {
+                    "name": "List Organization Units",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            { "key": "Accept", "value": "application/vnd.api+json" },
+                            { "key": "Authorization", "value": "Bearer {{token}}" }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/organization-units?page[number]=1&page[size]=15",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "v1", "organization-units"],
+                            "query": [
+                                { "key": "page[number]", "value": "1" },
+                                { "key": "page[size]", "value": "15" },
+                                { "key": "filter[unit_type]", "value": "province", "disabled": true },
+                                { "key": "filter[parent_id]", "value": "{{organization_unit_id}}", "disabled": true },
+                                { "key": "filter[is_active]", "value": "true", "disabled": true }
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Create Organization Unit",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            { "key": "Content-Type", "value": "application/vnd.api+json" },
+                            { "key": "Accept", "value": "application/vnd.api+json" },
+                            { "key": "Authorization", "value": "Bearer {{token}}" }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"data\": {\n    \"type\": \"organization-units\",\n    \"attributes\": {\n      \"unit_type\": \"country\",\n      \"name\": \"Indonesia\",\n      \"country_id\": \"{{country_id}}\"\n    }\n  }\n}",
+                            "options": { "raw": { "language": "json" } }
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/organization-units",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "v1", "organization-units"]
+                        }
+                    },
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                    "const json = pm.response.json();",
+                                    "if (json?.data?.id) { pm.environment.set(\"organization_unit_id\", json.data.id); }"
+                                ]
+                            }
+                        }
+                    ],
+                    "response": [
+                        {
+                            "name": "Example",
+                            "originalRequest": {
+                                "method": "POST",
+                                "header": [
+                                    { "key": "Content-Type", "value": "application/vnd.api+json" },
+                                    { "key": "Accept", "value": "application/vnd.api+json" },
+                                    { "key": "Authorization", "value": "Bearer {{token}}" }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n  \"data\": {\n    \"type\": \"organization-units\",\n    \"attributes\": {\n      \"unit_type\": \"country\",\n      \"name\": \"Indonesia\",\n      \"country_id\": \"{{country_id}}\"\n    }\n  }\n}"
+                                },
+                                "url": {
+                                    "raw": "{{base_url}}/api/v1/organization-units",
+                                    "host": ["{{base_url}}"],
+                                    "path": ["api", "v1", "organization-units"]
+                                }
+                            },
+                            "status": "Created",
+                            "code": 201,
+                            "header": [
+                                { "key": "Content-Type", "value": "application/vnd.api+json" }
+                            ],
+                            "body": "{\n    \"jsonapi\": {\n        \"version\": \"1.1\"\n    },\n    \"data\": {\n        \"type\": \"organization-units\",\n        \"id\": \"1\",\n        \"attributes\": {\n            \"unit_type\": \"country\",\n            \"code\": null,\n            \"name\": \"Indonesia\",\n            \"is_active\": null\n        },\n        \"relationships\": {\n            \"parent\": { \"data\": null },\n            \"country\": { \"data\": { \"type\": \"countries\", \"id\": \"1\" } },\n            \"province\": { \"data\": null },\n            \"city\": { \"data\": null },\n            \"outlet\": { \"data\": null }\n        }\n    }\n}",
+                            "_postman_previewlanguage": "json"
+                        }
+                    ]
+                },
+                {
+                    "name": "Show Organization Unit",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            { "key": "Accept", "value": "application/vnd.api+json" },
+                            { "key": "Authorization", "value": "Bearer {{token}}" }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/organization-units/{{organization_unit_id}}",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "v1", "organization-units", "{{organization_unit_id}}"]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Update Organization Unit",
+                    "request": {
+                        "method": "PATCH",
+                        "header": [
+                            { "key": "Content-Type", "value": "application/vnd.api+json" },
+                            { "key": "Accept", "value": "application/vnd.api+json" },
+                            { "key": "Authorization", "value": "Bearer {{token}}" }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"data\": {\n    \"type\": \"organization-units\",\n    \"id\": \"{{organization_unit_id}}\",\n    \"attributes\": {\n      \"name\": \"Indonesia (updated)\"\n    }\n  }\n}",
+                            "options": { "raw": { "language": "json" } }
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/organization-units/{{organization_unit_id}}",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "v1", "organization-units", "{{organization_unit_id}}"]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Activate Organization Unit",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            { "key": "Accept", "value": "application/vnd.api+json" },
+                            { "key": "Authorization", "value": "Bearer {{token}}" }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/organization-units/{{organization_unit_id}}/activate",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "v1", "organization-units", "{{organization_unit_id}}", "activate"]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Deactivate Organization Unit",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            { "key": "Accept", "value": "application/vnd.api+json" },
+                            { "key": "Authorization", "value": "Bearer {{token}}" }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/organization-units/{{organization_unit_id}}/deactivate",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "v1", "organization-units", "{{organization_unit_id}}", "deactivate"]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Ancestors of Organization Unit",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            { "key": "Accept", "value": "application/vnd.api+json" },
+                            { "key": "Authorization", "value": "Bearer {{token}}" }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/organization-units/{{organization_unit_id}}/ancestors",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "v1", "organization-units", "{{organization_unit_id}}", "ancestors"]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Descendants of Organization Unit",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            { "key": "Accept", "value": "application/vnd.api+json" },
+                            { "key": "Authorization", "value": "Bearer {{token}}" }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/organization-units/{{organization_unit_id}}/descendants",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "v1", "organization-units", "{{organization_unit_id}}", "descendants"]
+                        }
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
+            "name": "Countries",
+            "item": [
+                {
+                    "name": "List Countries",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            { "key": "Accept", "value": "application/vnd.api+json" },
+                            { "key": "Authorization", "value": "Bearer {{token}}" }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/countries?page[number]=1&page[size]=15",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "v1", "countries"],
+                            "query": [
+                                { "key": "page[number]", "value": "1" },
+                                { "key": "page[size]", "value": "15" },
+                                { "key": "filter[is_active]", "value": "true", "disabled": true }
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Create Country",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            { "key": "Content-Type", "value": "application/vnd.api+json" },
+                            { "key": "Accept", "value": "application/vnd.api+json" },
+                            { "key": "Authorization", "value": "Bearer {{token}}" }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"data\": {\n    \"type\": \"countries\",\n    \"attributes\": {\n      \"code\": \"ID\",\n      \"name\": \"Indonesia\"\n    }\n  }\n}",
+                            "options": { "raw": { "language": "json" } }
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/countries",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "v1", "countries"]
+                        }
+                    },
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                    "const json = pm.response.json();",
+                                    "if (json?.data?.id) { pm.environment.set(\"country_id\", json.data.id); }"
+                                ]
+                            }
+                        }
+                    ],
+                    "response": [
+                        {
+                            "name": "Example",
+                            "originalRequest": {
+                                "method": "POST",
+                                "header": [
+                                    { "key": "Content-Type", "value": "application/vnd.api+json" },
+                                    { "key": "Accept", "value": "application/vnd.api+json" },
+                                    { "key": "Authorization", "value": "Bearer {{token}}" }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n  \"data\": {\n    \"type\": \"countries\",\n    \"attributes\": {\n      \"code\": \"ID\",\n      \"name\": \"Indonesia\"\n    }\n  }\n}"
+                                },
+                                "url": {
+                                    "raw": "{{base_url}}/api/v1/countries",
+                                    "host": ["{{base_url}}"],
+                                    "path": ["api", "v1", "countries"]
+                                }
+                            },
+                            "status": "Created",
+                            "code": 201,
+                            "header": [
+                                { "key": "Content-Type", "value": "application/vnd.api+json" }
+                            ],
+                            "body": "{\n    \"jsonapi\": {\n        \"version\": \"1.1\"\n    },\n    \"data\": {\n        \"type\": \"countries\",\n        \"id\": \"1\",\n        \"attributes\": {\n            \"code\": \"ID\",\n            \"name\": \"Indonesia\",\n            \"is_active\": null\n        }\n    }\n}",
+                            "_postman_previewlanguage": "json"
+                        }
+                    ]
+                },
+                {
+                    "name": "Show Country",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            { "key": "Accept", "value": "application/vnd.api+json" },
+                            { "key": "Authorization", "value": "Bearer {{token}}" }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/countries/{{country_id}}",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "v1", "countries", "{{country_id}}"]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Update Country",
+                    "request": {
+                        "method": "PATCH",
+                        "header": [
+                            { "key": "Content-Type", "value": "application/vnd.api+json" },
+                            { "key": "Accept", "value": "application/vnd.api+json" },
+                            { "key": "Authorization", "value": "Bearer {{token}}" }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"data\": {\n    \"type\": \"countries\",\n    \"id\": \"{{country_id}}\",\n    \"attributes\": {\n      \"name\": \"Indonesia (updated)\"\n    }\n  }\n}",
+                            "options": { "raw": { "language": "json" } }
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/countries/{{country_id}}",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "v1", "countries", "{{country_id}}"]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Activate Country",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            { "key": "Accept", "value": "application/vnd.api+json" },
+                            { "key": "Authorization", "value": "Bearer {{token}}" }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/countries/{{country_id}}/activate",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "v1", "countries", "{{country_id}}", "activate"]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Deactivate Country",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            { "key": "Accept", "value": "application/vnd.api+json" },
+                            { "key": "Authorization", "value": "Bearer {{token}}" }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/countries/{{country_id}}/deactivate",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "v1", "countries", "{{country_id}}", "deactivate"]
+                        }
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
+            "name": "Provinces",
+            "item": [
+                {
+                    "name": "List Provinces",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            { "key": "Accept", "value": "application/vnd.api+json" },
+                            { "key": "Authorization", "value": "Bearer {{token}}" }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/provinces?page[number]=1&page[size]=15",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "v1", "provinces"],
+                            "query": [
+                                { "key": "page[number]", "value": "1" },
+                                { "key": "page[size]", "value": "15" },
+                                { "key": "filter[country_id]", "value": "{{country_id}}", "disabled": true },
+                                { "key": "filter[is_active]", "value": "true", "disabled": true }
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Create Province",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            { "key": "Content-Type", "value": "application/vnd.api+json" },
+                            { "key": "Accept", "value": "application/vnd.api+json" },
+                            { "key": "Authorization", "value": "Bearer {{token}}" }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"data\": {\n    \"type\": \"provinces\",\n    \"attributes\": {\n      \"country_id\": \"{{country_id}}\",\n      \"code\": \"SS\",\n      \"name\": \"Sulawesi Selatan\"\n    }\n  }\n}",
+                            "options": { "raw": { "language": "json" } }
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/provinces",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "v1", "provinces"]
+                        }
+                    },
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                    "const json = pm.response.json();",
+                                    "if (json?.data?.id) { pm.environment.set(\"province_id\", json.data.id); }"
+                                ]
+                            }
+                        }
+                    ],
+                    "response": []
+                },
+                {
+                    "name": "Show Province",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            { "key": "Accept", "value": "application/vnd.api+json" },
+                            { "key": "Authorization", "value": "Bearer {{token}}" }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/provinces/{{province_id}}",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "v1", "provinces", "{{province_id}}"]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Update Province",
+                    "request": {
+                        "method": "PATCH",
+                        "header": [
+                            { "key": "Content-Type", "value": "application/vnd.api+json" },
+                            { "key": "Accept", "value": "application/vnd.api+json" },
+                            { "key": "Authorization", "value": "Bearer {{token}}" }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"data\": {\n    \"type\": \"provinces\",\n    \"id\": \"{{province_id}}\",\n    \"attributes\": {\n      \"name\": \"Sulawesi Selatan (updated)\"\n    }\n  }\n}",
+                            "options": { "raw": { "language": "json" } }
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/provinces/{{province_id}}",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "v1", "provinces", "{{province_id}}"]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Activate Province",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            { "key": "Accept", "value": "application/vnd.api+json" },
+                            { "key": "Authorization", "value": "Bearer {{token}}" }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/provinces/{{province_id}}/activate",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "v1", "provinces", "{{province_id}}", "activate"]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Deactivate Province",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            { "key": "Accept", "value": "application/vnd.api+json" },
+                            { "key": "Authorization", "value": "Bearer {{token}}" }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/provinces/{{province_id}}/deactivate",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "v1", "provinces", "{{province_id}}", "deactivate"]
+                        }
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
+            "name": "Cities",
+            "item": [
+                {
+                    "name": "List Cities",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            { "key": "Accept", "value": "application/vnd.api+json" },
+                            { "key": "Authorization", "value": "Bearer {{token}}" }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/cities?page[number]=1&page[size]=15",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "v1", "cities"],
+                            "query": [
+                                { "key": "page[number]", "value": "1" },
+                                { "key": "page[size]", "value": "15" },
+                                { "key": "filter[province_id]", "value": "{{province_id}}", "disabled": true },
+                                { "key": "filter[is_active]", "value": "true", "disabled": true }
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Create City",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            { "key": "Content-Type", "value": "application/vnd.api+json" },
+                            { "key": "Accept", "value": "application/vnd.api+json" },
+                            { "key": "Authorization", "value": "Bearer {{token}}" }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"data\": {\n    \"type\": \"cities\",\n    \"attributes\": {\n      \"province_id\": \"{{province_id}}\",\n      \"code\": \"MKS\",\n      \"name\": \"Makassar\"\n    }\n  }\n}",
+                            "options": { "raw": { "language": "json" } }
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/cities",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "v1", "cities"]
+                        }
+                    },
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                    "const json = pm.response.json();",
+                                    "if (json?.data?.id) { pm.environment.set(\"city_id\", json.data.id); }"
+                                ]
+                            }
+                        }
+                    ],
+                    "response": []
+                },
+                {
+                    "name": "Show City",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            { "key": "Accept", "value": "application/vnd.api+json" },
+                            { "key": "Authorization", "value": "Bearer {{token}}" }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/cities/{{city_id}}",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "v1", "cities", "{{city_id}}"]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Update City",
+                    "request": {
+                        "method": "PATCH",
+                        "header": [
+                            { "key": "Content-Type", "value": "application/vnd.api+json" },
+                            { "key": "Accept", "value": "application/vnd.api+json" },
+                            { "key": "Authorization", "value": "Bearer {{token}}" }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"data\": {\n    \"type\": \"cities\",\n    \"id\": \"{{city_id}}\",\n    \"attributes\": {\n      \"name\": \"Makassar (updated)\"\n    }\n  }\n}",
+                            "options": { "raw": { "language": "json" } }
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/cities/{{city_id}}",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "v1", "cities", "{{city_id}}"]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Activate City",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            { "key": "Accept", "value": "application/vnd.api+json" },
+                            { "key": "Authorization", "value": "Bearer {{token}}" }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/cities/{{city_id}}/activate",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "v1", "cities", "{{city_id}}", "activate"]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Deactivate City",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            { "key": "Accept", "value": "application/vnd.api+json" },
+                            { "key": "Authorization", "value": "Bearer {{token}}" }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/cities/{{city_id}}/deactivate",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "v1", "cities", "{{city_id}}", "deactivate"]
+                        }
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
+            "name": "Outlets",
+            "item": [
+                {
+                    "name": "List Outlets",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            { "key": "Accept", "value": "application/vnd.api+json" },
+                            { "key": "Authorization", "value": "Bearer {{token}}" }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/outlets?page[number]=1&page[size]=15",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "v1", "outlets"],
+                            "query": [
+                                { "key": "page[number]", "value": "1" },
+                                { "key": "page[size]", "value": "15" },
+                                { "key": "filter[city_id]", "value": "{{city_id}}", "disabled": true },
+                                { "key": "filter[is_active]", "value": "true", "disabled": true }
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Create Outlet",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            { "key": "Content-Type", "value": "application/vnd.api+json" },
+                            { "key": "Accept", "value": "application/vnd.api+json" },
+                            { "key": "Authorization", "value": "Bearer {{token}}" }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"data\": {\n    \"type\": \"outlets\",\n    \"attributes\": {\n      \"city_id\": \"{{city_id}}\",\n      \"code\": \"OUT01\",\n      \"name\": \"Outlet Makassar 01\"\n    }\n  }\n}",
+                            "options": { "raw": { "language": "json" } }
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/outlets",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "v1", "outlets"]
+                        }
+                    },
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                    "const json = pm.response.json();",
+                                    "if (json?.data?.id) { pm.environment.set(\"outlet_id\", json.data.id); }"
+                                ]
+                            }
+                        }
+                    ],
+                    "response": []
+                },
+                {
+                    "name": "Show Outlet",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            { "key": "Accept", "value": "application/vnd.api+json" },
+                            { "key": "Authorization", "value": "Bearer {{token}}" }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/outlets/{{outlet_id}}",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "v1", "outlets", "{{outlet_id}}"]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Update Outlet",
+                    "request": {
+                        "method": "PATCH",
+                        "header": [
+                            { "key": "Content-Type", "value": "application/vnd.api+json" },
+                            { "key": "Accept", "value": "application/vnd.api+json" },
+                            { "key": "Authorization", "value": "Bearer {{token}}" }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"data\": {\n    \"type\": \"outlets\",\n    \"id\": \"{{outlet_id}}\",\n    \"attributes\": {\n      \"name\": \"Outlet Makassar 01 (updated)\"\n    }\n  }\n}",
+                            "options": { "raw": { "language": "json" } }
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/outlets/{{outlet_id}}",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "v1", "outlets", "{{outlet_id}}"]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Activate Outlet",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            { "key": "Accept", "value": "application/vnd.api+json" },
+                            { "key": "Authorization", "value": "Bearer {{token}}" }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/outlets/{{outlet_id}}/activate",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "v1", "outlets", "{{outlet_id}}", "activate"]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Deactivate Outlet",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            { "key": "Accept", "value": "application/vnd.api+json" },
+                            { "key": "Authorization", "value": "Bearer {{token}}" }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/outlets/{{outlet_id}}/deactivate",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "v1", "outlets", "{{outlet_id}}", "deactivate"]
+                        }
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
+            "name": "Positions",
+            "item": [
+                {
+                    "name": "List Positions",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            { "key": "Accept", "value": "application/vnd.api+json" },
+                            { "key": "Authorization", "value": "Bearer {{token}}" }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/positions?page[number]=1&page[size]=15",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "v1", "positions"],
+                            "query": [
+                                { "key": "page[number]", "value": "1" },
+                                { "key": "page[size]", "value": "15" },
+                                { "key": "filter[is_active]", "value": "true", "disabled": true },
+                                { "key": "filter[search]", "value": "ketua", "disabled": true }
+                            ]
+                        }
+                    },
+                    "response": [
+                        {
+                            "name": "Example",
+                            "originalRequest": {
+                                "method": "GET",
+                                "header": [
+                                    { "key": "Accept", "value": "application/vnd.api+json" },
+                                    { "key": "Authorization", "value": "Bearer {{token}}" }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/v1/positions",
+                                    "host": ["{{base_url}}"],
+                                    "path": ["api", "v1", "positions"]
+                                }
+                            },
+                            "status": "OK",
+                            "code": 200,
+                            "header": [
+                                { "key": "Content-Type", "value": "application/vnd.api+json" }
+                            ],
+                            "body": "{\n    \"jsonapi\": {\n        \"version\": \"1.1\"\n    },\n    \"data\": [\n        {\n            \"type\": \"positions\",\n            \"id\": \"1\",\n            \"attributes\": {\n                \"code\": \"KETUA\",\n                \"name\": \"Ketua\",\n                \"is_active\": true\n            }\n        }\n    ],\n    \"meta\": {\n        \"total\": 1\n    }\n}",
+                            "_postman_previewlanguage": "json"
+                        }
+                    ]
+                },
+                {
+                    "name": "Create Position",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            { "key": "Content-Type", "value": "application/vnd.api+json" },
+                            { "key": "Accept", "value": "application/vnd.api+json" },
+                            { "key": "Authorization", "value": "Bearer {{token}}" }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"data\": {\n    \"type\": \"positions\",\n    \"attributes\": {\n      \"code\": \"KETUA\",\n      \"name\": \"Ketua\"\n    }\n  }\n}",
+                            "options": { "raw": { "language": "json" } }
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/positions",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "v1", "positions"]
+                        }
+                    },
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                    "const json = pm.response.json();",
+                                    "if (json?.data?.id) { pm.environment.set(\"position_id\", json.data.id); }"
+                                ]
+                            }
+                        }
+                    ],
+                    "response": [
+                        {
+                            "name": "Example",
+                            "originalRequest": {
+                                "method": "POST",
+                                "header": [
+                                    { "key": "Content-Type", "value": "application/vnd.api+json" },
+                                    { "key": "Accept", "value": "application/vnd.api+json" },
+                                    { "key": "Authorization", "value": "Bearer {{token}}" }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n  \"data\": {\n    \"type\": \"positions\",\n    \"attributes\": {\n      \"code\": \"KETUA\",\n      \"name\": \"Ketua\"\n    }\n  }\n}"
+                                },
+                                "url": {
+                                    "raw": "{{base_url}}/api/v1/positions",
+                                    "host": ["{{base_url}}"],
+                                    "path": ["api", "v1", "positions"]
+                                }
+                            },
+                            "status": "Created",
+                            "code": 201,
+                            "header": [
+                                { "key": "Content-Type", "value": "application/vnd.api+json" }
+                            ],
+                            "body": "{\n    \"jsonapi\": {\n        \"version\": \"1.1\"\n    },\n    \"data\": {\n        \"type\": \"positions\",\n        \"id\": \"1\",\n        \"attributes\": {\n            \"code\": \"KETUA\",\n            \"name\": \"Ketua\",\n            \"is_active\": null\n        }\n    }\n}",
+                            "_postman_previewlanguage": "json"
+                        }
+                    ]
+                },
+                {
+                    "name": "Show Position",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            { "key": "Accept", "value": "application/vnd.api+json" },
+                            { "key": "Authorization", "value": "Bearer {{token}}" }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/positions/{{position_id}}",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "v1", "positions", "{{position_id}}"]
+                        }
+                    },
+                    "response": [
+                        {
+                            "name": "Example",
+                            "originalRequest": {
+                                "method": "GET",
+                                "header": [
+                                    { "key": "Accept", "value": "application/vnd.api+json" },
+                                    { "key": "Authorization", "value": "Bearer {{token}}" }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/v1/positions/{{position_id}}",
+                                    "host": ["{{base_url}}"],
+                                    "path": ["api", "v1", "positions", "{{position_id}}"]
+                                }
+                            },
+                            "status": "OK",
+                            "code": 200,
+                            "header": [
+                                { "key": "Content-Type", "value": "application/vnd.api+json" }
+                            ],
+                            "body": "{\n    \"jsonapi\": {\n        \"version\": \"1.1\"\n    },\n    \"data\": {\n        \"type\": \"positions\",\n        \"id\": \"1\",\n        \"attributes\": {\n            \"code\": \"KETUA\",\n            \"name\": \"Ketua\",\n            \"is_active\": true\n        }\n    }\n}",
+                            "_postman_previewlanguage": "json"
+                        }
+                    ]
+                },
+                {
+                    "name": "Update Position",
+                    "request": {
+                        "method": "PATCH",
+                        "header": [
+                            { "key": "Content-Type", "value": "application/vnd.api+json" },
+                            { "key": "Accept", "value": "application/vnd.api+json" },
+                            { "key": "Authorization", "value": "Bearer {{token}}" }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"data\": {\n    \"type\": \"positions\",\n    \"id\": \"{{position_id}}\",\n    \"attributes\": {\n      \"name\": \"Ketua Umum\"\n    }\n  }\n}",
+                            "options": { "raw": { "language": "json" } }
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/positions/{{position_id}}",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "v1", "positions", "{{position_id}}"]
+                        }
+                    },
+                    "response": [
+                        {
+                            "name": "Example",
+                            "originalRequest": {
+                                "method": "PATCH",
+                                "header": [
+                                    { "key": "Content-Type", "value": "application/vnd.api+json" },
+                                    { "key": "Accept", "value": "application/vnd.api+json" },
+                                    { "key": "Authorization", "value": "Bearer {{token}}" }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n  \"data\": {\n    \"type\": \"positions\",\n    \"attributes\": {\n      \"name\": \"Ketua Umum\"\n    }\n  }\n}"
+                                },
+                                "url": {
+                                    "raw": "{{base_url}}/api/v1/positions/{{position_id}}",
+                                    "host": ["{{base_url}}"],
+                                    "path": ["api", "v1", "positions", "{{position_id}}"]
+                                }
+                            },
+                            "status": "OK",
+                            "code": 200,
+                            "header": [
+                                { "key": "Content-Type", "value": "application/vnd.api+json" }
+                            ],
+                            "body": "{\n    \"jsonapi\": {\n        \"version\": \"1.1\"\n    },\n    \"data\": {\n        \"type\": \"positions\",\n        \"id\": \"1\",\n        \"attributes\": {\n            \"code\": \"KETUA\",\n            \"name\": \"Ketua Umum\",\n            \"is_active\": true\n        }\n    }\n}",
+                            "_postman_previewlanguage": "json"
+                        }
+                    ]
+                },
+                {
+                    "name": "Activate Position",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            { "key": "Accept", "value": "application/vnd.api+json" },
+                            { "key": "Authorization", "value": "Bearer {{token}}" }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/positions/{{position_id}}/activate",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "v1", "positions", "{{position_id}}", "activate"]
+                        }
+                    },
+                    "response": [
+                        {
+                            "name": "Example",
+                            "originalRequest": {
+                                "method": "POST",
+                                "header": [
+                                    { "key": "Accept", "value": "application/vnd.api+json" },
+                                    { "key": "Authorization", "value": "Bearer {{token}}" }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/v1/positions/{{position_id}}/activate",
+                                    "host": ["{{base_url}}"],
+                                    "path": ["api", "v1", "positions", "{{position_id}}", "activate"]
+                                }
+                            },
+                            "status": "OK",
+                            "code": 200,
+                            "header": [
+                                { "key": "Content-Type", "value": "application/vnd.api+json" }
+                            ],
+                            "body": "{\n    \"jsonapi\": {\n        \"version\": \"1.1\"\n    },\n    \"data\": {\n        \"type\": \"positions\",\n        \"id\": \"1\",\n        \"attributes\": {\n            \"code\": \"POS-itqo\",\n            \"name\": \"Municipal Clerk\",\n            \"is_active\": true\n        }\n    }\n}",
+                            "_postman_previewlanguage": "json"
+                        }
+                    ]
+                },
+                {
+                    "name": "Deactivate Position",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            { "key": "Accept", "value": "application/vnd.api+json" },
+                            { "key": "Authorization", "value": "Bearer {{token}}" }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/positions/{{position_id}}/deactivate",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "v1", "positions", "{{position_id}}", "deactivate"]
+                        }
+                    },
+                    "response": [
+                        {
+                            "name": "Example",
+                            "originalRequest": {
+                                "method": "POST",
+                                "header": [
+                                    { "key": "Accept", "value": "application/vnd.api+json" },
+                                    { "key": "Authorization", "value": "Bearer {{token}}" }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/v1/positions/{{position_id}}/deactivate",
+                                    "host": ["{{base_url}}"],
+                                    "path": ["api", "v1", "positions", "{{position_id}}", "deactivate"]
+                                }
+                            },
+                            "status": "OK",
+                            "code": 200,
+                            "header": [
+                                { "key": "Content-Type", "value": "application/vnd.api+json" }
+                            ],
+                            "body": "{\n    \"jsonapi\": {\n        \"version\": \"1.1\"\n    },\n    \"data\": {\n        \"type\": \"positions\",\n        \"id\": \"1\",\n        \"attributes\": {\n            \"code\": \"POS-itqo\",\n            \"name\": \"Municipal Clerk\",\n            \"is_active\": false\n        }\n    }\n}",
+                            "_postman_previewlanguage": "json"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}
