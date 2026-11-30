@@ -3,6 +3,7 @@
 use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\MasterData\CityController;
 use App\Http\Controllers\Api\V1\MasterData\CountryController;
+use App\Http\Controllers\Api\V1\MasterData\OrganizationUnitController;
 use App\Http\Controllers\Api\V1\MasterData\OutletController;
 use App\Http\Controllers\Api\V1\MasterData\ProvinceController;
 use App\Http\Middleware\EnforceJsonApi;
@@ -16,6 +17,20 @@ Route::middleware(EnforceJsonApi::class)
         Route::middleware('auth:sanctum')->group(function () {
             Route::get('/auth/me', [AuthController::class, 'me']);
             Route::delete('/auth/logout', [AuthController::class, 'logout']);
+
+            // ASUMSI: hanya auth:sanctum untuk saat ini. Permission/scope check
+            // (fitur Access Scope & RBAC) akan ditambahkan sebagai middleware/Policy
+            // terpisah begitu fitur tersebut diimplementasikan.
+            Route::get('/organization-units', [OrganizationUnitController::class, 'index']);
+            Route::post('/organization-units', [OrganizationUnitController::class, 'store']);
+            Route::get('/organization-units/{organizationUnit}', [OrganizationUnitController::class, 'show']);
+            Route::patch('/organization-units/{organizationUnit}', [OrganizationUnitController::class, 'update']);
+            Route::post('/organization-units/{organizationUnit}/activate', [OrganizationUnitController::class, 'activate']);
+            Route::post('/organization-units/{organizationUnit}/deactivate', [OrganizationUnitController::class, 'deactivate']);
+            Route::get('/organization-units/{organizationUnit}/ancestors', [OrganizationUnitController::class, 'ancestors']);
+            Route::get('/organization-units/{organizationUnit}/descendants', [OrganizationUnitController::class, 'descendants']);
+
+            // Master geografi: tanpa delete, hanya activate/deactivate (konsisten dengan Organization Unit).
             Route::get('/countries', [CountryController::class, 'index']);
             Route::post('/countries', [CountryController::class, 'store']);
             Route::get('/countries/{country}', [CountryController::class, 'show']);

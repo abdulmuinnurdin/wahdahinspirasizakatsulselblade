@@ -56,6 +56,18 @@ Aturan wajib:
 - Setiap modul/menu baru (lihat `msd-laravel-folder` bagian 6 — controller halaman dikelompokkan per menu sidebar) **wajib** punya file lang baru dengan nama yang sama di kedua bahasa, contoh: menu baru `outlets` → key-nya masuk ke sub-array `master-data.php` (`'outlets' => [...]`) atau file sendiri `outlets.php` kalau sudah besar.
 - **Pengecualian:** halaman auth bawaan `laravel/ui` (`login`, `register`, `passwords/*`, `verify`) sudah lebih dulu pakai pola `__('Literal String')` (short-key, dicocokkan ke `resources/lang/{locale}.json`), bukan dot-notation. Jangan tulis ulang Blade-nya ke dot-notation hanya demi konsistensi — cukup lengkapi `resources/lang/id.json` dan `resources/lang/en.json` dengan key string literalnya. Modul baru di luar grup auth ini tetap wajib dot-notation PHP array seperti di atas.
 
+### 2.1 Key Standar Lintas Halaman di `common.php` (JANGAN reinvent nama beda per halaman)
+
+Beberapa key di `common.php` dipakai sebagai konvensi tetap untuk interaksi JS di semua halaman admin (lihat [[msd-laravel-admin-ui]] bagian 3.2–3.3) — kalau butuh teks dengan makna yang sama, pakai key ini, jangan bikin nama baru per halaman:
+
+| Key | Dipakai untuk |
+|---|---|
+| `loading` | Baris spinner tbody setiap `loadTable()` dipanggil ulang (bukan cuma text statis page-load pertama) |
+| `processing` | Label tombol (submit/activate/deactivate) saat request API sedang in-flight |
+| `select_{level}_first` | Placeholder select yang di-disable karena level cascading di atasnya belum dipilih (pola nama: `select_country_first`, `select_province_first`, dst — satu key baru per level baru) |
+
+Kalau menambah level cascading baru (lihat `msd-laravel-admin-ui` bagian 3.3), key `select_{level}_first` barunya wajib ditambahkan di `resources/lang/id/common.php` **dan** `resources/lang/en/common.php` sekaligus (1:1, sesuai aturan di atas).
+
 ## 3. Wajib Pakai Helper Translasi — Tidak Ada Hardcode Teks di Blade
 
 Semua teks yang tampil ke user (heading, label, button, placeholder, empty-state, pesan flash/toast sesuai `msd-laravel-admin-ui`) **wajib** pakai `__('file.key')` atau `@lang('file.key')`. Tidak ada string literal bahasa manusia langsung di `.blade.php`.

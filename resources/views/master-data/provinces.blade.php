@@ -31,6 +31,8 @@
         'entityDeactivated' => __('common.entity_deactivated', ['entity' => __('master-data.provinces.entity')]),
         'entityCreated' => __('common.entity_created', ['entity' => __('master-data.provinces.entity')]),
         'entityUpdated' => __('common.entity_updated', ['entity' => __('master-data.provinces.entity')]),
+        'loading' => __('common.loading'),
+        'processing' => __('common.processing'),
         'selectLoading' => __('common.select_loading'),
         'selectParentPlaceholder' => __('common.select_placeholder', ['entity' => __('master-data.countries.entity')]),
     ];
@@ -258,7 +260,7 @@
                 $('#md-form')[0].reset();
                 $('#md-id').val('');
                 $('#md-form-title').html('<i class="fa fa-plus-circle m-r-5"></i>' + I18N.formTitleAdd);
-                $('#md-submit').html('<i class="fa fa-floppy-o m-r-5"></i>' + I18N.submitSave);
+                $('#md-submit').prop('disabled', false).html('<i class="fa fa-floppy-o m-r-5"></i>' + I18N.submitSave);
                 $('#md-cancel').hide();
                 hideFormError();
 
@@ -299,7 +301,7 @@
                                 .on('click', function () { editRow(resource.id); }),
                             $('<button>').addClass('btn btn-xs btn-warning')
                                 .html('<i class="fa ' + toggleIcon + ' m-r-5"></i>' + toggleLabel)
-                                .on('click', function () { toggleActive(resource.id, toggleAction); })
+                                .on('click', function () { toggleActive(resource.id, toggleAction, $(this)); })
                         )
                     );
 
@@ -340,6 +342,8 @@
                     url += '&filter[search]=' + encodeURIComponent(state.search);
                 }
 
+                $('#md-table-body').html('<tr><td colspan="6"><i class="fa fa-spinner fa-spin m-r-5"></i>' + I18N.loading + '</td></tr>');
+
                 apiRequest('GET', url)
                     .then(function (result) {
                         if (!result.ok) {
@@ -376,7 +380,10 @@
                 });
             }
 
-            function toggleActive(id, action) {
+            function toggleActive(id, action, $button) {
+                var originalHtml = $button.html();
+                $button.prop('disabled', true).html('<i class="fa fa-spinner fa-spin m-r-5"></i>' + I18N.processing);
+
                 apiRequest('POST', API_RESOURCE + '/' + id + '/' + action).then(function (result) {
                     if (result.ok) {
                         toastr.success(action === 'activate' ? I18N.entityActivated : I18N.entityDeactivated);
@@ -385,6 +392,7 @@
                         return;
                     }
 
+                    $button.prop('disabled', false).html(originalHtml);
                     toastr.error(I18N.statusChangeFailed);
                 });
             }
@@ -427,6 +435,10 @@
                     method = 'PATCH';
                 }
 
+                var $submit = $('#md-submit');
+                var originalSubmitHtml = $submit.html();
+                $submit.prop('disabled', true).html('<i class="fa fa-spinner fa-spin m-r-5"></i>' + (isEditing ? I18N.submitUpdate : I18N.submitSave));
+
                 apiRequest(method, url, { data: { type: 'provinces', attributes: attributes } })
                     .then(function (result) {
                         if (result.ok) {
@@ -436,6 +448,8 @@
 
                             return;
                         }
+
+                        $submit.prop('disabled', false).html(originalSubmitHtml);
 
                         var errors = result.data && result.data.errors;
                         var message = errors ? formatErrors(errors) : I18N.saveFailed;

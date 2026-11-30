@@ -27,6 +27,7 @@ Untuk **sidebar menu** (bukan tombol form/tabel), icon memakai set **Pe-7s** (`p
 | Nonaktifkan | `fa fa-ban` | Tombol aksi per-row, hanya tampil saat status aktif |
 | Tambah (judul card form, mode tambah) | `fa fa-plus-circle` | Heading `<h4>` card form |
 | Cari (input search) | `fa fa-search` | `input-group-addon` di depan input search |
+| Memuat/memproses (loading state) | `fa fa-spinner fa-spin` | Baris tbody saat tabel reload, dan isi tombol saat request API sedang berjalan (lihat bagian 3.2) |
 
 Tambahan icon kontekstual untuk header kolom tabel (boleh disesuaikan nama kolom, prinsip sama): ID → `fa-hashtag`, nama entitas → sesuai makna domain (misal `fa-globe` untuk negara, `fa-building` untuk organisasi), kode → `fa-tag`, status aktif/nonaktif → `fa-toggle-on`, kolom aksi → `fa-cogs`.
 
@@ -164,6 +165,83 @@ function apiRequest(method, url, body) {
 
 Verifikasi wajib sebelum menyatakan halaman selesai: submit form dengan data yang SENGAJA menghasilkan error (misal kode duplikat) lewat browser sungguhan (atau Claude in Chrome), bukan cuma lewat Postman/curl ke endpoint API — pastikan toast, alert inline, dan highlight field (bagian 2.2) benar-benar muncul di DOM. Hanya mengetes endpoint API-nya saja (yang pasti sudah benar lewat Feature test [[msd-laravel-testing]]) tidak membuktikan apa-apa soal bug ini, karena bug-nya murni di sisi client JS, bukan di response server.
 
+### 3.2 Loading State saat Request Async (tabel & tombol aksi)
+
+Dua pola wajib supaya user tahu sebuah proses sedang berjalan, bukan cuma diam sampai response datang:
+
+**a) Tabel — tampilkan baris loading setiap `loadTable()` dipanggil ulang**, bukan cuma saat page-load pertama (search, ganti halaman, maupun refresh setelah create/update/toggle status):
+
+```js
+function loadTable(page) {
+    state.page = page || 1;
+    var url = /* ... */;
+
+    $('#md-table-body').html('<tr><td colspan="N"><i class="fa fa-spinner fa-spin m-r-5"></i>' + I18N.loading + '</td></tr>');
+
+    apiRequest('GET', url).then(function (result) { /* renderRows/renderPagination seperti biasa */ });
+}
+```
+
+`colspan` harus sama dengan jumlah kolom `<thead>` tabel halaman tersebut. `I18N.loading` wajib ada di `$i18n` (`'loading' => __('common.loading')`), jangan hardcode teks.
+
+**b) Tombol yang memicu request API (submit form, activate/deactivate per-row)** — disable + ganti icon ke spinner selama request in-flight, restore ke HTML asli HANYA di cabang gagal (cabang sukses dibiarkan ketimpa oleh `loadTable()`/`resetForm()` yang reload ulang tampilan):
+
+```js
+function toggleActive(id, action, $button) {
+    var originalHtml = $button.html();
+    $button.prop('disabled', true).html('<i class="fa fa-spinner fa-spin m-r-5"></i>' + I18N.processing);
+
+    apiRequest('POST', API_RESOURCE + '/' + id + '/' + action).then(function (result) {
+        if (result.ok) {
+            toastr.success(/* ... */);
+            loadTable(state.page);
+            return;
+        }
+
+        $button.prop('disabled', false).html(originalHtml);
+        toastr.error(I18N.statusChangeFailed);
+    });
+}
+```
+
+Pola yang sama berlaku untuk tombol submit form (`#md-submit`): simpan `originalSubmitHtml` sebelum request, ganti ke spinner + label yang sesuai mode (`I18N.submitSave`/`I18N.submitUpdate`), restore hanya di cabang gagal.
+
+Aturan wajib:
+- `I18N.processing` wajib ada di `$i18n` (`'processing' => __('common.processing')`).
+- Fungsi reset tombol submit (`resetForm()`) **wajib eksplisit** `.prop('disabled', false)` saat mengembalikan HTML ke state awal — kalau tidak, tombol bisa permanen ter-disable setelah pernah di-disable saat submit sebelumnya.
+- **Jangan tambahkan artificial minimum-duration delay** (`setTimeout` penahan) supaya spinner "kelihatan" lebih lama. Kalau proses terasa instan di local dev, itu wajar (network asli di production lebih lambat) — bukan bug yang perlu dikompensasi dengan delay buatan. Verifikasi logika loading state lewat eksekusi JS langsung (trigger event lalu baca `outerHTML` segera, lihat bagian 3.1 untuk alasan kenapa verifikasi lewat Claude in Chrome lebih diandalkan daripada hanya screenshot timing) kalau respons API di local dev terlalu cepat untuk ditangkap screenshot biasa.
+
+### 3.3 Cascading Select Berjenjang (>2 level)
+
+Untuk form dengan dropdown relasi berantai (misal Negara → Provinsi → Kota, seperti di `outlets.blade.php`; `cities.blade.php` punya versi 2 level Negara → Provinsi):
+
+- Tiap level punya fungsi sendiri `loadXxxOptionsForYyy(parentId, selectedId)`: kalau `parentId` kosong → `$select.prop('disabled', true)` + placeholder `I18N.select{Level}First` (key baru per level, pola nama `select_{level}_first` di `common.php` kedua bahasa); kalau ada → enable, fetch `GET /{resource}?filter[is_active]=1&filter[{parent}_id]={parentId}`, render options.
+- Handler `change` pada select level atas **wajib mereset & disable SEMUA level di bawahnya**, bukan cuma satu level langsung di bawahnya. Contoh di `outlets.blade.php`: ganti Negara mereset Provinsi **dan** Kota sekaligus.
+- `editRow()` melakukan reverse-lookup berjenjang dari anak ke induk: fetch resource yang disimpan (misal `city_id` outlet) → baca relationship id parent-nya → fetch parent itu (pakai `?include=` kalau butuh grandparent-nya) → ulangi sampai level teratas → baru isi semua select top-down lewat `.then()` berantai (`loadCountryOptions(...).then(function () { loadProvinceOptionsForCountry(...).then(function () { loadCityOptionsForProvince(...); }); })`).
+- Setiap level baru butuh key i18n baru (`select_country_first`, `select_province_first`, dst) — jangan lupa tambah di `resources/lang/id/common.php` **dan** `resources/lang/en/common.php`, 1:1.
+
+### 3.4 Kolom Tabel dari Relasi Tidak Langsung (grandparent)
+
+Kalau endpoint resource anak (misal `cities`) tidak mendukung `include` untuk mengambil relasi lebih jauh (misal provinsi beserta negaranya), jangan request per-baris tabel (N+1). Bangun 2 cache terpisah via request paralel (`$.when`):
+
+```js
+function loadParentNameCache() {
+    var childrenRequest = apiRequest('GET', PARENT_RESOURCE + '?filter[is_active]=1').then(function (result) {
+        // cache entity langsung: childId -> grandparentId (dari relationships resource itu sendiri)
+    });
+
+    var grandparentRequest = apiRequest('GET', GRANDPARENT_RESOURCE + '?filter[is_active]=1&include=country').then(function (result) {
+        // cache display grandparent: grandparentId -> "Nama (Negara)", dari endpoint parent + include
+    });
+
+    return $.when(childrenRequest, grandparentRequest);
+}
+```
+
+Fungsi tampilan kolom tabel menggabungkan kedua cache (`childId -> grandparentId -> displayName`), dipanggil dari `renderRows()` sama seperti `parentName()`.
+
+**Kapan cukup 1 request (tanpa 2-cache paralel):** kalau endpoint resource parent-langsung (satu level di atas, bukan grandparent) sudah mendukung `?include={grandparent}`, cukup satu request ke endpoint itu — tidak perlu pola `$.when` 2-cache di atas. Contoh: kolom "Provinsi (Negara)" di `cities.blade.php` cukup lewat `GET /provinces?filter[is_active]=1&include=country` (province adalah parent langsung city, dan province endpoint sudah bisa include country-nya) — satu response sekaligus berisi data provinsi + `included[]` negara. Pola 2-cache paralel di atas baru dibutuhkan kalau endpoint resource **anak** (child, dua level dari grandparent) tidak mendukung `include` sama sekali, seperti `cities` di `outlets.blade.php` (city tidak bisa `include=province.country`, jadi harus pecah jadi cache `cityId -> provinceId` + cache `provinceId -> displayName`).
+
 ## 4. Checklist Sebelum Menyatakan Halaman Admin Selesai
 
 - [ ] Icon tombol/header sesuai mapping bagian 1.1 — kalau ada aksi baru, tabel mapping sudah diupdate juga
@@ -177,6 +255,11 @@ Verifikasi wajib sebelum menyatakan halaman selesai: submit form dengan data yan
 - [ ] Error validasi per-field di-highlight (`.has-error` + `.help-block`) sesuai `source.pointer`, bukan cuma alert umum (bagian 2.2)
 - [ ] `apiRequest()` pakai `$.Deferred()` eksplisit dan `.resolve()` di kedua cabang (bagian 3.1) — bukan `return $.ajax(...).then(doneFilter, failFilter)` langsung
 - [ ] Sudah dites submit error (misal kode duplikat) lewat browser sungguhan — toast, alert, dan highlight field benar-benar muncul, bukan cuma dites lewat response API saja (bagian 3.1)
+- [ ] `loadTable()` menampilkan baris spinner di tbody setiap dipanggil ulang (search/pagination/refresh setelah CRUD), tidak hanya saat load pertama (bagian 3.2)
+- [ ] Tombol yang memicu request API (submit form, activate/deactivate) disable + ganti icon ke spinner saat in-flight, restore HTML asli hanya di cabang gagal — tanpa artificial minimum-duration delay (bagian 3.2)
+- [ ] `resetForm()`/fungsi reset tombol submit eksplisit `.prop('disabled', false)` supaya tombol tidak permanen ter-disable (bagian 3.2)
+- [ ] Kalau form punya cascading select >2 level: tiap level punya fungsi `loadXxxOptionsForYyy` sendiri, `change` handler mereset SEMUA level di bawahnya, `editRow()` reverse-lookup berjenjang sampai level teratas, key i18n `select_{level}_first` sudah ada di kedua bahasa (bagian 3.3)
+- [ ] Kalau tabel menampilkan kolom dari relasi tidak langsung (grandparent): dibangun lewat cache paralel (`$.when`), bukan request per-baris / N+1 (bagian 3.4)
 
 ## 5. Kapan Harus Bertanya ke User
 

@@ -5,14 +5,14 @@
             <i class="material-icons">apps</i>
         </button>
         <a class="navbar-brand" href="{{ route('dashboard') }}">
-            <img class="main-logo" src="{{ asset('assets/dist/img/light-logo.png') }}" id="bg" alt="">
+            <img class="main-logo" src="{{ asset('assets/dist/img/sidebar-logo.png') }}" id="bg" alt="{{ config('app.name') }}" style="max-width: 190px; width: 100%;">
             <!--<span>AdminPage</span>-->
         </a>
     </div>
     <div class="nav-container">
         <!-- /.navbar-header -->
         <ul class="nav navbar-nav hidden-xs">
-            @auth
+            <!-- @auth
             <li>
                 <div class="inbox-item">
                     <div class="inbox-item-img"><img src="{{ asset('assets/dist/img/avatar.png') }}" class="img-circle" alt="{{ auth()->user()->name }}"></div>
@@ -21,8 +21,8 @@
                         <p class="inbox-item-text">{{ auth()->user()->email }}</p>
                     </div>
                 </div>
-            </li><!-- /.Profile -->
-            @endauth
+            </li>
+            @endauth -->
             <li><a id="fullscreen" href="#"><i class="material-icons">fullscreen</i> </a></li>
             <!-- /.Fullscreen -->
         </ul>

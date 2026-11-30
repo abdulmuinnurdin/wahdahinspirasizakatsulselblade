@@ -1,5 +1,14 @@
 <div class="sidebar" role="navigation">
     <div class="sidebar-nav navbar-collapse">
+        @auth
+        <div class="sidebar-user-panel" style="padding: 15px; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.1);">
+            <a href="{{ route('profile.edit') }}" title="Update Profile" style="display: block; color: inherit;">
+                <img src="{{ asset('assets/dist/img/avatar.png') }}" class="img-circle" alt="{{ auth()->user()->name }}" style="width: 50px; height: 50px;">
+                <div style="margin-top: 8px; font-weight: 600; color: white;">{{ auth()->user()->name }}</div>
+                <small style="color: white;"></i>{{ auth()->user()->email }}</i></small>
+            </a>
+        </div>
+        @endauth
         <ul class="nav" id="side-menu">
             <li class="nav-heading "> <span>Main Navigation&nbsp;&nbsp;&nbsp;&nbsp;------</span></li>
             <li class="{{ request()->routeIs('dashboard') ? 'active' : '' }}"><a href="{{ route('dashboard') }}" class="material-ripple"><i class="material-icons">home</i> {{ __('common.dashboard') }}</a></li>
@@ -11,6 +20,7 @@
                     <li class="{{ request()->routeIs('master-data.cities') ? 'active' : '' }}"><a href="{{ route('master-data.cities') }}">{{ __('master-data.cities.entity') }}</a></li>
                     <li class="{{ request()->routeIs('master-data.outlets') ? 'active' : '' }}"><a href="{{ route('master-data.outlets') }}">{{ __('master-data.outlets.entity') }}</a></li>
                     <li class="{{ request()->routeIs('master-data.organization-units') ? 'active' : '' }}"><a href="{{ route('master-data.organization-units') }}">{{ __('master-data.organization_units.entity') }}</a></li>
+                    <li class="{{ request()->routeIs('master-data.positions') ? 'active' : '' }}"><a href="{{ route('master-data.positions') }}">{{ __('master-data.positions.entity') }}</a></li>
                 </ul>
             </li>
             <li>
