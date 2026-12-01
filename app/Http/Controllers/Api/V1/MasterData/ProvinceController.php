@@ -19,6 +19,8 @@ class ProvinceController extends Controller
 
     public function index(Request $request, ProvinceService $service)
     {
+        $this->authorize('viewAny', Province::class);
+
         $size = min(
             $request->integer('page.size', config('masterdata.page_size.provinces')),
             config('masterdata.max_page_size'),
@@ -43,6 +45,8 @@ class ProvinceController extends Controller
 
     public function show(Request $request, Province $province, ProvinceService $service)
     {
+        $this->authorize('view', Province::class);
+
         $with = $this->requestedIncludes($request);
         $province = $service->show($province, $with);
 
@@ -89,6 +93,8 @@ class ProvinceController extends Controller
 
     public function store(StoreProvinceRequest $request, ProvinceService $service)
     {
+        $this->authorize('create', Province::class);
+
         $province = $service->create($request->validated('data.attributes'));
 
         return JsonApi::response(
@@ -100,6 +106,8 @@ class ProvinceController extends Controller
 
     public function update(UpdateProvinceRequest $request, Province $province, ProvinceService $service)
     {
+        $this->authorize('update', Province::class);
+
         $province = $service->update($province, $request->validated('data.attributes', []));
 
         return JsonApi::response(JsonApi::document(
@@ -109,6 +117,8 @@ class ProvinceController extends Controller
 
     public function activate(Province $province, ProvinceService $service)
     {
+        $this->authorize('manage', Province::class);
+
         return JsonApi::response(JsonApi::document(
             ProvinceSerializer::resource($service->activate($province)),
         ));
@@ -116,6 +126,8 @@ class ProvinceController extends Controller
 
     public function deactivate(Province $province, ProvinceService $service)
     {
+        $this->authorize('manage', Province::class);
+
         return JsonApi::response(JsonApi::document(
             ProvinceSerializer::resource($service->deactivate($province)),
         ));
