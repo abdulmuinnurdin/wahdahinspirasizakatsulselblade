@@ -1,0 +1,36 @@
+<?php
+
+namespace Database\Seeders;
+
+use Illuminate\Database\Seeder;
+use Spatie\Permission\Models\Permission;
+use Spatie\Permission\Models\Role;
+
+class RolesAndPermissionsSeeder extends Seeder
+{
+    /**
+     * Catalog permission dibangun bertahap per modul (BR-RBAC-02, PRD fitur 03) —
+     * daftar di bawah BUKAN final, baru modul Organization Unit. Role tetap GLOBAL,
+     * tidak di-scope ke organization_unit (BR-RBAC-03) — scoping data sepenuhnya dari
+     * `user_accesses` (fitur Access Scope), bukan dari role ini.
+     *
+     * firstOrCreate/syncPermissions wajib (bukan create polos) supaya idempotent,
+     * sesuai skill msd-laravel-authorization.
+     */
+    public function run(): void
+    {
+        $permissions = [
+            'organization.view',
+            'organization.create',
+            'organization.update',
+            'organization.manage',
+        ];
+
+        foreach ($permissions as $permission) {
+            Permission::firstOrCreate(['name' => $permission, 'guard_name' => 'web']);
+        }
+
+        $superAdmin = Role::firstOrCreate(['name' => 'super-admin', 'guard_name' => 'web']);
+        $superAdmin->syncPermissions($permissions);
+    }
+}

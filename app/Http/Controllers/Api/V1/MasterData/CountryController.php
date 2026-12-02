@@ -16,6 +16,8 @@ class CountryController extends Controller
 {
     public function index(Request $request, CountryService $service)
     {
+        $this->authorize('viewAny', Country::class);
+
         $size = min(
             $request->integer('page.size', config('masterdata.page_size.countries')),
             config('masterdata.max_page_size'),
@@ -35,6 +37,8 @@ class CountryController extends Controller
 
     public function show(Country $country, CountryService $service)
     {
+        $this->authorize('view', Country::class);
+
         return JsonApi::response(JsonApi::document(
             CountrySerializer::resource($service->show($country)),
         ));
@@ -42,6 +46,8 @@ class CountryController extends Controller
 
     public function store(StoreCountryRequest $request, CountryService $service)
     {
+        $this->authorize('create', Country::class);
+
         $country = $service->create($request->validated('data.attributes'));
 
         return JsonApi::response(
@@ -53,6 +59,8 @@ class CountryController extends Controller
 
     public function update(UpdateCountryRequest $request, Country $country, CountryService $service)
     {
+        $this->authorize('update', Country::class);
+
         $country = $service->update($country, $request->validated('data.attributes', []));
 
         return JsonApi::response(JsonApi::document(
@@ -62,6 +70,8 @@ class CountryController extends Controller
 
     public function activate(Country $country, CountryService $service)
     {
+        $this->authorize('manage', Country::class);
+
         return JsonApi::response(JsonApi::document(
             CountrySerializer::resource($service->activate($country)),
         ));
@@ -69,6 +79,8 @@ class CountryController extends Controller
 
     public function deactivate(Country $country, CountryService $service)
     {
+        $this->authorize('manage', Country::class);
+
         return JsonApi::response(JsonApi::document(
             CountrySerializer::resource($service->deactivate($country)),
         ));

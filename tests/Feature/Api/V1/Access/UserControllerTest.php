@@ -1,0 +1,142 @@
+<?php
+
+namespace Tests\Feature\Api\V1\Access;
+
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Spatie\Permission\Models\Permission;
+use Tests\Concerns\GrantsFullAccess;
+use Tests\TestCase;
+
+class UserControllerTest extends TestCase
+{
+    use GrantsFullAccess, RefreshDatabase;
+
+    private const MEDIA_TYPE = 'application/vnd.api+json';
+
+    private const PERMISSIONS = [
+        'user.view', 'user.create', 'user.update', 'user.manage',
+    ];
+
+    public function test_guest_cannot_list_users(): void
+    {
+        $this->getJson('/api/v1/users', ['Accept' => self::MEDIA_TYPE])
+            ->assertStatus(401);
+    }
+
+    public function test_user_without_permission_cannot_create_user(): void
+    {
+        Permission::firstOrCreate(['name' => 'user.create', 'guard_name' => 'web']);
+        $user = User::factory()->create();
+
+        $response = $this->actingAs($user, 'sanctum')
+            ->postJson('/api/v1/users', [
+                'data' => ['type' => 'users', 'attributes' => [
+                    'name' => 'Budi', 'email' => 'budi@example.test', 'password' => 'password123',
+                ]],
+            ], ['Content-Type' => self::MEDIA_TYPE, 'Accept' => self::MEDIA_TYPE]);
+
+        $response->assertStatus(403);
+    }
+
+    public function test_authenticated_user_can_create_user(): void
+    {
+        $admin = $this->userWithPermissions(self::PERMISSIONS);
+
+        $response = $this->actingAs($admin, 'sanctum')
+            ->postJson('/api/v1/users', [
+                'data' => ['type' => 'users', 'attributes' => [
+                    'name' => 'Budi Santoso', 'email' => 'budi@example.test', 'password' => 'password123',
+                ]],
+            ], ['Content-Type' => self::MEDIA_TYPE, 'Accept' => self::MEDIA_TYPE]);
+
+        $response->assertStatus(201)
+            ->assertHeader('Content-Type', self::MEDIA_TYPE)
+            ->assertHeader('Location')
+            ->assertJsonPath('data.type', 'users')
+            ->assertJsonPath('data.attributes.name', 'Budi Santoso')
+            ->assertJsonPath('data.attributes.email', 'budi@example.test');
+
+        $this->assertDatabaseHas('users', ['email' => 'budi@example.test']);
+        $this->assertNotSame('password123', User::where('email', 'budi@example.test')->value('password'));
+    }
+
+    public function test_duplicate_email_is_rejected_with_pointer(): void
+    {
+        $admin = $this->userWithPermissions(self::PERMISSIONS);
+        User::factory()->create(['email' => 'dup@example.test']);
+
+        $response = $this->actingAs($admin, 'sanctum')
+            ->postJson('/api/v1/users', [
+                'data' => ['type' => 'users', 'attributes' => [
+                    'name' => 'Budi', 'email' => 'dup@example.test', 'password' => 'password123',
+                ]],
+            ], ['Content-Type' => self::MEDIA_TYPE, 'Accept' => self::MEDIA_TYPE]);
+
+        $response->assertStatus(422)
+            ->assertJsonPath('errors.0.source.pointer', '/data/attributes/email');
+    }
+
+    public function test_authenticated_user_can_list_users(): void
+    {
+        $admin = $this->userWithPermissions(self::PERMISSIONS);
+
+        $response = $this->actingAs($admin, 'sanctum')
+            ->getJson('/api/v1/users', ['Accept' => self::MEDIA_TYPE]);
+
+        $response->assertStatus(200);
+        $this->assertGreaterThanOrEqual(1, $response->json('meta.total'));
+    }
+
+    public function test_authenticated_user_can_show_user(): void
+    {
+        $admin = $this->userWithPermissions(self::PERMISSIONS);
+        $target = User::factory()->create(['email' => 'target@example.test']);
+
+        $response = $this->actingAs($admin, 'sanctum')
+            ->getJson("/api/v1/users/{$target->id}", ['Accept' => self::MEDIA_TYPE]);
+
+        $response->assertStatus(200)
+            ->assertJsonPath('data.attributes.email', 'target@example.test');
+    }
+
+    public function test_authenticated_user_can_update_user_without_changing_password(): void
+    {
+        $admin = $this->userWithPermissions(self::PERMISSIONS);
+        $target = User::factory()->create(['email' => 'target@example.test']);
+        $originalPassword = $target->password;
+
+        $response = $this->actingAs($admin, 'sanctum')
+            ->patchJson("/api/v1/users/{$target->id}", [
+                'data' => ['type' => 'users', 'attributes' => ['name' => 'Updated Name']],
+            ], ['Content-Type' => self::MEDIA_TYPE, 'Accept' => self::MEDIA_TYPE]);
+
+        $response->assertStatus(200)
+            ->assertJsonPath('data.attributes.name', 'Updated Name');
+
+        $this->assertSame($originalPassword, $target->fresh()->password);
+    }
+
+    public function test_authenticated_user_can_delete_other_user(): void
+    {
+        $admin = $this->userWithPermissions(self::PERMISSIONS);
+        $target = User::factory()->create();
+
+        $response = $this->actingAs($admin, 'sanctum')
+            ->deleteJson("/api/v1/users/{$target->id}", [], ['Accept' => self::MEDIA_TYPE]);
+
+        $response->assertStatus(204)->assertNoContent();
+        $this->assertDatabaseMissing('users', ['id' => $target->id]);
+    }
+
+    public function test_user_cannot_delete_own_account(): void
+    {
+        $admin = $this->userWithPermissions(self::PERMISSIONS);
+
+        $response = $this->actingAs($admin, 'sanctum')
+            ->deleteJson("/api/v1/users/{$admin->id}", [], ['Accept' => self::MEDIA_TYPE]);
+
+        $response->assertStatus(409);
+        $this->assertDatabaseHas('users', ['id' => $admin->id]);
+    }
+}
