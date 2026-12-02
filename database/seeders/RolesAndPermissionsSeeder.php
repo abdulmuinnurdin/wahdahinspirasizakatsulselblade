@@ -41,6 +41,10 @@ class RolesAndPermissionsSeeder extends Seeder
             'employment-type.create',
             'employment-type.update',
             'employment-type.manage',
+            'education-level.view',
+            'education-level.create',
+            'education-level.update',
+            'education-level.manage',
         ];
 
         foreach ($permissions as $permission) {

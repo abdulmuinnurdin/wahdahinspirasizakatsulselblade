@@ -50,4 +50,10 @@ return [
         'subtitle' => 'Employment type master data',
     ],
 
+    'education_levels' => [
+        'entity' => 'Education Level',
+        'subtitle' => 'Education level master data',
+        'sort_order_column' => 'Sort Order',
+    ],
+
 ];

@@ -14,6 +14,7 @@ use App\Http\Controllers\Api\V1\Amil\MembershipController;
 use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\MasterData\CityController;
 use App\Http\Controllers\Api\V1\MasterData\CountryController;
+use App\Http\Controllers\Api\V1\MasterData\EducationLevelController;
 use App\Http\Controllers\Api\V1\MasterData\EmploymentTypeController;
 use App\Http\Controllers\Api\V1\MasterData\OrganizationUnitController;
 use App\Http\Controllers\Api\V1\MasterData\OutletController;
@@ -86,6 +87,14 @@ Route::middleware(EnforceJsonApi::class)
             Route::patch('/employment-types/{employmentType}', [EmploymentTypeController::class, 'update']);
             Route::post('/employment-types/{employmentType}/activate', [EmploymentTypeController::class, 'activate']);
             Route::post('/employment-types/{employmentType}/deactivate', [EmploymentTypeController::class, 'deactivate']);
+
+            // Master pendidikan/dokumen (.prd/feature/04-master-education-document.md): tanpa delete, hanya activate/deactivate.
+            Route::get('/education-levels', [EducationLevelController::class, 'index']);
+            Route::post('/education-levels', [EducationLevelController::class, 'store']);
+            Route::get('/education-levels/{educationLevel}', [EducationLevelController::class, 'show']);
+            Route::patch('/education-levels/{educationLevel}', [EducationLevelController::class, 'update']);
+            Route::post('/education-levels/{educationLevel}/activate', [EducationLevelController::class, 'activate']);
+            Route::post('/education-levels/{educationLevel}/deactivate', [EducationLevelController::class, 'deactivate']);
 
             // Amil profile (.prd/feature/05-amil-profile-personal-data.md). Tanpa delete.
             Route::get('/amils', [AmilController::class, 'index']);

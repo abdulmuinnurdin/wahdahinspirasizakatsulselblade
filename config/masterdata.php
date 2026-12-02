@@ -24,6 +24,7 @@ return [
         'organization_units' => env('MASTERDATA_ORGANIZATION_UNIT_PAGE_SIZE', 25),
         'positions' => env('MASTERDATA_POSITION_PAGE_SIZE', 10),
         'employment_types' => env('MASTERDATA_EMPLOYMENT_TYPE_PAGE_SIZE', 10),
+        'education_levels' => env('MASTERDATA_EDUCATION_LEVEL_PAGE_SIZE', 10),
     ],
 
 ];
