@@ -6,17 +6,45 @@ use App\Models\Country\Country;
 use App\Models\Province\Province;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\GrantsFullAccess;
 use Tests\TestCase;
 
 class ProvinceControllerTest extends TestCase
 {
-    use RefreshDatabase;
+    use GrantsFullAccess, RefreshDatabase;
 
     private const MEDIA_TYPE = 'application/vnd.api+json';
 
+    private const PERMISSIONS = [
+        'province.view', 'province.create', 'province.update', 'province.manage',
+    ];
+
+    public function test_guest_cannot_list_provinces(): void
+    {
+        $this->getJson('/api/v1/provinces', ['Accept' => self::MEDIA_TYPE])
+            ->assertStatus(401);
+    }
+
+    public function test_user_without_permission_cannot_create_province(): void
+    {
+        $this->seed(\Database\Seeders\RolesAndPermissionsSeeder::class);
+        $user = User::factory()->create();
+        $country = Country::factory()->create();
+
+        $response = $this->actingAs($user, 'sanctum')
+            ->postJson('/api/v1/provinces', [
+                'data' => [
+                    'type' => 'provinces',
+                    'attributes' => ['country_id' => $country->id, 'code' => 'SS', 'name' => 'Sulawesi Selatan'],
+                ],
+            ], ['Content-Type' => self::MEDIA_TYPE, 'Accept' => self::MEDIA_TYPE]);
+
+        $response->assertStatus(403);
+    }
+
     public function test_authenticated_user_can_create_province(): void
     {
-        $user = User::factory()->create();
+        $user = $this->userWithPermissions(self::PERMISSIONS);
         $country = Country::factory()->create();
 
         $payload = [
@@ -39,7 +67,7 @@ class ProvinceControllerTest extends TestCase
 
     public function test_authenticated_user_can_list_provinces(): void
     {
-        $user = User::factory()->create();
+        $user = $this->userWithPermissions(self::PERMISSIONS);
         $country = Country::factory()->create();
         Province::factory()->create(['country_id' => $country->id, 'code' => 'SS', 'name' => 'Sulawesi Selatan']);
 
@@ -54,7 +82,7 @@ class ProvinceControllerTest extends TestCase
 
     public function test_authenticated_user_can_show_province(): void
     {
-        $user = User::factory()->create();
+        $user = $this->userWithPermissions(self::PERMISSIONS);
         $country = Country::factory()->create();
         $province = Province::factory()->create(['country_id' => $country->id, 'code' => 'SS', 'name' => 'Sulawesi Selatan']);
 
@@ -69,7 +97,7 @@ class ProvinceControllerTest extends TestCase
 
     public function test_authenticated_user_can_update_province(): void
     {
-        $user = User::factory()->create();
+        $user = $this->userWithPermissions(self::PERMISSIONS);
         $country = Country::factory()->create();
         $province = Province::factory()->create(['country_id' => $country->id, 'code' => 'SS', 'name' => 'Sulawesi Selatan']);
 
@@ -91,7 +119,7 @@ class ProvinceControllerTest extends TestCase
 
     public function test_authenticated_user_can_deactivate_and_activate_province(): void
     {
-        $user = User::factory()->create();
+        $user = $this->userWithPermissions(self::PERMISSIONS);
         $country = Country::factory()->create();
         $province = Province::factory()->create(['country_id' => $country->id, 'is_active' => true]);
 
@@ -114,7 +142,7 @@ class ProvinceControllerTest extends TestCase
 
     public function test_duplicate_code_within_same_country_is_rejected(): void
     {
-        $user = User::factory()->create();
+        $user = $this->userWithPermissions(self::PERMISSIONS);
         $country = Country::factory()->create();
         Province::factory()->create(['country_id' => $country->id, 'code' => 'SS']);
 
@@ -131,7 +159,7 @@ class ProvinceControllerTest extends TestCase
 
     public function test_same_code_allowed_for_different_country(): void
     {
-        $user = User::factory()->create();
+        $user = $this->userWithPermissions(self::PERMISSIONS);
         $countryA = Country::factory()->create();
         $countryB = Country::factory()->create();
         Province::factory()->create(['country_id' => $countryA->id, 'code' => 'SS']);
@@ -151,7 +179,7 @@ class ProvinceControllerTest extends TestCase
     {
         config(['masterdata.page_size.provinces' => 5]);
 
-        $user = User::factory()->create();
+        $user = $this->userWithPermissions(self::PERMISSIONS);
         $country = Country::factory()->create();
         Province::factory()->count(7)->create(['country_id' => $country->id]);
 
@@ -165,7 +193,7 @@ class ProvinceControllerTest extends TestCase
 
     public function test_include_country_adds_compound_document_on_list(): void
     {
-        $user = User::factory()->create();
+        $user = $this->userWithPermissions(self::PERMISSIONS);
         $country = Country::factory()->create(['name' => 'Indonesia']);
         $province = Province::factory()->create(['country_id' => $country->id, 'name' => 'Sulawesi Selatan']);
 
@@ -183,7 +211,7 @@ class ProvinceControllerTest extends TestCase
 
     public function test_include_country_adds_compound_document_on_show(): void
     {
-        $user = User::factory()->create();
+        $user = $this->userWithPermissions(self::PERMISSIONS);
         $country = Country::factory()->create(['name' => 'Indonesia']);
         $province = Province::factory()->create(['country_id' => $country->id]);
 
@@ -198,7 +226,7 @@ class ProvinceControllerTest extends TestCase
 
     public function test_included_countries_are_not_duplicated_for_same_country(): void
     {
-        $user = User::factory()->create();
+        $user = $this->userWithPermissions(self::PERMISSIONS);
         $country = Country::factory()->create();
         Province::factory()->count(2)->create(['country_id' => $country->id]);
 
@@ -211,7 +239,7 @@ class ProvinceControllerTest extends TestCase
 
     public function test_without_include_param_response_has_no_included_member(): void
     {
-        $user = User::factory()->create();
+        $user = $this->userWithPermissions(self::PERMISSIONS);
         $country = Country::factory()->create();
         Province::factory()->create(['country_id' => $country->id]);
 
@@ -224,7 +252,7 @@ class ProvinceControllerTest extends TestCase
 
     public function test_search_filter_matches_name_or_code(): void
     {
-        $user = User::factory()->create();
+        $user = $this->userWithPermissions(self::PERMISSIONS);
         $country = Country::factory()->create();
         Province::factory()->create(['country_id' => $country->id, 'code' => 'SS', 'name' => 'Sulawesi Selatan']);
         Province::factory()->create(['country_id' => $country->id, 'code' => 'SB', 'name' => 'Sulawesi Barat']);

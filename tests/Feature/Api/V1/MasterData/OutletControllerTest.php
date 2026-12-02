@@ -6,17 +6,45 @@ use App\Models\City\City;
 use App\Models\Outlet\Outlet;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\GrantsFullAccess;
 use Tests\TestCase;
 
 class OutletControllerTest extends TestCase
 {
-    use RefreshDatabase;
+    use GrantsFullAccess, RefreshDatabase;
 
     private const MEDIA_TYPE = 'application/vnd.api+json';
 
+    private const PERMISSIONS = [
+        'outlet.view', 'outlet.create', 'outlet.update', 'outlet.manage',
+    ];
+
+    public function test_guest_cannot_list_outlets(): void
+    {
+        $this->getJson('/api/v1/outlets', ['Accept' => self::MEDIA_TYPE])
+            ->assertStatus(401);
+    }
+
+    public function test_user_without_permission_cannot_create_outlet(): void
+    {
+        $this->seed(\Database\Seeders\RolesAndPermissionsSeeder::class);
+        $user = User::factory()->create();
+        $city = City::factory()->create();
+
+        $response = $this->actingAs($user, 'sanctum')
+            ->postJson('/api/v1/outlets', [
+                'data' => [
+                    'type' => 'outlets',
+                    'attributes' => ['city_id' => $city->id, 'code' => 'OUT01', 'name' => 'Outlet Makassar 01'],
+                ],
+            ], ['Content-Type' => self::MEDIA_TYPE, 'Accept' => self::MEDIA_TYPE]);
+
+        $response->assertStatus(403);
+    }
+
     public function test_authenticated_user_can_create_outlet(): void
     {
-        $user = User::factory()->create();
+        $user = $this->userWithPermissions(self::PERMISSIONS);
         $city = City::factory()->create();
 
         $payload = [
@@ -39,7 +67,7 @@ class OutletControllerTest extends TestCase
 
     public function test_authenticated_user_can_list_outlets(): void
     {
-        $user = User::factory()->create();
+        $user = $this->userWithPermissions(self::PERMISSIONS);
         $city = City::factory()->create();
         Outlet::factory()->create(['city_id' => $city->id, 'code' => 'OUT01', 'name' => 'Outlet Makassar 01']);
 
@@ -54,7 +82,7 @@ class OutletControllerTest extends TestCase
 
     public function test_authenticated_user_can_show_outlet(): void
     {
-        $user = User::factory()->create();
+        $user = $this->userWithPermissions(self::PERMISSIONS);
         $city = City::factory()->create();
         $outlet = Outlet::factory()->create(['city_id' => $city->id, 'code' => 'OUT01', 'name' => 'Outlet Makassar 01']);
 
@@ -69,7 +97,7 @@ class OutletControllerTest extends TestCase
 
     public function test_authenticated_user_can_update_outlet(): void
     {
-        $user = User::factory()->create();
+        $user = $this->userWithPermissions(self::PERMISSIONS);
         $city = City::factory()->create();
         $outlet = Outlet::factory()->create(['city_id' => $city->id, 'code' => 'OUT01', 'name' => 'Outlet Makassar 01']);
 
@@ -91,7 +119,7 @@ class OutletControllerTest extends TestCase
 
     public function test_authenticated_user_can_deactivate_and_activate_outlet(): void
     {
-        $user = User::factory()->create();
+        $user = $this->userWithPermissions(self::PERMISSIONS);
         $city = City::factory()->create();
         $outlet = Outlet::factory()->create(['city_id' => $city->id, 'is_active' => true]);
 
@@ -114,7 +142,7 @@ class OutletControllerTest extends TestCase
 
     public function test_duplicate_code_within_same_city_is_rejected(): void
     {
-        $user = User::factory()->create();
+        $user = $this->userWithPermissions(self::PERMISSIONS);
         $city = City::factory()->create();
         Outlet::factory()->create(['city_id' => $city->id, 'code' => 'OUT01']);
 
@@ -133,7 +161,7 @@ class OutletControllerTest extends TestCase
     {
         config(['masterdata.page_size.outlets' => 5]);
 
-        $user = User::factory()->create();
+        $user = $this->userWithPermissions(self::PERMISSIONS);
         $city = City::factory()->create();
         Outlet::factory()->count(7)->create(['city_id' => $city->id]);
 
@@ -147,7 +175,7 @@ class OutletControllerTest extends TestCase
 
     public function test_search_filter_matches_name_or_code(): void
     {
-        $user = User::factory()->create();
+        $user = $this->userWithPermissions(self::PERMISSIONS);
         $city = City::factory()->create();
         Outlet::factory()->create(['city_id' => $city->id, 'code' => 'OUT01', 'name' => 'Outlet Makassar 01']);
         Outlet::factory()->create(['city_id' => $city->id, 'code' => 'OUT02', 'name' => 'Outlet Palopo 02']);

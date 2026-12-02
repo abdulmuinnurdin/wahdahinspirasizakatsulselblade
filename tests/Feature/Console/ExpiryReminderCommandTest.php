@@ -1,0 +1,81 @@
+<?php
+
+namespace Tests\Feature\Console;
+
+use App\Models\Amil\Amil;
+use App\Models\AmilCertification\AmilCertification;
+use App\Models\AmilDocument\AmilDocument;
+use App\Models\AmilEmployment\AmilEmployment;
+use App\Models\Document\Document;
+use App\Models\User;
+use App\Notifications\ExpiryReminderDigestNotification;
+use App\Notifications\ExpiryReminderNotification;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Notification;
+use Tests\TestCase;
+
+class ExpiryReminderCommandTest extends TestCase
+{
+    use RefreshDatabase;
+
+    public function test_employment_ending_in_exactly_30_days_triggers_reminder(): void
+    {
+        Notification::fake();
+        $amil = Amil::factory()->create();
+        AmilEmployment::factory()->create(['amil_id' => $amil->id, 'ends_at' => now()->addDays(30)->toDateString()]);
+
+        $this->artisan('simpeg:expiry-reminder')->assertSuccessful();
+
+        Notification::assertSentTo($amil->user, ExpiryReminderNotification::class);
+    }
+
+    public function test_certification_expiring_in_31_days_does_not_trigger_reminder_yet(): void
+    {
+        Notification::fake();
+        $amil = Amil::factory()->create();
+        AmilCertification::factory()->create(['amil_id' => $amil->id, 'expires_at' => now()->addDays(31)->toDateString()]);
+
+        $this->artisan('simpeg:expiry-reminder')->assertSuccessful();
+
+        Notification::assertNotSentTo($amil->user, ExpiryReminderNotification::class);
+    }
+
+    public function test_document_with_null_expires_at_does_not_trigger_reminder(): void
+    {
+        Notification::fake();
+        $amil = Amil::factory()->create();
+        $document = Document::factory()->create(['expires_at' => null]);
+        AmilDocument::factory()->create(['amil_id' => $amil->id, 'document_id' => $document->id]);
+
+        $this->artisan('simpeg:expiry-reminder')->assertSuccessful();
+
+        Notification::assertNotSentTo($amil->user, ExpiryReminderNotification::class);
+    }
+
+    public function test_running_command_twice_same_day_does_not_send_duplicate_notification(): void
+    {
+        Notification::fake();
+        $amil = Amil::factory()->create();
+        AmilEmployment::factory()->create(['amil_id' => $amil->id, 'ends_at' => now()->addDays(30)->toDateString()]);
+
+        $this->artisan('simpeg:expiry-reminder')->assertSuccessful();
+        $this->artisan('simpeg:expiry-reminder')->assertSuccessful();
+
+        Notification::assertSentToTimes($amil->user, ExpiryReminderNotification::class, 1);
+    }
+
+    public function test_hr_admin_with_amil_manage_permission_receives_digest(): void
+    {
+        Notification::fake();
+        $hrAdmin = User::factory()->create();
+        \Spatie\Permission\Models\Permission::firstOrCreate(['name' => 'amil.manage', 'guard_name' => 'web']);
+        $hrAdmin->givePermissionTo('amil.manage');
+
+        $amil = Amil::factory()->create();
+        AmilEmployment::factory()->create(['amil_id' => $amil->id, 'ends_at' => now()->addDays(30)->toDateString()]);
+
+        $this->artisan('simpeg:expiry-reminder')->assertSuccessful();
+
+        Notification::assertSentTo($hrAdmin, ExpiryReminderDigestNotification::class);
+    }
+}

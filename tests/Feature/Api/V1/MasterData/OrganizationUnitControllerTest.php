@@ -3,16 +3,20 @@
 namespace Tests\Feature\Api\V1\MasterData;
 
 use App\Http\Services\OrganizationUnitService;
+use App\Models\AccessLevel\AccessLevel;
 use App\Models\Country\Country;
 use App\Models\OrganizationUnit\OrganizationUnit;
 use App\Models\Province\Province;
 use App\Models\User;
+use App\Models\UserAccess\UserAccess;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Spatie\Permission\Models\Permission;
+use Tests\Concerns\GrantsFullAccess;
 use Tests\TestCase;
 
 class OrganizationUnitControllerTest extends TestCase
 {
-    use RefreshDatabase;
+    use GrantsFullAccess, RefreshDatabase;
 
     private const MEDIA_TYPE = 'application/vnd.api+json';
 
@@ -24,7 +28,9 @@ class OrganizationUnitControllerTest extends TestCase
 
     public function test_authenticated_user_can_create_country_unit(): void
     {
-        $user = User::factory()->create();
+        $user = $this->userWithPermissions([
+            'organization.view', 'organization.create', 'organization.update', 'organization.manage',
+        ]);
         $country = Country::factory()->create();
 
         $payload = [
@@ -58,7 +64,9 @@ class OrganizationUnitControllerTest extends TestCase
 
     public function test_create_duplicate_organization_unit_returns_422_with_pointer(): void
     {
-        $user = User::factory()->create();
+        $user = $this->userWithPermissions([
+            'organization.view', 'organization.create', 'organization.update', 'organization.manage',
+        ]);
         $country = Country::factory()->create();
 
         $attributes = [
@@ -87,7 +95,9 @@ class OrganizationUnitControllerTest extends TestCase
 
     public function test_create_province_without_parent_returns_422_with_pointer(): void
     {
-        $user = User::factory()->create();
+        $user = $this->userWithPermissions([
+            'organization.view', 'organization.create', 'organization.update', 'organization.manage',
+        ]);
 
         $response = $this->actingAs($user, 'sanctum')
             ->postJson('/api/v1/organization-units', [
@@ -110,7 +120,9 @@ class OrganizationUnitControllerTest extends TestCase
 
     public function test_authenticated_user_can_list_organization_units(): void
     {
-        $user = User::factory()->create();
+        $user = $this->userWithPermissions([
+            'organization.view', 'organization.create', 'organization.update', 'organization.manage',
+        ]);
         $this->createCountryUnit();
 
         $response = $this->actingAs($user, 'sanctum')
@@ -124,7 +136,9 @@ class OrganizationUnitControllerTest extends TestCase
 
     public function test_show_returns_single_organization_unit(): void
     {
-        $user = User::factory()->create();
+        $user = $this->userWithPermissions([
+            'organization.view', 'organization.create', 'organization.update', 'organization.manage',
+        ]);
         $unit = $this->createCountryUnit();
 
         $response = $this->actingAs($user, 'sanctum')
@@ -138,7 +152,9 @@ class OrganizationUnitControllerTest extends TestCase
 
     public function test_authenticated_user_can_update_organization_unit(): void
     {
-        $user = User::factory()->create();
+        $user = $this->userWithPermissions([
+            'organization.view', 'organization.create', 'organization.update', 'organization.manage',
+        ]);
         $unit = $this->createCountryUnit();
 
         $payload = [
@@ -163,7 +179,9 @@ class OrganizationUnitControllerTest extends TestCase
 
     public function test_authenticated_user_can_activate_organization_unit(): void
     {
-        $user = User::factory()->create();
+        $user = $this->userWithPermissions([
+            'organization.view', 'organization.create', 'organization.update', 'organization.manage',
+        ]);
         $unit = $this->createCountryUnit();
         $unit->update(['is_active' => false]);
 
@@ -181,7 +199,9 @@ class OrganizationUnitControllerTest extends TestCase
 
     public function test_authenticated_user_can_list_ancestors_and_descendants(): void
     {
-        $user = User::factory()->create();
+        $user = $this->userWithPermissions([
+            'organization.view', 'organization.create', 'organization.update', 'organization.manage',
+        ]);
         $countryUnit = $this->createCountryUnit();
         $province = Province::factory()->create();
 
@@ -213,7 +233,9 @@ class OrganizationUnitControllerTest extends TestCase
 
     public function test_update_parent_to_create_circular_hierarchy_is_rejected(): void
     {
-        $user = User::factory()->create();
+        $user = $this->userWithPermissions([
+            'organization.view', 'organization.create', 'organization.update', 'organization.manage',
+        ]);
         $countryUnit = $this->createCountryUnit();
 
         $response = $this->actingAs($user, 'sanctum')
@@ -234,7 +256,9 @@ class OrganizationUnitControllerTest extends TestCase
 
     public function test_deactivate_endpoint_sets_is_active_false(): void
     {
-        $user = User::factory()->create();
+        $user = $this->userWithPermissions([
+            'organization.view', 'organization.create', 'organization.update', 'organization.manage',
+        ]);
         $unit = $this->createCountryUnit();
 
         $response = $this->actingAs($user, 'sanctum')
@@ -249,6 +273,93 @@ class OrganizationUnitControllerTest extends TestCase
         $this->assertDatabaseHas('organization_units', ['id' => $unit->id, 'is_active' => false]);
 
         $this->recordApiExample('v1', 'Organization Units', 'Deactivate Organization Unit', 'POST', '/api/v1/organization-units/{id}/deactivate', $response);
+    }
+
+    public function test_user_without_permission_cannot_create_organization_unit(): void
+    {
+        // Seed katalog permission (produksi selalu lewat seeder ini) supaya baris
+        // permission-nya ADA tapi TIDAK di-assign ke user — skenario nyata "user tanpa
+        // hak", beda dari "permission belum pernah di-seed sama sekali" (itu salah konfigurasi).
+        $this->seed(\Database\Seeders\RolesAndPermissionsSeeder::class);
+        $user = User::factory()->create();
+        $country = Country::factory()->create();
+
+        $response = $this->actingAs($user, 'sanctum')
+            ->postJson('/api/v1/organization-units', [
+                'data' => [
+                    'type' => 'organization-units',
+                    'attributes' => ['unit_type' => 'country', 'name' => 'Indonesia', 'country_id' => $country->id],
+                ],
+            ], ['Content-Type' => self::MEDIA_TYPE, 'Accept' => self::MEDIA_TYPE]);
+
+        $response->assertStatus(403);
+    }
+
+    public function test_user_with_permission_but_outside_access_scope_cannot_view_unit(): void
+    {
+        $unit = $this->createCountryUnit();
+
+        $user = User::factory()->create();
+        Permission::firstOrCreate(['name' => 'organization.view', 'guard_name' => 'web']);
+        $user->givePermissionTo('organization.view');
+        // Sengaja TIDAK diberi user_accesses apapun -> scope kosong (BR-ACC lolos permission, gagal scope).
+
+        $response = $this->actingAs($user, 'sanctum')
+            ->getJson("/api/v1/organization-units/{$unit->id}", ['Accept' => self::MEDIA_TYPE]);
+
+        $response->assertStatus(403);
+    }
+
+    /** PEND-ACC-01: list() WAJIB difilter accessibleUnitIds(), bukan semua data. */
+    public function test_list_only_returns_units_within_province_scope(): void
+    {
+        Permission::firstOrCreate(['name' => 'organization.view', 'guard_name' => 'web']);
+        $countryUnit = $this->createCountryUnit();
+        $service = app(OrganizationUnitService::class);
+
+        $provinceA = $service->create([
+            'unit_type' => OrganizationUnit::TYPE_PROVINCE,
+            'name' => 'Provinsi A',
+            'parent_id' => $countryUnit->id,
+            'province_id' => Province::factory()->create()->id,
+        ]);
+        $provinceB = $service->create([
+            'unit_type' => OrganizationUnit::TYPE_PROVINCE,
+            'name' => 'Provinsi B',
+            'parent_id' => $countryUnit->id,
+            'province_id' => Province::factory()->create()->id,
+        ]);
+
+        $user = User::factory()->create();
+        $user->givePermissionTo('organization.view');
+        UserAccess::factory()->create([
+            'user_id' => $user->id,
+            'access_level_id' => AccessLevel::query()->firstOrCreate(['code' => AccessLevel::PROVINCE], ['name' => AccessLevel::PROVINCE])->id,
+            'organization_unit_id' => $provinceA->id,
+        ]);
+
+        $response = $this->actingAs($user, 'sanctum')
+            ->getJson('/api/v1/organization-units', ['Accept' => self::MEDIA_TYPE]);
+
+        $response->assertStatus(200)->assertJsonPath('meta.total', 1);
+        $ids = collect($response->json('data'))->pluck('id');
+        $this->assertTrue($ids->contains((string) $provinceA->id));
+        $this->assertFalse($ids->contains((string) $provinceB->id));
+    }
+
+    public function test_list_returns_empty_for_user_without_any_access_scope(): void
+    {
+        $this->createCountryUnit();
+
+        $user = User::factory()->create();
+        Permission::firstOrCreate(['name' => 'organization.view', 'guard_name' => 'web']);
+        $user->givePermissionTo('organization.view');
+        // Sengaja TIDAK diberi user_accesses apapun.
+
+        $response = $this->actingAs($user, 'sanctum')
+            ->getJson('/api/v1/organization-units', ['Accept' => self::MEDIA_TYPE]);
+
+        $response->assertStatus(200)->assertJsonPath('meta.total', 0);
     }
 
     private function createCountryUnit(): OrganizationUnit
