@@ -1,0 +1,154 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Http\Services\AmilService;
+use App\Http\Services\MembershipService;
+use App\Http\Services\RoleService;
+use App\Http\Services\UserAccessService;
+use App\Models\AccessLevel\AccessLevel;
+use App\Models\Amil\Amil;
+use App\Models\OrganizationMember\OrganizationMember;
+use App\Models\User;
+use App\Models\UserAccess\UserAccess;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Spatie\Permission\Models\Role;
+use Tests\TestCase;
+
+/**
+ * FR-AUD-02: memverifikasi event katalog benar-benar terpanggil saat operasi terkait
+ * dilakukan (.prd/feature/09-audit-trail.md §10 test scenario terakhir).
+ */
+class AuditTrailIntegrationTest extends TestCase
+{
+    use RefreshDatabase;
+
+    public function test_creating_amil_logs_amil_created_event(): void
+    {
+        $targetUser = User::factory()->create();
+
+        app(AmilService::class)->create([
+            'user_id' => $targetUser->id, 'code' => 'AMIL-001', 'full_name' => 'Budi',
+        ]);
+
+        $this->assertDatabaseHas('audit_logs', ['event' => 'amil.created', 'auditable_type' => Amil::class]);
+    }
+
+    public function test_updating_amil_logs_amil_updated_event_with_diff(): void
+    {
+        $amil = Amil::factory()->create(['full_name' => 'Lama']);
+
+        app(AmilService::class)->update($amil, ['full_name' => 'Baru']);
+
+        $this->assertDatabaseHas('audit_logs', [
+            'event' => 'amil.updated',
+            'auditable_type' => Amil::class,
+            'auditable_id' => $amil->id,
+        ]);
+    }
+
+    public function test_ending_membership_logs_full_offboarding_event_chain(): void
+    {
+        $targetUser = User::factory()->create();
+        $this->seed(\Database\Seeders\RolesAndPermissionsSeeder::class);
+        $targetUser->assignRole('super-admin');
+        $amil = Amil::factory()->create(['user_id' => $targetUser->id]);
+        UserAccess::factory()->create(['user_id' => $targetUser->id, 'is_active' => true]);
+        $membership = OrganizationMember::factory()->create(['amil_id' => $amil->id]);
+
+        app(MembershipService::class)->end($membership);
+
+        $this->assertDatabaseHas('audit_logs', ['event' => 'amil.membership.updated', 'auditable_type' => OrganizationMember::class]);
+        $this->assertDatabaseHas('audit_logs', ['event' => 'user.role.updated', 'subject_user_id' => $targetUser->id]);
+        $this->assertDatabaseHas('audit_logs', ['event' => 'user.access.revoked', 'subject_user_id' => $targetUser->id]);
+    }
+
+    public function test_creating_membership_logs_amil_membership_created_event(): void
+    {
+        $amil = Amil::factory()->create();
+
+        app(MembershipService::class)->create($amil, ['starts_at' => now()->toDateString()]);
+
+        $this->assertDatabaseHas('audit_logs', ['event' => 'amil.membership.created', 'auditable_type' => OrganizationMember::class]);
+    }
+
+    /** FR-AUD-02: Access/Role CRUD + assign/revoke, sebelumnya belum terintegrasi di luar jalur offboarding. */
+    public function test_creating_role_logs_role_created_event(): void
+    {
+        app(RoleService::class)->create(['name' => 'ops-manager']);
+
+        $this->assertDatabaseHas('audit_logs', ['event' => 'role.created', 'auditable_type' => Role::class]);
+    }
+
+    public function test_updating_role_logs_role_updated_event(): void
+    {
+        $role = Role::create(['name' => 'ops-manager', 'guard_name' => 'web']);
+
+        app(RoleService::class)->update($role, ['name' => 'ops-lead']);
+
+        $this->assertDatabaseHas('audit_logs', ['event' => 'role.updated', 'auditable_type' => Role::class, 'auditable_id' => $role->id]);
+    }
+
+    public function test_deleting_role_logs_role_deleted_event(): void
+    {
+        $role = Role::create(['name' => 'temp-role', 'guard_name' => 'web']);
+        $roleId = $role->id;
+
+        app(RoleService::class)->delete($role);
+
+        $this->assertDatabaseHas('audit_logs', ['event' => 'role.deleted', 'auditable_type' => Role::class, 'auditable_id' => $roleId]);
+    }
+
+    public function test_assigning_role_to_user_logs_user_role_created_event(): void
+    {
+        $role = Role::create(['name' => 'ops-manager', 'guard_name' => 'web']);
+        $targetUser = User::factory()->create();
+
+        app(RoleService::class)->assignToUser($targetUser, 'ops-manager');
+
+        $this->assertDatabaseHas('audit_logs', ['event' => 'user.role.created', 'subject_user_id' => $targetUser->id]);
+    }
+
+    public function test_revoking_role_from_user_logs_user_role_revoked_event(): void
+    {
+        $role = Role::create(['name' => 'ops-manager', 'guard_name' => 'web']);
+        $targetUser = User::factory()->create();
+        $targetUser->assignRole($role);
+
+        app(RoleService::class)->revokeFromUser($targetUser, 'ops-manager');
+
+        $this->assertDatabaseHas('audit_logs', ['event' => 'user.role.revoked', 'subject_user_id' => $targetUser->id]);
+    }
+
+    public function test_creating_user_access_logs_user_access_created_event(): void
+    {
+        $targetUser = User::factory()->create();
+        $accessLevel = AccessLevel::query()->firstOrCreate(['code' => AccessLevel::ALL], ['name' => AccessLevel::ALL]);
+        $actingUser = User::factory()->create();
+        UserAccess::factory()->create(['user_id' => $actingUser->id, 'access_level_id' => $accessLevel->id, 'organization_unit_id' => null]);
+
+        app(UserAccessService::class)->create($targetUser, ['access_level_id' => $accessLevel->id], $actingUser);
+
+        $this->assertDatabaseHas('audit_logs', ['event' => 'user.access.created', 'subject_user_id' => $targetUser->id]);
+    }
+
+    public function test_updating_user_access_logs_user_access_updated_event(): void
+    {
+        $targetUser = User::factory()->create();
+        $userAccess = UserAccess::factory()->create(['user_id' => $targetUser->id, 'is_active' => true]);
+
+        app(UserAccessService::class)->update($userAccess, ['is_active' => false]);
+
+        $this->assertDatabaseHas('audit_logs', ['event' => 'user.access.updated', 'subject_user_id' => $targetUser->id]);
+    }
+
+    public function test_deleting_user_access_logs_user_access_revoked_event(): void
+    {
+        $targetUser = User::factory()->create();
+        $userAccess = UserAccess::factory()->create(['user_id' => $targetUser->id]);
+
+        app(UserAccessService::class)->delete($userAccess);
+
+        $this->assertDatabaseHas('audit_logs', ['event' => 'user.access.revoked', 'subject_user_id' => $targetUser->id]);
+    }
+}

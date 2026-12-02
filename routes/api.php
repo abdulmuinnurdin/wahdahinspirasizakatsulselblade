@@ -1,8 +1,32 @@
 <?php
 
+use App\Http\Controllers\Api\V1\Amil\AmilAddressController;
+use App\Http\Controllers\Api\V1\Amil\AmilAvatarController;
+use App\Http\Controllers\Api\V1\Amil\AmilCertificationController;
+use App\Http\Controllers\Api\V1\Amil\AmilController;
+use App\Http\Controllers\Api\V1\Amil\AmilDocumentController;
+use App\Http\Controllers\Api\V1\Amil\AmilEducationController;
+use App\Http\Controllers\Api\V1\Amil\AmilFamilyMemberController;
+use App\Http\Controllers\Api\V1\Access\AccessLevelController;
+use App\Http\Controllers\Api\V1\Access\PermissionController;
+use App\Http\Controllers\Api\V1\Access\RoleController;
+use App\Http\Controllers\Api\V1\Access\UserAccessController;
+use App\Http\Controllers\Api\V1\Access\UserController;
+use App\Http\Controllers\Api\V1\Administration\AuditLogController;
+use App\Http\Controllers\Api\V1\Amil\AmilTrainingController;
+use App\Http\Controllers\Api\V1\Amil\AssignmentController;
+use App\Http\Controllers\Api\V1\Amil\EmploymentController;
+use App\Http\Controllers\Api\V1\Amil\MembershipController;
 use App\Http\Controllers\Api\V1\AuthController;
+use App\Http\Controllers\Api\V1\ContextController;
+use App\Http\Controllers\Api\V1\Hr\AttendanceController;
+use App\Http\Controllers\Api\V1\Hr\LeaveRequestController;
+use App\Http\Controllers\Api\V1\Hr\LeaveTypeController;
 use App\Http\Controllers\Api\V1\MasterData\CityController;
 use App\Http\Controllers\Api\V1\MasterData\CountryController;
+use App\Http\Controllers\Api\V1\MasterData\DocumentTypeController;
+use App\Http\Controllers\Api\V1\MasterData\EducationLevelController;
+use App\Http\Controllers\Api\V1\MasterData\EmploymentTypeController;
 use App\Http\Controllers\Api\V1\MasterData\OrganizationUnitController;
 use App\Http\Controllers\Api\V1\MasterData\OutletController;
 use App\Http\Controllers\Api\V1\MasterData\PositionController;
@@ -19,9 +43,8 @@ Route::middleware(EnforceJsonApi::class)
             Route::get('/auth/me', [AuthController::class, 'me']);
             Route::delete('/auth/logout', [AuthController::class, 'logout']);
 
-            // ASUMSI: hanya auth:sanctum untuk saat ini. Permission/scope check
-            // (fitur Access Scope & RBAC) akan ditambahkan sebagai middleware/Policy
-            // terpisah begitu fitur tersebut diimplementasikan.
+            // Permission + access scope dicek via OrganizationUnitPolicy (Gate::authorize
+            // di controller), bukan di route/middleware — lihat AppServiceProvider::boot().
             Route::get('/organization-units', [OrganizationUnitController::class, 'index']);
             Route::post('/organization-units', [OrganizationUnitController::class, 'store']);
             Route::get('/organization-units/{organizationUnit}', [OrganizationUnitController::class, 'show']);
@@ -67,5 +90,133 @@ Route::middleware(EnforceJsonApi::class)
             Route::patch('/positions/{position}', [PositionController::class, 'update']);
             Route::post('/positions/{position}/activate', [PositionController::class, 'activate']);
             Route::post('/positions/{position}/deactivate', [PositionController::class, 'deactivate']);
+
+            Route::get('/employment-types', [EmploymentTypeController::class, 'index']);
+            Route::post('/employment-types', [EmploymentTypeController::class, 'store']);
+            Route::get('/employment-types/{employmentType}', [EmploymentTypeController::class, 'show']);
+            Route::patch('/employment-types/{employmentType}', [EmploymentTypeController::class, 'update']);
+            Route::post('/employment-types/{employmentType}/activate', [EmploymentTypeController::class, 'activate']);
+            Route::post('/employment-types/{employmentType}/deactivate', [EmploymentTypeController::class, 'deactivate']);
+
+            // Master pendidikan/dokumen (.prd/feature/04-master-education-document.md): tanpa delete, hanya activate/deactivate.
+            Route::get('/education-levels', [EducationLevelController::class, 'index']);
+            Route::post('/education-levels', [EducationLevelController::class, 'store']);
+            Route::get('/education-levels/{educationLevel}', [EducationLevelController::class, 'show']);
+            Route::patch('/education-levels/{educationLevel}', [EducationLevelController::class, 'update']);
+            Route::post('/education-levels/{educationLevel}/activate', [EducationLevelController::class, 'activate']);
+            Route::post('/education-levels/{educationLevel}/deactivate', [EducationLevelController::class, 'deactivate']);
+
+            Route::get('/document-types', [DocumentTypeController::class, 'index']);
+            Route::post('/document-types', [DocumentTypeController::class, 'store']);
+            Route::get('/document-types/{documentType}', [DocumentTypeController::class, 'show']);
+            Route::patch('/document-types/{documentType}', [DocumentTypeController::class, 'update']);
+            Route::post('/document-types/{documentType}/activate', [DocumentTypeController::class, 'activate']);
+            Route::post('/document-types/{documentType}/deactivate', [DocumentTypeController::class, 'deactivate']);
+
+            // RBAC: Role & Permission management (.prd/feature/03-master-access-rbac.md FR-RBAC-01/02)
+            Route::get('/roles', [RoleController::class, 'index']);
+            Route::post('/roles', [RoleController::class, 'store']);
+            Route::get('/roles/{role}', [RoleController::class, 'show']);
+            Route::patch('/roles/{role}', [RoleController::class, 'update']);
+            Route::delete('/roles/{role}', [RoleController::class, 'destroy']);
+            Route::patch('/roles/{role}/permissions', [RoleController::class, 'syncPermissions']);
+            Route::get('/permissions', [PermissionController::class, 'index']);
+            Route::get('/access-levels', [AccessLevelController::class, 'index']);
+
+            // User CRUD (menu "Access -> User"). /users/lookup didaftar SEBELUM
+            // /users/{user} supaya tidak tertangkap wildcard-nya.
+            Route::get('/users/lookup', [UserAccessController::class, 'lookupUsers']);
+            Route::get('/users', [UserController::class, 'index']);
+            Route::post('/users', [UserController::class, 'store']);
+            Route::get('/users/{user}', [UserController::class, 'show']);
+            Route::patch('/users/{user}', [UserController::class, 'update']);
+            Route::delete('/users/{user}', [UserController::class, 'destroy']);
+
+            // Access Scope management (FR-ACC-01) + role assignment ke user
+            Route::get('/users/{user}/access', [UserAccessController::class, 'showUserAccess']);
+            Route::post('/users/{user}/roles', [UserAccessController::class, 'assignRole']);
+            Route::delete('/users/{user}/roles/{role}', [UserAccessController::class, 'revokeRole']);
+            Route::post('/users/{user}/user-accesses', [UserAccessController::class, 'storeAccess']);
+            Route::patch('/user-accesses/{userAccess}', [UserAccessController::class, 'updateAccess']);
+            Route::delete('/user-accesses/{userAccess}', [UserAccessController::class, 'destroyAccess']);
+
+            // Amil profile (.prd/feature/05-amil-profile-personal-data.md). Tanpa delete.
+            Route::get('/amils', [AmilController::class, 'index']);
+            Route::post('/amils', [AmilController::class, 'store']);
+            Route::get('/amils/{amil}', [AmilController::class, 'show']);
+            Route::patch('/amils/{amil}', [AmilController::class, 'update']);
+
+            Route::post('/amils/{amil}/addresses', [AmilAddressController::class, 'store']);
+            Route::patch('/amils/{amil}/addresses/{address}', [AmilAddressController::class, 'update']);
+            Route::delete('/amils/{amil}/addresses/{address}', [AmilAddressController::class, 'destroy']);
+
+            Route::post('/amils/{amil}/family-members', [AmilFamilyMemberController::class, 'store']);
+            Route::patch('/amils/{amil}/family-members/{familyMember}', [AmilFamilyMemberController::class, 'update']);
+            Route::delete('/amils/{amil}/family-members/{familyMember}', [AmilFamilyMemberController::class, 'destroy']);
+
+            Route::post('/amils/{amil}/educations', [AmilEducationController::class, 'store']);
+            Route::patch('/amils/{amil}/educations/{education}', [AmilEducationController::class, 'update']);
+            Route::delete('/amils/{amil}/educations/{education}', [AmilEducationController::class, 'destroy']);
+
+            Route::post('/amils/{amil}/certifications', [AmilCertificationController::class, 'store']);
+            Route::patch('/amils/{amil}/certifications/{certification}', [AmilCertificationController::class, 'update']);
+            Route::delete('/amils/{amil}/certifications/{certification}', [AmilCertificationController::class, 'destroy']);
+
+            Route::post('/amils/{amil}/trainings', [AmilTrainingController::class, 'store']);
+            Route::patch('/amils/{amil}/trainings/{training}', [AmilTrainingController::class, 'update']);
+            Route::delete('/amils/{amil}/trainings/{training}', [AmilTrainingController::class, 'destroy']);
+
+            Route::post('/amils/{amil}/documents', [AmilDocumentController::class, 'store']);
+            Route::get('/amils/{amil}/documents/{document}/download', [AmilDocumentController::class, 'download']);
+            Route::delete('/amils/{amil}/documents/{document}', [AmilDocumentController::class, 'destroy']);
+            Route::post('/amils/{amil}/documents/{document}/set-as-avatar', [AmilDocumentController::class, 'setAsAvatar']);
+
+            Route::post('/amils/{amil}/avatar', [AmilAvatarController::class, 'store']);
+
+            // Membership (.prd/feature/06-membership.md).
+            Route::post('/amils/{amil}/membership', [MembershipController::class, 'store']);
+            Route::post('/amils/{amil}/membership/end', [MembershipController::class, 'end']);
+
+            // Assignment (.prd/feature/07-assignment-context-switching.md).
+            Route::get('/amils/{amil}/assignments', [AssignmentController::class, 'index']);
+            Route::post('/amils/{amil}/assignments', [AssignmentController::class, 'store']);
+            Route::post('/amils/{amil}/assignments/{assignment}/end', [AssignmentController::class, 'end']);
+            Route::post('/amils/{amil}/assignments/{assignment}/set-primary', [AssignmentController::class, 'setPrimary']);
+            Route::post('/amils/{amil}/assignments/{assignment}/change', [AssignmentController::class, 'change']);
+
+            // Employment (.prd/feature/08-employment.md).
+            Route::get('/amils/{amil}/employments', [EmploymentController::class, 'index']);
+            Route::post('/amils/{amil}/employments', [EmploymentController::class, 'store']);
+            Route::post('/amils/{amil}/employments/{employment}/end', [EmploymentController::class, 'end']);
+
+            // Context Switching (FR-CTX-01/02/03).
+            Route::get('/me/assignments', [ContextController::class, 'assignments']);
+            Route::get('/me/active-assignment', [ContextController::class, 'activeAssignment']);
+            Route::patch('/me/active-assignment', [ContextController::class, 'switch']);
+
+            // Audit Trail (.prd/feature/09-audit-trail.md). Read-only — FR-AUD-04.
+            Route::get('/audit-logs', [AuditLogController::class, 'index']);
+
+            // Leave Management (.prd/feature/10-leave-management.md).
+            Route::get('/leave-types', [LeaveTypeController::class, 'index']);
+            Route::post('/leave-types', [LeaveTypeController::class, 'store']);
+            Route::get('/leave-types/{leaveType}', [LeaveTypeController::class, 'show']);
+            Route::patch('/leave-types/{leaveType}', [LeaveTypeController::class, 'update']);
+            Route::post('/leave-types/{leaveType}/activate', [LeaveTypeController::class, 'activate']);
+            Route::post('/leave-types/{leaveType}/deactivate', [LeaveTypeController::class, 'deactivate']);
+
+            Route::get('/leave-requests', [LeaveRequestController::class, 'index']);
+            Route::get('/leave-requests/{leaveRequest}', [LeaveRequestController::class, 'show']);
+            Route::post('/amils/{amil}/leave-requests', [LeaveRequestController::class, 'store']);
+            Route::delete('/leave-requests/{leaveRequest}', [LeaveRequestController::class, 'destroy']);
+            Route::post('/leave-requests/{leaveRequest}/approve', [LeaveRequestController::class, 'approve']);
+            Route::post('/leave-requests/{leaveRequest}/reject', [LeaveRequestController::class, 'reject']);
+
+            // Attendance (.prd/feature/11-attendance.md).
+            Route::get('/attendances', [AttendanceController::class, 'index']);
+            Route::get('/attendances/{amilAttendance}', [AttendanceController::class, 'show']);
+            Route::post('/attendances/check-in', [AttendanceController::class, 'checkIn']);
+            Route::post('/attendances/check-out', [AttendanceController::class, 'checkOut']);
+            Route::post('/attendances/non-attendance', [AttendanceController::class, 'recordNonAttendance']);
         });
     });

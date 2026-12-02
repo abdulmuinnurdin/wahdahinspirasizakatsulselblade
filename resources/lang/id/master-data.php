@@ -47,4 +47,20 @@ return [
         'eligibility_all_levels' => 'Semua level',
     ],
 
+    'employment_types' => [
+        'entity' => 'Jenis Hubungan Kerja',
+        'subtitle' => 'Master data jenis hubungan kerja',
+    ],
+
+    'education_levels' => [
+        'entity' => 'Tingkat Pendidikan',
+        'subtitle' => 'Master data tingkat pendidikan',
+        'sort_order_column' => 'Urutan',
+    ],
+
+    'document_types' => [
+        'entity' => 'Jenis Dokumen',
+        'subtitle' => 'Master data jenis dokumen',
+    ],
+
 ];

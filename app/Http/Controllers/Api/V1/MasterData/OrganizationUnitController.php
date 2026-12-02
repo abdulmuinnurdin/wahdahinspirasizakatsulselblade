@@ -27,7 +27,7 @@ class OrganizationUnitController extends Controller
             'unit_type' => $request->input('filter.unit_type'),
             'parent_id' => $request->input('filter.parent_id'),
             'is_active' => $request->has('filter.is_active') ? $request->boolean('filter.is_active') : null,
-        ], $size, $page);
+        ], $size, $page, $request->user());
 
         return JsonApi::response(JsonApi::document(
             OrganizationUnitSerializer::collection($paginator->getCollection()),

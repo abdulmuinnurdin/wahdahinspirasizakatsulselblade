@@ -45,4 +45,20 @@ return [
         'eligibility_all_levels' => 'All levels',
     ],
 
+    'employment_types' => [
+        'entity' => 'Employment Type',
+        'subtitle' => 'Employment type master data',
+    ],
+
+    'education_levels' => [
+        'entity' => 'Education Level',
+        'subtitle' => 'Education level master data',
+        'sort_order_column' => 'Sort Order',
+    ],
+
+    'document_types' => [
+        'entity' => 'Document Type',
+        'subtitle' => 'Document type master data',
+    ],
+
 ];

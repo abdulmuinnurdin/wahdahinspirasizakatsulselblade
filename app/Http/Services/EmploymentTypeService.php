@@ -1,0 +1,99 @@
+<?php
+
+namespace App\Http\Services;
+
+use App\Models\EmploymentType\EmploymentType;
+use App\Support\TraceId;
+use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Facades\Log;
+
+class EmploymentTypeService
+{
+    /**
+     * @var string
+     */
+    protected $headerLog = '[EmploymentTypeService] => ';
+
+    /**
+     * @var string
+     */
+    protected $channelLog = 'frontend';
+
+    /** @param array{is_active?: bool|null, search?: string|null} $filters */
+    public function list(array $filters, int $size, int $page): LengthAwarePaginator
+    {
+        $query = EmploymentType::query();
+
+        if (array_key_exists('is_active', $filters) && $filters['is_active'] !== null) {
+            $query->where('is_active', $filters['is_active']);
+        }
+
+        if (array_key_exists('search', $filters) && filled($filters['search'])) {
+            $search = $filters['search'];
+
+            $query->where(function ($query) use ($search) {
+                $query->where('name', 'like', "%{$search}%")
+                    ->orWhere('code', 'like', "%{$search}%");
+            });
+        }
+
+        return $query->orderBy('name')->paginate($size, ['*'], 'page', $page);
+    }
+
+    public function show(EmploymentType $employmentType): EmploymentType
+    {
+        return $employmentType;
+    }
+
+    public function create(array $attributes): EmploymentType
+    {
+        $traceId = TraceId::current();
+
+        $employmentType = EmploymentType::query()->create($attributes);
+
+        Log::channel($this->channelLog)->info(
+            $this->headerLog.'CREATE => '.$traceId.' => create : SUCCESS',
+            ['trace_id' => $traceId, 'employment_type_id' => $employmentType->id]
+        );
+
+        return $employmentType;
+    }
+
+    public function update(EmploymentType $employmentType, array $attributes): EmploymentType
+    {
+        $traceId = TraceId::current();
+
+        $employmentType->update($attributes);
+
+        Log::channel($this->channelLog)->info(
+            $this->headerLog.'UPDATE => '.$traceId.' => update : SUCCESS',
+            ['trace_id' => $traceId, 'employment_type_id' => $employmentType->id]
+        );
+
+        return $employmentType->fresh();
+    }
+
+    public function activate(EmploymentType $employmentType): EmploymentType
+    {
+        return $this->setActive($employmentType, true);
+    }
+
+    public function deactivate(EmploymentType $employmentType): EmploymentType
+    {
+        return $this->setActive($employmentType, false);
+    }
+
+    private function setActive(EmploymentType $employmentType, bool $isActive): EmploymentType
+    {
+        $traceId = TraceId::current();
+
+        $employmentType->update(['is_active' => $isActive]);
+
+        Log::channel($this->channelLog)->info(
+            $this->headerLog.($isActive ? 'ACTIVATE' : 'DEACTIVATE').' => '.$traceId.' => setActive : SUCCESS',
+            ['trace_id' => $traceId, 'employment_type_id' => $employmentType->id, 'is_active' => $isActive]
+        );
+
+        return $employmentType;
+    }
+}

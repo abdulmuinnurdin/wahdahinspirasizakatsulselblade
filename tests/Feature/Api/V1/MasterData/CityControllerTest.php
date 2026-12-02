@@ -6,17 +6,45 @@ use App\Models\City\City;
 use App\Models\Province\Province;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\GrantsFullAccess;
 use Tests\TestCase;
 
 class CityControllerTest extends TestCase
 {
-    use RefreshDatabase;
+    use GrantsFullAccess, RefreshDatabase;
 
     private const MEDIA_TYPE = 'application/vnd.api+json';
 
+    private const PERMISSIONS = [
+        'city.view', 'city.create', 'city.update', 'city.manage',
+    ];
+
+    public function test_guest_cannot_list_cities(): void
+    {
+        $this->getJson('/api/v1/cities', ['Accept' => self::MEDIA_TYPE])
+            ->assertStatus(401);
+    }
+
+    public function test_user_without_permission_cannot_create_city(): void
+    {
+        $this->seed(\Database\Seeders\RolesAndPermissionsSeeder::class);
+        $user = User::factory()->create();
+        $province = Province::factory()->create();
+
+        $response = $this->actingAs($user, 'sanctum')
+            ->postJson('/api/v1/cities', [
+                'data' => [
+                    'type' => 'cities',
+                    'attributes' => ['province_id' => $province->id, 'code' => 'MKS', 'name' => 'Makassar'],
+                ],
+            ], ['Content-Type' => self::MEDIA_TYPE, 'Accept' => self::MEDIA_TYPE]);
+
+        $response->assertStatus(403);
+    }
+
     public function test_authenticated_user_can_create_city(): void
     {
-        $user = User::factory()->create();
+        $user = $this->userWithPermissions(self::PERMISSIONS);
         $province = Province::factory()->create();
 
         $payload = [
@@ -39,7 +67,7 @@ class CityControllerTest extends TestCase
 
     public function test_authenticated_user_can_list_cities(): void
     {
-        $user = User::factory()->create();
+        $user = $this->userWithPermissions(self::PERMISSIONS);
         $province = Province::factory()->create();
         City::factory()->create(['province_id' => $province->id, 'code' => 'MKS', 'name' => 'Makassar']);
 
@@ -54,7 +82,7 @@ class CityControllerTest extends TestCase
 
     public function test_authenticated_user_can_show_city(): void
     {
-        $user = User::factory()->create();
+        $user = $this->userWithPermissions(self::PERMISSIONS);
         $province = Province::factory()->create();
         $city = City::factory()->create(['province_id' => $province->id, 'code' => 'MKS', 'name' => 'Makassar']);
 
@@ -69,7 +97,7 @@ class CityControllerTest extends TestCase
 
     public function test_authenticated_user_can_update_city(): void
     {
-        $user = User::factory()->create();
+        $user = $this->userWithPermissions(self::PERMISSIONS);
         $province = Province::factory()->create();
         $city = City::factory()->create(['province_id' => $province->id, 'code' => 'MKS', 'name' => 'Makassar']);
 
@@ -91,7 +119,7 @@ class CityControllerTest extends TestCase
 
     public function test_authenticated_user_can_deactivate_and_activate_city(): void
     {
-        $user = User::factory()->create();
+        $user = $this->userWithPermissions(self::PERMISSIONS);
         $province = Province::factory()->create();
         $city = City::factory()->create(['province_id' => $province->id, 'is_active' => true]);
 
@@ -114,7 +142,7 @@ class CityControllerTest extends TestCase
 
     public function test_duplicate_code_within_same_province_is_rejected(): void
     {
-        $user = User::factory()->create();
+        $user = $this->userWithPermissions(self::PERMISSIONS);
         $province = Province::factory()->create();
         City::factory()->create(['province_id' => $province->id, 'code' => 'MKS']);
 
@@ -133,7 +161,7 @@ class CityControllerTest extends TestCase
     {
         config(['masterdata.page_size.cities' => 5]);
 
-        $user = User::factory()->create();
+        $user = $this->userWithPermissions(self::PERMISSIONS);
         $province = Province::factory()->create();
         City::factory()->count(7)->create(['province_id' => $province->id]);
 
@@ -147,7 +175,7 @@ class CityControllerTest extends TestCase
 
     public function test_search_filter_matches_name_or_code(): void
     {
-        $user = User::factory()->create();
+        $user = $this->userWithPermissions(self::PERMISSIONS);
         $province = Province::factory()->create();
         City::factory()->create(['province_id' => $province->id, 'code' => 'MKS', 'name' => 'Makassar']);
         City::factory()->create(['province_id' => $province->id, 'code' => 'PLP', 'name' => 'Palopo']);

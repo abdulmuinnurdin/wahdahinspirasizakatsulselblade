@@ -2,9 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\UpdateProfileAvatarRequest;
 use App\Http\Requests\UpdateProfileRequest;
+use App\Http\Services\ProfileAvatarService;
 use App\Support\TraceId;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Illuminate\View\View;
 
@@ -70,6 +73,36 @@ class ProfileController extends Controller
             );
         }
 
-        return redirect()->route('profile.edit')->with('status', 'Profil berhasil diperbarui.');
+        return redirect()->route('profile.edit')->with('status', __('profile.status.updated'));
+    }
+
+    public function updateAvatar(UpdateProfileAvatarRequest $request, ProfileAvatarService $profileAvatarService): RedirectResponse
+    {
+        $traceId = TraceId::current();
+        $user = auth()->user();
+
+        $profileAvatarService->replace($user, $request->file('avatar'));
+
+        Log::channel($this->channelLog)->info(
+            $this->headerLog.'UPDATE_AVATAR => '.$traceId.' => updateAvatar : SUCCESS',
+            ['trace_id' => $traceId, 'user_id' => $user->id]
+        );
+
+        return redirect()->route('profile.edit')->with('status', __('profile.status.avatar_updated'));
+    }
+
+    public function removeAvatar(Request $request, ProfileAvatarService $profileAvatarService): RedirectResponse
+    {
+        $traceId = TraceId::current();
+        $user = $request->user();
+
+        $profileAvatarService->remove($user);
+
+        Log::channel($this->channelLog)->info(
+            $this->headerLog.'REMOVE_AVATAR => '.$traceId.' => removeAvatar : SUCCESS',
+            ['trace_id' => $traceId, 'user_id' => $user->id]
+        );
+
+        return redirect()->route('profile.edit')->with('status', __('profile.status.avatar_removed'));
     }
 }

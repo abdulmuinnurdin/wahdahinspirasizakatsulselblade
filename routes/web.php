@@ -1,10 +1,21 @@
 <?php
 
+use App\Http\Controllers\Amil\AmilController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\Access\RoleController;
+use App\Http\Controllers\Access\UserAccessController;
+use App\Http\Controllers\Access\UserController;
+use App\Http\Controllers\Administration\AuditLogController;
+use App\Http\Controllers\Hr\AttendanceController;
+use App\Http\Controllers\Hr\LeaveRequestController;
+use App\Http\Controllers\Hr\LeaveTypeController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\MasterData\CityController;
 use App\Http\Controllers\MasterData\CountryController;
+use App\Http\Controllers\MasterData\DocumentTypeController;
+use App\Http\Controllers\MasterData\EducationLevelController;
+use App\Http\Controllers\MasterData\EmploymentTypeController;
 use App\Http\Controllers\MasterData\OrganizationUnitController;
 use App\Http\Controllers\MasterData\OutletController;
 use App\Http\Controllers\MasterData\PositionController;
@@ -29,6 +40,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::post('/profile/avatar', [ProfileController::class, 'updateAvatar'])->name('profile.avatar.update');
+    Route::delete('/profile/avatar', [ProfileController::class, 'removeAvatar'])->name('profile.avatar.destroy');
 
     // Master Data (00PRD/features/01-master-organization.md). Digating auth, berbeda
     // dari halaman /admin-ui/* demo lain yang masih terbuka publik.
@@ -45,6 +58,43 @@ Route::middleware('auth')->group(function () {
             ->name('organization-units');
         Route::get('/positions', [PositionController::class, 'index'])
             ->name('positions');
+        Route::get('/employment-types', [EmploymentTypeController::class, 'index'])
+            ->name('employment-types');
+        Route::get('/education-levels', [EducationLevelController::class, 'index'])
+            ->name('education-levels');
+        Route::get('/document-types', [DocumentTypeController::class, 'index'])
+            ->name('document-types');
+    });
+
+    // Amil (.prd/feature/05-amil-profile-personal-data.md) — sidebar sendiri, terpisah
+    // dari Master Data sesuai permintaan user.
+    Route::prefix('amil')->name('amil.')->group(function () {
+        Route::get('/', [AmilController::class, 'index'])->name('index');
+        Route::get('/{amil}', [AmilController::class, 'show'])->name('show');
+    });
+
+    // Administration (.prd/feature/09-audit-trail.md FR-AUD-03): menu "Administration -> Audit Trail".
+    Route::prefix('administration')->name('administration.')->group(function () {
+        Route::get('/audit-logs', [AuditLogController::class, 'index'])->name('audit-logs');
+    });
+
+    // Access (.prd/feature/03-master-access-rbac.md) — sidebar sendiri "Access":
+    // User, Role, User Access. Dipindah dari Master Data supaya folder controller/view
+    // konsisten dengan grouping sidebar (msd-laravel-folder §6).
+    Route::prefix('access')->name('access.')->group(function () {
+        Route::get('/users', [UserController::class, 'index'])
+            ->name('users');
+        Route::get('/roles', [RoleController::class, 'index'])
+            ->name('roles');
+        Route::get('/user-accesses', [UserAccessController::class, 'index'])
+            ->name('user-accesses');
+    });
+
+    // HR (.prd/feature/10-leave-management.md, 11-attendance.md) — sidebar sendiri "HR".
+    Route::prefix('hr')->name('hr.')->group(function () {
+        Route::get('/leave-types', [LeaveTypeController::class, 'index'])->name('leave-types');
+        Route::get('/leave-requests', [LeaveRequestController::class, 'index'])->name('leave-requests');
+        Route::get('/attendances', [AttendanceController::class, 'index'])->name('attendances');
     });
 });
 

@@ -1,0 +1,69 @@
+<?php
+
+namespace App\Http\Controllers\Api\V1\Amil;
+
+use App\Http\Controllers\Controller;
+use App\Http\Requests\Api\StoreAmilRequest;
+use App\Http\Requests\Api\UpdateAmilRequest;
+use App\Http\Services\AmilService;
+use App\JsonApi\JsonApi;
+use App\JsonApi\Serializers\AmilSerializer;
+use App\Models\Amil\Amil;
+use Illuminate\Http\Request;
+
+/** Profil Amil inti (.prd/feature/05-amil-profile-personal-data.md). */
+class AmilController extends Controller
+{
+    public function index(Request $request, AmilService $service)
+    {
+        $this->authorize('viewAny', Amil::class);
+
+        $size = min(
+            $request->integer('page.size', config('amil.page_size')),
+            config('amil.max_page_size'),
+        );
+        $page = max($request->integer('page.number', 1), 1);
+
+        $paginator = $service->list([
+            'search' => $request->string('filter.search')->toString() ?: null,
+        ], $size, $page);
+
+        return JsonApi::response(JsonApi::document(
+            AmilSerializer::collection($paginator->getCollection()),
+            ['meta' => ['total' => $paginator->total()]],
+        ));
+    }
+
+    public function show(Amil $amil, AmilService $service)
+    {
+        $this->authorize('view', Amil::class);
+
+        return JsonApi::response(JsonApi::document(
+            AmilSerializer::resource($service->show($amil)),
+        ));
+    }
+
+    public function store(StoreAmilRequest $request, AmilService $service)
+    {
+        $this->authorize('create', Amil::class);
+
+        $amil = $service->create($request->validated('data.attributes'));
+
+        return JsonApi::response(
+            JsonApi::document(AmilSerializer::resource($amil)),
+            201,
+            ['Location' => url("/api/v1/amils/{$amil->id}")],
+        );
+    }
+
+    public function update(UpdateAmilRequest $request, Amil $amil, AmilService $service)
+    {
+        $this->authorize('update', Amil::class);
+
+        $amil = $service->update($amil, $request->validated('data.attributes', []));
+
+        return JsonApi::response(JsonApi::document(
+            AmilSerializer::resource($amil),
+        ));
+    }
+}

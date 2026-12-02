@@ -1,0 +1,94 @@
+<?php
+
+namespace App\Http\Services;
+
+use App\Models\LeaveType\LeaveType;
+use App\Support\TraceId;
+use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Facades\Log;
+
+/** CRUD master jenis cuti (.prd/feature/10-leave-management.md FR-LEAVE-04). */
+class LeaveTypeService
+{
+    protected $headerLog = '[LeaveTypeService] => ';
+
+    protected $channelLog = 'frontend';
+
+    /** @param array{is_active?: bool|null, search?: string|null} $filters */
+    public function list(array $filters, int $size, int $page): LengthAwarePaginator
+    {
+        $query = LeaveType::query();
+
+        if (array_key_exists('is_active', $filters) && $filters['is_active'] !== null) {
+            $query->where('is_active', $filters['is_active']);
+        }
+
+        if (array_key_exists('search', $filters) && filled($filters['search'])) {
+            $search = $filters['search'];
+
+            $query->where(function ($query) use ($search) {
+                $query->where('name', 'like', "%{$search}%")
+                    ->orWhere('code', 'like', "%{$search}%");
+            });
+        }
+
+        return $query->orderBy('name')->paginate($size, ['*'], 'page', $page);
+    }
+
+    public function show(LeaveType $leaveType): LeaveType
+    {
+        return $leaveType;
+    }
+
+    public function create(array $attributes): LeaveType
+    {
+        $traceId = TraceId::current();
+
+        $leaveType = LeaveType::query()->create($attributes);
+
+        Log::channel($this->channelLog)->info(
+            $this->headerLog.'CREATE => '.$traceId.' => create : SUCCESS',
+            ['trace_id' => $traceId, 'leave_type_id' => $leaveType->id]
+        );
+
+        return $leaveType;
+    }
+
+    public function update(LeaveType $leaveType, array $attributes): LeaveType
+    {
+        $traceId = TraceId::current();
+
+        $leaveType->update($attributes);
+
+        Log::channel($this->channelLog)->info(
+            $this->headerLog.'UPDATE => '.$traceId.' => update : SUCCESS',
+            ['trace_id' => $traceId, 'leave_type_id' => $leaveType->id]
+        );
+
+        return $leaveType->fresh();
+    }
+
+    public function activate(LeaveType $leaveType): LeaveType
+    {
+        return $this->setActive($leaveType, true);
+    }
+
+    public function deactivate(LeaveType $leaveType): LeaveType
+    {
+        return $this->setActive($leaveType, false);
+    }
+
+    private function setActive(LeaveType $leaveType, bool $isActive): LeaveType
+    {
+        $traceId = TraceId::current();
+
+        $leaveType->update(['is_active' => $isActive]);
+
+        Log::channel($this->channelLog)->info(
+            $this->headerLog.($isActive ? 'ACTIVATE' : 'DEACTIVATE').' => '.$traceId.' => setActive : SUCCESS',
+            ['trace_id' => $traceId, 'leave_type_id' => $leaveType->id, 'is_active' => $isActive]
+        );
+
+        return $leaveType;
+    }
+}
