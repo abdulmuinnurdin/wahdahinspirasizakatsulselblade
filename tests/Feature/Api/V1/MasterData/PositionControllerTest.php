@@ -5,13 +5,18 @@ namespace Tests\Feature\Api\V1\MasterData;
 use App\Models\Position\Position;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\GrantsFullAccess;
 use Tests\TestCase;
 
 class PositionControllerTest extends TestCase
 {
-    use RefreshDatabase;
+    use GrantsFullAccess, RefreshDatabase;
 
     private const MEDIA_TYPE = 'application/vnd.api+json';
+
+    private const PERMISSIONS = [
+        'position.view', 'position.create', 'position.update', 'position.manage',
+    ];
 
     public function test_guest_cannot_list_positions(): void
     {
@@ -21,7 +26,7 @@ class PositionControllerTest extends TestCase
 
     public function test_authenticated_user_can_create_position(): void
     {
-        $user = User::factory()->create();
+        $user = $this->userWithPermissions(self::PERMISSIONS);
 
         $payload = [
             'data' => [
@@ -46,7 +51,7 @@ class PositionControllerTest extends TestCase
 
     public function test_duplicate_code_is_rejected_with_pointer(): void
     {
-        $user = User::factory()->create();
+        $user = $this->userWithPermissions(self::PERMISSIONS);
         Position::factory()->create(['code' => 'KETUA']);
 
         $response = $this->actingAs($user, 'sanctum')
@@ -63,7 +68,7 @@ class PositionControllerTest extends TestCase
 
     public function test_authenticated_user_can_list_positions(): void
     {
-        $user = User::factory()->create();
+        $user = $this->userWithPermissions(self::PERMISSIONS);
         Position::factory()->create(['code' => 'KETUA', 'name' => 'Ketua']);
 
         $response = $this->actingAs($user, 'sanctum')
@@ -77,7 +82,7 @@ class PositionControllerTest extends TestCase
 
     public function test_authenticated_user_can_show_position(): void
     {
-        $user = User::factory()->create();
+        $user = $this->userWithPermissions(self::PERMISSIONS);
         $position = Position::factory()->create(['code' => 'KETUA', 'name' => 'Ketua']);
 
         $response = $this->actingAs($user, 'sanctum')
@@ -91,7 +96,7 @@ class PositionControllerTest extends TestCase
 
     public function test_authenticated_user_can_update_position(): void
     {
-        $user = User::factory()->create();
+        $user = $this->userWithPermissions(self::PERMISSIONS);
         $position = Position::factory()->create(['code' => 'KETUA', 'name' => 'Ketua']);
 
         $payload = [
@@ -114,7 +119,7 @@ class PositionControllerTest extends TestCase
     {
         config(['masterdata.page_size.positions' => 5]);
 
-        $user = User::factory()->create();
+        $user = $this->userWithPermissions(self::PERMISSIONS);
         Position::factory()->count(7)->create();
 
         $response = $this->actingAs($user, 'sanctum')
@@ -127,7 +132,7 @@ class PositionControllerTest extends TestCase
 
     public function test_search_filter_matches_name_or_code(): void
     {
-        $user = User::factory()->create();
+        $user = $this->userWithPermissions(self::PERMISSIONS);
         Position::factory()->create(['code' => 'KETUA', 'name' => 'Ketua']);
         Position::factory()->create(['code' => 'BENDAHARA', 'name' => 'Bendahara']);
         Position::factory()->create(['code' => 'SEKRETARIS', 'name' => 'Sekretaris']);
@@ -149,7 +154,7 @@ class PositionControllerTest extends TestCase
 
     public function test_deactivate_and_activate_toggle_status(): void
     {
-        $user = User::factory()->create();
+        $user = $this->userWithPermissions(self::PERMISSIONS);
         $position = Position::factory()->create(['is_active' => true]);
 
         $deactivateResponse = $this->actingAs($user, 'sanctum')
@@ -176,7 +181,7 @@ class PositionControllerTest extends TestCase
     /** BR-POS-03: tidak ada endpoint hard delete untuk position (konsisten dengan master geografi lain). */
     public function test_no_destroy_route_is_registered_for_positions(): void
     {
-        $user = User::factory()->create();
+        $user = $this->userWithPermissions(self::PERMISSIONS);
         $position = Position::factory()->create();
 
         $response = $this->actingAs($user, 'sanctum')
@@ -190,7 +195,7 @@ class PositionControllerTest extends TestCase
     /** BR-POS-04: position baru tanpa eligible_unit_types sama sekali = eligible di semua unit_type. */
     public function test_position_without_eligibility_rows_is_eligible_for_all_unit_types(): void
     {
-        $user = User::factory()->create();
+        $user = $this->userWithPermissions(self::PERMISSIONS);
 
         $response = $this->actingAs($user, 'sanctum')
             ->postJson('/api/v1/positions', [
@@ -211,7 +216,7 @@ class PositionControllerTest extends TestCase
     /** BR-POS-04/AC-POS-05: create position dengan eligible_unit_types membatasi level yang boleh dipakai. */
     public function test_position_can_be_created_with_eligible_unit_types(): void
     {
-        $user = User::factory()->create();
+        $user = $this->userWithPermissions(self::PERMISSIONS);
 
         $payload = [
             'data' => [
@@ -242,7 +247,7 @@ class PositionControllerTest extends TestCase
     /** Update eligible_unit_types mengganti seluruh baris lama (sync), bukan menambah. */
     public function test_updating_eligible_unit_types_replaces_previous_rows(): void
     {
-        $user = User::factory()->create();
+        $user = $this->userWithPermissions(self::PERMISSIONS);
         $position = Position::factory()->create();
         $position->eligibleUnitTypes()->create(['unit_type' => 'country']);
 
@@ -266,7 +271,7 @@ class PositionControllerTest extends TestCase
     /** Update dengan eligible_unit_types kosong = kembali eligible di semua unit_type. */
     public function test_updating_with_empty_eligible_unit_types_clears_restriction(): void
     {
-        $user = User::factory()->create();
+        $user = $this->userWithPermissions(self::PERMISSIONS);
         $position = Position::factory()->create();
         $position->eligibleUnitTypes()->create(['unit_type' => 'country']);
 
@@ -286,9 +291,25 @@ class PositionControllerTest extends TestCase
         $this->assertDatabaseCount('position_eligible_unit_types', 0);
     }
 
+    public function test_user_without_permission_cannot_create_position(): void
+    {
+        $this->seed(\Database\Seeders\RolesAndPermissionsSeeder::class);
+        $user = User::factory()->create();
+
+        $response = $this->actingAs($user, 'sanctum')
+            ->postJson('/api/v1/positions', [
+                'data' => [
+                    'type' => 'positions',
+                    'attributes' => ['code' => 'KETUA', 'name' => 'Ketua'],
+                ],
+            ], ['Content-Type' => self::MEDIA_TYPE, 'Accept' => self::MEDIA_TYPE]);
+
+        $response->assertStatus(403);
+    }
+
     public function test_invalid_unit_type_is_rejected_with_pointer(): void
     {
-        $user = User::factory()->create();
+        $user = $this->userWithPermissions(self::PERMISSIONS);
 
         $response = $this->actingAs($user, 'sanctum')
             ->postJson('/api/v1/positions', [

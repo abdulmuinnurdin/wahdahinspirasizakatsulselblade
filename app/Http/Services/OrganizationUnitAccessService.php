@@ -51,4 +51,43 @@ class OrganizationUnitAccessService
     {
         return $this->accessibleUnitIds($user)->contains($organizationUnitId);
     }
+
+    /** Scope ALL valid milik $user sendiri (dipakai privilege-escalation guard di bawah). */
+    public function hasAllScope(User $user): bool
+    {
+        return $user->userAccesses()
+            ->with('accessLevel')
+            ->get()
+            ->filter(fn ($access) => $access->isCurrentlyValid())
+            ->contains(fn ($access) => $access->accessLevel->code === AccessLevel::ALL);
+    }
+
+    /**
+     * Privilege-escalation guard (PEND dicatat di .prd/feature/03-master-access-rbac.md):
+     * $grantor hanya boleh memberi access scope ke user lain sebatas scope yang dia
+     * sendiri miliki — tidak boleh grant ALL kalau dirinya bukan ALL, dan tidak boleh
+     * grant unit yang berada di luar accessibleUnitIds() miliknya sendiri.
+     */
+    public function canGrantAccessLevel(User $grantor, int $accessLevelId, ?int $organizationUnitId): bool
+    {
+        if ($this->hasAllScope($grantor)) {
+            return true;
+        }
+
+        $accessLevel = AccessLevel::query()->find($accessLevelId);
+
+        if ($accessLevel === null) {
+            return false;
+        }
+
+        if ($accessLevel->code === AccessLevel::ALL) {
+            return false;
+        }
+
+        if ($organizationUnitId === null) {
+            return false;
+        }
+
+        return $this->accessibleUnitIds($grantor)->contains($organizationUnitId);
+    }
 }

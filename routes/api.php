@@ -33,9 +33,8 @@ Route::middleware(EnforceJsonApi::class)
             Route::get('/auth/me', [AuthController::class, 'me']);
             Route::delete('/auth/logout', [AuthController::class, 'logout']);
 
-            // ASUMSI: hanya auth:sanctum untuk saat ini. Permission/scope check
-            // (fitur Access Scope & RBAC) akan ditambahkan sebagai middleware/Policy
-            // terpisah begitu fitur tersebut diimplementasikan.
+            // Permission + access scope dicek via OrganizationUnitPolicy (Gate::authorize
+            // di controller), bukan di route/middleware — lihat AppServiceProvider::boot().
             Route::get('/organization-units', [OrganizationUnitController::class, 'index']);
             Route::post('/organization-units', [OrganizationUnitController::class, 'store']);
             Route::get('/organization-units/{organizationUnit}', [OrganizationUnitController::class, 'show']);

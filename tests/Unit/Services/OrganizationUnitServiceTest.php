@@ -22,7 +22,7 @@ class OrganizationUnitServiceTest extends TestCase
     {
         parent::setUp();
 
-        $this->service = new OrganizationUnitService();
+        $this->service = app(OrganizationUnitService::class);
     }
 
     public function test_create_root_country_unit_without_parent(): void

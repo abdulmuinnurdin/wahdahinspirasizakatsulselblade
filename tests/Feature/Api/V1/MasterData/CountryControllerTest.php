@@ -5,13 +5,18 @@ namespace Tests\Feature\Api\V1\MasterData;
 use App\Models\Country\Country;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\GrantsFullAccess;
 use Tests\TestCase;
 
 class CountryControllerTest extends TestCase
 {
-    use RefreshDatabase;
+    use GrantsFullAccess, RefreshDatabase;
 
     private const MEDIA_TYPE = 'application/vnd.api+json';
+
+    private const PERMISSIONS = [
+        'country.view', 'country.create', 'country.update', 'country.manage',
+    ];
 
     public function test_guest_cannot_list_countries(): void
     {
@@ -21,7 +26,7 @@ class CountryControllerTest extends TestCase
 
     public function test_authenticated_user_can_create_country(): void
     {
-        $user = User::factory()->create();
+        $user = $this->userWithPermissions(self::PERMISSIONS);
 
         $payload = [
             'data' => [
@@ -46,7 +51,7 @@ class CountryControllerTest extends TestCase
 
     public function test_duplicate_code_is_rejected_with_pointer(): void
     {
-        $user = User::factory()->create();
+        $user = $this->userWithPermissions(self::PERMISSIONS);
         Country::factory()->create(['code' => 'ID']);
 
         $response = $this->actingAs($user, 'sanctum')
@@ -63,7 +68,7 @@ class CountryControllerTest extends TestCase
 
     public function test_authenticated_user_can_list_countries(): void
     {
-        $user = User::factory()->create();
+        $user = $this->userWithPermissions(self::PERMISSIONS);
         Country::factory()->create(['code' => 'ID', 'name' => 'Indonesia']);
 
         $response = $this->actingAs($user, 'sanctum')
@@ -77,7 +82,7 @@ class CountryControllerTest extends TestCase
 
     public function test_authenticated_user_can_show_country(): void
     {
-        $user = User::factory()->create();
+        $user = $this->userWithPermissions(self::PERMISSIONS);
         $country = Country::factory()->create(['code' => 'ID', 'name' => 'Indonesia']);
 
         $response = $this->actingAs($user, 'sanctum')
@@ -91,7 +96,7 @@ class CountryControllerTest extends TestCase
 
     public function test_authenticated_user_can_update_country(): void
     {
-        $user = User::factory()->create();
+        $user = $this->userWithPermissions(self::PERMISSIONS);
         $country = Country::factory()->create(['code' => 'ID', 'name' => 'Indonesia']);
 
         $payload = [
@@ -114,7 +119,7 @@ class CountryControllerTest extends TestCase
     {
         config(['masterdata.page_size.countries' => 5]);
 
-        $user = User::factory()->create();
+        $user = $this->userWithPermissions(self::PERMISSIONS);
         Country::factory()->count(7)->create();
 
         $response = $this->actingAs($user, 'sanctum')
@@ -127,7 +132,7 @@ class CountryControllerTest extends TestCase
 
     public function test_search_filter_matches_name_or_code(): void
     {
-        $user = User::factory()->create();
+        $user = $this->userWithPermissions(self::PERMISSIONS);
         Country::factory()->create(['code' => 'ID', 'name' => 'Indonesia']);
         Country::factory()->create(['code' => 'MY', 'name' => 'Malaysia']);
         Country::factory()->create(['code' => 'SG', 'name' => 'Singapura']);
@@ -149,7 +154,7 @@ class CountryControllerTest extends TestCase
 
     public function test_deactivate_and_activate_toggle_status(): void
     {
-        $user = User::factory()->create();
+        $user = $this->userWithPermissions(self::PERMISSIONS);
         $country = Country::factory()->create(['is_active' => true]);
 
         $deactivateResponse = $this->actingAs($user, 'sanctum')
@@ -171,5 +176,21 @@ class CountryControllerTest extends TestCase
             ->assertJsonPath('data.attributes.is_active', true);
 
         $this->recordApiExample('v1', 'Countries', 'Activate Country', 'POST', '/api/v1/countries/{id}/activate', $activateResponse);
+    }
+
+    public function test_user_without_permission_cannot_create_country(): void
+    {
+        $this->seed(\Database\Seeders\RolesAndPermissionsSeeder::class);
+        $user = User::factory()->create();
+
+        $response = $this->actingAs($user, 'sanctum')
+            ->postJson('/api/v1/countries', [
+                'data' => [
+                    'type' => 'countries',
+                    'attributes' => ['code' => 'ID', 'name' => 'Indonesia'],
+                ],
+            ], ['Content-Type' => self::MEDIA_TYPE, 'Accept' => self::MEDIA_TYPE]);
+
+        $response->assertStatus(403);
     }
 }

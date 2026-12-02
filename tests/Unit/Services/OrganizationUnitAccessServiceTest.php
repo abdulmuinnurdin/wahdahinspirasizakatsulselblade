@@ -28,7 +28,7 @@ class OrganizationUnitAccessServiceTest extends TestCase
         parent::setUp();
 
         $this->service = new OrganizationUnitAccessService();
-        $this->organizationUnitService = new OrganizationUnitService();
+        $this->organizationUnitService = app(OrganizationUnitService::class);
     }
 
     public function test_user_without_any_access_returns_empty_collection(): void

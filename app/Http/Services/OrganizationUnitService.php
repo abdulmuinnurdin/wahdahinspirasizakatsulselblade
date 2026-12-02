@@ -4,6 +4,7 @@ namespace App\Http\Services;
 
 use App\Models\OrganizationUnit\OrganizationUnit;
 use App\Models\OrganizationUnitClosure\OrganizationUnitClosure;
+use App\Models\User;
 use App\Support\TraceId;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Pagination\LengthAwarePaginator;
@@ -29,6 +30,11 @@ class OrganizationUnitService
      */
     protected $channelLog = 'frontend';
 
+    public function __construct(
+        private readonly AuditService $auditService,
+        private readonly OrganizationUnitAccessService $accessService,
+    ) {}
+
     /** @var array<string,string> kolom geografi yang wajib terisi per unit_type */
     private const GEOGRAPHY_COLUMN = [
         OrganizationUnit::TYPE_COUNTRY => 'country_id',
@@ -37,10 +43,18 @@ class OrganizationUnitService
         OrganizationUnit::TYPE_OUTLET => 'outlet_id',
     ];
 
-    /** @param array{unit_type?: string|null, parent_id?: int|string|null, is_active?: bool|null} $filters */
-    public function list(array $filters, int $size, int $page): LengthAwarePaginator
+    /**
+     * PEND-ACC-01 (FR-AUTH-01, .prd/feature/03-master-access-rbac.md): hasil list WAJIB
+     * difilter ke accessibleUnitIds($user) milik user — single-resource (show/update/
+     * activate/deactivate) sudah ditangani OrganizationUnitPolicy::canAccessUnit(), tapi
+     * collection ini belum sebelum perbaikan ini.
+     *
+     * @param array{unit_type?: string|null, parent_id?: int|string|null, is_active?: bool|null} $filters
+     */
+    public function list(array $filters, int $size, int $page, User $user): LengthAwarePaginator
     {
-        $query = OrganizationUnit::query();
+        $query = OrganizationUnit::query()
+            ->whereIn('id', $this->accessService->accessibleUnitIds($user));
 
         if (! empty($filters['unit_type'])) {
             $query->where('unit_type', $filters['unit_type']);

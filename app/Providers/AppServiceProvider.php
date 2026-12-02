@@ -5,17 +5,29 @@ namespace App\Providers;
 use App\Models\Amil\Amil;
 use App\Models\AmilAssignment\AmilAssignment;
 use App\Models\AmilEmployment\AmilEmployment;
+use App\Models\City\City;
+use App\Models\Country\Country;
 use App\Models\DocumentType\DocumentType;
 use App\Models\EducationLevel\EducationLevel;
 use App\Models\EmploymentType\EmploymentType;
 use App\Models\OrganizationMember\OrganizationMember;
+use App\Models\OrganizationUnit\OrganizationUnit;
+use App\Models\Outlet\Outlet;
+use App\Models\Position\Position;
+use App\Models\Province\Province;
 use App\Policies\Amil\AmilPolicy;
 use App\Policies\AmilAssignment\AmilAssignmentPolicy;
 use App\Policies\AmilEmployment\AmilEmploymentPolicy;
+use App\Policies\City\CityPolicy;
+use App\Policies\Country\CountryPolicy;
 use App\Policies\DocumentType\DocumentTypePolicy;
 use App\Policies\EducationLevel\EducationLevelPolicy;
 use App\Policies\EmploymentType\EmploymentTypePolicy;
 use App\Policies\OrganizationMember\OrganizationMemberPolicy;
+use App\Policies\OrganizationUnit\OrganizationUnitPolicy;
+use App\Policies\Outlet\OutletPolicy;
+use App\Policies\Position\PositionPolicy;
+use App\Policies\Province\ProvincePolicy;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\Gate;
@@ -46,6 +58,12 @@ class AppServiceProvider extends ServiceProvider
         Gate::policy(EmploymentType::class, EmploymentTypePolicy::class);
         Gate::policy(EducationLevel::class, EducationLevelPolicy::class);
         Gate::policy(DocumentType::class, DocumentTypePolicy::class);
+        Gate::policy(OrganizationUnit::class, OrganizationUnitPolicy::class);
+        Gate::policy(Position::class, PositionPolicy::class);
+        Gate::policy(Country::class, CountryPolicy::class);
+        Gate::policy(Province::class, ProvincePolicy::class);
+        Gate::policy(City::class, CityPolicy::class);
+        Gate::policy(Outlet::class, OutletPolicy::class);
 
         Gate::define('viewLogViewer', function ($user) {
             return in_array($user->email, [
