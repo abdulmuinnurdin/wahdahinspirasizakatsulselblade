@@ -54,7 +54,7 @@
                     <li class="{{ request()->routeIs('hr.attendances') ? 'active' : '' }}"><a href="{{ route('hr.attendances') }}">{{ __('hr.attendances.entity') }}</a></li>
                 </ul>
             </li>
-            <li>
+            <!-- <li>
                 <a href="#" class="material-ripple"><i class="material-icons">bubble_chart</i> Charts<span class="fa arrow"></span></a>
                 <ul class="nav nav-second-level">
                     <li class="{{ request()->routeIs('admin.charts_flot') ? 'active' : '' }}"><a href="{{ route('admin.charts_flot') }}">Flot Chart</a></li>
@@ -185,7 +185,7 @@
                     </li>
                 </ul>
             </li>
-            <li class="{{ request()->routeIs('admin.blank') ? 'active' : '' }}"><a href="{{ route('admin.blank') }}" class="material-ripple"><i class="material-icons">check_box_outline_blank</i> Blank page</a></li>
+            <li class="{{ request()->routeIs('admin.blank') ? 'active' : '' }}"><a href="{{ route('admin.blank') }}" class="material-ripple"><i class="material-icons">check_box_outline_blank</i> Blank page</a></li> -->
         </ul>
     </div>
     <!-- /.sidebar-collapse -->
