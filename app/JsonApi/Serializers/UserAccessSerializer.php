@@ -1,0 +1,38 @@
+<?php
+
+namespace App\JsonApi\Serializers;
+
+use App\Models\UserAccess\UserAccess;
+
+final class UserAccessSerializer
+{
+    public static function resource(UserAccess $userAccess): array
+    {
+        return [
+            'type' => 'user-accesses',
+            'id' => (string) $userAccess->getKey(),
+            'attributes' => [
+                'user_id' => $userAccess->user_id,
+                'access_level_id' => $userAccess->access_level_id,
+                'access_level_code' => $userAccess->relationLoaded('accessLevel') ? $userAccess->accessLevel?->code : null,
+                'organization_unit_id' => $userAccess->organization_unit_id,
+                'organization_unit_name' => $userAccess->relationLoaded('organizationUnit') ? $userAccess->organizationUnit?->name : null,
+                'starts_at' => $userAccess->starts_at?->toIso8601String(),
+                'ends_at' => $userAccess->ends_at?->toIso8601String(),
+                'is_active' => $userAccess->is_active,
+            ],
+        ];
+    }
+
+    /** @return array<int, array<string, mixed>> */
+    public static function collection(iterable $userAccesses): array
+    {
+        $result = [];
+
+        foreach ($userAccesses as $userAccess) {
+            $result[] = self::resource($userAccess);
+        }
+
+        return $result;
+    }
+}
