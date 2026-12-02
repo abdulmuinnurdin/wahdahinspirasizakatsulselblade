@@ -13,6 +13,7 @@ use App\Http\Controllers\Api\V1\Amil\AssignmentController;
 use App\Http\Controllers\Api\V1\Amil\EmploymentController;
 use App\Http\Controllers\Api\V1\Amil\MembershipController;
 use App\Http\Controllers\Api\V1\AuthController;
+use App\Http\Controllers\Api\V1\ContextController;
 use App\Http\Controllers\Api\V1\Hr\AttendanceController;
 use App\Http\Controllers\Api\V1\Hr\LeaveRequestController;
 use App\Http\Controllers\Api\V1\Hr\LeaveTypeController;
@@ -155,6 +156,11 @@ Route::middleware(EnforceJsonApi::class)
             Route::get('/amils/{amil}/employments', [EmploymentController::class, 'index']);
             Route::post('/amils/{amil}/employments', [EmploymentController::class, 'store']);
             Route::post('/amils/{amil}/employments/{employment}/end', [EmploymentController::class, 'end']);
+
+            // Context Switching (FR-CTX-01/02/03).
+            Route::get('/me/assignments', [ContextController::class, 'assignments']);
+            Route::get('/me/active-assignment', [ContextController::class, 'activeAssignment']);
+            Route::patch('/me/active-assignment', [ContextController::class, 'switch']);
 
             // Audit Trail (.prd/feature/09-audit-trail.md). Read-only — FR-AUD-04.
             Route::get('/audit-logs', [AuditLogController::class, 'index']);
