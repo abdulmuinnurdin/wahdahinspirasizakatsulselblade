@@ -6,9 +6,9 @@ use App\Models\OrganizationUnit\OrganizationUnit;
 use App\Models\OrganizationUnitClosure\OrganizationUnitClosure;
 use App\Models\User;
 use App\Support\TraceId;
+use App\Support\TransactionRetry;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Pagination\LengthAwarePaginator;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\ValidationException;
 
@@ -89,10 +89,12 @@ class OrganizationUnitService
         $this->assertNameIsUnique($attributes['name']);
         $this->assertCodeIsUnique($attributes['code'] ?? null);
 
-        $unit = DB::transaction(function () use ($attributes, $parentId) {
+        $unit = TransactionRetry::run(function () use ($attributes, $parentId) {
             $unit = OrganizationUnit::query()->create($attributes);
 
             $this->attachClosureForNewUnit($unit, $parentId);
+
+            $this->auditService->log('organization.created', $unit, null, $unit->getAttributes());
 
             return $unit;
         });
@@ -129,14 +131,20 @@ class OrganizationUnitService
             $unit->id,
         );
 
-        DB::transaction(function () use ($unit, $attributes, $newParentId, $parentChanged) {
+        TransactionRetry::run(function () use ($unit, $attributes, $newParentId, $parentChanged) {
             $unit->fill($attributes);
+            $changes = $unit->getDirty();
 
             if ($parentChanged) {
                 $this->reparent($unit, $newParentId);
             }
 
+            $old = array_intersect_key($unit->getOriginal(), $changes);
             $unit->save();
+
+            if (! empty($changes)) {
+                $this->auditService->log('organization.updated', $unit, $old, $changes);
+            }
         });
 
         Log::channel($this->channelLog)->info(

@@ -4,8 +4,8 @@ namespace App\Http\Services;
 
 use App\Models\Position\Position;
 use App\Support\TraceId;
+use App\Support\TransactionRetry;
 use Illuminate\Pagination\LengthAwarePaginator;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
 class PositionService
@@ -52,7 +52,7 @@ class PositionService
         $eligibleUnitTypes = $attributes['eligible_unit_types'] ?? null;
         unset($attributes['eligible_unit_types']);
 
-        $position = DB::transaction(function () use ($attributes, $eligibleUnitTypes) {
+        $position = TransactionRetry::run(function () use ($attributes, $eligibleUnitTypes) {
             $position = Position::query()->create($attributes);
 
             if ($eligibleUnitTypes !== null) {
@@ -78,7 +78,7 @@ class PositionService
         $eligibleUnitTypes = $attributes['eligible_unit_types'] ?? null;
         unset($attributes['eligible_unit_types']);
 
-        DB::transaction(function () use ($position, $attributes, $eligibleUnitTypes) {
+        TransactionRetry::run(function () use ($position, $attributes, $eligibleUnitTypes) {
             $position->update($attributes);
 
             if ($eligibleUnitTypes !== null) {
