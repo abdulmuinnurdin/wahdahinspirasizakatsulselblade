@@ -69,6 +69,16 @@ class RolesAndPermissionsSeeder extends Seeder
             'outlet.create',
             'outlet.update',
             'outlet.manage',
+            'leave-type.view',
+            'leave-type.create',
+            'leave-type.update',
+            'leave-type.manage',
+            'leave.view',
+            'leave.create',
+            'leave.manage',
+            'attendance.view',
+            'attendance.create',
+            'attendance.manage',
         ];
 
         foreach ($permissions as $permission) {

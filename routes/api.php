@@ -12,6 +12,9 @@ use App\Http\Controllers\Api\V1\Amil\AssignmentController;
 use App\Http\Controllers\Api\V1\Amil\EmploymentController;
 use App\Http\Controllers\Api\V1\Amil\MembershipController;
 use App\Http\Controllers\Api\V1\AuthController;
+use App\Http\Controllers\Api\V1\Hr\AttendanceController;
+use App\Http\Controllers\Api\V1\Hr\LeaveRequestController;
+use App\Http\Controllers\Api\V1\Hr\LeaveTypeController;
 use App\Http\Controllers\Api\V1\MasterData\CityController;
 use App\Http\Controllers\Api\V1\MasterData\CountryController;
 use App\Http\Controllers\Api\V1\MasterData\DocumentTypeController;
@@ -151,5 +154,27 @@ Route::middleware(EnforceJsonApi::class)
             Route::get('/amils/{amil}/employments', [EmploymentController::class, 'index']);
             Route::post('/amils/{amil}/employments', [EmploymentController::class, 'store']);
             Route::post('/amils/{amil}/employments/{employment}/end', [EmploymentController::class, 'end']);
+
+            // Leave Management (.prd/feature/10-leave-management.md).
+            Route::get('/leave-types', [LeaveTypeController::class, 'index']);
+            Route::post('/leave-types', [LeaveTypeController::class, 'store']);
+            Route::get('/leave-types/{leaveType}', [LeaveTypeController::class, 'show']);
+            Route::patch('/leave-types/{leaveType}', [LeaveTypeController::class, 'update']);
+            Route::post('/leave-types/{leaveType}/activate', [LeaveTypeController::class, 'activate']);
+            Route::post('/leave-types/{leaveType}/deactivate', [LeaveTypeController::class, 'deactivate']);
+
+            Route::get('/leave-requests', [LeaveRequestController::class, 'index']);
+            Route::get('/leave-requests/{leaveRequest}', [LeaveRequestController::class, 'show']);
+            Route::post('/amils/{amil}/leave-requests', [LeaveRequestController::class, 'store']);
+            Route::delete('/leave-requests/{leaveRequest}', [LeaveRequestController::class, 'destroy']);
+            Route::post('/leave-requests/{leaveRequest}/approve', [LeaveRequestController::class, 'approve']);
+            Route::post('/leave-requests/{leaveRequest}/reject', [LeaveRequestController::class, 'reject']);
+
+            // Attendance (.prd/feature/11-attendance.md).
+            Route::get('/attendances', [AttendanceController::class, 'index']);
+            Route::get('/attendances/{amilAttendance}', [AttendanceController::class, 'show']);
+            Route::post('/attendances/check-in', [AttendanceController::class, 'checkIn']);
+            Route::post('/attendances/check-out', [AttendanceController::class, 'checkOut']);
+            Route::post('/attendances/non-attendance', [AttendanceController::class, 'recordNonAttendance']);
         });
     });

@@ -1,0 +1,183 @@
+<?php
+
+namespace App\Http\Services;
+
+use App\Models\Amil\Amil;
+use App\Models\LeaveRequest\LeaveRequest;
+use App\Models\OrganizationUnitClosure\OrganizationUnitClosure;
+use App\Models\User;
+use App\Support\TraceId;
+use App\Support\TransactionRetry;
+use App\JsonApi\JsonApi;
+use Illuminate\Http\Exceptions\HttpResponseException;
+use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Validation\ValidationException;
+
+/**
+ * Orkestrasi Leave Request (.prd/feature/10-leave-management.md). BR-LEAVE-02: approver
+ * adalah pemegang Assignment primary aktif di organization_unit yang sama dengan pemohon.
+ *
+ * ASUMSI (belum dikonfirmasi user, lihat section "Catatan Implementasi" PRD 10 — OQ-LEAVE-01):
+ * kalau pemohon sendiri satu-satunya pemegang primary assignment di unit itu (tidak ada
+ * atasan di unit yang sama), fallback naik ke ancestor organization_unit terdekat yang
+ * punya pemegang primary assignment aktif lain; kalau sampai root tidak ketemu, fallback
+ * terakhir adalah siapapun yang punya permission `leave.manage` (dianggap admin HR pusat).
+ */
+class LeaveRequestService
+{
+    protected $headerLog = '[LeaveRequestService] => ';
+
+    protected $channelLog = 'frontend';
+
+    /** @param array{amil_id?: int|null, status?: string|null} $filters */
+    public function list(array $filters, int $size, int $page): LengthAwarePaginator
+    {
+        $query = LeaveRequest::query()->with('leaveType', 'amil', 'approver');
+
+        if (! empty($filters['amil_id'])) {
+            $query->where('amil_id', $filters['amil_id']);
+        }
+
+        if (! empty($filters['status'])) {
+            $query->where('status', $filters['status']);
+        }
+
+        return $query->orderByDesc('created_at')->paginate($size, ['*'], 'page', $page);
+    }
+
+    public function show(LeaveRequest $leaveRequest): LeaveRequest
+    {
+        return $leaveRequest->loadMissing('leaveType', 'amil', 'approver');
+    }
+
+    public function create(Amil $amil, array $attributes): LeaveRequest
+    {
+        $traceId = TraceId::current();
+
+        if ($attributes['end_date'] < $attributes['start_date']) {
+            throw ValidationException::withMessages(['end_date' => 'end_date tidak boleh lebih awal dari start_date.']);
+        }
+
+        $leaveRequest = LeaveRequest::query()->create([
+            'amil_id' => $amil->id,
+            'leave_type_id' => $attributes['leave_type_id'],
+            'start_date' => $attributes['start_date'],
+            'end_date' => $attributes['end_date'],
+            'status' => LeaveRequest::STATUS_PENDING,
+            'reason' => $attributes['reason'],
+        ]);
+
+        Log::channel($this->channelLog)->info(
+            $this->headerLog.'CREATE => '.$traceId.' => create : SUCCESS',
+            ['trace_id' => $traceId, 'amil_id' => $amil->id, 'leave_request_id' => $leaveRequest->id]
+        );
+
+        return $leaveRequest->loadMissing('leaveType', 'amil');
+    }
+
+    /** AC-LEAVE-05: hanya pending yang boleh dihapus (ditarik kembali), yang sudah diproses ditolak. */
+    public function delete(LeaveRequest $leaveRequest): void
+    {
+        $traceId = TraceId::current();
+
+        if ($leaveRequest->isProcessed()) {
+            throw new HttpResponseException(JsonApi::response(['errors' => [
+                JsonApi::error(409, 'Conflict', 'Leave request yang sudah diproses tidak dapat dihapus (BR-LEAVE-05).'),
+            ]], 409));
+        }
+
+        $leaveRequest->delete();
+
+        Log::channel($this->channelLog)->info(
+            $this->headerLog.'DELETE => '.$traceId.' => delete : SUCCESS',
+            ['trace_id' => $traceId, 'leave_request_id' => $leaveRequest->id]
+        );
+    }
+
+    public function approve(LeaveRequest $leaveRequest, User $approver): LeaveRequest
+    {
+        return $this->process($leaveRequest, $approver, LeaveRequest::STATUS_APPROVED, null, 'APPROVE');
+    }
+
+    public function reject(LeaveRequest $leaveRequest, User $approver, string $rejectionReason): LeaveRequest
+    {
+        return $this->process($leaveRequest, $approver, LeaveRequest::STATUS_REJECTED, $rejectionReason, 'REJECT');
+    }
+
+    private function process(LeaveRequest $leaveRequest, User $approver, string $status, ?string $rejectionReason, string $function): LeaveRequest
+    {
+        $traceId = TraceId::current();
+
+        if ($leaveRequest->isProcessed()) {
+            throw new HttpResponseException(JsonApi::response(['errors' => [
+                JsonApi::error(409, 'Conflict', 'Leave request ini sudah diproses sebelumnya (BR-LEAVE-05).'),
+            ]], 409));
+        }
+
+        TransactionRetry::run(function () use ($leaveRequest, $approver, $status, $rejectionReason) {
+            $leaveRequest->update([
+                'status' => $status,
+                'approver_user_id' => $approver->id,
+                'rejection_reason' => $rejectionReason,
+            ]);
+        });
+
+        Log::channel($this->channelLog)->info(
+            $this->headerLog.$function.' => '.$traceId.' => process : SUCCESS',
+            ['trace_id' => $traceId, 'leave_request_id' => $leaveRequest->id, 'approver_user_id' => $approver->id]
+        );
+
+        return $leaveRequest->fresh()->loadMissing('leaveType', 'amil', 'approver');
+    }
+
+    /** BR-LEAVE-02 + fallback (lihat docblock class). */
+    public function canApprove(LeaveRequest $leaveRequest, User $user): bool
+    {
+        $resolved = $this->resolveApprover($leaveRequest->amil);
+
+        if ($resolved && $resolved->is($user)) {
+            return true;
+        }
+
+        return $user->hasPermissionTo('leave.manage', 'web');
+    }
+
+    public function resolveApprover(Amil $requesterAmil): ?User
+    {
+        $primaryAssignment = $requesterAmil->assignments()
+            ->where('amil_assignments.is_primary', true)
+            ->where('amil_assignments.status', 'active')
+            ->first();
+
+        if (! $primaryAssignment) {
+            return null;
+        }
+
+        $unitIds = collect([$primaryAssignment->organization_unit_id])->merge(
+            OrganizationUnitClosure::query()
+                ->where('descendant_id', $primaryAssignment->organization_unit_id)
+                ->where('depth', '>', 0)
+                ->orderBy('depth')
+                ->pluck('ancestor_id')
+        );
+
+        foreach ($unitIds as $unitId) {
+            $holderAssignment = \App\Models\AmilAssignment\AmilAssignment::query()
+                ->where('organization_unit_id', $unitId)
+                ->where('is_primary', true)
+                ->where('status', 'active')
+                ->whereHas('organizationMember', function ($query) use ($requesterAmil) {
+                    $query->where('amil_id', '!=', $requesterAmil->id);
+                })
+                ->with('organizationMember.amil.user')
+                ->first();
+
+            if ($holderAssignment) {
+                return $holderAssignment->organizationMember->amil->user;
+            }
+        }
+
+        return null;
+    }
+}

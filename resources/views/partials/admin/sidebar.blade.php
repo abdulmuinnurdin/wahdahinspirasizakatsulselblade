@@ -33,6 +33,14 @@
             <li class="nav-heading "> <span>Operation Navigation&nbsp;&nbsp;&nbsp;&nbsp;------</span></li>
             <li class="{{ request()->routeIs('amil.*') ? 'active' : '' }}"><a href="{{ route('amil.index') }}" class="material-ripple"><i class="material-icons">person</i> {{ __('amil.menu') }}</a></li>
             <li>
+                <a href="#" class="material-ripple"><i class="material-icons">event_available</i> {{ __('hr.menu') }}<span class="fa arrow"></span></a>
+                <ul class="nav nav-second-level">
+                    <li class="{{ request()->routeIs('hr.leave-requests') ? 'active' : '' }}"><a href="{{ route('hr.leave-requests') }}">{{ __('hr.leave_requests.entity') }}</a></li>
+                    <li class="{{ request()->routeIs('hr.leave-types') ? 'active' : '' }}"><a href="{{ route('hr.leave-types') }}">{{ __('hr.leave_types.entity') }}</a></li>
+                    <li class="{{ request()->routeIs('hr.attendances') ? 'active' : '' }}"><a href="{{ route('hr.attendances') }}">{{ __('hr.attendances.entity') }}</a></li>
+                </ul>
+            </li>
+            <li>
                 <a href="#" class="material-ripple"><i class="material-icons">bubble_chart</i> Charts<span class="fa arrow"></span></a>
                 <ul class="nav nav-second-level">
                     <li class="{{ request()->routeIs('admin.charts_flot') ? 'active' : '' }}"><a href="{{ route('admin.charts_flot') }}">Flot Chart</a></li>

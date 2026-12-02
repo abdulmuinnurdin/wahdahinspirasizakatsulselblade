@@ -2,6 +2,9 @@
 
 use App\Http\Controllers\Amil\AmilController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\Hr\AttendanceController;
+use App\Http\Controllers\Hr\LeaveRequestController;
+use App\Http\Controllers\Hr\LeaveTypeController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\MasterData\CityController;
@@ -64,6 +67,13 @@ Route::middleware('auth')->group(function () {
     Route::prefix('amil')->name('amil.')->group(function () {
         Route::get('/', [AmilController::class, 'index'])->name('index');
         Route::get('/{amil}', [AmilController::class, 'show'])->name('show');
+    });
+
+    // HR (.prd/feature/10-leave-management.md, 11-attendance.md) — sidebar sendiri "HR".
+    Route::prefix('hr')->name('hr.')->group(function () {
+        Route::get('/leave-types', [LeaveTypeController::class, 'index'])->name('leave-types');
+        Route::get('/leave-requests', [LeaveRequestController::class, 'index'])->name('leave-requests');
+        Route::get('/attendances', [AttendanceController::class, 'index'])->name('attendances');
     });
 });
 
