@@ -90,4 +90,14 @@ class User extends Authenticatable
     {
         return $this->hasMany(UserAccess::class);
     }
+
+    public function amil(): HasOne
+    {
+        return $this->hasOne(Amil::class);
+    }
+
+    public function lastActiveAssignment(): BelongsTo
+    {
+        return $this->belongsTo(AmilAssignment::class);
+    }
 }

@@ -8,6 +8,9 @@ use App\Http\Controllers\Api\V1\Amil\AmilDocumentController;
 use App\Http\Controllers\Api\V1\Amil\AmilEducationController;
 use App\Http\Controllers\Api\V1\Amil\AmilFamilyMemberController;
 use App\Http\Controllers\Api\V1\Amil\AmilTrainingController;
+use App\Http\Controllers\Api\V1\Amil\AssignmentController;
+use App\Http\Controllers\Api\V1\Amil\EmploymentController;
+use App\Http\Controllers\Api\V1\Amil\MembershipController;
 use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\MasterData\CityController;
 use App\Http\Controllers\Api\V1\MasterData\CountryController;
@@ -108,5 +111,21 @@ Route::middleware(EnforceJsonApi::class)
             Route::post('/amils/{amil}/documents/{document}/set-as-avatar', [AmilDocumentController::class, 'setAsAvatar']);
 
             Route::post('/amils/{amil}/avatar', [AmilAvatarController::class, 'store']);
+
+            // Membership (.prd/feature/06-membership.md).
+            Route::post('/amils/{amil}/membership', [MembershipController::class, 'store']);
+            Route::post('/amils/{amil}/membership/end', [MembershipController::class, 'end']);
+
+            // Assignment (.prd/feature/07-assignment-context-switching.md).
+            Route::get('/amils/{amil}/assignments', [AssignmentController::class, 'index']);
+            Route::post('/amils/{amil}/assignments', [AssignmentController::class, 'store']);
+            Route::post('/amils/{amil}/assignments/{assignment}/end', [AssignmentController::class, 'end']);
+            Route::post('/amils/{amil}/assignments/{assignment}/set-primary', [AssignmentController::class, 'setPrimary']);
+            Route::post('/amils/{amil}/assignments/{assignment}/change', [AssignmentController::class, 'change']);
+
+            // Employment (.prd/feature/08-employment.md).
+            Route::get('/amils/{amil}/employments', [EmploymentController::class, 'index']);
+            Route::post('/amils/{amil}/employments', [EmploymentController::class, 'store']);
+            Route::post('/amils/{amil}/employments/{employment}/end', [EmploymentController::class, 'end']);
         });
     });
