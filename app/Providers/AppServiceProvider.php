@@ -6,6 +6,7 @@ use App\Models\Amil\Amil;
 use App\Models\AmilAssignment\AmilAssignment;
 use App\Models\AmilAttendance\AmilAttendance;
 use App\Models\AmilEmployment\AmilEmployment;
+use App\Models\AuditLog\AuditLog;
 use App\Models\City\City;
 use App\Models\Country\Country;
 use App\Models\DocumentType\DocumentType;
@@ -22,6 +23,7 @@ use App\Policies\Amil\AmilPolicy;
 use App\Policies\AmilAssignment\AmilAssignmentPolicy;
 use App\Policies\AmilAttendance\AmilAttendancePolicy;
 use App\Policies\AmilEmployment\AmilEmploymentPolicy;
+use App\Policies\AuditLog\AuditLogPolicy;
 use App\Policies\City\CityPolicy;
 use App\Policies\Country\CountryPolicy;
 use App\Policies\DocumentType\DocumentTypePolicy;
@@ -73,8 +75,9 @@ class AppServiceProvider extends ServiceProvider
         Gate::policy(LeaveType::class, LeaveTypePolicy::class);
         Gate::policy(LeaveRequest::class, LeaveRequestPolicy::class);
         Gate::policy(AmilAttendance::class, AmilAttendancePolicy::class);
+        Gate::policy(AuditLog::class, AuditLogPolicy::class);
 
-        Gate::define('viewLogViewer', function ($user) {
+        Gate::define('log-viewer', function ($user) {
             return in_array($user->email, [
                 'abdulmuinnudin@gmail.com',
             ]);

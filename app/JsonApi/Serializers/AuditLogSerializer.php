@@ -1,0 +1,45 @@
+<?php
+
+namespace App\JsonApi\Serializers;
+
+use App\Models\AuditLog\AuditLog;
+
+final class AuditLogSerializer
+{
+    public static function resource(AuditLog $log): array
+    {
+        return [
+            'type' => 'audit-logs',
+            'id' => (string) $log->getKey(),
+            'attributes' => [
+                'actor_id' => $log->actor_id,
+                'actor_name' => $log->actor_name,
+                'subject_user_id' => $log->subject_user_id,
+                'subject_user_name' => $log->subject_user_name,
+                'organization_unit_id' => $log->organization_unit_id,
+                'organization_unit_name' => $log->organizationUnit?->name,
+                'event' => $log->event,
+                'auditable_type' => $log->auditable_type,
+                'auditable_id' => $log->auditable_id,
+                'old_values' => $log->old_values,
+                'new_values' => $log->new_values,
+                'reason' => $log->reason,
+                'ip_address' => $log->ip_address,
+                'trace_id' => $log->trace_id,
+                'created_at' => $log->created_at?->toDateTimeString(),
+            ],
+        ];
+    }
+
+    /** @return array<int, array<string, mixed>> */
+    public static function collection(iterable $logs): array
+    {
+        $result = [];
+
+        foreach ($logs as $log) {
+            $result[] = self::resource($log);
+        }
+
+        return $result;
+    }
+}

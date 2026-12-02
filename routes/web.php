@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Amil\AmilController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\Administration\AuditLogController;
 use App\Http\Controllers\Hr\AttendanceController;
 use App\Http\Controllers\Hr\LeaveRequestController;
 use App\Http\Controllers\Hr\LeaveTypeController;
@@ -67,6 +68,11 @@ Route::middleware('auth')->group(function () {
     Route::prefix('amil')->name('amil.')->group(function () {
         Route::get('/', [AmilController::class, 'index'])->name('index');
         Route::get('/{amil}', [AmilController::class, 'show'])->name('show');
+    });
+
+    // Administration (.prd/feature/09-audit-trail.md FR-AUD-03): menu "Administration -> Audit Trail".
+    Route::prefix('administration')->name('administration.')->group(function () {
+        Route::get('/audit-logs', [AuditLogController::class, 'index'])->name('audit-logs');
     });
 
     // HR (.prd/feature/10-leave-management.md, 11-attendance.md) — sidebar sendiri "HR".

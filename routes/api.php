@@ -7,6 +7,7 @@ use App\Http\Controllers\Api\V1\Amil\AmilController;
 use App\Http\Controllers\Api\V1\Amil\AmilDocumentController;
 use App\Http\Controllers\Api\V1\Amil\AmilEducationController;
 use App\Http\Controllers\Api\V1\Amil\AmilFamilyMemberController;
+use App\Http\Controllers\Api\V1\Administration\AuditLogController;
 use App\Http\Controllers\Api\V1\Amil\AmilTrainingController;
 use App\Http\Controllers\Api\V1\Amil\AssignmentController;
 use App\Http\Controllers\Api\V1\Amil\EmploymentController;
@@ -154,6 +155,9 @@ Route::middleware(EnforceJsonApi::class)
             Route::get('/amils/{amil}/employments', [EmploymentController::class, 'index']);
             Route::post('/amils/{amil}/employments', [EmploymentController::class, 'store']);
             Route::post('/amils/{amil}/employments/{employment}/end', [EmploymentController::class, 'end']);
+
+            // Audit Trail (.prd/feature/09-audit-trail.md). Read-only — FR-AUD-04.
+            Route::get('/audit-logs', [AuditLogController::class, 'index']);
 
             // Leave Management (.prd/feature/10-leave-management.md).
             Route::get('/leave-types', [LeaveTypeController::class, 'index']);

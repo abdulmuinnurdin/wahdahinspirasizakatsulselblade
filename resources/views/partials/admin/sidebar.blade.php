@@ -33,6 +33,12 @@
             <li class="nav-heading "> <span>Operation Navigation&nbsp;&nbsp;&nbsp;&nbsp;------</span></li>
             <li class="{{ request()->routeIs('amil.*') ? 'active' : '' }}"><a href="{{ route('amil.index') }}" class="material-ripple"><i class="material-icons">person</i> {{ __('amil.menu') }}</a></li>
             <li>
+                <a href="#" class="material-ripple"><i class="material-icons">verified_user</i> {{ __('administration.menu') }}<span class="fa arrow"></span></a>
+                <ul class="nav nav-second-level">
+                    <li class="{{ request()->routeIs('administration.audit-logs') ? 'active' : '' }}"><a href="{{ route('administration.audit-logs') }}">{{ __('administration.audit_logs.entity') }}</a></li>
+                </ul>
+            </li>
+            <li>
                 <a href="#" class="material-ripple"><i class="material-icons">event_available</i> {{ __('hr.menu') }}<span class="fa arrow"></span></a>
                 <ul class="nav nav-second-level">
                     <li class="{{ request()->routeIs('hr.leave-requests') ? 'active' : '' }}"><a href="{{ route('hr.leave-requests') }}">{{ __('hr.leave_requests.entity') }}</a></li>
