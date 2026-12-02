@@ -16,6 +16,8 @@ class PositionController extends Controller
 {
     public function index(Request $request, PositionService $service)
     {
+        $this->authorize('viewAny', Position::class);
+
         $size = min(
             $request->integer('page.size', config('masterdata.page_size.positions')),
             config('masterdata.max_page_size'),
@@ -35,6 +37,8 @@ class PositionController extends Controller
 
     public function show(Position $position, PositionService $service)
     {
+        $this->authorize('view', Position::class);
+
         return JsonApi::response(JsonApi::document(
             PositionSerializer::resource($service->show($position)),
         ));
@@ -42,6 +46,8 @@ class PositionController extends Controller
 
     public function store(StorePositionRequest $request, PositionService $service)
     {
+        $this->authorize('create', Position::class);
+
         $position = $service->create($request->validated('data.attributes'));
 
         return JsonApi::response(
@@ -53,6 +59,8 @@ class PositionController extends Controller
 
     public function update(UpdatePositionRequest $request, Position $position, PositionService $service)
     {
+        $this->authorize('update', Position::class);
+
         $position = $service->update($position, $request->validated('data.attributes', []));
 
         return JsonApi::response(JsonApi::document(
@@ -62,6 +70,8 @@ class PositionController extends Controller
 
     public function activate(Position $position, PositionService $service)
     {
+        $this->authorize('manage', Position::class);
+
         return JsonApi::response(JsonApi::document(
             PositionSerializer::resource($service->activate($position)),
         ));
@@ -69,6 +79,8 @@ class PositionController extends Controller
 
     public function deactivate(Position $position, PositionService $service)
     {
+        $this->authorize('manage', Position::class);
+
         return JsonApi::response(JsonApi::document(
             PositionSerializer::resource($service->deactivate($position)),
         ));

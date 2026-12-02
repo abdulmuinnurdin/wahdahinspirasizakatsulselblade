@@ -16,6 +16,8 @@ class OutletController extends Controller
 {
     public function index(Request $request, OutletService $service)
     {
+        $this->authorize('viewAny', Outlet::class);
+
         $size = min(
             $request->integer('page.size', config('masterdata.page_size.outlets')),
             config('masterdata.max_page_size'),
@@ -36,6 +38,8 @@ class OutletController extends Controller
 
     public function show(Outlet $outlet, OutletService $service)
     {
+        $this->authorize('view', Outlet::class);
+
         return JsonApi::response(JsonApi::document(
             OutletSerializer::resource($service->show($outlet)),
         ));
@@ -43,6 +47,8 @@ class OutletController extends Controller
 
     public function store(StoreOutletRequest $request, OutletService $service)
     {
+        $this->authorize('create', Outlet::class);
+
         $outlet = $service->create($request->validated('data.attributes'));
 
         return JsonApi::response(
@@ -54,6 +60,8 @@ class OutletController extends Controller
 
     public function update(UpdateOutletRequest $request, Outlet $outlet, OutletService $service)
     {
+        $this->authorize('update', Outlet::class);
+
         $outlet = $service->update($outlet, $request->validated('data.attributes', []));
 
         return JsonApi::response(JsonApi::document(
@@ -63,6 +71,8 @@ class OutletController extends Controller
 
     public function activate(Outlet $outlet, OutletService $service)
     {
+        $this->authorize('manage', Outlet::class);
+
         return JsonApi::response(JsonApi::document(
             OutletSerializer::resource($service->activate($outlet)),
         ));
@@ -70,6 +80,8 @@ class OutletController extends Controller
 
     public function deactivate(Outlet $outlet, OutletService $service)
     {
+        $this->authorize('manage', Outlet::class);
+
         return JsonApi::response(JsonApi::document(
             OutletSerializer::resource($service->deactivate($outlet)),
         ));

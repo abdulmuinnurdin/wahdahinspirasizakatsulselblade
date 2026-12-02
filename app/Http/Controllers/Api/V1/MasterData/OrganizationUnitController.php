@@ -15,6 +15,8 @@ class OrganizationUnitController extends Controller
 {
     public function index(Request $request, OrganizationUnitService $service)
     {
+        $this->authorize('viewAny', OrganizationUnit::class);
+
         $size = min(
             $request->integer('page.size', config('masterdata.page_size.organization_units')),
             config('masterdata.max_page_size'),
@@ -35,6 +37,8 @@ class OrganizationUnitController extends Controller
 
     public function show(OrganizationUnit $organizationUnit, OrganizationUnitService $service)
     {
+        $this->authorize('view', $organizationUnit);
+
         return JsonApi::response(JsonApi::document(
             OrganizationUnitSerializer::resource($service->show($organizationUnit)),
         ));
@@ -42,6 +46,8 @@ class OrganizationUnitController extends Controller
 
     public function store(StoreOrganizationUnitRequest $request, OrganizationUnitService $service)
     {
+        $this->authorize('create', OrganizationUnit::class);
+
         $unit = $service->create($request->validated('data.attributes'));
 
         return JsonApi::response(
@@ -53,6 +59,8 @@ class OrganizationUnitController extends Controller
 
     public function update(UpdateOrganizationUnitRequest $request, OrganizationUnit $organizationUnit, OrganizationUnitService $service)
     {
+        $this->authorize('update', $organizationUnit);
+
         $unit = $service->update($organizationUnit, $request->validated('data.attributes', []));
 
         return JsonApi::response(JsonApi::document(
@@ -62,6 +70,8 @@ class OrganizationUnitController extends Controller
 
     public function activate(OrganizationUnit $organizationUnit, OrganizationUnitService $service)
     {
+        $this->authorize('manage', $organizationUnit);
+
         $unit = $service->activate($organizationUnit);
 
         return JsonApi::response(JsonApi::document(
@@ -71,6 +81,8 @@ class OrganizationUnitController extends Controller
 
     public function deactivate(OrganizationUnit $organizationUnit, OrganizationUnitService $service)
     {
+        $this->authorize('manage', $organizationUnit);
+
         $unit = $service->deactivate($organizationUnit);
 
         return JsonApi::response(JsonApi::document(
@@ -80,6 +92,8 @@ class OrganizationUnitController extends Controller
 
     public function ancestors(OrganizationUnit $organizationUnit, OrganizationUnitService $service)
     {
+        $this->authorize('view', $organizationUnit);
+
         return JsonApi::response(JsonApi::document(
             OrganizationUnitSerializer::collection($service->ancestorsOf($organizationUnit)),
         ));
@@ -87,6 +101,8 @@ class OrganizationUnitController extends Controller
 
     public function descendants(OrganizationUnit $organizationUnit, OrganizationUnitService $service)
     {
+        $this->authorize('view', $organizationUnit);
+
         return JsonApi::response(JsonApi::document(
             OrganizationUnitSerializer::collection($service->descendantsOf($organizationUnit)),
         ));

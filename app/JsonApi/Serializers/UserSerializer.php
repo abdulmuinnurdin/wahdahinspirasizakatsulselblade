@@ -14,6 +14,14 @@ final class UserSerializer
             'attributes' => [
                 'name' => $user->name,
                 'email' => $user->email,
+                'roles' => $user->relationLoaded('roles') ? $user->roles->pluck('name')->values()->all() : [],
+                'access_scope_codes' => $user->relationLoaded('userAccesses')
+                    ? $user->userAccesses
+                        ->map(fn ($userAccess) => $userAccess->relationLoaded('accessLevel') ? $userAccess->accessLevel?->code : null)
+                        ->filter()
+                        ->values()
+                        ->all()
+                    : [],
             ],
         ];
 
@@ -22,5 +30,17 @@ final class UserSerializer
         }
 
         return $resource;
+    }
+
+    /** @return array<int, array<string, mixed>> */
+    public static function collection(iterable $users): array
+    {
+        $result = [];
+
+        foreach ($users as $user) {
+            $result[] = self::resource($user);
+        }
+
+        return $result;
     }
 }

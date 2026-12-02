@@ -16,6 +16,8 @@ class CityController extends Controller
 {
     public function index(Request $request, CityService $service)
     {
+        $this->authorize('viewAny', City::class);
+
         $size = min(
             $request->integer('page.size', config('masterdata.page_size.cities')),
             config('masterdata.max_page_size'),
@@ -36,6 +38,8 @@ class CityController extends Controller
 
     public function show(City $city, CityService $service)
     {
+        $this->authorize('view', City::class);
+
         return JsonApi::response(JsonApi::document(
             CitySerializer::resource($service->show($city)),
         ));
@@ -43,6 +47,8 @@ class CityController extends Controller
 
     public function store(StoreCityRequest $request, CityService $service)
     {
+        $this->authorize('create', City::class);
+
         $city = $service->create($request->validated('data.attributes'));
 
         return JsonApi::response(
@@ -54,6 +60,8 @@ class CityController extends Controller
 
     public function update(UpdateCityRequest $request, City $city, CityService $service)
     {
+        $this->authorize('update', City::class);
+
         $city = $service->update($city, $request->validated('data.attributes', []));
 
         return JsonApi::response(JsonApi::document(
@@ -63,6 +71,8 @@ class CityController extends Controller
 
     public function activate(City $city, CityService $service)
     {
+        $this->authorize('manage', City::class);
+
         return JsonApi::response(JsonApi::document(
             CitySerializer::resource($service->activate($city)),
         ));
@@ -70,6 +80,8 @@ class CityController extends Controller
 
     public function deactivate(City $city, CityService $service)
     {
+        $this->authorize('manage', City::class);
+
         return JsonApi::response(JsonApi::document(
             CitySerializer::resource($service->deactivate($city)),
         ));
