@@ -5,12 +5,14 @@ namespace App\Providers;
 use App\Models\Amil\Amil;
 use App\Models\AmilAssignment\AmilAssignment;
 use App\Models\AmilEmployment\AmilEmployment;
+use App\Models\DocumentType\DocumentType;
 use App\Models\EducationLevel\EducationLevel;
 use App\Models\EmploymentType\EmploymentType;
 use App\Models\OrganizationMember\OrganizationMember;
 use App\Policies\Amil\AmilPolicy;
 use App\Policies\AmilAssignment\AmilAssignmentPolicy;
 use App\Policies\AmilEmployment\AmilEmploymentPolicy;
+use App\Policies\DocumentType\DocumentTypePolicy;
 use App\Policies\EducationLevel\EducationLevelPolicy;
 use App\Policies\EmploymentType\EmploymentTypePolicy;
 use App\Policies\OrganizationMember\OrganizationMemberPolicy;
@@ -43,6 +45,7 @@ class AppServiceProvider extends ServiceProvider
         Gate::policy(AmilEmployment::class, AmilEmploymentPolicy::class);
         Gate::policy(EmploymentType::class, EmploymentTypePolicy::class);
         Gate::policy(EducationLevel::class, EducationLevelPolicy::class);
+        Gate::policy(DocumentType::class, DocumentTypePolicy::class);
 
         Gate::define('viewLogViewer', function ($user) {
             return in_array($user->email, [

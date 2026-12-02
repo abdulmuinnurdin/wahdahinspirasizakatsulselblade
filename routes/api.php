@@ -14,6 +14,7 @@ use App\Http\Controllers\Api\V1\Amil\MembershipController;
 use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\MasterData\CityController;
 use App\Http\Controllers\Api\V1\MasterData\CountryController;
+use App\Http\Controllers\Api\V1\MasterData\DocumentTypeController;
 use App\Http\Controllers\Api\V1\MasterData\EducationLevelController;
 use App\Http\Controllers\Api\V1\MasterData\EmploymentTypeController;
 use App\Http\Controllers\Api\V1\MasterData\OrganizationUnitController;
@@ -95,6 +96,13 @@ Route::middleware(EnforceJsonApi::class)
             Route::patch('/education-levels/{educationLevel}', [EducationLevelController::class, 'update']);
             Route::post('/education-levels/{educationLevel}/activate', [EducationLevelController::class, 'activate']);
             Route::post('/education-levels/{educationLevel}/deactivate', [EducationLevelController::class, 'deactivate']);
+
+            Route::get('/document-types', [DocumentTypeController::class, 'index']);
+            Route::post('/document-types', [DocumentTypeController::class, 'store']);
+            Route::get('/document-types/{documentType}', [DocumentTypeController::class, 'show']);
+            Route::patch('/document-types/{documentType}', [DocumentTypeController::class, 'update']);
+            Route::post('/document-types/{documentType}/activate', [DocumentTypeController::class, 'activate']);
+            Route::post('/document-types/{documentType}/deactivate', [DocumentTypeController::class, 'deactivate']);
 
             // Amil profile (.prd/feature/05-amil-profile-personal-data.md). Tanpa delete.
             Route::get('/amils', [AmilController::class, 'index']);

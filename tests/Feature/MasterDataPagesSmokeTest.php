@@ -22,6 +22,7 @@ class MasterDataPagesSmokeTest extends TestCase
             'master-data.positions' => ['master-data.positions'],
             'master-data.employment-types' => ['master-data.employment-types'],
             'master-data.education-levels' => ['master-data.education-levels'],
+            'master-data.document-types' => ['master-data.document-types'],
         ];
     }
 

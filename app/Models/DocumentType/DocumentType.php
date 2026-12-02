@@ -1,0 +1,24 @@
+<?php
+
+namespace App\Models\DocumentType;
+
+use Database\Factories\DocumentType\DocumentTypeFactory;
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+#[Fillable(['code', 'name', 'is_active'])]
+class DocumentType extends Model
+{
+    /** @use HasFactory<DocumentTypeFactory> */
+    use HasFactory;
+
+    public const PHOTO_CODE = 'FOTO';
+
+    protected function casts(): array
+    {
+        return [
+            'is_active' => 'boolean',
+        ];
+    }
+}

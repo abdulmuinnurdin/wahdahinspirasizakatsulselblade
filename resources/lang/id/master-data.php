@@ -58,4 +58,9 @@ return [
         'sort_order_column' => 'Urutan',
     ],
 
+    'document_types' => [
+        'entity' => 'Jenis Dokumen',
+        'subtitle' => 'Master data jenis dokumen',
+    ],
+
 ];

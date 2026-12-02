@@ -6,6 +6,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\MasterData\CityController;
 use App\Http\Controllers\MasterData\CountryController;
+use App\Http\Controllers\MasterData\DocumentTypeController;
 use App\Http\Controllers\MasterData\EducationLevelController;
 use App\Http\Controllers\MasterData\EmploymentTypeController;
 use App\Http\Controllers\MasterData\OrganizationUnitController;
@@ -54,6 +55,8 @@ Route::middleware('auth')->group(function () {
             ->name('employment-types');
         Route::get('/education-levels', [EducationLevelController::class, 'index'])
             ->name('education-levels');
+        Route::get('/document-types', [DocumentTypeController::class, 'index'])
+            ->name('document-types');
     });
 
     // Amil (.prd/feature/05-amil-profile-personal-data.md) — sidebar sendiri, terpisah

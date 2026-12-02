@@ -56,4 +56,9 @@ return [
         'sort_order_column' => 'Sort Order',
     ],
 
+    'document_types' => [
+        'entity' => 'Document Type',
+        'subtitle' => 'Document type master data',
+    ],
+
 ];
