@@ -1,5 +1,13 @@
 <?php
 
+use App\Http\Controllers\Api\V1\Amil\AmilAddressController;
+use App\Http\Controllers\Api\V1\Amil\AmilAvatarController;
+use App\Http\Controllers\Api\V1\Amil\AmilCertificationController;
+use App\Http\Controllers\Api\V1\Amil\AmilController;
+use App\Http\Controllers\Api\V1\Amil\AmilDocumentController;
+use App\Http\Controllers\Api\V1\Amil\AmilEducationController;
+use App\Http\Controllers\Api\V1\Amil\AmilFamilyMemberController;
+use App\Http\Controllers\Api\V1\Amil\AmilTrainingController;
 use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\MasterData\CityController;
 use App\Http\Controllers\Api\V1\MasterData\CountryController;
@@ -67,5 +75,38 @@ Route::middleware(EnforceJsonApi::class)
             Route::patch('/positions/{position}', [PositionController::class, 'update']);
             Route::post('/positions/{position}/activate', [PositionController::class, 'activate']);
             Route::post('/positions/{position}/deactivate', [PositionController::class, 'deactivate']);
+
+            // Amil profile (.prd/feature/05-amil-profile-personal-data.md). Tanpa delete.
+            Route::get('/amils', [AmilController::class, 'index']);
+            Route::post('/amils', [AmilController::class, 'store']);
+            Route::get('/amils/{amil}', [AmilController::class, 'show']);
+            Route::patch('/amils/{amil}', [AmilController::class, 'update']);
+
+            Route::post('/amils/{amil}/addresses', [AmilAddressController::class, 'store']);
+            Route::patch('/amils/{amil}/addresses/{address}', [AmilAddressController::class, 'update']);
+            Route::delete('/amils/{amil}/addresses/{address}', [AmilAddressController::class, 'destroy']);
+
+            Route::post('/amils/{amil}/family-members', [AmilFamilyMemberController::class, 'store']);
+            Route::patch('/amils/{amil}/family-members/{familyMember}', [AmilFamilyMemberController::class, 'update']);
+            Route::delete('/amils/{amil}/family-members/{familyMember}', [AmilFamilyMemberController::class, 'destroy']);
+
+            Route::post('/amils/{amil}/educations', [AmilEducationController::class, 'store']);
+            Route::patch('/amils/{amil}/educations/{education}', [AmilEducationController::class, 'update']);
+            Route::delete('/amils/{amil}/educations/{education}', [AmilEducationController::class, 'destroy']);
+
+            Route::post('/amils/{amil}/certifications', [AmilCertificationController::class, 'store']);
+            Route::patch('/amils/{amil}/certifications/{certification}', [AmilCertificationController::class, 'update']);
+            Route::delete('/amils/{amil}/certifications/{certification}', [AmilCertificationController::class, 'destroy']);
+
+            Route::post('/amils/{amil}/trainings', [AmilTrainingController::class, 'store']);
+            Route::patch('/amils/{amil}/trainings/{training}', [AmilTrainingController::class, 'update']);
+            Route::delete('/amils/{amil}/trainings/{training}', [AmilTrainingController::class, 'destroy']);
+
+            Route::post('/amils/{amil}/documents', [AmilDocumentController::class, 'store']);
+            Route::get('/amils/{amil}/documents/{document}/download', [AmilDocumentController::class, 'download']);
+            Route::delete('/amils/{amil}/documents/{document}', [AmilDocumentController::class, 'destroy']);
+            Route::post('/amils/{amil}/documents/{document}/set-as-avatar', [AmilDocumentController::class, 'setAsAvatar']);
+
+            Route::post('/amils/{amil}/avatar', [AmilAvatarController::class, 'store']);
         });
     });

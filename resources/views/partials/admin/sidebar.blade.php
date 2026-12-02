@@ -27,6 +27,8 @@
                     <li class="{{ request()->routeIs('master-data.positions') ? 'active' : '' }}"><a href="{{ route('master-data.positions') }}">{{ __('master-data.positions.entity') }}</a></li>
                 </ul>
             </li>
+            <li class="nav-heading "> <span>Operation Navigation&nbsp;&nbsp;&nbsp;&nbsp;------</span></li>
+            <li class="{{ request()->routeIs('amil.*') ? 'active' : '' }}"><a href="{{ route('amil.index') }}" class="material-ripple"><i class="material-icons">person</i> {{ __('amil.menu') }}</a></li>
             <li>
                 <a href="#" class="material-ripple"><i class="material-icons">bubble_chart</i> Charts<span class="fa arrow"></span></a>
                 <ul class="nav nav-second-level">

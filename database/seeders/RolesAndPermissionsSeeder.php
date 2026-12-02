@@ -24,6 +24,10 @@ class RolesAndPermissionsSeeder extends Seeder
             'organization.create',
             'organization.update',
             'organization.manage',
+            'amil.view',
+            'amil.create',
+            'amil.update',
+            'amil.manage',
         ];
 
         foreach ($permissions as $permission) {

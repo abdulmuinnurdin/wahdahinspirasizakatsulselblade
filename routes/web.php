@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Amil\AmilController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LocaleController;
@@ -47,6 +48,13 @@ Route::middleware('auth')->group(function () {
             ->name('organization-units');
         Route::get('/positions', [PositionController::class, 'index'])
             ->name('positions');
+    });
+
+    // Amil (.prd/feature/05-amil-profile-personal-data.md) — sidebar sendiri, terpisah
+    // dari Master Data sesuai permintaan user.
+    Route::prefix('amil')->name('amil.')->group(function () {
+        Route::get('/', [AmilController::class, 'index'])->name('index');
+        Route::get('/{amil}', [AmilController::class, 'show'])->name('show');
     });
 });
 
