@@ -6,6 +6,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\MasterData\CityController;
 use App\Http\Controllers\MasterData\CountryController;
+use App\Http\Controllers\MasterData\EmploymentTypeController;
 use App\Http\Controllers\MasterData\OrganizationUnitController;
 use App\Http\Controllers\MasterData\OutletController;
 use App\Http\Controllers\MasterData\PositionController;
@@ -48,6 +49,8 @@ Route::middleware('auth')->group(function () {
             ->name('organization-units');
         Route::get('/positions', [PositionController::class, 'index'])
             ->name('positions');
+        Route::get('/employment-types', [EmploymentTypeController::class, 'index'])
+            ->name('employment-types');
     });
 
     // Amil (.prd/feature/05-amil-profile-personal-data.md) — sidebar sendiri, terpisah

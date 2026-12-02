@@ -14,6 +14,7 @@ use App\Http\Controllers\Api\V1\Amil\MembershipController;
 use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\MasterData\CityController;
 use App\Http\Controllers\Api\V1\MasterData\CountryController;
+use App\Http\Controllers\Api\V1\MasterData\EmploymentTypeController;
 use App\Http\Controllers\Api\V1\MasterData\OrganizationUnitController;
 use App\Http\Controllers\Api\V1\MasterData\OutletController;
 use App\Http\Controllers\Api\V1\MasterData\PositionController;
@@ -78,6 +79,13 @@ Route::middleware(EnforceJsonApi::class)
             Route::patch('/positions/{position}', [PositionController::class, 'update']);
             Route::post('/positions/{position}/activate', [PositionController::class, 'activate']);
             Route::post('/positions/{position}/deactivate', [PositionController::class, 'deactivate']);
+
+            Route::get('/employment-types', [EmploymentTypeController::class, 'index']);
+            Route::post('/employment-types', [EmploymentTypeController::class, 'store']);
+            Route::get('/employment-types/{employmentType}', [EmploymentTypeController::class, 'show']);
+            Route::patch('/employment-types/{employmentType}', [EmploymentTypeController::class, 'update']);
+            Route::post('/employment-types/{employmentType}/activate', [EmploymentTypeController::class, 'activate']);
+            Route::post('/employment-types/{employmentType}/deactivate', [EmploymentTypeController::class, 'deactivate']);
 
             // Amil profile (.prd/feature/05-amil-profile-personal-data.md). Tanpa delete.
             Route::get('/amils', [AmilController::class, 'index']);

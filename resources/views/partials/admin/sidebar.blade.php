@@ -25,6 +25,7 @@
                     <li class="{{ request()->routeIs('master-data.outlets') ? 'active' : '' }}"><a href="{{ route('master-data.outlets') }}">{{ __('master-data.outlets.entity') }}</a></li>
                     <li class="{{ request()->routeIs('master-data.organization-units') ? 'active' : '' }}"><a href="{{ route('master-data.organization-units') }}">{{ __('master-data.organization_units.entity') }}</a></li>
                     <li class="{{ request()->routeIs('master-data.positions') ? 'active' : '' }}"><a href="{{ route('master-data.positions') }}">{{ __('master-data.positions.entity') }}</a></li>
+                    <li class="{{ request()->routeIs('master-data.employment-types') ? 'active' : '' }}"><a href="{{ route('master-data.employment-types') }}">{{ __('master-data.employment_types.entity') }}</a></li>
                 </ul>
             </li>
             <li class="nav-heading "> <span>Operation Navigation&nbsp;&nbsp;&nbsp;&nbsp;------</span></li>

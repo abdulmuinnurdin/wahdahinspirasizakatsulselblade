@@ -45,4 +45,9 @@ return [
         'eligibility_all_levels' => 'All levels',
     ],
 
+    'employment_types' => [
+        'entity' => 'Employment Type',
+        'subtitle' => 'Employment type master data',
+    ],
+
 ];

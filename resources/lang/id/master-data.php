@@ -47,4 +47,9 @@ return [
         'eligibility_all_levels' => 'Semua level',
     ],
 
+    'employment_types' => [
+        'entity' => 'Jenis Hubungan Kerja',
+        'subtitle' => 'Master data jenis hubungan kerja',
+    ],
+
 ];
