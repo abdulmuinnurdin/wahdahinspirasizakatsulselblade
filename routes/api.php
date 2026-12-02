@@ -7,6 +7,11 @@ use App\Http\Controllers\Api\V1\Amil\AmilController;
 use App\Http\Controllers\Api\V1\Amil\AmilDocumentController;
 use App\Http\Controllers\Api\V1\Amil\AmilEducationController;
 use App\Http\Controllers\Api\V1\Amil\AmilFamilyMemberController;
+use App\Http\Controllers\Api\V1\Access\AccessLevelController;
+use App\Http\Controllers\Api\V1\Access\PermissionController;
+use App\Http\Controllers\Api\V1\Access\RoleController;
+use App\Http\Controllers\Api\V1\Access\UserAccessController;
+use App\Http\Controllers\Api\V1\Access\UserController;
 use App\Http\Controllers\Api\V1\Administration\AuditLogController;
 use App\Http\Controllers\Api\V1\Amil\AmilTrainingController;
 use App\Http\Controllers\Api\V1\Amil\AssignmentController;
@@ -107,6 +112,33 @@ Route::middleware(EnforceJsonApi::class)
             Route::patch('/document-types/{documentType}', [DocumentTypeController::class, 'update']);
             Route::post('/document-types/{documentType}/activate', [DocumentTypeController::class, 'activate']);
             Route::post('/document-types/{documentType}/deactivate', [DocumentTypeController::class, 'deactivate']);
+
+            // RBAC: Role & Permission management (.prd/feature/03-master-access-rbac.md FR-RBAC-01/02)
+            Route::get('/roles', [RoleController::class, 'index']);
+            Route::post('/roles', [RoleController::class, 'store']);
+            Route::get('/roles/{role}', [RoleController::class, 'show']);
+            Route::patch('/roles/{role}', [RoleController::class, 'update']);
+            Route::delete('/roles/{role}', [RoleController::class, 'destroy']);
+            Route::patch('/roles/{role}/permissions', [RoleController::class, 'syncPermissions']);
+            Route::get('/permissions', [PermissionController::class, 'index']);
+            Route::get('/access-levels', [AccessLevelController::class, 'index']);
+
+            // User CRUD (menu "Access -> User"). /users/lookup didaftar SEBELUM
+            // /users/{user} supaya tidak tertangkap wildcard-nya.
+            Route::get('/users/lookup', [UserAccessController::class, 'lookupUsers']);
+            Route::get('/users', [UserController::class, 'index']);
+            Route::post('/users', [UserController::class, 'store']);
+            Route::get('/users/{user}', [UserController::class, 'show']);
+            Route::patch('/users/{user}', [UserController::class, 'update']);
+            Route::delete('/users/{user}', [UserController::class, 'destroy']);
+
+            // Access Scope management (FR-ACC-01) + role assignment ke user
+            Route::get('/users/{user}/access', [UserAccessController::class, 'showUserAccess']);
+            Route::post('/users/{user}/roles', [UserAccessController::class, 'assignRole']);
+            Route::delete('/users/{user}/roles/{role}', [UserAccessController::class, 'revokeRole']);
+            Route::post('/users/{user}/user-accesses', [UserAccessController::class, 'storeAccess']);
+            Route::patch('/user-accesses/{userAccess}', [UserAccessController::class, 'updateAccess']);
+            Route::delete('/user-accesses/{userAccess}', [UserAccessController::class, 'destroyAccess']);
 
             // Amil profile (.prd/feature/05-amil-profile-personal-data.md). Tanpa delete.
             Route::get('/amils', [AmilController::class, 'index']);

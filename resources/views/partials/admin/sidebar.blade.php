@@ -17,6 +17,14 @@
             <li class="{{ request()->routeIs('dashboard') ? 'active' : '' }}"><a href="{{ route('dashboard') }}" class="material-ripple"><i class="material-icons">home</i> {{ __('common.dashboard') }}</a></li>
             <li class="nav-heading "> <span>Main Navigation&nbsp;&nbsp;&nbsp;&nbsp;------</span></li>
             <li>
+                <a href="#" class="material-ripple"><i class="material-icons">supervisor_account</i> {{ __('access.menu') }}<span class="fa arrow"></span></a>
+                <ul class="nav nav-second-level">
+                    <li class="{{ request()->routeIs('access.users') ? 'active' : '' }}"><a href="{{ route('access.users') }}">{{ __('access.users.entity') }}</a></li>
+                    <li class="{{ request()->routeIs('access.roles') ? 'active' : '' }}"><a href="{{ route('access.roles') }}">{{ __('access.roles.entity') }}</a></li>
+                    <li class="{{ request()->routeIs('access.user-accesses') ? 'active' : '' }}"><a href="{{ route('access.user-accesses') }}">{{ __('access.user_accesses.entity') }}</a></li>
+                </ul>
+            </li>
+            <li>
                 <a href="#" class="material-ripple"><i class="material-icons">list</i> {{ __('common.master_data_menu') }}<span class="fa arrow"></span></a>
                 <ul class="nav nav-second-level">
                     <li class="{{ request()->routeIs('master-data.countries') ? 'active' : '' }}"><a href="{{ route('master-data.countries') }}">{{ __('master-data.countries.entity') }}</a></li>

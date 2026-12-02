@@ -19,6 +19,8 @@ use App\Models\OrganizationUnit\OrganizationUnit;
 use App\Models\Outlet\Outlet;
 use App\Models\Position\Position;
 use App\Models\Province\Province;
+use App\Models\User;
+use App\Models\UserAccess\UserAccess;
 use App\Policies\Amil\AmilPolicy;
 use App\Policies\AmilAssignment\AmilAssignmentPolicy;
 use App\Policies\AmilAttendance\AmilAttendancePolicy;
@@ -36,9 +38,13 @@ use App\Policies\OrganizationUnit\OrganizationUnitPolicy;
 use App\Policies\Outlet\OutletPolicy;
 use App\Policies\Position\PositionPolicy;
 use App\Policies\Province\ProvincePolicy;
+use App\Policies\Role\RolePolicy;
+use App\Policies\User\UserPolicy;
+use App\Policies\UserAccess\UserAccessPolicy;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\Gate;
+use Spatie\Permission\Models\Role;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -76,6 +82,9 @@ class AppServiceProvider extends ServiceProvider
         Gate::policy(LeaveRequest::class, LeaveRequestPolicy::class);
         Gate::policy(AmilAttendance::class, AmilAttendancePolicy::class);
         Gate::policy(AuditLog::class, AuditLogPolicy::class);
+        Gate::policy(Role::class, RolePolicy::class);
+        Gate::policy(User::class, UserPolicy::class);
+        Gate::policy(UserAccess::class, UserAccessPolicy::class);
 
         Gate::define('log-viewer', function ($user) {
             return in_array($user->email, [

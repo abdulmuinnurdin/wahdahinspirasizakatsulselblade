@@ -81,6 +81,18 @@ class RolesAndPermissionsSeeder extends Seeder
             'attendance.manage',
             'audit-log.view',
             'audit-log.export',
+            'role.view',
+            'role.create',
+            'role.update',
+            'role.manage',
+            'user.view',
+            'user.create',
+            'user.update',
+            'user.manage',
+            'user-access.view',
+            'user-access.create',
+            'user-access.update',
+            'user-access.manage',
         ];
 
         foreach ($permissions as $permission) {

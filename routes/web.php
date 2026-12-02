@@ -2,6 +2,9 @@
 
 use App\Http\Controllers\Amil\AmilController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\Access\RoleController;
+use App\Http\Controllers\Access\UserAccessController;
+use App\Http\Controllers\Access\UserController;
 use App\Http\Controllers\Administration\AuditLogController;
 use App\Http\Controllers\Hr\AttendanceController;
 use App\Http\Controllers\Hr\LeaveRequestController;
@@ -73,6 +76,18 @@ Route::middleware('auth')->group(function () {
     // Administration (.prd/feature/09-audit-trail.md FR-AUD-03): menu "Administration -> Audit Trail".
     Route::prefix('administration')->name('administration.')->group(function () {
         Route::get('/audit-logs', [AuditLogController::class, 'index'])->name('audit-logs');
+    });
+
+    // Access (.prd/feature/03-master-access-rbac.md) — sidebar sendiri "Access":
+    // User, Role, User Access. Dipindah dari Master Data supaya folder controller/view
+    // konsisten dengan grouping sidebar (msd-laravel-folder §6).
+    Route::prefix('access')->name('access.')->group(function () {
+        Route::get('/users', [UserController::class, 'index'])
+            ->name('users');
+        Route::get('/roles', [RoleController::class, 'index'])
+            ->name('roles');
+        Route::get('/user-accesses', [UserAccessController::class, 'index'])
+            ->name('user-accesses');
     });
 
     // HR (.prd/feature/10-leave-management.md, 11-attendance.md) — sidebar sendiri "HR".
