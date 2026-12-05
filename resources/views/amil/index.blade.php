@@ -91,16 +91,25 @@ $i18n = [
     <div class="col-sm-8">
         <div class="panel panel-bd lobidrag">
             <div class="panel-heading">
-                <div class="panel-title">
-                    <h4><i class="fa fa-user m-r-5"></i>{{ __('common.list', ['entity' => __('amil.entity')]) }}</h4>
+                <div class="row">
+                    <div class="col-sm-5">
+                        <div class="panel-title">
+                            <h4><i class="fa fa-user m-r-5"></i>{{ __('common.list', ['entity' => __('amil.entity')]) }}</h4>
+                        </div>
+                    </div>
+                    <div class="col-sm-7">
+                        <div class="input-group input-group-sm">
+                            <input type="text" class="form-control" id="md-filter" placeholder="{{ __('common.search_by_name_or_code') }}">
+                            <span class="input-group-btn">
+                                <button type="button" class="btn btn-primary" id="md-filter-search" title="{{ __('common.search_label') }}"><i class="fa fa-search"></i></button>
+                                <button type="button" class="btn btn-default" id="md-filter-reset" title="{{ __('common.reset_filter_label') }}"><i class="fa fa-times"></i></button>
+                            </span>
+                        </div>
+                    </div>
                 </div>
             </div>
             <div class="panel-body">
                 <div class="table-responsive">
-                    <div class="input-group m-b-15">
-                        <span class="input-group-addon"><i class="fa fa-search"></i></span>
-                        <input type="text" class="form-control input-sm" id="md-filter" placeholder="{{ __('common.search_by_name_or_code') }}">
-                    </div>
                     <table id="md-table" class="footable table table-bordered toggle-arrow-tiny">
                         <thead>
                             <tr>
@@ -348,6 +357,19 @@ $i18n = [
                 state.search = value;
                 loadTable(1);
             }, 300);
+        });
+
+        $('#md-filter-search').on('click', function() {
+            clearTimeout(searchDebounce);
+            state.search = $('#md-filter').val();
+            loadTable(1);
+        });
+
+        $('#md-filter-reset').on('click', function() {
+            clearTimeout(searchDebounce);
+            $('#md-filter').val('');
+            state.search = '';
+            loadTable(1);
         });
 
         $('#md-cancel').on('click', resetForm);

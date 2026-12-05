@@ -50,6 +50,8 @@ return [
     'code_placeholder' => 'Kode :entity',
     'search_by_name_or_code' => 'Cari nama atau code...',
     'search_this_page' => 'Cari di halaman ini',
+    'search_label' => 'Cari',
+    'reset_filter_label' => 'Reset Filter',
     'select_placeholder' => '-- pilih :entity --',
     'select_loading' => '-- memuat --',
     'select_choose' => '-- Pilih --',

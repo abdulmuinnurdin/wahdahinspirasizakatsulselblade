@@ -49,6 +49,8 @@ return [
     'code_placeholder' => ':entity code',
     'search_by_name_or_code' => 'Search by name or code...',
     'search_this_page' => 'Search this page',
+    'search_label' => 'Search',
+    'reset_filter_label' => 'Reset Filter',
     'select_placeholder' => '-- select :entity --',
     'select_loading' => '-- loading --',
     'select_choose' => '-- Select --',
