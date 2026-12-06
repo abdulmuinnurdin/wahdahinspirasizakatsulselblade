@@ -1,5 +1,5 @@
 @extends('layouts.admin', [
-    'title' => 'Adminpage - Responsive Bootstrap Admin Template Dashboard',
+    'title' => 'Responsive Bootstrap Admin Template Dashboard - WIZ-Sulsel Portal',
     'headerTitle' => 'jQuery Mask Plugin',
     'headerSubtitle' => 'A plugin to make masks on form fields',
     'breadcrumb' => 'Form mask',

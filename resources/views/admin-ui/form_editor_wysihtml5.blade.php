@@ -1,5 +1,5 @@
 @extends('layouts.admin', [
-    'title' => 'Adminpage - Responsive Bootstrap Admin Template Dashboard',
+    'title' => 'Responsive Bootstrap Admin Template Dashboard - WIZ-Sulsel Portal',
     'headerTitle' => 'Bootstrap-wysihtml5',
     'headerSubtitle' => 'Simple, beautiful wysiwyg editors .Documentation here <a href="https://jhollingworth.github.io/bootstrap-wysihtml5/" target="_blank">https://jhollingworth.github.io/bootstrap-wysihtml5/</a>',
     'breadcrumb' => 'Text Editor',

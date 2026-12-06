@@ -1,5 +1,5 @@
 @extends('layouts.admin', [
-    'title' => 'Adminpage - Responsive Bootstrap Admin Template Dashboard',
+    'title' => 'Responsive Bootstrap Admin Template Dashboard - WIZ-Sulsel Portal',
     'headerTitle' => 'Slider',
     'headerSubtitle' => 'Ion Range Sliders cool, comfortable and easily customizable range slider with skins support',
     'breadcrumb' => 'Slider',

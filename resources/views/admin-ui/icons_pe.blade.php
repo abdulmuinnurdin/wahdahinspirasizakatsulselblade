@@ -1,5 +1,5 @@
 @extends('layouts.admin', [
-    'title' => 'Adminpage - Responsive Bootstrap Admin Template Dashboard',
+    'title' => 'Responsive Bootstrap Admin Template Dashboard - WIZ-Sulsel Portal',
     'headerTitle' => 'Pixeden icon',
     'headerSubtitle' => 'Complete 202 stroke icons - Pe-icon-7-stroke - 1.2.0',
     'breadcrumb' => 'Pixeden icon',

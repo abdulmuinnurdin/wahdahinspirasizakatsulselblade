@@ -1,5 +1,5 @@
 @extends('layouts.admin', [
-    'title' => 'Adminpage - Responsive Bootstrap Admin Template Dashboard',
+    'title' => 'Responsive Bootstrap Admin Template Dashboard - WIZ-Sulsel Portal',
     'headerTitle' => 'gmaps.js',
     'headerSubtitle' => 'Google Maps API with less pain and more fun. document : <a href="https://hpneo.github.io/gmaps/" target="_blank">https://hpneo.github.io/gmaps/</a>',
     'breadcrumb' => 'gmaps.js',

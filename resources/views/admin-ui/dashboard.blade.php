@@ -1,6 +1,6 @@
 @extends('layouts.admin', [
-    'title' => 'Adminpage - Responsive Bootstrap Admin Template Dashboard',
-    'headerTitle' => 'Adminpage - Responsive Bootstrap Admin Template Dashboard',
+    'title' => 'Responsive Bootstrap Admin Template Dashboard - WIZ-Sulsel Portal',
+    'headerTitle' => 'Responsive Bootstrap Admin Template Dashboard - WIZ-Sulsel Portal',
     'headerSubtitle' => 'Very detailed & featured admin.',
     'breadcrumb' => 'Dashboard',
     'headerIcon' => 'pe-7s-tools',

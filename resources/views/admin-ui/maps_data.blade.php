@@ -1,5 +1,5 @@
 @extends('layouts.admin', [
-    'title' => 'Adminpage - Responsive Bootstrap Admin Template Dashboard',
+    'title' => 'Responsive Bootstrap Admin Template Dashboard - WIZ-Sulsel Portal',
     'headerTitle' => 'Data Maps',
     'headerSubtitle' => 'Customizable SVG map visualizations for the web in a single Javascript file using D3.js',
     'breadcrumb' => 'Data Maps',

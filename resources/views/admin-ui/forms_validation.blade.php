@@ -1,5 +1,5 @@
 @extends('layouts.admin', [
-    'title' => 'Adminpage - Responsive Bootstrap Admin Template Dashboard',
+    'title' => 'Responsive Bootstrap Admin Template Dashboard - WIZ-Sulsel Portal',
     'headerTitle' => 'Validation Form',
     'headerSubtitle' => 'A simple and user-friendly form validator plugin for Bootstrap 3. Documentation here <a href="https://1000hz.github.io/bootstrap-validator/" target="_blank"></a>',
     'breadcrumb' => 'Validation Form',

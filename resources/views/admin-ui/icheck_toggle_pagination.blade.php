@@ -1,5 +1,5 @@
 @extends('layouts.admin', [
-    'title' => 'Adminpage - Responsive Bootstrap Admin Template Dashboard',
+    'title' => 'Responsive Bootstrap Admin Template Dashboard - WIZ-Sulsel Portal',
     'headerTitle' => 'iCheck, Toggle',
     'headerSubtitle' => 'A slideshow component for cycling through elements, like a carousel. Nested carousels are not supported.',
     'breadcrumb' => 'Carousel',

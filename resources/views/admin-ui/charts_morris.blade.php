@@ -1,5 +1,5 @@
 @extends('layouts.admin', [
-    'title' => 'Adminpage - Responsive Bootstrap Admin Template Dashboard',
+    'title' => 'Responsive Bootstrap Admin Template Dashboard - WIZ-Sulsel Portal',
     'headerTitle' => 'Morris Charts',
     'headerSubtitle' => 'Good looking charts shouldn\'t be difficult',
     'breadcrumb' => 'Morris Charts',

@@ -1,5 +1,5 @@
 @extends('layouts.admin', [
-    'title' => 'Adminpage - Responsive Bootstrap Admin Template Dashboard',
+    'title' => 'Responsive Bootstrap Admin Template Dashboard - WIZ-Sulsel Portal',
     'headerTitle' => 'Foo Tables',
     'headerSubtitle' => 'A responsive table plugin built on jQuery and made for Bootstrap.',
     'breadcrumb' => 'tabs',

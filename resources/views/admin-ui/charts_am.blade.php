@@ -1,5 +1,5 @@
 @extends('layouts.admin', [
-    'title' => 'Adminpage - Responsive Bootstrap Admin Template Dashboard',
+    'title' => 'Responsive Bootstrap Admin Template Dashboard - WIZ-Sulsel Portal',
     'headerTitle' => 'Am Charts',
     'headerSubtitle' => 'Programming libraries and tools for all your data visualization needs. Documentation : <a href="https://www.amcharts.com/" target="_blank">https://www.amcharts.com/</a>',
     'breadcrumb' => 'Am Charts',

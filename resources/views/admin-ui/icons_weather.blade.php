@@ -1,5 +1,5 @@
 @extends('layouts.admin', [
-    'title' => 'Adminpage - Responsive Bootstrap Admin Template Dashboard',
+    'title' => 'Responsive Bootstrap Admin Template Dashboard - WIZ-Sulsel Portal',
     'headerTitle' => 'Weather Icons',
     'headerSubtitle' => '22 Weather Themed Icons and CSS',
     'breadcrumb' => 'Fixed',

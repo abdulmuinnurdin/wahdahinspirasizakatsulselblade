@@ -1,5 +1,5 @@
 @extends('layouts.admin', [
-    'title' => 'Adminpage - Responsive Bootstrap Admin Template Dashboard',
+    'title' => 'Responsive Bootstrap Admin Template Dashboard - WIZ-Sulsel Portal',
     'headerTitle' => 'Progress Bars',
     'headerSubtitle' => 'Provide up-to-date feedback on the progress of a workflow or action with simple yet flexible progress bars.',
     'breadcrumb' => 'Progress Bars',

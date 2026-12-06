@@ -1,5 +1,5 @@
 @extends('layouts.admin', [
-    'title' => 'Adminpage - Responsive Bootstrap Admin Template Dashboard',
+    'title' => 'Responsive Bootstrap Admin Template Dashboard - WIZ-Sulsel Portal',
     'headerTitle' => 'Bootstrap Touchspin',
     'headerSubtitle' => 'A mobile and touch friendly input spinner component for Bootstrap 3. It supports the mousewheel and the up/down keys.',
     'breadcrumb' => 'Touchspin',
