@@ -20,6 +20,8 @@ class OrganizationUnit extends Model
     /** @use HasFactory<OrganizationUnitFactory> */
     use HasFactory;
 
+    public const TYPE_GLOBAL = 'global';
+
     public const TYPE_COUNTRY = 'country';
 
     public const TYPE_PROVINCE = 'province';
@@ -28,13 +30,23 @@ class OrganizationUnit extends Model
 
     public const TYPE_OUTLET = 'outlet';
 
-    /** Peta unit_type anak => unit_type parent yang wajib (BR-ORG-02/03/04). Country tidak punya parent. */
+    /**
+     * Peta unit_type anak => daftar unit_type parent yang valid (BR-ORG-02/03/04/12).
+     * Array kosong = unit ini tidak boleh punya parent sama sekali (selalu root).
+     * `country` BUKAN selalu root murni: root-nya opsional (lihat ROOT_ALLOWED_TYPES) —
+     * boleh tanpa parent (negara berdiri sendiri) ATAU punya parent `global` (negara di
+     * bawah organisasi pusat, BR-ORG-12).
+     */
     public const EXPECTED_PARENT_TYPE = [
-        self::TYPE_COUNTRY => null,
-        self::TYPE_PROVINCE => self::TYPE_COUNTRY,
-        self::TYPE_CITY => self::TYPE_PROVINCE,
-        self::TYPE_OUTLET => self::TYPE_CITY,
+        self::TYPE_GLOBAL => [],
+        self::TYPE_COUNTRY => [self::TYPE_GLOBAL],
+        self::TYPE_PROVINCE => [self::TYPE_COUNTRY],
+        self::TYPE_CITY => [self::TYPE_PROVINCE],
+        self::TYPE_OUTLET => [self::TYPE_CITY],
     ];
+
+    /** unit_type yang boleh dibuat tanpa parent (root) — BR-ORG-01/11. */
+    public const ROOT_ALLOWED_TYPES = [self::TYPE_GLOBAL, self::TYPE_COUNTRY];
 
     protected function casts(): array
     {

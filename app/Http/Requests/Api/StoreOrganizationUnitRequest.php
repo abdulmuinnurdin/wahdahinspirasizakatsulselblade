@@ -2,6 +2,9 @@
 
 namespace App\Http\Requests\Api;
 
+use App\Models\OrganizationUnit\OrganizationUnit;
+use Illuminate\Validation\Rule;
+
 class StoreOrganizationUnitRequest extends JsonApiFormRequest
 {
     protected function type(): string
@@ -17,7 +20,7 @@ class StoreOrganizationUnitRequest extends JsonApiFormRequest
     public function rules(): array
     {
         return [
-            'data.attributes.unit_type' => ['required', 'string', 'in:country,province,city,outlet'],
+            'data.attributes.unit_type' => ['required', 'string', Rule::in(array_keys(OrganizationUnit::EXPECTED_PARENT_TYPE))],
             'data.attributes.name' => ['required', 'string', 'max:255'],
             'data.attributes.code' => ['nullable', 'string', 'max:50'],
             'data.attributes.parent_id' => ['nullable', 'integer', 'exists:organization_units,id'],

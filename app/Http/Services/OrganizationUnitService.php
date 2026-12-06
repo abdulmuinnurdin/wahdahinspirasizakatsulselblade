@@ -203,34 +203,36 @@ class OrganizationUnitService
         return $unit;
     }
 
-    /** BR-ORG-02/03/04: validasi unit_type anak sesuai unit_type parent yang diharapkan. */
+    /** BR-ORG-02/03/04/11/12: validasi unit_type anak sesuai daftar unit_type parent yang valid. */
     private function validateParentType(string $unitType, ?OrganizationUnit $parent): void
     {
-        $expectedParentType = OrganizationUnit::EXPECTED_PARENT_TYPE[$unitType] ?? null;
+        $allowedParentTypes = OrganizationUnit::EXPECTED_PARENT_TYPE[$unitType] ?? [];
 
-        if ($expectedParentType === null) {
-            if ($parent !== null) {
+        if ($parent === null) {
+            if (! in_array($unitType, OrganizationUnit::ROOT_ALLOWED_TYPES, true)) {
                 throw ValidationException::withMessages([
-                    'data.attributes.parent_id' => ["Unit bertipe {$unitType} tidak boleh memiliki parent."],
+                    'data.attributes.parent_id' => ["Unit bertipe {$unitType} harus memiliki parent."],
                 ]);
             }
 
             return;
         }
 
-        if ($parent === null || $parent->unit_type !== $expectedParentType) {
+        if (! in_array($parent->unit_type, $allowedParentTypes, true)) {
+            $allowedLabel = $allowedParentTypes !== [] ? implode(', ', $allowedParentTypes) : 'tidak ada (unit ini harus menjadi root)';
+
             throw ValidationException::withMessages([
-                'data.attributes.parent_id' => ["Unit bertipe {$unitType} harus memiliki parent bertipe {$expectedParentType}."],
+                'data.attributes.parent_id' => ["Unit bertipe {$unitType} harus memiliki parent bertipe salah satu dari: {$allowedLabel}."],
             ]);
         }
     }
 
-    /** ERD.md catatan model organisasi: kolom geografi harus sesuai unit_type, dan entitasnya harus ada. */
+    /** ERD.md catatan model organisasi: kolom geografi harus sesuai unit_type, dan entitasnya harus ada. Unit `global` tidak terikat geografi mana pun. */
     private function validateGeographyMapping(string $unitType, array $attributes): void
     {
-        $requiredColumn = self::GEOGRAPHY_COLUMN[$unitType];
+        $requiredColumn = self::GEOGRAPHY_COLUMN[$unitType] ?? null;
 
-        if (empty($attributes[$requiredColumn])) {
+        if ($requiredColumn !== null && empty($attributes[$requiredColumn])) {
             throw ValidationException::withMessages([
                 "data.attributes.{$requiredColumn}" => ["Kolom {$requiredColumn} wajib diisi untuk unit bertipe {$unitType}."],
             ]);

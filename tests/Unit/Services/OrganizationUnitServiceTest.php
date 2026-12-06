@@ -43,6 +43,89 @@ class OrganizationUnitServiceTest extends TestCase
         ]);
     }
 
+    public function test_create_global_root_unit_without_parent(): void
+    {
+        $unit = $this->service->create([
+            'unit_type' => OrganizationUnit::TYPE_GLOBAL,
+            'name' => 'WIZ Pusat',
+        ]);
+
+        $this->assertDatabaseHas('organization_units', ['id' => $unit->id, 'parent_id' => null, 'unit_type' => OrganizationUnit::TYPE_GLOBAL]);
+        $this->assertDatabaseHas('organization_unit_closures', [
+            'ancestor_id' => $unit->id,
+            'descendant_id' => $unit->id,
+            'depth' => 0,
+        ]);
+    }
+
+    public function test_create_global_unit_with_parent_is_rejected(): void
+    {
+        $globalUnit = $this->createGlobalUnit('WIZ Pusat');
+
+        $this->expectException(ValidationException::class);
+
+        $this->service->create([
+            'unit_type' => OrganizationUnit::TYPE_GLOBAL,
+            'name' => 'WIZ Pusat Lain',
+            'parent_id' => $globalUnit->id,
+        ]);
+    }
+
+    public function test_create_global_unit_with_geography_column_is_rejected(): void
+    {
+        $country = Country::factory()->create();
+
+        $this->expectException(ValidationException::class);
+
+        $this->service->create([
+            'unit_type' => OrganizationUnit::TYPE_GLOBAL,
+            'name' => 'WIZ Pusat',
+            'country_id' => $country->id,
+        ]);
+    }
+
+    public function test_create_country_under_global_succeeds(): void
+    {
+        $globalUnit = $this->createGlobalUnit('WIZ Pusat');
+        $country = Country::factory()->create();
+
+        $countryUnit = $this->service->create([
+            'unit_type' => OrganizationUnit::TYPE_COUNTRY,
+            'name' => 'WIZ Indonesia',
+            'parent_id' => $globalUnit->id,
+            'country_id' => $country->id,
+        ]);
+
+        $this->assertDatabaseHas('organization_units', ['id' => $countryUnit->id, 'parent_id' => $globalUnit->id]);
+        $this->assertDatabaseHas('organization_unit_closures', [
+            'ancestor_id' => $globalUnit->id,
+            'descendant_id' => $countryUnit->id,
+            'depth' => 1,
+        ]);
+    }
+
+    public function test_create_country_with_non_global_parent_is_rejected(): void
+    {
+        $countryUnit = $this->createCountryUnit();
+        $province = Province::factory()->create(['country_id' => $countryUnit->country_id]);
+        $provinceUnit = $this->service->create([
+            'unit_type' => OrganizationUnit::TYPE_PROVINCE,
+            'name' => 'Sulawesi Selatan',
+            'parent_id' => $countryUnit->id,
+            'province_id' => $province->id,
+        ]);
+        $otherCountry = Country::factory()->create();
+
+        $this->expectException(ValidationException::class);
+
+        $this->service->create([
+            'unit_type' => OrganizationUnit::TYPE_COUNTRY,
+            'name' => 'WIZ Arab Saudi',
+            'parent_id' => $provinceUnit->id,
+            'country_id' => $otherCountry->id,
+        ]);
+    }
+
     public function test_create_province_under_country_succeeds(): void
     {
         $countryUnit = $this->createCountryUnit();
@@ -269,6 +352,14 @@ class OrganizationUnitServiceTest extends TestCase
 
         $this->service->activate($countryUnit);
         $this->assertDatabaseHas('organization_units', ['id' => $countryUnit->id, 'is_active' => true]);
+    }
+
+    private function createGlobalUnit(string $name = 'WIZ Pusat'): OrganizationUnit
+    {
+        return $this->service->create([
+            'unit_type' => OrganizationUnit::TYPE_GLOBAL,
+            'name' => $name,
+        ]);
     }
 
     private function createCountryUnit(string $name = 'Indonesia'): OrganizationUnit

@@ -1,7 +1,7 @@
 @extends('layouts.admin', [
-    'title' => 'Adminpage - '.__('master-data.organization_units.entity'),
-    'headerTitle' => __('master-data.organization_units.entity'),
+    'title' => __('master-data.organization_units.entity').' - WIZ-Sulsel Portal',    'headerTitle' => __('master-data.organization_units.entity'),
     'headerSubtitle' => __('master-data.organization_units.subtitle', [
+        'global' => __('master-data.organization_units.unit_type_global'),
         'countries' => __('master-data.countries.entity'),
         'provinces' => __('master-data.provinces.entity'),
         'cities' => __('master-data.cities.entity'),
@@ -95,6 +95,7 @@
                         <div class="col-sm-8">
                             <select class="form-control" id="ou-unit-type" required>
                                 <option value="">{{ __('common.select_choose') }}</option>
+                                <option value="global">{{ __('master-data.organization_units.unit_type_global') }}</option>
                                 <option value="country">{{ __('master-data.countries.entity') }}</option>
                                 <option value="province">{{ __('master-data.provinces.entity') }}</option>
                                 <option value="city">{{ __('master-data.cities.entity') }}</option>
@@ -223,8 +224,11 @@
         var searchDebounce = null;
         var parentNameCache = {};
 
+        /** Tipe parent yang ditampilkan di dropdown Parent. `country` opsional: boleh tanpa
+         *  parent (root berdiri sendiri) ATAU `global` (di bawah organisasi pusat, BR-ORG-12). */
         var EXPECTED_PARENT_TYPE = {
-            country: null,
+            global: null,
+            country: 'global',
             province: 'country',
             city: 'province',
             outlet: 'city',
@@ -440,7 +444,7 @@
 
             if (!expectedParentType) {
                 $select.empty().append('<option value="">' + I18N.noParentRoot + '</option>');
-                $select.prop('disabled', unitType === 'country');
+                $select.prop('disabled', unitType === 'global');
 
                 return $.Deferred().resolve().promise();
             }
@@ -660,7 +664,7 @@
             } else {
                 var unitType = $('#ou-unit-type').val();
 
-                if (!unitType || !GEOGRAPHY[unitType]) {
+                if (!unitType) {
                     showFormError(I18N.unitTypeRequired);
                     toastr.error(I18N.unitTypeRequired);
 
@@ -668,7 +672,10 @@
                 }
 
                 attributes.unit_type = unitType;
-                attributes[GEOGRAPHY[unitType].column] = $('#ou-geography').val() || null;
+
+                if (GEOGRAPHY[unitType]) {
+                    attributes[GEOGRAPHY[unitType].column] = $('#ou-geography').val() || null;
+                }
             }
 
             var $submit = $('#ou-submit');

@@ -36,7 +36,8 @@ return [
 
     'organization_units' => [
         'entity' => 'Unit Organisasi',
-        'subtitle' => 'Struktur organisasi: :countries, :provinces, :cities, :outlets',
+        'subtitle' => 'Struktur organisasi: :global, :countries, :provinces, :cities, :outlets',
+        'unit_type_global' => 'Pusat (Global)',
     ],
 
     'positions' => [
@@ -61,6 +62,23 @@ return [
     'document_types' => [
         'entity' => 'Jenis Dokumen',
         'subtitle' => 'Master data jenis dokumen',
+    ],
+
+    'donatur_types' => [
+        'entity' => 'Jenis Donatur',
+        'subtitle' => 'Master data jenis donatur (Individu/Institusi)',
+    ],
+
+    'occupations' => [
+        'entity' => 'Pekerjaan',
+        'subtitle' => 'Master data pekerjaan donatur',
+        'is_entrepreneur_column' => 'Pengusaha?',
+        'is_entrepreneur_hint' => 'Centang jika pekerjaan ini tergolong pengusaha/wirausaha (mewajibkan Bidang Usaha di form Donatur).',
+    ],
+
+    'business_fields' => [
+        'entity' => 'Bidang Usaha',
+        'subtitle' => 'Master data bidang usaha donatur',
     ],
 
 ];
