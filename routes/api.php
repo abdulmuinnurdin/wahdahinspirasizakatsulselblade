@@ -113,6 +113,13 @@ Route::middleware(EnforceJsonApi::class)
             Route::post('/document-types/{documentType}/activate', [DocumentTypeController::class, 'activate']);
             Route::post('/document-types/{documentType}/deactivate', [DocumentTypeController::class, 'deactivate']);
 
+            // Master Donatur (.prd/feature/14-master-donatur.md): tanpa delete, hanya activate/deactivate.
+            Route::get('/donatur-types', [DonaturTypeController::class, 'index']);
+            Route::post('/donatur-types', [DonaturTypeController::class, 'store']);
+            Route::get('/donatur-types/{donaturType}', [DonaturTypeController::class, 'show']);
+            Route::patch('/donatur-types/{donaturType}', [DonaturTypeController::class, 'update']);
+            Route::post('/donatur-types/{donaturType}/activate', [DonaturTypeController::class, 'activate']);
+            Route::post('/donatur-types/{donaturType}/deactivate', [DonaturTypeController::class, 'deactivate']);
             // RBAC: Role & Permission management (.prd/feature/03-master-access-rbac.md FR-RBAC-01/02)
             Route::get('/roles', [RoleController::class, 'index']);
             Route::post('/roles', [RoleController::class, 'store']);
