@@ -7,6 +7,7 @@ use App\Http\Controllers\Api\V1\Amil\AmilController;
 use App\Http\Controllers\Api\V1\Amil\AmilDocumentController;
 use App\Http\Controllers\Api\V1\Amil\AmilEducationController;
 use App\Http\Controllers\Api\V1\Amil\AmilFamilyMemberController;
+use App\Http\Controllers\Api\V1\Amil\AmilPasswordController;
 use App\Http\Controllers\Api\V1\Access\AccessLevelController;
 use App\Http\Controllers\Api\V1\Access\PermissionController;
 use App\Http\Controllers\Api\V1\Access\RoleController;
@@ -22,15 +23,24 @@ use App\Http\Controllers\Api\V1\ContextController;
 use App\Http\Controllers\Api\V1\Hr\AttendanceController;
 use App\Http\Controllers\Api\V1\Hr\LeaveRequestController;
 use App\Http\Controllers\Api\V1\Hr\LeaveTypeController;
+use App\Http\Controllers\Api\V1\MasterData\BusinessFieldController;
 use App\Http\Controllers\Api\V1\MasterData\CityController;
 use App\Http\Controllers\Api\V1\MasterData\CountryController;
 use App\Http\Controllers\Api\V1\MasterData\DocumentTypeController;
+use App\Http\Controllers\Api\V1\MasterData\DonaturTypeController;
 use App\Http\Controllers\Api\V1\MasterData\EducationLevelController;
 use App\Http\Controllers\Api\V1\MasterData\EmploymentTypeController;
+use App\Http\Controllers\Api\V1\MasterData\OccupationController;
 use App\Http\Controllers\Api\V1\MasterData\OrganizationUnitController;
+use App\Http\Controllers\Api\V1\MasterData\OrganizationUnitLogoController;
 use App\Http\Controllers\Api\V1\MasterData\OutletController;
 use App\Http\Controllers\Api\V1\MasterData\PositionController;
+use App\Http\Controllers\Api\V1\MasterData\ProgramController;
+use App\Http\Controllers\Api\V1\MasterData\ProgramClusterController;
+use App\Http\Controllers\Api\V1\MasterData\ProgramFieldController;
 use App\Http\Controllers\Api\V1\MasterData\ProvinceController;
+use App\Http\Controllers\Api\V1\Donatur\DonaturController;
+use App\Http\Controllers\Api\V1\Mustahik\MustahikController;
 use App\Http\Middleware\EnforceJsonApi;
 use Illuminate\Support\Facades\Route;
 
@@ -53,6 +63,10 @@ Route::middleware(EnforceJsonApi::class)
             Route::post('/organization-units/{organizationUnit}/deactivate', [OrganizationUnitController::class, 'deactivate']);
             Route::get('/organization-units/{organizationUnit}/ancestors', [OrganizationUnitController::class, 'ancestors']);
             Route::get('/organization-units/{organizationUnit}/descendants', [OrganizationUnitController::class, 'descendants']);
+
+            // Logo organisasi OPSIONAL (bukan field wajib), endpoint terpisah sama pola amil avatar.
+            Route::post('/organization-units/{organizationUnit}/logo', [OrganizationUnitLogoController::class, 'store']);
+            Route::delete('/organization-units/{organizationUnit}/logo', [OrganizationUnitLogoController::class, 'destroy']);
 
             // Master geografi: tanpa delete, hanya activate/deactivate (konsisten dengan Organization Unit).
             Route::get('/countries', [CountryController::class, 'index']);
@@ -120,6 +134,78 @@ Route::middleware(EnforceJsonApi::class)
             Route::patch('/donatur-types/{donaturType}', [DonaturTypeController::class, 'update']);
             Route::post('/donatur-types/{donaturType}/activate', [DonaturTypeController::class, 'activate']);
             Route::post('/donatur-types/{donaturType}/deactivate', [DonaturTypeController::class, 'deactivate']);
+
+            // FR-DNT-10: store() juga dipakai inline-add dari form Donatur (autocomplete Pekerjaan).
+            Route::get('/occupations', [OccupationController::class, 'index']);
+            Route::post('/occupations', [OccupationController::class, 'store']);
+            Route::get('/occupations/{occupation}', [OccupationController::class, 'show']);
+            Route::patch('/occupations/{occupation}', [OccupationController::class, 'update']);
+            Route::post('/occupations/{occupation}/activate', [OccupationController::class, 'activate']);
+            Route::post('/occupations/{occupation}/deactivate', [OccupationController::class, 'deactivate']);
+
+            Route::get('/business-fields', [BusinessFieldController::class, 'index']);
+            Route::post('/business-fields', [BusinessFieldController::class, 'store']);
+            Route::get('/business-fields/{businessField}', [BusinessFieldController::class, 'show']);
+            Route::patch('/business-fields/{businessField}', [BusinessFieldController::class, 'update']);
+            Route::post('/business-fields/{businessField}/activate', [BusinessFieldController::class, 'activate']);
+            Route::post('/business-fields/{businessField}/deactivate', [BusinessFieldController::class, 'deactivate']);
+
+            // Master Program (PRD Modul Program & SPP): hierarki Klaster -> Bidang -> Nama
+            // Program. Tanpa delete, hanya activate/deactivate.
+            Route::get('/program-clusters', [ProgramClusterController::class, 'index']);
+            Route::post('/program-clusters', [ProgramClusterController::class, 'store']);
+            Route::get('/program-clusters/{programCluster}', [ProgramClusterController::class, 'show']);
+            Route::patch('/program-clusters/{programCluster}', [ProgramClusterController::class, 'update']);
+            Route::post('/program-clusters/{programCluster}/activate', [ProgramClusterController::class, 'activate']);
+            Route::post('/program-clusters/{programCluster}/deactivate', [ProgramClusterController::class, 'deactivate']);
+
+            Route::get('/program-fields', [ProgramFieldController::class, 'index']);
+            Route::post('/program-fields', [ProgramFieldController::class, 'store']);
+            Route::get('/program-fields/{programField}', [ProgramFieldController::class, 'show']);
+            Route::patch('/program-fields/{programField}', [ProgramFieldController::class, 'update']);
+            Route::post('/program-fields/{programField}/activate', [ProgramFieldController::class, 'activate']);
+            Route::post('/program-fields/{programField}/deactivate', [ProgramFieldController::class, 'deactivate']);
+
+            Route::get('/programs', [ProgramController::class, 'index']);
+            Route::post('/programs', [ProgramController::class, 'store']);
+            Route::get('/programs/{program}', [ProgramController::class, 'show']);
+            Route::patch('/programs/{program}', [ProgramController::class, 'update']);
+            Route::post('/programs/{program}/activate', [ProgramController::class, 'activate']);
+            Route::post('/programs/{program}/deactivate', [ProgramController::class, 'deactivate']);
+
+            // Donatur (.prd/feature/14-master-donatur.md): tanpa delete, hanya transisi status
+            // (BR-DNT-14). List di-scope per wilayah lewat OrganizationUnitAccessService (BR-DNT-13).
+            Route::get('/donaturs', [DonaturController::class, 'index']);
+            Route::post('/donaturs', [DonaturController::class, 'store']);
+            Route::get('/donaturs/{donatur}', [DonaturController::class, 'show']);
+            Route::patch('/donaturs/{donatur}', [DonaturController::class, 'update']);
+            Route::post('/donaturs/{donatur}/activate', [DonaturController::class, 'activate']);
+            Route::post('/donaturs/{donatur}/deactivate', [DonaturController::class, 'deactivate']);
+            Route::post('/donaturs/{donatur}/block', [DonaturController::class, 'block']);
+            Route::post('/donaturs/{donatur}/home-photo', [DonaturController::class, 'uploadHomePhoto']);
+            Route::post('/donaturs/{donatur}/ktp-photo', [DonaturController::class, 'uploadKtpPhoto']);
+            Route::get('/donaturs/{donatur}/ktp-photo/download', [DonaturController::class, 'downloadKtpPhoto']);
+            Route::post('/donaturs/{donatur}/kk-photo', [DonaturController::class, 'uploadKkPhoto']);
+            Route::get('/donaturs/{donatur}/kk-photo/download', [DonaturController::class, 'downloadKkPhoto']);
+
+            // Mustahik (.prd/feature/15-master-mustahik.md): tanpa delete, hanya transisi
+            // status (BR-MHK-04/13). List di-scope per wilayah (BR-MHK-09). FR-MHK-07:
+            // endpoint ini juga dipakai mobile app survey/verifikasi lapangan.
+            Route::get('/mustahiks', [MustahikController::class, 'index']);
+            Route::post('/mustahiks', [MustahikController::class, 'store']);
+            Route::get('/mustahiks/{mustahik}', [MustahikController::class, 'show']);
+            Route::patch('/mustahiks/{mustahik}', [MustahikController::class, 'update']);
+            Route::post('/mustahiks/{mustahik}/activate', [MustahikController::class, 'activate']);
+            Route::post('/mustahiks/{mustahik}/deactivate', [MustahikController::class, 'deactivate']);
+            Route::post('/mustahiks/{mustahik}/home-photo', [MustahikController::class, 'uploadHomePhoto']);
+            Route::get('/mustahiks/{mustahik}/home-photo/download', [MustahikController::class, 'downloadHomePhoto']);
+            Route::post('/mustahiks/{mustahik}/profile-photo', [MustahikController::class, 'uploadProfilePhoto']);
+            Route::get('/mustahiks/{mustahik}/profile-photo/download', [MustahikController::class, 'downloadProfilePhoto']);
+            Route::post('/mustahiks/{mustahik}/ktp-photo', [MustahikController::class, 'uploadKtpPhoto']);
+            Route::get('/mustahiks/{mustahik}/ktp-photo/download', [MustahikController::class, 'downloadKtpPhoto']);
+            Route::post('/mustahiks/{mustahik}/kk-photo', [MustahikController::class, 'uploadKkPhoto']);
+            Route::get('/mustahiks/{mustahik}/kk-photo/download', [MustahikController::class, 'downloadKkPhoto']);
+
             // RBAC: Role & Permission management (.prd/feature/03-master-access-rbac.md FR-RBAC-01/02)
             Route::get('/roles', [RoleController::class, 'index']);
             Route::post('/roles', [RoleController::class, 'store']);
@@ -179,6 +265,9 @@ Route::middleware(EnforceJsonApi::class)
             Route::post('/amils/{amil}/documents/{document}/set-as-avatar', [AmilDocumentController::class, 'setAsAvatar']);
 
             Route::post('/amils/{amil}/avatar', [AmilAvatarController::class, 'store']);
+            Route::delete('/amils/{amil}/avatar', [AmilAvatarController::class, 'destroy']);
+
+            Route::patch('/amils/{amil}/password', [AmilPasswordController::class, 'update']);
 
             // Membership (.prd/feature/06-membership.md).
             Route::post('/amils/{amil}/membership', [MembershipController::class, 'store']);
