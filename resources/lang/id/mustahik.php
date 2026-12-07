@@ -1,0 +1,131 @@
+<?php
+
+return [
+
+    /*
+    |--------------------------------------------------------------------------
+    | Mustahik Module Strings
+    |--------------------------------------------------------------------------
+    |
+    | Key wajib 1:1 sama dengan resources/lang/en/mustahik.php sesuai
+    | ./.claude/skills/msd-laravel-i18n/SKILL.md bagian 2.
+    |
+    */
+
+    'menu' => 'Mustahik',
+
+    'mustahiks' => [
+        'entity' => 'Mustahik',
+        'subtitle' => 'Data calon/penerima manfaat zakat',
+    ],
+
+    'add_label' => 'Add Mustahik',
+    'status_active' => 'Aktif',
+    'status_inactive' => 'Nonaktif',
+    'activate_action' => 'Aktifkan',
+    'deactivate_action' => 'Nonaktifkan',
+
+    'section_required' => 'Data Wajib',
+    'section_identity' => 'Tambahan Identitas',
+    'section_family' => 'Tambahan Keluarga dan Tanggungan',
+    'section_occupation' => 'Tambahan Pekerjaan dan Ekonomi',
+
+    'mustahik_code_column' => 'Kode Mustahik',
+    'ktp_address_column' => 'Alamat KTP',
+    'domicile_address_column' => 'Alamat Domisili',
+    'country_column' => 'Negara',
+    'province_column' => 'Provinsi',
+    'city_column' => 'Kota',
+    'district_name_column' => 'Kecamatan',
+    'village_name_column' => 'Kelurahan/Desa',
+    'hamlet_column' => 'Dusun/Lingkungan',
+    'rt_column' => 'RT',
+    'rw_column' => 'RW',
+    'postal_code_column' => 'Kode Pos',
+    'latitude_column' => 'Latitude',
+    'longitude_column' => 'Longitude',
+    'domicile_status_column' => 'Status Domisili',
+    'domicile_status_tetap' => 'Tetap',
+    'domicile_status_sementara' => 'Sementara',
+    'domicile_status_mengungsi' => 'Mengungsi',
+    'outlet_column' => 'Gerai',
+    'phone_column' => 'No. HP',
+
+    'home_photo_column' => 'Foto Rumah/Lokasi',
+    'gender_column' => 'Jenis Kelamin',
+    'gender_male' => 'Laki-laki',
+    'gender_female' => 'Perempuan',
+    'birth_place_column' => 'Tempat Lahir',
+    'birth_date_column' => 'Tanggal Lahir',
+    'religion_column' => 'Agama',
+    'nik_column' => 'NIK',
+    'no_kk_column' => 'No. KK',
+    'ktp_photo_column' => 'Foto KTP',
+    'kk_photo_column' => 'Foto KK',
+    'marital_status_column' => 'Status Perkawinan',
+    'marital_status_belum_menikah' => 'Belum Menikah',
+    'marital_status_menikah' => 'Menikah',
+    'marital_status_cerai_hidup' => 'Cerai Hidup',
+    'marital_status_cerai_mati' => 'Cerai Mati',
+    'profile_photo_column' => 'Foto Profil',
+    'residency_status_column' => 'Status Kependudukan',
+    'residency_status_wni' => 'WNI',
+    'residency_status_wna' => 'WNA',
+
+    'head_of_family_name_column' => 'Nama Kepala Keluarga',
+    'relationship_to_head_column' => 'Hubungan dengan Kepala Keluarga',
+    'relationship_to_head_diri_sendiri' => 'Diri Sendiri',
+    'relationship_to_head_suami' => 'Suami',
+    'relationship_to_head_istri' => 'Istri',
+    'relationship_to_head_anak' => 'Anak',
+    'relationship_to_head_orang_tua' => 'Orang Tua',
+    'relationship_to_head_lainnya' => 'Lainnya',
+    'family_member_count_column' => 'Jumlah Anggota Keluarga',
+    'dependent_count_column' => 'Jumlah Tanggungan',
+    'children_count_column' => 'Jumlah Anak',
+    'schooling_children_count_column' => 'Jumlah Anak Sekolah',
+    'dropout_children_count_column' => 'Jumlah Anak Putus Sekolah',
+    'elderly_count_column' => 'Jumlah Lansia',
+    'disabled_member_count_column' => 'Jumlah Penyandang Disabilitas',
+    'unemployed_member_count_column' => 'Jumlah Anggota Tidak Bekerja',
+    'orphan_status_column' => 'Status Yatim/Piatu',
+    'orphan_status_yatim' => 'Yatim',
+    'orphan_status_piatu' => 'Piatu',
+    'orphan_status_yatim_piatu' => 'Yatim Piatu',
+    'orphan_status_tidak' => 'Tidak',
+
+    'occupation_column' => 'Pekerjaan',
+    'secondary_occupation_column' => 'Pekerjaan Sampingan',
+    'employment_status_column' => 'Status Pekerjaan',
+    'employment_status_tetap' => 'Tetap',
+    'employment_status_kontrak' => 'Kontrak',
+    'employment_status_harian' => 'Harian',
+    'employment_status_tidak_bekerja' => 'Tidak Bekerja',
+    'workplace_name_column' => 'Nama Tempat Kerja',
+    'business_field_column' => 'Bidang Usaha',
+    'primary_income_column' => 'Penghasilan Utama',
+    'additional_income_column' => 'Penghasilan Tambahan',
+    'spouse_income_column' => 'Penghasilan Pasangan',
+    'family_member_income_column' => 'Penghasilan Anggota Keluarga Lain',
+    'total_family_income_column' => 'Total Penghasilan Keluarga',
+    'food_expense_column' => 'Pengeluaran Makanan',
+    'education_expense_column' => 'Pengeluaran Pendidikan',
+    'health_expense_column' => 'Pengeluaran Kesehatan',
+    'housing_expense_column' => 'Pengeluaran Tempat Tinggal',
+    'transportation_expense_column' => 'Pengeluaran Transportasi',
+    'debt_amount_column' => 'Jumlah Utang/Cicilan',
+    'debt_source_column' => 'Sumber Utang',
+    'productive_assets_column' => 'Aset Produktif',
+    'nonproductive_assets_column' => 'Aset Nonproduktif',
+
+    'occupation_search_placeholder' => 'Ketik untuk cari pekerjaan...',
+    'occupation_add_new' => 'Tambah ":name" sebagai pekerjaan baru',
+    'occupation_added' => 'Pekerjaan baru berhasil ditambahkan.',
+    'upload_after_save_hint' => 'Simpan data Mustahik terlebih dahulu sebelum mengunggah foto/dokumen.',
+    'upload_label' => 'Unggah',
+    'download_label' => 'Unduh',
+    'no_file_label' => 'Belum ada file',
+    'photo_uploaded' => 'File berhasil diunggah.',
+    'photo_upload_failed' => 'Gagal mengunggah file.',
+
+];

@@ -1,0 +1,131 @@
+<?php
+
+return [
+
+    /*
+    |--------------------------------------------------------------------------
+    | Mustahik Module Strings
+    |--------------------------------------------------------------------------
+    |
+    | Keys MUST stay 1:1 with resources/lang/id/mustahik.php per
+    | ./.claude/skills/msd-laravel-i18n/SKILL.md section 2.
+    |
+    */
+
+    'menu' => 'Mustahik',
+
+    'mustahiks' => [
+        'entity' => 'Mustahik',
+        'subtitle' => 'Zakat beneficiary candidates/recipients data',
+    ],
+
+    'add_label' => 'Add Mustahik',
+    'status_active' => 'Active',
+    'status_inactive' => 'Inactive',
+    'activate_action' => 'Activate',
+    'deactivate_action' => 'Deactivate',
+
+    'section_required' => 'Required Data',
+    'section_identity' => 'Additional Identity',
+    'section_family' => 'Family and Dependents',
+    'section_occupation' => 'Occupation and Economic Data',
+
+    'mustahik_code_column' => 'Mustahik Code',
+    'ktp_address_column' => 'ID Card Address',
+    'domicile_address_column' => 'Domicile Address',
+    'country_column' => 'Country',
+    'province_column' => 'Province',
+    'city_column' => 'City',
+    'district_name_column' => 'District',
+    'village_name_column' => 'Village',
+    'hamlet_column' => 'Hamlet',
+    'rt_column' => 'RT',
+    'rw_column' => 'RW',
+    'postal_code_column' => 'Postal Code',
+    'latitude_column' => 'Latitude',
+    'longitude_column' => 'Longitude',
+    'domicile_status_column' => 'Domicile Status',
+    'domicile_status_tetap' => 'Permanent',
+    'domicile_status_sementara' => 'Temporary',
+    'domicile_status_mengungsi' => 'Displaced',
+    'outlet_column' => 'Outlet',
+    'phone_column' => 'Phone',
+
+    'home_photo_column' => 'Home/Location Photo',
+    'gender_column' => 'Gender',
+    'gender_male' => 'Male',
+    'gender_female' => 'Female',
+    'birth_place_column' => 'Birth Place',
+    'birth_date_column' => 'Birth Date',
+    'religion_column' => 'Religion',
+    'nik_column' => 'National ID Number',
+    'no_kk_column' => 'Family Card Number',
+    'ktp_photo_column' => 'ID Card Photo',
+    'kk_photo_column' => 'Family Card Photo',
+    'marital_status_column' => 'Marital Status',
+    'marital_status_belum_menikah' => 'Single',
+    'marital_status_menikah' => 'Married',
+    'marital_status_cerai_hidup' => 'Divorced',
+    'marital_status_cerai_mati' => 'Widowed',
+    'profile_photo_column' => 'Profile Photo',
+    'residency_status_column' => 'Residency Status',
+    'residency_status_wni' => 'Citizen',
+    'residency_status_wna' => 'Foreigner',
+
+    'head_of_family_name_column' => 'Head of Family Name',
+    'relationship_to_head_column' => 'Relationship to Head of Family',
+    'relationship_to_head_diri_sendiri' => 'Self',
+    'relationship_to_head_suami' => 'Husband',
+    'relationship_to_head_istri' => 'Wife',
+    'relationship_to_head_anak' => 'Child',
+    'relationship_to_head_orang_tua' => 'Parent',
+    'relationship_to_head_lainnya' => 'Other',
+    'family_member_count_column' => 'Family Member Count',
+    'dependent_count_column' => 'Dependent Count',
+    'children_count_column' => 'Children Count',
+    'schooling_children_count_column' => 'Schooling Children Count',
+    'dropout_children_count_column' => 'Dropout Children Count',
+    'elderly_count_column' => 'Elderly Count',
+    'disabled_member_count_column' => 'Disabled Member Count',
+    'unemployed_member_count_column' => 'Unemployed Member Count',
+    'orphan_status_column' => 'Orphan Status',
+    'orphan_status_yatim' => 'Orphan (father)',
+    'orphan_status_piatu' => 'Orphan (mother)',
+    'orphan_status_yatim_piatu' => 'Orphan (both)',
+    'orphan_status_tidak' => 'Not an orphan',
+
+    'occupation_column' => 'Occupation',
+    'secondary_occupation_column' => 'Secondary Occupation',
+    'employment_status_column' => 'Employment Status',
+    'employment_status_tetap' => 'Permanent',
+    'employment_status_kontrak' => 'Contract',
+    'employment_status_harian' => 'Daily',
+    'employment_status_tidak_bekerja' => 'Unemployed',
+    'workplace_name_column' => 'Workplace Name',
+    'business_field_column' => 'Business Field',
+    'primary_income_column' => 'Primary Income',
+    'additional_income_column' => 'Additional Income',
+    'spouse_income_column' => 'Spouse Income',
+    'family_member_income_column' => 'Other Family Member Income',
+    'total_family_income_column' => 'Total Family Income',
+    'food_expense_column' => 'Food Expense',
+    'education_expense_column' => 'Education Expense',
+    'health_expense_column' => 'Health Expense',
+    'housing_expense_column' => 'Housing Expense',
+    'transportation_expense_column' => 'Transportation Expense',
+    'debt_amount_column' => 'Debt/Installment Amount',
+    'debt_source_column' => 'Debt Source',
+    'productive_assets_column' => 'Productive Assets',
+    'nonproductive_assets_column' => 'Non-productive Assets',
+
+    'occupation_search_placeholder' => 'Type to search occupation...',
+    'occupation_add_new' => 'Add ":name" as a new occupation',
+    'occupation_added' => 'New occupation added successfully.',
+    'upload_after_save_hint' => 'Save the Mustahik data first before uploading photos/documents.',
+    'upload_label' => 'Upload',
+    'download_label' => 'Download',
+    'no_file_label' => 'No file yet',
+    'photo_uploaded' => 'File uploaded successfully.',
+    'photo_upload_failed' => 'Failed to upload file.',
+
+];
