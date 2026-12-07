@@ -93,6 +93,14 @@ class RolesAndPermissionsSeeder extends Seeder
             'user-access.create',
             'user-access.update',
             'user-access.manage',
+            'donatur-type.view',
+            'donatur-type.create',
+            'donatur-type.update',
+            'donatur-type.manage',
+            'business-field.view',
+            'business-field.create',
+            'business-field.update',
+            'business-field.manage',
         ];
 
         foreach ($permissions as $permission) {
