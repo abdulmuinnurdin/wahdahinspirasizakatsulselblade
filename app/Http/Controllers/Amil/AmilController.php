@@ -15,10 +15,22 @@ class AmilController extends Controller
         ]);
     }
 
+    public function create(): View
+    {
+        return view('amil.create');
+    }
+
     public function show(Amil $amil): View
     {
-        return view('amil.detail', [
-            'amil' => $amil,
+        return view('amil.show', [
+            'amil' => $amil->loadMissing('user'),
+        ]);
+    }
+
+    public function edit(Amil $amil): View
+    {
+        return view('amil.edit', [
+            'amil' => $amil->loadMissing('user'),
         ]);
     }
 }

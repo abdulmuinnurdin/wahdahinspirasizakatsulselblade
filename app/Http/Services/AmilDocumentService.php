@@ -27,6 +27,7 @@ class AmilDocumentService
 
     public function __construct(
         private readonly FileUploadService $fileUploadService,
+        private readonly ProfileAvatarService $profileAvatarService,
         private readonly AuditService $auditService,
     ) {}
 
@@ -79,28 +80,31 @@ class AmilDocumentService
      * FR-AMIL-07a jalur 1: dokumen "Foto" yang SUDAH di-upload dijadikan avatar. File asli
      * di storage privat TETAP ADA — hasil compress disimpan terpisah ke storage avatar
      * public (BR-AMIL-08), menghasilkan 2 file fisik.
+     *
+     * BR-AMIL-09 update: avatar HANYA ada di sisi User, jadi yang diedit adalah
+     * `$amil->user->avatar_path` lewat ProfileAvatarService, bukan kolom di Amil.
      */
     public function setAsAvatar(Amil $amil, Document $document): Amil
     {
         $traceId = TraceId::current();
+        $amil->loadMissing('user');
+        $oldPath = $amil->user->avatar_path;
 
-        $oldPath = $amil->avatar_path;
-        $result = $this->fileUploadService->storeAvatarFromDisk(config('upload.categories.document.disk'), $document->path, 'amil-avatars');
-
-        if ($amil->avatar_path) {
-            $this->fileUploadService->delete('public', $amil->avatar_path);
-        }
-
-        $amil->update(['avatar_path' => $result->path]);
+        $this->profileAvatarService->replaceFromDisk(
+            $amil->user,
+            config('upload.categories.document.disk'),
+            $document->path,
+            'amil-avatars',
+        );
 
         // BR-AMIL-09: event terpisah dari amil.document.created (upload) yang memicunya.
-        $this->auditService->log('amil.avatar.updated', $amil, ['avatar_path' => $oldPath], ['avatar_path' => $result->path], null, null, null);
+        $this->auditService->log('amil.avatar.updated', $amil, ['avatar_path' => $oldPath], ['avatar_path' => $amil->user->avatar_path], null, null, null);
 
         Log::channel($this->channelLog)->info(
             $this->headerLog.'SET_AS_AVATAR => '.$traceId.' => setAsAvatar : SUCCESS',
             ['trace_id' => $traceId, 'amil_id' => $amil->id, 'document_id' => $document->id]
         );
 
-        return $amil->fresh();
+        return $amil->fresh('user');
     }
 }

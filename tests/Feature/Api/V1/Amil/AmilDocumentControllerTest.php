@@ -123,9 +123,9 @@ class AmilDocumentControllerTest extends TestCase
         $this->assertNotNull($response->json('data.attributes.avatar_url'));
 
         Storage::disk('local')->assertExists($document->path);
-        $amil->refresh();
-        Storage::disk('public')->assertExists($amil->avatar_path);
-        $this->assertNotEquals($document->path, $amil->avatar_path);
+        $amil->user->refresh();
+        Storage::disk('public')->assertExists($amil->user->avatar_path);
+        $this->assertNotEquals($document->path, $amil->user->avatar_path);
     }
 
     public function test_cannot_set_as_avatar_a_document_not_owned_by_amil(): void

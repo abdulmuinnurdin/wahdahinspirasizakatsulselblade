@@ -2,7 +2,6 @@
 
 namespace App\JsonApi\Serializers;
 
-use App\Http\Services\FileUploadService;
 use App\Models\Amil\Amil;
 
 final class AmilSerializer
@@ -19,9 +18,28 @@ final class AmilSerializer
                 'place_of_birth' => $amil->place_of_birth,
                 'date_of_birth' => $amil->date_of_birth?->toDateString(),
                 'phone' => $amil->phone,
-                'avatar_url' => $amil->avatar_path ? app(FileUploadService::class)->publicUrl('public', $amil->avatar_path) : null,
+                // Avatar hanya ada di sisi User (BR-AMIL-09) — null kalau relasi 'user' belum di-eager-load.
+                'avatar_url' => $amil->relationLoaded('user') ? $amil->user?->avatarUrl() : null,
                 'started_at' => $amil->started_at?->toDateString(),
                 'status' => $amil->status,
+                'user' => $amil->relationLoaded('user') && $amil->user
+                    ? [
+                        'id' => $amil->user->id,
+                        'name' => $amil->user->name,
+                        'email' => $amil->user->email,
+                        'roles' => $amil->user->relationLoaded('roles')
+                            ? $amil->user->roles->pluck('name')->values()->all()
+                            : null,
+                        'access_scope_codes' => $amil->user->relationLoaded('userAccesses')
+                            ? $amil->user->userAccesses
+                                ->where('is_active', true)
+                                ->map(fn ($userAccess) => $userAccess->relationLoaded('accessLevel') ? $userAccess->accessLevel?->code : null)
+                                ->filter()
+                                ->values()
+                                ->all()
+                            : null,
+                    ]
+                    : null,
                 'membership' => $amil->relationLoaded('membership') && $amil->membership
                     ? [
                         'id' => $amil->membership->id,
@@ -80,18 +98,24 @@ final class AmilSerializer
                         'document_id' => $training->document_id,
                     ])->values()->all()
                     : null,
+                // Diurutkan dari level Organization Unit paling tinggi (dekat root) ke paling
+                // rendah, pakai depth closure table (msd-laravel-hierarchical-data) — bukan
+                // urutan insert, supaya tampilan "Jabatan" di halaman Amil konsisten.
                 'assignments' => $amil->relationLoaded('assignments')
-                    ? $amil->assignments->map(fn ($assignment) => [
-                        'id' => $assignment->id,
-                        'organization_unit_id' => $assignment->organization_unit_id,
-                        'organization_unit_name' => $assignment->organizationUnit?->name,
-                        'position_id' => $assignment->position_id,
-                        'position_name' => $assignment->position?->name,
-                        'is_primary' => $assignment->is_primary,
-                        'status' => $assignment->status,
-                        'starts_at' => $assignment->starts_at?->toDateString(),
-                        'ends_at' => $assignment->ends_at?->toDateString(),
-                    ])->values()->all()
+                    ? $amil->assignments
+                        ->sortBy(fn ($assignment) => $assignment->organizationUnit?->ancestorClosures?->max('depth') ?? 0)
+                        ->values()
+                        ->map(fn ($assignment) => [
+                            'id' => $assignment->id,
+                            'organization_unit_id' => $assignment->organization_unit_id,
+                            'organization_unit_name' => $assignment->organizationUnit?->name,
+                            'position_id' => $assignment->position_id,
+                            'position_name' => $assignment->position?->name,
+                            'is_primary' => $assignment->is_primary,
+                            'status' => $assignment->status,
+                            'starts_at' => $assignment->starts_at?->toDateString(),
+                            'ends_at' => $assignment->ends_at?->toDateString(),
+                        ])->all()
                     : null,
                 'employments' => $amil->relationLoaded('employments')
                     ? $amil->employments->map(fn ($employment) => [

@@ -10,6 +10,12 @@ use Illuminate\Support\Facades\Log;
 /**
  * FR-AMIL-07a jalur 2: ganti avatar LANGSUNG (bukan lewat upload dokumen "Foto") — TIDAK
  * membuat entry baru di amil_documents/documents (BR-AMIL-09).
+ *
+ * BR-AMIL-09 update: avatar HANYA ada di sisi User (users.avatar_path) — Amil tidak punya
+ * kolom avatar sendiri lagi. "Ganti/hapus avatar Amil" di endpoint ini sebenarnya
+ * mengedit avatar user yang terhubung ke Amil tersebut (ProfileAvatarService), bukan
+ * record Amil. Method di class ini tetap menerima/mengembalikan Amil supaya kontrak
+ * API/controller tidak berubah.
  */
 class AmilAvatarService
 {
@@ -24,31 +30,45 @@ class AmilAvatarService
     protected $channelLog = 'frontend';
 
     public function __construct(
-        private readonly FileUploadService $fileUploadService,
+        private readonly ProfileAvatarService $profileAvatarService,
         private readonly AuditService $auditService,
     ) {}
 
     public function replace(Amil $amil, UploadedFile $file): Amil
     {
         $traceId = TraceId::current();
-        $oldPath = $amil->avatar_path;
+        $amil->loadMissing('user');
+        $oldPath = $amil->user->avatar_path;
 
-        $result = $this->fileUploadService->storeAvatar($file, 'amil-avatars');
+        $this->profileAvatarService->replace($amil->user, $file, 'amil-avatars');
 
-        if ($amil->avatar_path) {
-            $this->fileUploadService->delete('public', $amil->avatar_path);
-        }
-
-        $amil->update(['avatar_path' => $result->path]);
-
-        // BR-AMIL-09: event audit terpisah dari upload dokumen biasa.
-        $this->auditService->log('amil.avatar.updated', $amil, ['avatar_path' => $oldPath], ['avatar_path' => $result->path]);
+        // BR-AMIL-09: event audit terpisah dari upload dokumen biasa, tetap dicatat
+        // di Amil (bukan User) karena pemicunya aksi dari halaman profil Amil.
+        $this->auditService->log('amil.avatar.updated', $amil, ['avatar_path' => $oldPath], ['avatar_path' => $amil->user->avatar_path]);
 
         Log::channel($this->channelLog)->info(
             $this->headerLog.'REPLACE => '.$traceId.' => replace : SUCCESS',
-            ['trace_id' => $traceId, 'amil_id' => $amil->id]
+            ['trace_id' => $traceId, 'amil_id' => $amil->id, 'user_id' => $amil->user_id]
         );
 
-        return $amil->fresh();
+        return $amil->fresh('user');
+    }
+
+    public function remove(Amil $amil): Amil
+    {
+        $traceId = TraceId::current();
+        $amil->loadMissing('user');
+        $oldPath = $amil->user->avatar_path;
+
+        $this->profileAvatarService->remove($amil->user);
+
+        $this->auditService->log('amil.avatar.removed', $amil, ['avatar_path' => $oldPath], ['avatar_path' => null]);
+
+        Log::channel($this->channelLog)->info(
+            $this->headerLog.'REMOVE => '.$traceId.' => remove : SUCCESS',
+            ['trace_id' => $traceId, 'amil_id' => $amil->id, 'user_id' => $amil->user_id]
+        );
+
+        return $amil->fresh('user');
     }
 }

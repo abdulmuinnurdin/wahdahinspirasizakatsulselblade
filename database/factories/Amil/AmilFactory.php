@@ -22,7 +22,6 @@ class AmilFactory extends Factory
             'place_of_birth' => fake()->city(),
             'date_of_birth' => fake()->date(),
             'phone' => fake()->phoneNumber(),
-            'avatar_path' => null,
             'started_at' => fake()->date(),
             'status' => Amil::STATUS_ACTIVE,
         ];

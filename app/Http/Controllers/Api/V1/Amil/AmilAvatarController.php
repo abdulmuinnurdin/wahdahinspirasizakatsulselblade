@@ -22,4 +22,15 @@ class AmilAvatarController extends Controller
             AmilSerializer::resource($amil),
         ));
     }
+
+    public function destroy(Amil $amil, AmilAvatarService $service)
+    {
+        $this->authorize('update', Amil::class);
+
+        $amil = $service->remove($amil);
+
+        return JsonApi::response(JsonApi::document(
+            AmilSerializer::resource($amil),
+        ));
+    }
 }
