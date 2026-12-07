@@ -16,7 +16,7 @@
         <ul class="nav" id="side-menu">
             <li class="{{ request()->routeIs('dashboard') ? 'active' : '' }}"><a href="{{ route('dashboard') }}" class="material-ripple"><i class="material-icons">home</i> {{ __('common.dashboard') }}</a></li>
             <li class="nav-heading "> <span>Main Navigation&nbsp;&nbsp;&nbsp;&nbsp;------</span></li>
-            <li>
+            <li class="{{ request()->routeIs(['access.users', 'access.roles', 'access.user-accesses']) ? 'active' : '' }}">
                 <a href="#" class="material-ripple"><i class="material-icons">supervisor_account</i> {{ __('access.menu') }}<span class="fa arrow"></span></a>
                 <ul class="nav nav-second-level">
                     <li class="{{ request()->routeIs('access.users') ? 'active' : '' }}"><a href="{{ route('access.users') }}">{{ __('access.users.entity') }}</a></li>
@@ -24,8 +24,23 @@
                     <li class="{{ request()->routeIs('access.user-accesses') ? 'active' : '' }}"><a href="{{ route('access.user-accesses') }}">{{ __('access.user_accesses.entity') }}</a></li>
                 </ul>
             </li>
-            <li>
+            <li class="{{ request()->routeIs([
+                'master-data.countries',
+                'master-data.provinces',
+                'master-data.cities',
+                'master-data.outlets',
+                'master-data.organization-units',
+                'master-data.positions',
+                'master-data.employment-types',
+                'master-data.education-levels',
+                'master-data.document-types',
                 'master-data.donatur-types',
+                'master-data.occupations',
+                'master-data.business-fields',
+                'master-data.program-clusters',
+                'master-data.program-fields',
+                'master-data.programs',
+            ]) ? 'active' : '' }}">
                 <a href="#" class="material-ripple"><i class="material-icons">list</i> {{ __('common.master_data_menu') }}<span class="fa arrow"></span></a>
                 <ul class="nav nav-second-level">
                     <li class="{{ request()->routeIs('master-data.countries') ? 'active' : '' }}"><a href="{{ route('master-data.countries') }}">{{ __('master-data.countries.entity') }}</a></li>
@@ -68,6 +83,7 @@
                     <li class="{{ request()->routeIs('hr.attendances') ? 'active' : '' }}"><a href="{{ route('hr.attendances') }}">{{ __('hr.attendances.entity') }}</a></li>
                 </ul>
             </li>
+            <li class="nav-heading "> <span>Operation Navigation&nbsp;&nbsp;&nbsp;&nbsp;------</span></li>
             <!-- <li>
                 <a href="#" class="material-ripple"><i class="material-icons">bubble_chart</i> Charts<span class="fa arrow"></span></a>
                 <ul class="nav nav-second-level">
