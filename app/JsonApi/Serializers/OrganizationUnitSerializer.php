@@ -16,6 +16,7 @@ final class OrganizationUnitSerializer
                 'code' => $unit->code,
                 'name' => $unit->name,
                 'is_active' => $unit->is_active,
+                'logo_url' => $unit->logoUrl(),
             ],
             'relationships' => [
                 'parent' => [

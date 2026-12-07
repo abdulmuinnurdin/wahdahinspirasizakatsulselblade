@@ -1,6 +1,5 @@
 @extends('layouts.admin', [
-    'title' => 'Adminpage - '.__('master-data.cities.entity'),
-    'headerTitle' => __('master-data.cities.entity'),
+    'title' => __('master-data.cities.entity').' - WIZ-Sulsel Portal',    'headerTitle' => __('master-data.cities.entity'),
     'headerSubtitle' => __('master-data.cities.subtitle'),
     'breadcrumb' => __('master-data.cities.entity'),
     'headerIcon' => 'pe-7s-map-2',

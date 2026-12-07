@@ -2,6 +2,7 @@
 
 namespace App\Models\City;
 
+use App\Models\Concerns\InvalidatesMasterDataCache;
 use App\Models\Outlet\Outlet;
 use App\Models\Province\Province;
 use Database\Factories\City\CityFactory;
@@ -16,6 +17,12 @@ class City extends Model
 {
     /** @use HasFactory<CityFactory> */
     use HasFactory;
+    use InvalidatesMasterDataCache;
+
+    public function masterDataCacheModule(): string
+    {
+        return 'cities';
+    }
 
     protected function casts(): array
     {

@@ -2,6 +2,7 @@
 
 namespace App\Models\OrganizationUnit;
 
+use App\Http\Services\FileUploadService;
 use App\Models\City\City;
 use App\Models\Country\Country;
 use App\Models\Outlet\Outlet;
@@ -13,12 +14,27 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\App;
 
-#[Fillable(['parent_id', 'unit_type', 'code', 'name', 'country_id', 'province_id', 'city_id', 'outlet_id', 'is_active'])]
+#[Fillable(['parent_id', 'unit_type', 'code', 'name', 'country_id', 'province_id', 'city_id', 'outlet_id', 'is_active', 'logo_path'])]
 class OrganizationUnit extends Model
 {
     /** @use HasFactory<OrganizationUnitFactory> */
     use HasFactory;
+
+    /**
+     * Hapus file logo fisik saat unit dihapus, supaya tidak jadi orphan di disk
+     * (./.claude/skills/msd-laravel-upload/SKILL.md bagian 7), sama seperti User::booted().
+     */
+    protected static function booted(): void
+    {
+        static::deleting(function (OrganizationUnit $unit) {
+            if ($unit->logo_path) {
+                App::make(FileUploadService::class)
+                    ->delete(config('upload.categories.image.disk'), $unit->logo_path);
+            }
+        });
+    }
 
     public const TYPE_GLOBAL = 'global';
 
@@ -93,5 +109,15 @@ class OrganizationUnit extends Model
     public function descendantClosures(): HasMany
     {
         return $this->hasMany(OrganizationUnitClosure::class, 'ancestor_id');
+    }
+
+    public function logoUrl(): ?string
+    {
+        if (! $this->logo_path) {
+            return null;
+        }
+
+        return App::make(FileUploadService::class)
+            ->publicUrl(config('upload.categories.image.disk'), $this->logo_path);
     }
 }

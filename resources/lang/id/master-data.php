@@ -38,6 +38,15 @@ return [
         'entity' => 'Unit Organisasi',
         'subtitle' => 'Struktur organisasi: :global, :countries, :provinces, :cities, :outlets',
         'unit_type_global' => 'Pusat (Global)',
+        'logo_label' => 'Logo Organisasi',
+        'logo_hint' => 'Opsional. Simpan setelah unit organisasi dibuat, lalu unggah logo.',
+        'change_logo' => 'Ganti Logo',
+        'remove_logo' => 'Hapus Logo',
+        'remove_logo_confirm' => 'Yakin Hapus?',
+        'logo_updated' => 'Logo berhasil diperbarui.',
+        'logo_removed' => 'Logo berhasil dihapus.',
+        'logo_upload_failed' => 'Gagal mengunggah logo.',
+        'logo_remove_failed' => 'Gagal menghapus logo.',
     ],
 
     'positions' => [
@@ -79,6 +88,21 @@ return [
     'business_fields' => [
         'entity' => 'Bidang Usaha',
         'subtitle' => 'Master data bidang usaha donatur',
+    ],
+
+    'program_clusters' => [
+        'entity' => 'Klaster Program',
+        'subtitle' => 'Master data klaster program',
+    ],
+
+    'program_fields' => [
+        'entity' => 'Bidang Program',
+        'subtitle' => 'Master data bidang program',
+    ],
+
+    'programs' => [
+        'entity' => 'Nama Program',
+        'subtitle' => 'Master data nama program',
     ],
 
 ];
