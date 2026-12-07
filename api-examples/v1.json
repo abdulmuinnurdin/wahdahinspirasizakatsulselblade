@@ -1,6 +1,6 @@
 {
     "version": "v1",
-    "generated_at": "2026-11-28T15:24:07+00:00",
+    "generated_at": "2026-12-06T12:31:29+00:00",
     "examples": {
         "Auth > Login": {
             "group": "Auth",
@@ -524,6 +524,1293 @@
             "captured_by": "Tests\\Feature\\Api\\V1\\MasterData\\CountryControllerTest::test_authenticated_user_can_update_country",
             "captured_at": "2026-11-28T15:17:35+00:00"
         },
+        "Mustahiks > Activate Mustahik": {
+            "group": "Mustahiks",
+            "name": "Activate Mustahik",
+            "method": "POST",
+            "uri": "/api/v1/mustahiks/{id}/activate",
+            "status": 200,
+            "request": null,
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": {
+                        "type": "mustahiks",
+                        "id": "1",
+                        "attributes": {
+                            "mustahik_code": "MHK-059424",
+                            "name": "Penelope Douglas PhD",
+                            "ktp_address": "42083 Glennie Causeway\nSouth Ezra, WA 09867-5866",
+                            "domicile_address": "699 Kuhn Gateway",
+                            "district_name": "town",
+                            "village_name": "borough",
+                            "hamlet": null,
+                            "rt": null,
+                            "rw": null,
+                            "postal_code": null,
+                            "latitude": null,
+                            "longitude": null,
+                            "domicile_status": "tetap",
+                            "phone": "082907172066",
+                            "status": "active",
+                            "home_photo": {
+                                "has_file": false,
+                                "original_name": null
+                            },
+                            "gender": null,
+                            "birth_place": null,
+                            "birth_date": null,
+                            "religion": null,
+                            "nik": null,
+                            "no_kk": null,
+                            "ktp_photo": {
+                                "has_file": false,
+                                "original_name": null
+                            },
+                            "kk_photo": {
+                                "has_file": false,
+                                "original_name": null
+                            },
+                            "marital_status": null,
+                            "profile_photo": {
+                                "has_file": false,
+                                "original_name": null
+                            },
+                            "residency_status": null,
+                            "head_of_family_name": null,
+                            "relationship_to_head": null,
+                            "family_member_count": null,
+                            "dependent_count": null,
+                            "children_count": null,
+                            "schooling_children_count": null,
+                            "dropout_children_count": null,
+                            "elderly_count": null,
+                            "disabled_member_count": null,
+                            "unemployed_member_count": null,
+                            "orphan_status": null,
+                            "secondary_occupation": null,
+                            "employment_status": null,
+                            "workplace_name": null,
+                            "primary_income": null,
+                            "additional_income": null,
+                            "spouse_income": null,
+                            "family_member_income": null,
+                            "total_family_income": null,
+                            "food_expense": null,
+                            "education_expense": null,
+                            "health_expense": null,
+                            "housing_expense": null,
+                            "transportation_expense": null,
+                            "debt_amount": null,
+                            "debt_source": null,
+                            "productive_assets": null,
+                            "nonproductive_assets": null
+                        },
+                        "relationships": {
+                            "country": {
+                                "data": {
+                                    "type": "countries",
+                                    "id": "1"
+                                }
+                            },
+                            "province": {
+                                "data": {
+                                    "type": "provinces",
+                                    "id": "1"
+                                }
+                            },
+                            "city": {
+                                "data": {
+                                    "type": "cities",
+                                    "id": "1"
+                                }
+                            },
+                            "outlet": {
+                                "data": {
+                                    "type": "outlets",
+                                    "id": "1"
+                                }
+                            },
+                            "occupation": {
+                                "data": null
+                            },
+                            "business-field": {
+                                "data": null
+                            }
+                        }
+                    }
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\Mustahik\\MustahikControllerTest::test_status_transitions_activate_and_deactivate",
+            "captured_at": "2026-12-06T03:54:48+00:00"
+        },
+        "Mustahiks > Create Mustahik": {
+            "group": "Mustahiks",
+            "name": "Create Mustahik",
+            "method": "POST",
+            "uri": "/api/v1/mustahiks",
+            "status": 201,
+            "request": {
+                "data": {
+                    "type": "mustahiks",
+                    "attributes": {
+                        "name": "Budi Santoso",
+                        "ktp_address": "Jl. KTP No. 1",
+                        "domicile_address": "Jl. Domisili No. 2",
+                        "country_id": 1,
+                        "province_id": 1,
+                        "city_id": 1,
+                        "district_name": "Kecamatan Test",
+                        "village_name": "Kelurahan Test",
+                        "domicile_status": "tetap",
+                        "outlet_id": 1,
+                        "phone": "081234567890"
+                    }
+                }
+            },
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": {
+                        "type": "mustahiks",
+                        "id": "1",
+                        "attributes": {
+                            "mustahik_code": "MHK-588406",
+                            "name": "Budi Santoso",
+                            "ktp_address": "Jl. KTP No. 1",
+                            "domicile_address": "Jl. Domisili No. 2",
+                            "district_name": "Kecamatan Test",
+                            "village_name": "Kelurahan Test",
+                            "hamlet": null,
+                            "rt": null,
+                            "rw": null,
+                            "postal_code": null,
+                            "latitude": null,
+                            "longitude": null,
+                            "domicile_status": "tetap",
+                            "phone": "081234567890",
+                            "status": "active",
+                            "home_photo": {
+                                "has_file": false,
+                                "original_name": null
+                            },
+                            "gender": null,
+                            "birth_place": null,
+                            "birth_date": null,
+                            "religion": null,
+                            "nik": null,
+                            "no_kk": null,
+                            "ktp_photo": {
+                                "has_file": false,
+                                "original_name": null
+                            },
+                            "kk_photo": {
+                                "has_file": false,
+                                "original_name": null
+                            },
+                            "marital_status": null,
+                            "profile_photo": {
+                                "has_file": false,
+                                "original_name": null
+                            },
+                            "residency_status": null,
+                            "head_of_family_name": null,
+                            "relationship_to_head": null,
+                            "family_member_count": null,
+                            "dependent_count": null,
+                            "children_count": null,
+                            "schooling_children_count": null,
+                            "dropout_children_count": null,
+                            "elderly_count": null,
+                            "disabled_member_count": null,
+                            "unemployed_member_count": null,
+                            "orphan_status": null,
+                            "secondary_occupation": null,
+                            "employment_status": null,
+                            "workplace_name": null,
+                            "primary_income": null,
+                            "additional_income": null,
+                            "spouse_income": null,
+                            "family_member_income": null,
+                            "total_family_income": "0.00",
+                            "food_expense": null,
+                            "education_expense": null,
+                            "health_expense": null,
+                            "housing_expense": null,
+                            "transportation_expense": null,
+                            "debt_amount": null,
+                            "debt_source": null,
+                            "productive_assets": null,
+                            "nonproductive_assets": null
+                        },
+                        "relationships": {
+                            "country": {
+                                "data": {
+                                    "type": "countries",
+                                    "id": "1"
+                                }
+                            },
+                            "province": {
+                                "data": {
+                                    "type": "provinces",
+                                    "id": "1"
+                                }
+                            },
+                            "city": {
+                                "data": {
+                                    "type": "cities",
+                                    "id": "1"
+                                }
+                            },
+                            "outlet": {
+                                "data": {
+                                    "type": "outlets",
+                                    "id": "1"
+                                }
+                            },
+                            "occupation": {
+                                "data": null
+                            },
+                            "business-field": {
+                                "data": null
+                            }
+                        }
+                    }
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\Mustahik\\MustahikControllerTest::test_authenticated_user_can_create_mustahik_with_auto_generated_code_and_active_status",
+            "captured_at": "2026-12-06T03:54:47+00:00"
+        },
+        "Mustahiks > Deactivate Mustahik": {
+            "group": "Mustahiks",
+            "name": "Deactivate Mustahik",
+            "method": "POST",
+            "uri": "/api/v1/mustahiks/{id}/deactivate",
+            "status": 200,
+            "request": null,
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": {
+                        "type": "mustahiks",
+                        "id": "1",
+                        "attributes": {
+                            "mustahik_code": "MHK-059424",
+                            "name": "Penelope Douglas PhD",
+                            "ktp_address": "42083 Glennie Causeway\nSouth Ezra, WA 09867-5866",
+                            "domicile_address": "699 Kuhn Gateway",
+                            "district_name": "town",
+                            "village_name": "borough",
+                            "hamlet": null,
+                            "rt": null,
+                            "rw": null,
+                            "postal_code": null,
+                            "latitude": null,
+                            "longitude": null,
+                            "domicile_status": "tetap",
+                            "phone": "082907172066",
+                            "status": "inactive",
+                            "home_photo": {
+                                "has_file": false,
+                                "original_name": null
+                            },
+                            "gender": null,
+                            "birth_place": null,
+                            "birth_date": null,
+                            "religion": null,
+                            "nik": null,
+                            "no_kk": null,
+                            "ktp_photo": {
+                                "has_file": false,
+                                "original_name": null
+                            },
+                            "kk_photo": {
+                                "has_file": false,
+                                "original_name": null
+                            },
+                            "marital_status": null,
+                            "profile_photo": {
+                                "has_file": false,
+                                "original_name": null
+                            },
+                            "residency_status": null,
+                            "head_of_family_name": null,
+                            "relationship_to_head": null,
+                            "family_member_count": null,
+                            "dependent_count": null,
+                            "children_count": null,
+                            "schooling_children_count": null,
+                            "dropout_children_count": null,
+                            "elderly_count": null,
+                            "disabled_member_count": null,
+                            "unemployed_member_count": null,
+                            "orphan_status": null,
+                            "secondary_occupation": null,
+                            "employment_status": null,
+                            "workplace_name": null,
+                            "primary_income": null,
+                            "additional_income": null,
+                            "spouse_income": null,
+                            "family_member_income": null,
+                            "total_family_income": null,
+                            "food_expense": null,
+                            "education_expense": null,
+                            "health_expense": null,
+                            "housing_expense": null,
+                            "transportation_expense": null,
+                            "debt_amount": null,
+                            "debt_source": null,
+                            "productive_assets": null,
+                            "nonproductive_assets": null
+                        },
+                        "relationships": {
+                            "country": {
+                                "data": {
+                                    "type": "countries",
+                                    "id": "1"
+                                }
+                            },
+                            "province": {
+                                "data": {
+                                    "type": "provinces",
+                                    "id": "1"
+                                }
+                            },
+                            "city": {
+                                "data": {
+                                    "type": "cities",
+                                    "id": "1"
+                                }
+                            },
+                            "outlet": {
+                                "data": {
+                                    "type": "outlets",
+                                    "id": "1"
+                                }
+                            },
+                            "occupation": {
+                                "data": null
+                            },
+                            "business-field": {
+                                "data": null
+                            }
+                        }
+                    }
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\Mustahik\\MustahikControllerTest::test_status_transitions_activate_and_deactivate",
+            "captured_at": "2026-12-06T03:54:48+00:00"
+        },
+        "Mustahiks > List Mustahiks": {
+            "group": "Mustahiks",
+            "name": "List Mustahiks",
+            "method": "GET",
+            "uri": "/api/v1/mustahiks",
+            "status": 200,
+            "request": null,
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": [
+                        {
+                            "type": "mustahiks",
+                            "id": "1",
+                            "attributes": {
+                                "mustahik_code": "MHK-755035",
+                                "name": "Ms. Rosalee Runte Jr.",
+                                "ktp_address": "897 Madaline Courts Suite 214\nJessycaside, VT 20448-6335",
+                                "domicile_address": "385 Marjorie Cove",
+                                "district_name": "borough",
+                                "village_name": "stad",
+                                "hamlet": null,
+                                "rt": null,
+                                "rw": null,
+                                "postal_code": null,
+                                "latitude": null,
+                                "longitude": null,
+                                "domicile_status": "tetap",
+                                "phone": "080863284515",
+                                "status": "active",
+                                "home_photo": {
+                                    "has_file": false,
+                                    "original_name": null
+                                },
+                                "gender": null,
+                                "birth_place": null,
+                                "birth_date": null,
+                                "religion": null,
+                                "nik": null,
+                                "no_kk": null,
+                                "ktp_photo": {
+                                    "has_file": false,
+                                    "original_name": null
+                                },
+                                "kk_photo": {
+                                    "has_file": false,
+                                    "original_name": null
+                                },
+                                "marital_status": null,
+                                "profile_photo": {
+                                    "has_file": false,
+                                    "original_name": null
+                                },
+                                "residency_status": null,
+                                "head_of_family_name": null,
+                                "relationship_to_head": null,
+                                "family_member_count": null,
+                                "dependent_count": null,
+                                "children_count": null,
+                                "schooling_children_count": null,
+                                "dropout_children_count": null,
+                                "elderly_count": null,
+                                "disabled_member_count": null,
+                                "unemployed_member_count": null,
+                                "orphan_status": null,
+                                "secondary_occupation": null,
+                                "employment_status": null,
+                                "workplace_name": null,
+                                "primary_income": null,
+                                "additional_income": null,
+                                "spouse_income": null,
+                                "family_member_income": null,
+                                "total_family_income": null,
+                                "food_expense": null,
+                                "education_expense": null,
+                                "health_expense": null,
+                                "housing_expense": null,
+                                "transportation_expense": null,
+                                "debt_amount": null,
+                                "debt_source": null,
+                                "productive_assets": null,
+                                "nonproductive_assets": null
+                            },
+                            "relationships": {
+                                "country": {
+                                    "data": {
+                                        "type": "countries",
+                                        "id": "1"
+                                    }
+                                },
+                                "province": {
+                                    "data": {
+                                        "type": "provinces",
+                                        "id": "1"
+                                    }
+                                },
+                                "city": {
+                                    "data": {
+                                        "type": "cities",
+                                        "id": "1"
+                                    }
+                                },
+                                "outlet": {
+                                    "data": {
+                                        "type": "outlets",
+                                        "id": "1"
+                                    }
+                                },
+                                "occupation": {
+                                    "data": null
+                                },
+                                "business-field": {
+                                    "data": null
+                                }
+                            }
+                        }
+                    ],
+                    "meta": {
+                        "total": 1
+                    }
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\Mustahik\\MustahikControllerTest::test_authenticated_user_can_list_and_filter_mustahiks_by_outlet",
+            "captured_at": "2026-12-06T03:54:48+00:00"
+        },
+        "Mustahiks > Show Mustahik": {
+            "group": "Mustahiks",
+            "name": "Show Mustahik",
+            "method": "GET",
+            "uri": "/api/v1/mustahiks/{id}",
+            "status": 200,
+            "request": null,
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": {
+                        "type": "mustahiks",
+                        "id": "1",
+                        "attributes": {
+                            "mustahik_code": "MHK-206943",
+                            "name": "Dr. Leonie Klocko DVM",
+                            "ktp_address": "37398 Linnea Prairie\nNew Rashawnfort, IA 56808-9854",
+                            "domicile_address": "6537 Cruickshank Loop",
+                            "district_name": "bury",
+                            "village_name": "mouth",
+                            "hamlet": null,
+                            "rt": null,
+                            "rw": null,
+                            "postal_code": null,
+                            "latitude": null,
+                            "longitude": null,
+                            "domicile_status": "tetap",
+                            "phone": "086857656012",
+                            "status": "active",
+                            "home_photo": {
+                                "has_file": false,
+                                "original_name": null
+                            },
+                            "gender": null,
+                            "birth_place": null,
+                            "birth_date": null,
+                            "religion": null,
+                            "nik": null,
+                            "no_kk": null,
+                            "ktp_photo": {
+                                "has_file": false,
+                                "original_name": null
+                            },
+                            "kk_photo": {
+                                "has_file": false,
+                                "original_name": null
+                            },
+                            "marital_status": null,
+                            "profile_photo": {
+                                "has_file": false,
+                                "original_name": null
+                            },
+                            "residency_status": null,
+                            "head_of_family_name": null,
+                            "relationship_to_head": null,
+                            "family_member_count": null,
+                            "dependent_count": null,
+                            "children_count": null,
+                            "schooling_children_count": null,
+                            "dropout_children_count": null,
+                            "elderly_count": null,
+                            "disabled_member_count": null,
+                            "unemployed_member_count": null,
+                            "orphan_status": null,
+                            "secondary_occupation": null,
+                            "employment_status": null,
+                            "workplace_name": null,
+                            "primary_income": null,
+                            "additional_income": null,
+                            "spouse_income": null,
+                            "family_member_income": null,
+                            "total_family_income": null,
+                            "food_expense": null,
+                            "education_expense": null,
+                            "health_expense": null,
+                            "housing_expense": null,
+                            "transportation_expense": null,
+                            "debt_amount": null,
+                            "debt_source": null,
+                            "productive_assets": null,
+                            "nonproductive_assets": null
+                        },
+                        "relationships": {
+                            "country": {
+                                "data": {
+                                    "type": "countries",
+                                    "id": "1"
+                                }
+                            },
+                            "province": {
+                                "data": {
+                                    "type": "provinces",
+                                    "id": "1"
+                                }
+                            },
+                            "city": {
+                                "data": {
+                                    "type": "cities",
+                                    "id": "1"
+                                }
+                            },
+                            "outlet": {
+                                "data": {
+                                    "type": "outlets",
+                                    "id": "1"
+                                }
+                            },
+                            "occupation": {
+                                "data": null
+                            },
+                            "business-field": {
+                                "data": null
+                            }
+                        }
+                    }
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\Mustahik\\MustahikControllerTest::test_authenticated_user_can_show_mustahik",
+            "captured_at": "2026-12-06T03:54:48+00:00"
+        },
+        "Mustahiks > Update Mustahik": {
+            "group": "Mustahiks",
+            "name": "Update Mustahik",
+            "method": "PATCH",
+            "uri": "/api/v1/mustahiks/{id}",
+            "status": 200,
+            "request": {
+                "data": {
+                    "type": "mustahiks",
+                    "attributes": {
+                        "spouse_income": 0
+                    }
+                }
+            },
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": {
+                        "type": "mustahiks",
+                        "id": "1",
+                        "attributes": {
+                            "mustahik_code": "MHK-439903",
+                            "name": "Budi Santoso",
+                            "ktp_address": "Jl. KTP No. 1",
+                            "domicile_address": "Jl. Domisili No. 2",
+                            "district_name": "Kecamatan Test",
+                            "village_name": "Kelurahan Test",
+                            "hamlet": null,
+                            "rt": null,
+                            "rw": null,
+                            "postal_code": null,
+                            "latitude": null,
+                            "longitude": null,
+                            "domicile_status": "tetap",
+                            "phone": "081234567890",
+                            "status": "active",
+                            "home_photo": {
+                                "has_file": false,
+                                "original_name": null
+                            },
+                            "gender": null,
+                            "birth_place": null,
+                            "birth_date": null,
+                            "religion": null,
+                            "nik": null,
+                            "no_kk": null,
+                            "ktp_photo": {
+                                "has_file": false,
+                                "original_name": null
+                            },
+                            "kk_photo": {
+                                "has_file": false,
+                                "original_name": null
+                            },
+                            "marital_status": null,
+                            "profile_photo": {
+                                "has_file": false,
+                                "original_name": null
+                            },
+                            "residency_status": null,
+                            "head_of_family_name": null,
+                            "relationship_to_head": null,
+                            "family_member_count": null,
+                            "dependent_count": null,
+                            "children_count": null,
+                            "schooling_children_count": null,
+                            "dropout_children_count": null,
+                            "elderly_count": null,
+                            "disabled_member_count": null,
+                            "unemployed_member_count": null,
+                            "orphan_status": null,
+                            "secondary_occupation": null,
+                            "employment_status": null,
+                            "workplace_name": null,
+                            "primary_income": "1000000.00",
+                            "additional_income": "200000.00",
+                            "spouse_income": "0.00",
+                            "family_member_income": "50000.00",
+                            "total_family_income": "1250000.00",
+                            "food_expense": null,
+                            "education_expense": null,
+                            "health_expense": null,
+                            "housing_expense": null,
+                            "transportation_expense": null,
+                            "debt_amount": null,
+                            "debt_source": null,
+                            "productive_assets": null,
+                            "nonproductive_assets": null
+                        },
+                        "relationships": {
+                            "country": {
+                                "data": {
+                                    "type": "countries",
+                                    "id": "1"
+                                }
+                            },
+                            "province": {
+                                "data": {
+                                    "type": "provinces",
+                                    "id": "1"
+                                }
+                            },
+                            "city": {
+                                "data": {
+                                    "type": "cities",
+                                    "id": "1"
+                                }
+                            },
+                            "outlet": {
+                                "data": {
+                                    "type": "outlets",
+                                    "id": "1"
+                                }
+                            },
+                            "occupation": {
+                                "data": null
+                            },
+                            "business-field": {
+                                "data": null
+                            }
+                        }
+                    }
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\Mustahik\\MustahikControllerTest::test_total_family_income_is_auto_calculated_on_create_and_update",
+            "captured_at": "2026-12-06T03:54:47+00:00"
+        },
+        "Mustahiks > Upload Home Photo Mustahik": {
+            "group": "Mustahiks",
+            "name": "Upload Home Photo Mustahik",
+            "method": "POST",
+            "uri": "/api/v1/mustahiks/{id}/home-photo",
+            "status": 200,
+            "request": {
+                "home_photo": "(binary file)"
+            },
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": {
+                        "type": "mustahiks",
+                        "id": "1",
+                        "attributes": {
+                            "mustahik_code": "MHK-075529",
+                            "name": "Dr. Jackie Vandervort",
+                            "ktp_address": "2823 Electa Stream Suite 403\nRandalside, NC 91363",
+                            "domicile_address": "902 Lowe Terrace Suite 739",
+                            "district_name": "ton",
+                            "village_name": "ton",
+                            "hamlet": null,
+                            "rt": null,
+                            "rw": null,
+                            "postal_code": null,
+                            "latitude": null,
+                            "longitude": null,
+                            "domicile_status": "tetap",
+                            "phone": "080532215539",
+                            "status": "active",
+                            "home_photo": {
+                                "has_file": true,
+                                "original_name": "home_photo.jpg"
+                            },
+                            "gender": null,
+                            "birth_place": null,
+                            "birth_date": null,
+                            "religion": null,
+                            "nik": null,
+                            "no_kk": null,
+                            "ktp_photo": {
+                                "has_file": false,
+                                "original_name": null
+                            },
+                            "kk_photo": {
+                                "has_file": false,
+                                "original_name": null
+                            },
+                            "marital_status": null,
+                            "profile_photo": {
+                                "has_file": false,
+                                "original_name": null
+                            },
+                            "residency_status": null,
+                            "head_of_family_name": null,
+                            "relationship_to_head": null,
+                            "family_member_count": null,
+                            "dependent_count": null,
+                            "children_count": null,
+                            "schooling_children_count": null,
+                            "dropout_children_count": null,
+                            "elderly_count": null,
+                            "disabled_member_count": null,
+                            "unemployed_member_count": null,
+                            "orphan_status": null,
+                            "secondary_occupation": null,
+                            "employment_status": null,
+                            "workplace_name": null,
+                            "primary_income": null,
+                            "additional_income": null,
+                            "spouse_income": null,
+                            "family_member_income": null,
+                            "total_family_income": null,
+                            "food_expense": null,
+                            "education_expense": null,
+                            "health_expense": null,
+                            "housing_expense": null,
+                            "transportation_expense": null,
+                            "debt_amount": null,
+                            "debt_source": null,
+                            "productive_assets": null,
+                            "nonproductive_assets": null
+                        },
+                        "relationships": {
+                            "country": {
+                                "data": {
+                                    "type": "countries",
+                                    "id": "1"
+                                }
+                            },
+                            "province": {
+                                "data": {
+                                    "type": "provinces",
+                                    "id": "1"
+                                }
+                            },
+                            "city": {
+                                "data": {
+                                    "type": "cities",
+                                    "id": "1"
+                                }
+                            },
+                            "outlet": {
+                                "data": {
+                                    "type": "outlets",
+                                    "id": "1"
+                                }
+                            },
+                            "occupation": {
+                                "data": null
+                            },
+                            "business-field": {
+                                "data": null
+                            }
+                        }
+                    }
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\Mustahik\\MustahikControllerTest::test_photo_uploads_are_stored_on_private_disk",
+            "captured_at": "2026-12-06T03:54:49+00:00"
+        },
+        "Mustahiks > Upload Kk Photo Mustahik": {
+            "group": "Mustahiks",
+            "name": "Upload Kk Photo Mustahik",
+            "method": "POST",
+            "uri": "/api/v1/mustahiks/{id}/kk-photo",
+            "status": 200,
+            "request": {
+                "kk_photo": "(binary file)"
+            },
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": {
+                        "type": "mustahiks",
+                        "id": "1",
+                        "attributes": {
+                            "mustahik_code": "MHK-075529",
+                            "name": "Dr. Jackie Vandervort",
+                            "ktp_address": "2823 Electa Stream Suite 403\nRandalside, NC 91363",
+                            "domicile_address": "902 Lowe Terrace Suite 739",
+                            "district_name": "ton",
+                            "village_name": "ton",
+                            "hamlet": null,
+                            "rt": null,
+                            "rw": null,
+                            "postal_code": null,
+                            "latitude": null,
+                            "longitude": null,
+                            "domicile_status": "tetap",
+                            "phone": "080532215539",
+                            "status": "active",
+                            "home_photo": {
+                                "has_file": true,
+                                "original_name": "home_photo.jpg"
+                            },
+                            "gender": null,
+                            "birth_place": null,
+                            "birth_date": null,
+                            "religion": null,
+                            "nik": null,
+                            "no_kk": null,
+                            "ktp_photo": {
+                                "has_file": true,
+                                "original_name": "ktp_photo.jpg"
+                            },
+                            "kk_photo": {
+                                "has_file": true,
+                                "original_name": "kk_photo.jpg"
+                            },
+                            "marital_status": null,
+                            "profile_photo": {
+                                "has_file": true,
+                                "original_name": "profile_photo.jpg"
+                            },
+                            "residency_status": null,
+                            "head_of_family_name": null,
+                            "relationship_to_head": null,
+                            "family_member_count": null,
+                            "dependent_count": null,
+                            "children_count": null,
+                            "schooling_children_count": null,
+                            "dropout_children_count": null,
+                            "elderly_count": null,
+                            "disabled_member_count": null,
+                            "unemployed_member_count": null,
+                            "orphan_status": null,
+                            "secondary_occupation": null,
+                            "employment_status": null,
+                            "workplace_name": null,
+                            "primary_income": null,
+                            "additional_income": null,
+                            "spouse_income": null,
+                            "family_member_income": null,
+                            "total_family_income": null,
+                            "food_expense": null,
+                            "education_expense": null,
+                            "health_expense": null,
+                            "housing_expense": null,
+                            "transportation_expense": null,
+                            "debt_amount": null,
+                            "debt_source": null,
+                            "productive_assets": null,
+                            "nonproductive_assets": null
+                        },
+                        "relationships": {
+                            "country": {
+                                "data": {
+                                    "type": "countries",
+                                    "id": "1"
+                                }
+                            },
+                            "province": {
+                                "data": {
+                                    "type": "provinces",
+                                    "id": "1"
+                                }
+                            },
+                            "city": {
+                                "data": {
+                                    "type": "cities",
+                                    "id": "1"
+                                }
+                            },
+                            "outlet": {
+                                "data": {
+                                    "type": "outlets",
+                                    "id": "1"
+                                }
+                            },
+                            "occupation": {
+                                "data": null
+                            },
+                            "business-field": {
+                                "data": null
+                            }
+                        }
+                    }
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\Mustahik\\MustahikControllerTest::test_photo_uploads_are_stored_on_private_disk",
+            "captured_at": "2026-12-06T03:54:50+00:00"
+        },
+        "Mustahiks > Upload Ktp Photo Mustahik": {
+            "group": "Mustahiks",
+            "name": "Upload Ktp Photo Mustahik",
+            "method": "POST",
+            "uri": "/api/v1/mustahiks/{id}/ktp-photo",
+            "status": 200,
+            "request": {
+                "ktp_photo": "(binary file)"
+            },
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": {
+                        "type": "mustahiks",
+                        "id": "1",
+                        "attributes": {
+                            "mustahik_code": "MHK-075529",
+                            "name": "Dr. Jackie Vandervort",
+                            "ktp_address": "2823 Electa Stream Suite 403\nRandalside, NC 91363",
+                            "domicile_address": "902 Lowe Terrace Suite 739",
+                            "district_name": "ton",
+                            "village_name": "ton",
+                            "hamlet": null,
+                            "rt": null,
+                            "rw": null,
+                            "postal_code": null,
+                            "latitude": null,
+                            "longitude": null,
+                            "domicile_status": "tetap",
+                            "phone": "080532215539",
+                            "status": "active",
+                            "home_photo": {
+                                "has_file": true,
+                                "original_name": "home_photo.jpg"
+                            },
+                            "gender": null,
+                            "birth_place": null,
+                            "birth_date": null,
+                            "religion": null,
+                            "nik": null,
+                            "no_kk": null,
+                            "ktp_photo": {
+                                "has_file": true,
+                                "original_name": "ktp_photo.jpg"
+                            },
+                            "kk_photo": {
+                                "has_file": false,
+                                "original_name": null
+                            },
+                            "marital_status": null,
+                            "profile_photo": {
+                                "has_file": true,
+                                "original_name": "profile_photo.jpg"
+                            },
+                            "residency_status": null,
+                            "head_of_family_name": null,
+                            "relationship_to_head": null,
+                            "family_member_count": null,
+                            "dependent_count": null,
+                            "children_count": null,
+                            "schooling_children_count": null,
+                            "dropout_children_count": null,
+                            "elderly_count": null,
+                            "disabled_member_count": null,
+                            "unemployed_member_count": null,
+                            "orphan_status": null,
+                            "secondary_occupation": null,
+                            "employment_status": null,
+                            "workplace_name": null,
+                            "primary_income": null,
+                            "additional_income": null,
+                            "spouse_income": null,
+                            "family_member_income": null,
+                            "total_family_income": null,
+                            "food_expense": null,
+                            "education_expense": null,
+                            "health_expense": null,
+                            "housing_expense": null,
+                            "transportation_expense": null,
+                            "debt_amount": null,
+                            "debt_source": null,
+                            "productive_assets": null,
+                            "nonproductive_assets": null
+                        },
+                        "relationships": {
+                            "country": {
+                                "data": {
+                                    "type": "countries",
+                                    "id": "1"
+                                }
+                            },
+                            "province": {
+                                "data": {
+                                    "type": "provinces",
+                                    "id": "1"
+                                }
+                            },
+                            "city": {
+                                "data": {
+                                    "type": "cities",
+                                    "id": "1"
+                                }
+                            },
+                            "outlet": {
+                                "data": {
+                                    "type": "outlets",
+                                    "id": "1"
+                                }
+                            },
+                            "occupation": {
+                                "data": null
+                            },
+                            "business-field": {
+                                "data": null
+                            }
+                        }
+                    }
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\Mustahik\\MustahikControllerTest::test_photo_uploads_are_stored_on_private_disk",
+            "captured_at": "2026-12-06T03:54:50+00:00"
+        },
+        "Mustahiks > Upload Profile Photo Mustahik": {
+            "group": "Mustahiks",
+            "name": "Upload Profile Photo Mustahik",
+            "method": "POST",
+            "uri": "/api/v1/mustahiks/{id}/profile-photo",
+            "status": 200,
+            "request": {
+                "profile_photo": "(binary file)"
+            },
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": {
+                        "type": "mustahiks",
+                        "id": "1",
+                        "attributes": {
+                            "mustahik_code": "MHK-075529",
+                            "name": "Dr. Jackie Vandervort",
+                            "ktp_address": "2823 Electa Stream Suite 403\nRandalside, NC 91363",
+                            "domicile_address": "902 Lowe Terrace Suite 739",
+                            "district_name": "ton",
+                            "village_name": "ton",
+                            "hamlet": null,
+                            "rt": null,
+                            "rw": null,
+                            "postal_code": null,
+                            "latitude": null,
+                            "longitude": null,
+                            "domicile_status": "tetap",
+                            "phone": "080532215539",
+                            "status": "active",
+                            "home_photo": {
+                                "has_file": true,
+                                "original_name": "home_photo.jpg"
+                            },
+                            "gender": null,
+                            "birth_place": null,
+                            "birth_date": null,
+                            "religion": null,
+                            "nik": null,
+                            "no_kk": null,
+                            "ktp_photo": {
+                                "has_file": false,
+                                "original_name": null
+                            },
+                            "kk_photo": {
+                                "has_file": false,
+                                "original_name": null
+                            },
+                            "marital_status": null,
+                            "profile_photo": {
+                                "has_file": true,
+                                "original_name": "profile_photo.jpg"
+                            },
+                            "residency_status": null,
+                            "head_of_family_name": null,
+                            "relationship_to_head": null,
+                            "family_member_count": null,
+                            "dependent_count": null,
+                            "children_count": null,
+                            "schooling_children_count": null,
+                            "dropout_children_count": null,
+                            "elderly_count": null,
+                            "disabled_member_count": null,
+                            "unemployed_member_count": null,
+                            "orphan_status": null,
+                            "secondary_occupation": null,
+                            "employment_status": null,
+                            "workplace_name": null,
+                            "primary_income": null,
+                            "additional_income": null,
+                            "spouse_income": null,
+                            "family_member_income": null,
+                            "total_family_income": null,
+                            "food_expense": null,
+                            "education_expense": null,
+                            "health_expense": null,
+                            "housing_expense": null,
+                            "transportation_expense": null,
+                            "debt_amount": null,
+                            "debt_source": null,
+                            "productive_assets": null,
+                            "nonproductive_assets": null
+                        },
+                        "relationships": {
+                            "country": {
+                                "data": {
+                                    "type": "countries",
+                                    "id": "1"
+                                }
+                            },
+                            "province": {
+                                "data": {
+                                    "type": "provinces",
+                                    "id": "1"
+                                }
+                            },
+                            "city": {
+                                "data": {
+                                    "type": "cities",
+                                    "id": "1"
+                                }
+                            },
+                            "outlet": {
+                                "data": {
+                                    "type": "outlets",
+                                    "id": "1"
+                                }
+                            },
+                            "occupation": {
+                                "data": null
+                            },
+                            "business-field": {
+                                "data": null
+                            }
+                        }
+                    }
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\Mustahik\\MustahikControllerTest::test_photo_uploads_are_stored_on_private_disk",
+            "captured_at": "2026-12-06T03:54:50+00:00"
+        },
         "Organization Units > Activate Organization Unit": {
             "group": "Organization Units",
             "name": "Activate Organization Unit",
@@ -952,6 +2239,57 @@
             },
             "captured_by": "Tests\\Feature\\Api\\V1\\MasterData\\OrganizationUnitControllerTest::test_authenticated_user_can_update_organization_unit",
             "captured_at": "2026-11-28T15:17:36+00:00"
+        },
+        "Organization Units > Upload Organization Unit Logo": {
+            "group": "Organization Units",
+            "name": "Upload Organization Unit Logo",
+            "method": "POST",
+            "uri": "/api/v1/organization-units/1/logo",
+            "status": 200,
+            "request": null,
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": {
+                        "type": "organization-units",
+                        "id": "1",
+                        "attributes": {
+                            "unit_type": "country",
+                            "code": null,
+                            "name": "Indonesia",
+                            "is_active": true,
+                            "logo_url": "/storage/organization-unit-logos/2026/12/e70a53e3-cd5c-4b5a-aec2-48839e07acee.png"
+                        },
+                        "relationships": {
+                            "parent": {
+                                "data": null
+                            },
+                            "country": {
+                                "data": {
+                                    "type": "countries",
+                                    "id": "1"
+                                }
+                            },
+                            "province": {
+                                "data": null
+                            },
+                            "city": {
+                                "data": null
+                            },
+                            "outlet": {
+                                "data": null
+                            }
+                        }
+                    }
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\MasterData\\OrganizationUnitLogoControllerTest::test_logo_can_be_uploaded_for_organization_unit",
+            "captured_at": "2026-12-06T12:31:29+00:00"
         },
         "Outlets > Activate Outlet": {
             "group": "Outlets",

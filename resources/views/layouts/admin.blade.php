@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+
 <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -7,7 +8,7 @@
     <meta name="description" content="">
     <meta name="author" content="">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>{{ $title ?? 'Adminpage - Responsive Bootstrap Admin Template Dashboard' }}</title>
+    <title>{{ $title ?? 'WIZ-Sulsel Portal' }}</title>
     <link rel="shortcut icon" href="{{ asset('assets/dist/img/ico/favicon.png') }}" type="image/x-icon">
     <script src="https://ajax.googleapis.com/ajax/libs/webfont/1.6.26/webfont.js"></script>
     <script>
@@ -17,17 +18,18 @@
             }
         });
     </script>
-    <link href="{{ asset('assets/dist/css/base.css') }}" rel="stylesheet" type="text/css"/>
-    <link href="{{ asset('assets/flag-icon/css/flag-icon.min.css') }}" rel="stylesheet" type="text/css"/>
+    <link href="{{ asset('assets/dist/css/base.css') }}" rel="stylesheet" type="text/css" />
+    <link href="{{ asset('assets/flag-icon/css/flag-icon.min.css') }}" rel="stylesheet" type="text/css" />
     @stack('css')
-    <link href="{{ asset('assets/dist/css/component_ui.min.css') }}" rel="stylesheet" type="text/css"/>
-    <link id="defaultTheme" href="{{ asset('assets/dist/css/skins/skin-dark-1.min.css') }}" rel="stylesheet" type="text/css"/>
-    <link href="{{ asset('assets/dist/css/custom.css') }}" rel="stylesheet" type="text/css"/>
+    <link href="{{ asset('assets/dist/css/component_ui.min.css') }}" rel="stylesheet" type="text/css" />
+    <link id="defaultTheme" href="{{ asset('assets/dist/css/skins/skin-dark-1.min.css') }}" rel="stylesheet" type="text/css" />
+    <link href="{{ asset('assets/dist/css/custom.css') }}" rel="stylesheet" type="text/css" />
     <!--[if lt IE 9]>
     <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
     <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
     <![endif]-->
 </head>
+
 <body>
     <div id="wrapper" class="wrapper animsition">
         @include('partials.admin.navbar')
@@ -68,4 +70,5 @@
     <script src="{{ asset('assets/dist/js/jQuery.style.switcher.min.js') }}"></script>
     @stack('scripts_after')
 </body>
+
 </html>
