@@ -1,5 +1,5 @@
 @extends('layouts.admin', [
-'title' => 'Adminpage - '.__('access.roles.entity'),
+'title' => __('access.roles.entity').' - WIZ-Sulsel Portal',
 'headerTitle' => __('access.roles.entity'),
 'headerSubtitle' => __('access.roles.subtitle'),
 'breadcrumb' => __('access.roles.entity'),
@@ -11,6 +11,7 @@
 <link href="{{ asset('assets/plugins/toastr/toastr.css') }}" rel="stylesheet" type="text/css" />
 <link href="{{ asset('assets/plugins/icheck/skins/flat/blue.css') }}" rel="stylesheet" type="text/css" />
 <style>
+    #permission-groups-frame { max-height: 420px; overflow-y: auto; border: 1px solid #e7e7e7; border-radius: 3px; padding: 12px; margin-bottom: 15px; }
     #permission-groups.tree { list-style: none; margin: 0; padding: 0; }
     #permission-groups.tree li { list-style: none; }
     #permission-groups .tree-branch { position: relative; padding-left: 22px; margin-bottom: 6px; }
@@ -104,7 +105,9 @@ $i18n = [
             </div>
             <div class="panel-body">
                 <div id="permission-form-alert" class="alert alert-danger" style="display:none;"></div>
-                <ul class="tree" id="permission-groups"></ul>
+                <div id="permission-groups-frame">
+                    <ul class="tree" id="permission-groups"></ul>
+                </div>
                 <button type="button" class="btn btn-primary" id="permission-save"><i class="fa fa-floppy-o m-r-5"></i>{{ __('common.save') }}</button>
                 <button type="button" class="btn btn-default" id="permission-cancel"><i class="fa fa-times m-r-5"></i>{{ __('common.cancel_edit') }}</button>
             </div>
