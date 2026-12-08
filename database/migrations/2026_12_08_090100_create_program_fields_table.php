@@ -6,17 +6,18 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /** Master Bidang Program (PRD Modul Program & SPP). */
+    /**
+     * Master Bidang Program (.prd/feature/16-program-management.md §3.2).
+     * Independen terhadap `program_clusters` — TIDAK ada FK ke cluster (dikonfirmasi §2.2,
+     * beda dari pola occupation/business_field yang dependent).
+     */
     public function up(): void
     {
         Schema::create('program_fields', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('program_cluster_id')->constrained('program_clusters')->cascadeOnUpdate()->restrictOnDelete();
-            $table->string('name');
+            $table->string('name')->unique();
             $table->boolean('is_active')->default(true);
             $table->timestamps();
-
-            $table->unique(['program_cluster_id', 'name']);
         });
     }
 

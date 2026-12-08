@@ -3,16 +3,18 @@
 namespace App\Models\ProgramField;
 
 use App\Models\Concerns\InvalidatesMasterDataCache;
-use App\Models\Program\Program;
-use App\Models\ProgramCluster\ProgramCluster;
 use Database\Factories\ProgramField\ProgramFieldFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 
-#[Fillable(['program_cluster_id', 'name', 'is_active'])]
+/**
+ * Independen terhadap ProgramCluster (.prd/feature/16-program-management.md §2.2,
+ * dikonfirmasi) — TIDAK ada lagi `program_cluster_id`/relasi `programCluster()`, beda dari
+ * implementasi awal yang dependent. Relasi `programs()` lama juga dihapus — Program kini
+ * entitas kaya yang memilih `field_id` independen (lihat App\Models\Program\Program).
+ */
+#[Fillable(['name', 'is_active'])]
 class ProgramField extends Model
 {
     /** @use HasFactory<ProgramFieldFactory> */
@@ -29,15 +31,5 @@ class ProgramField extends Model
         return [
             'is_active' => 'boolean',
         ];
-    }
-
-    public function programCluster(): BelongsTo
-    {
-        return $this->belongsTo(ProgramCluster::class);
-    }
-
-    public function programs(): HasMany
-    {
-        return $this->hasMany(Program::class);
     }
 }

@@ -98,9 +98,4 @@ return [
         'subtitle' => 'Program field master data',
     ],
 
-    'programs' => [
-        'entity' => 'Program Name',
-        'subtitle' => 'Program name master data',
-    ],
-
 ];

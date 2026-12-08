@@ -35,10 +35,11 @@ use App\Http\Controllers\Api\V1\MasterData\OrganizationUnitController;
 use App\Http\Controllers\Api\V1\MasterData\OrganizationUnitLogoController;
 use App\Http\Controllers\Api\V1\MasterData\OutletController;
 use App\Http\Controllers\Api\V1\MasterData\PositionController;
-use App\Http\Controllers\Api\V1\MasterData\ProgramController;
 use App\Http\Controllers\Api\V1\MasterData\ProgramClusterController;
 use App\Http\Controllers\Api\V1\MasterData\ProgramFieldController;
 use App\Http\Controllers\Api\V1\MasterData\ProvinceController;
+use App\Http\Controllers\Api\V1\Program\AnnualGoalController;
+use App\Http\Controllers\Api\V1\Program\ProgramController;
 use App\Http\Controllers\Api\V1\Donatur\DonaturController;
 use App\Http\Controllers\Api\V1\Mustahik\MustahikController;
 use App\Http\Middleware\EnforceJsonApi;
@@ -150,8 +151,9 @@ Route::middleware(EnforceJsonApi::class)
             Route::post('/business-fields/{businessField}/activate', [BusinessFieldController::class, 'activate']);
             Route::post('/business-fields/{businessField}/deactivate', [BusinessFieldController::class, 'deactivate']);
 
-            // Master Program (PRD Modul Program & SPP): hierarki Klaster -> Bidang -> Nama
-            // Program. Tanpa delete, hanya activate/deactivate.
+            // Master Klaster & Bidang Program (.prd/feature/16-program-management.md §2.2):
+            // KEDUANYA INDEPENDEN (dikonfirmasi) — tidak ada hierarki/cascading antar
+            // keduanya, beda dari implementasi awal. Tanpa delete, hanya activate/deactivate.
             Route::get('/program-clusters', [ProgramClusterController::class, 'index']);
             Route::post('/program-clusters', [ProgramClusterController::class, 'store']);
             Route::get('/program-clusters/{programCluster}', [ProgramClusterController::class, 'show']);
@@ -166,12 +168,26 @@ Route::middleware(EnforceJsonApi::class)
             Route::post('/program-fields/{programField}/activate', [ProgramFieldController::class, 'activate']);
             Route::post('/program-fields/{programField}/deactivate', [ProgramFieldController::class, 'deactivate']);
 
+            // Route 'programs' lama dihapus — Program kini entitas kaya (program_code,
+            // annual_goal_id, organization_unit_id, Campaign, SPP, approval berjenjang),
+            // endpoint JSON:API-nya dibangun menyusul di sesi terpisah, bukan di bawah
+            // namespace MasterData lagi.
+
+            // Goals Tahunan (.prd/feature/16-program-management.md §2.1): TANPA delete,
+            // TANPA activate/deactivate endpoint (status diubah lewat update biasa, enum
+            // draft/active/closed, bukan boolean is_active seperti master data lain).
+            Route::get('/annual-goals', [AnnualGoalController::class, 'index']);
+            Route::post('/annual-goals', [AnnualGoalController::class, 'store']);
+            Route::get('/annual-goals/{annualGoal}', [AnnualGoalController::class, 'show']);
+            Route::patch('/annual-goals/{annualGoal}', [AnnualGoalController::class, 'update']);
+
+            // Program (.prd/feature/16-program-management.md §3.7): skema baru, scoping
+            // wilayah lewat OrganizationUnitAccessService (BR-PRG-13). TANPA delete, status
+            // via update biasa.
             Route::get('/programs', [ProgramController::class, 'index']);
             Route::post('/programs', [ProgramController::class, 'store']);
             Route::get('/programs/{program}', [ProgramController::class, 'show']);
             Route::patch('/programs/{program}', [ProgramController::class, 'update']);
-            Route::post('/programs/{program}/activate', [ProgramController::class, 'activate']);
-            Route::post('/programs/{program}/deactivate', [ProgramController::class, 'deactivate']);
 
             // Donatur (.prd/feature/14-master-donatur.md): tanpa delete, hanya transisi status
             // (BR-DNT-14). List di-scope per wilayah lewat OrganizationUnitAccessService (BR-DNT-13).

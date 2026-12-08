@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Api\V1\MasterData;
+namespace App\Http\Controllers\Api\V1\Program;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\StoreProgramRequest;
@@ -9,9 +9,14 @@ use App\Http\Services\ProgramService;
 use App\JsonApi\JsonApi;
 use App\JsonApi\Serializers\ProgramSerializer;
 use App\Models\Program\Program;
+use App\Policies\Program\ProgramPolicy;
 use Illuminate\Http\Request;
 
-/** Master Nama Program (PRD Modul Program & SPP). Tanpa delete, hanya activate/deactivate. */
+/**
+ * Program (.prd/feature/16-program-management.md §3.7) — menggantikan total modul
+ * 'programs' lama (master data nama saja). Tanpa delete, status dikelola lewat update
+ * biasa (draft/active/closed).
+ */
 class ProgramController extends Controller
 {
     public function index(Request $request, ProgramService $service)
@@ -24,9 +29,12 @@ class ProgramController extends Controller
         );
         $page = max($request->integer('page.number', 1), 1);
 
-        $paginator = $service->list([
-            'program_field_id' => $request->input('filter.program_field_id'),
-            'is_active' => $request->has('filter.is_active') ? $request->boolean('filter.is_active') : null,
+        $paginator = $service->list($request->user(), [
+            'annual_goal_id' => $request->input('filter.annual_goal_id'),
+            'cluster_id' => $request->input('filter.cluster_id'),
+            'field_id' => $request->input('filter.field_id'),
+            'organization_unit_id' => $request->input('filter.organization_unit_id'),
+            'status' => $request->string('filter.status')->toString() ?: null,
             'search' => $request->string('filter.search')->toString() ?: null,
         ], $size, $page);
 
@@ -38,18 +46,26 @@ class ProgramController extends Controller
 
     public function show(Program $program, ProgramService $service)
     {
-        $this->authorize('view', Program::class);
+        $this->authorize('view', $program);
 
         return JsonApi::response(JsonApi::document(
             ProgramSerializer::resource($service->show($program)),
         ));
     }
 
-    public function store(StoreProgramRequest $request, ProgramService $service)
+    public function store(StoreProgramRequest $request, ProgramService $service, ProgramPolicy $policy)
     {
         $this->authorize('create', Program::class);
 
-        $program = $service->create($request->validated('data.attributes'));
+        $attributes = $request->validated('data.attributes');
+
+        abort_unless(
+            $policy->canCreateForUnit($request->user(), (int) $attributes['organization_unit_id']),
+            403,
+            'Anda tidak berhak membuat Program di Unit Organisasi tersebut.',
+        );
+
+        $program = $service->create($attributes);
 
         return JsonApi::response(
             JsonApi::document(ProgramSerializer::resource($program)),
@@ -60,30 +76,12 @@ class ProgramController extends Controller
 
     public function update(UpdateProgramRequest $request, Program $program, ProgramService $service)
     {
-        $this->authorize('update', Program::class);
+        $this->authorize('update', $program);
 
         $program = $service->update($program, $request->validated('data.attributes', []));
 
         return JsonApi::response(JsonApi::document(
             ProgramSerializer::resource($program),
-        ));
-    }
-
-    public function activate(Program $program, ProgramService $service)
-    {
-        $this->authorize('manage', Program::class);
-
-        return JsonApi::response(JsonApi::document(
-            ProgramSerializer::resource($service->activate($program)),
-        ));
-    }
-
-    public function deactivate(Program $program, ProgramService $service)
-    {
-        $this->authorize('manage', Program::class);
-
-        return JsonApi::response(JsonApi::document(
-            ProgramSerializer::resource($service->deactivate($program)),
         ));
     }
 }

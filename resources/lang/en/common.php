@@ -46,6 +46,9 @@ return [
     'actions_column' => 'Actions',
     'parent_column' => 'Parent',
     'unit_type_column' => 'Unit Type',
+    'year_column' => 'Year',
+    'target_amount_column' => 'Target Amount',
+    'description_column' => 'Description',
 
     'name_placeholder' => ':entity name',
     'email_placeholder' => 'Email address',

@@ -6,6 +6,7 @@ use App\Models\Amil\Amil;
 use App\Models\AmilAssignment\AmilAssignment;
 use App\Models\AmilAttendance\AmilAttendance;
 use App\Models\AmilEmployment\AmilEmployment;
+use App\Models\AnnualGoal\AnnualGoal;
 use App\Models\AuditLog\AuditLog;
 use App\Models\BusinessField\BusinessField;
 use App\Models\City\City;
@@ -33,6 +34,7 @@ use App\Policies\Amil\AmilPolicy;
 use App\Policies\AmilAssignment\AmilAssignmentPolicy;
 use App\Policies\AmilAttendance\AmilAttendancePolicy;
 use App\Policies\AmilEmployment\AmilEmploymentPolicy;
+use App\Policies\AnnualGoal\AnnualGoalPolicy;
 use App\Policies\AuditLog\AuditLogPolicy;
 use App\Policies\BusinessField\BusinessFieldPolicy;
 use App\Policies\City\CityPolicy;
@@ -108,6 +110,7 @@ class AppServiceProvider extends ServiceProvider
         Gate::policy(Mustahik::class, MustahikPolicy::class);
         Gate::policy(ProgramCluster::class, ProgramClusterPolicy::class);
         Gate::policy(ProgramField::class, ProgramFieldPolicy::class);
+        Gate::policy(AnnualGoal::class, AnnualGoalPolicy::class);
         Gate::policy(Program::class, ProgramPolicy::class);
 
         Gate::define('log-viewer', function ($user) {

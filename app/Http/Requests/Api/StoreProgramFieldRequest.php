@@ -19,11 +19,7 @@ class StoreProgramFieldRequest extends JsonApiFormRequest
     public function rules(): array
     {
         return [
-            'data.attributes.program_cluster_id' => ['required', 'integer', 'exists:program_clusters,id'],
-            'data.attributes.name' => [
-                'required', 'string', 'max:255',
-                Rule::unique('program_fields', 'name')->where('program_cluster_id', $this->input('data.attributes.program_cluster_id')),
-            ],
+            'data.attributes.name' => ['required', 'string', 'max:255', Rule::unique('program_fields', 'name')],
             'data.attributes.is_active' => ['sometimes', 'boolean'],
         ];
     }

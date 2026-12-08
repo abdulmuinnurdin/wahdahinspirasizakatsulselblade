@@ -47,6 +47,9 @@ return [
     'actions_column' => 'Aksi',
     'parent_column' => 'Induk',
     'unit_type_column' => 'Tipe Unit',
+    'year_column' => 'Tahun',
+    'target_amount_column' => 'Target Dana',
+    'description_column' => 'Deskripsi',
 
     'name_placeholder' => 'Nama :entity',
     'email_placeholder' => 'Alamat email',

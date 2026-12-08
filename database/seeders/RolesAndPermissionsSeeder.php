@@ -125,6 +125,10 @@ class RolesAndPermissionsSeeder extends Seeder
             'program.create',
             'program.update',
             'program.manage',
+            'annual-goal.view',
+            'annual-goal.create',
+            'annual-goal.update',
+            'annual-goal.manage',
         ];
 
         foreach ($permissions as $permission) {

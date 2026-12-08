@@ -24,10 +24,11 @@ use App\Http\Controllers\MasterData\OrganizationUnitController;
 use App\Http\Controllers\MasterData\OutletController;
 use App\Http\Controllers\Mustahik\MustahikController;
 use App\Http\Controllers\MasterData\PositionController;
-use App\Http\Controllers\MasterData\ProgramController;
 use App\Http\Controllers\MasterData\ProgramClusterController;
 use App\Http\Controllers\MasterData\ProgramFieldController;
 use App\Http\Controllers\MasterData\ProvinceController;
+use App\Http\Controllers\Program\AnnualGoalController;
+use App\Http\Controllers\Program\ProgramController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
@@ -82,6 +83,17 @@ Route::middleware('auth')->group(function () {
             ->name('program-clusters');
         Route::get('/program-fields', [ProgramFieldController::class, 'index'])
             ->name('program-fields');
+        // Route 'programs' lama dihapus — Program kini entitas kaya (PRD
+        // .prd/feature/16-program-management.md), halamannya dibangun di sidebar group
+        // "Program" tersendiri (bukan Master Data), menyusul di sesi terpisah.
+    });
+
+    // Program (.prd/feature/16-program-management.md) — sidebar sendiri "Program",
+    // terpisah dari "Master Data". Goals Tahunan dulu; Daftar Program/Campaign/SPP &
+    // Approval/Dashboard menyusul bertahap.
+    Route::prefix('program')->name('program.')->group(function () {
+        Route::get('/annual-goals', [AnnualGoalController::class, 'index'])
+            ->name('annual-goals');
         Route::get('/programs', [ProgramController::class, 'index'])
             ->name('programs');
     });

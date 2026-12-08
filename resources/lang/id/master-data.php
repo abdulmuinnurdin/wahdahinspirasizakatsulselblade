@@ -100,9 +100,4 @@ return [
         'subtitle' => 'Master data bidang program',
     ],
 
-    'programs' => [
-        'entity' => 'Nama Program',
-        'subtitle' => 'Master data nama program',
-    ],
-
 ];

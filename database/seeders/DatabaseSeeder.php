@@ -22,6 +22,7 @@ class DatabaseSeeder extends Seeder
         $this->call(EducationLevelSeeder::class);
         $this->call(DocumentTypeSeeder::class);
         $this->call(EmploymentTypeSeeder::class);
+        $this->call(AsnafCategorySeeder::class);
 
         // User::factory(10)->create();
 

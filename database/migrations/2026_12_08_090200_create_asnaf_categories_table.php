@@ -6,10 +6,13 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /** Master Klaster Program (PRD Modul Program & SPP). */
+    /**
+     * Master Kategori Asnaf (.prd/feature/16-program-management.md §3.3).
+     * Diseed 8 asnaf lewat AsnafCategorySeeder, tapi tetap bisa dikelola admin (is_active).
+     */
     public function up(): void
     {
-        Schema::create('program_clusters', function (Blueprint $table) {
+        Schema::create('asnaf_categories', function (Blueprint $table) {
             $table->id();
             $table->string('name')->unique();
             $table->boolean('is_active')->default(true);
@@ -19,6 +22,6 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::dropIfExists('program_clusters');
+        Schema::dropIfExists('asnaf_categories');
     }
 };

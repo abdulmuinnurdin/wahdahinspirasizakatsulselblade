@@ -12,13 +12,17 @@ final class ProgramSerializer
             'type' => 'programs',
             'id' => (string) $program->getKey(),
             'attributes' => [
+                'program_code' => $program->program_code,
                 'name' => $program->name,
-                'is_active' => $program->is_active,
+                'description' => $program->description,
+                'target_amount' => $program->target_amount,
+                'status' => $program->status,
             ],
             'relationships' => [
-                'program_field' => [
-                    'data' => $program->program_field_id ? ['type' => 'program-fields', 'id' => (string) $program->program_field_id] : null,
-                ],
+                'annual-goal' => self::toOne('annual-goals', $program->annual_goal_id),
+                'program-cluster' => self::toOne('program-clusters', $program->cluster_id),
+                'program-field' => self::toOne('program-fields', $program->field_id),
+                'organization-unit' => self::toOne('organization-units', $program->organization_unit_id),
             ],
         ];
     }
@@ -33,5 +37,10 @@ final class ProgramSerializer
         }
 
         return $result;
+    }
+
+    private static function toOne(string $type, ?int $id): array
+    {
+        return ['data' => $id ? ['type' => $type, 'id' => (string) $id] : null];
     }
 }

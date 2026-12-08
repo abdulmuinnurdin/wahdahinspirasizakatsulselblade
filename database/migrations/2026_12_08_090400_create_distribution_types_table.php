@@ -6,22 +6,19 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /** Master Nama Program (PRD Modul Program & SPP). */
+    /** Master Identifikasi/Jenis Penyaluran (.prd/feature/16-program-management.md §3.5). */
     public function up(): void
     {
-        Schema::create('programs', function (Blueprint $table) {
+        Schema::create('distribution_types', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('program_field_id')->constrained('program_fields')->cascadeOnUpdate()->restrictOnDelete();
-            $table->string('name');
+            $table->string('name')->unique();
             $table->boolean('is_active')->default(true);
             $table->timestamps();
-
-            $table->unique(['program_field_id', 'name']);
         });
     }
 
     public function down(): void
     {
-        Schema::dropIfExists('programs');
+        Schema::dropIfExists('distribution_types');
     }
 };

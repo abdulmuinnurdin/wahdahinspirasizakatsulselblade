@@ -15,11 +15,6 @@ final class ProgramFieldSerializer
                 'name' => $programField->name,
                 'is_active' => $programField->is_active,
             ],
-            'relationships' => [
-                'program_cluster' => [
-                    'data' => $programField->program_cluster_id ? ['type' => 'program-clusters', 'id' => (string) $programField->program_cluster_id] : null,
-                ],
-            ],
         ];
     }
 

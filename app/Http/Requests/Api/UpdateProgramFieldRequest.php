@@ -18,13 +18,10 @@ class UpdateProgramFieldRequest extends JsonApiFormRequest
 
     public function rules(): array
     {
-        $programClusterId = $this->input('data.attributes.program_cluster_id', $this->route('programField')?->program_cluster_id);
-
         return [
-            'data.attributes.program_cluster_id' => ['sometimes', 'integer', 'exists:program_clusters,id'],
             'data.attributes.name' => [
                 'sometimes', 'string', 'max:255',
-                Rule::unique('program_fields', 'name')->where('program_cluster_id', $programClusterId)->ignore($this->route('programField')),
+                Rule::unique('program_fields', 'name')->ignore($this->route('programField')),
             ],
             'data.attributes.is_active' => ['sometimes', 'boolean'],
         ];

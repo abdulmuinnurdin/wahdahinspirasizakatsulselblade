@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Api;
 
+use App\Models\Program\Program;
 use Illuminate\Validation\Rule;
 
 class UpdateProgramRequest extends JsonApiFormRequest
@@ -18,15 +19,17 @@ class UpdateProgramRequest extends JsonApiFormRequest
 
     public function rules(): array
     {
-        $programFieldId = $this->input('data.attributes.program_field_id', $this->route('program')?->program_field_id);
-
         return [
-            'data.attributes.program_field_id' => ['sometimes', 'integer', 'exists:program_fields,id'],
-            'data.attributes.name' => [
-                'sometimes', 'string', 'max:255',
-                Rule::unique('programs', 'name')->where('program_field_id', $programFieldId)->ignore($this->route('program')),
-            ],
-            'data.attributes.is_active' => ['sometimes', 'boolean'],
+            'data.attributes.annual_goal_id' => ['sometimes', 'integer', 'exists:annual_goals,id'],
+            'data.attributes.cluster_id' => ['sometimes', 'integer', 'exists:program_clusters,id'],
+            'data.attributes.field_id' => ['sometimes', 'integer', 'exists:program_fields,id'],
+            'data.attributes.organization_unit_id' => ['sometimes', 'integer', 'exists:organization_units,id'],
+            'data.attributes.name' => ['sometimes', 'string', 'max:255'],
+            'data.attributes.description' => ['nullable', 'string'],
+            'data.attributes.target_amount' => ['nullable', 'numeric', 'min:0'],
+            'data.attributes.status' => ['sometimes', Rule::in([
+                Program::STATUS_DRAFT, Program::STATUS_ACTIVE, Program::STATUS_CLOSED,
+            ])],
         ];
     }
 }

@@ -28,7 +28,7 @@ class ProgramFieldService
     }
 
     /**
-     * @param array{program_cluster_id?: int|string|null, is_active?: bool|null, search?: string|null} $filters
+     * @param array{is_active?: bool|null, search?: string|null} $filters
      * @param array<int, string> $with
      */
     public function list(array $filters, int $size, int $page, array $with = []): LengthAwarePaginator
@@ -42,10 +42,6 @@ class ProgramFieldService
 
                 if ($with !== []) {
                     $query->with($with);
-                }
-
-                if (array_key_exists('program_cluster_id', $filters) && $filters['program_cluster_id'] !== null) {
-                    $query->where('program_cluster_id', $filters['program_cluster_id']);
                 }
 
                 if (array_key_exists('is_active', $filters) && $filters['is_active'] !== null) {
