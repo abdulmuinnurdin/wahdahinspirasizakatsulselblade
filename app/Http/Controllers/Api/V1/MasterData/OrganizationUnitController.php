@@ -46,7 +46,7 @@ class OrganizationUnitController extends Controller
 
     public function store(StoreOrganizationUnitRequest $request, OrganizationUnitService $service)
     {
-        $this->authorize('create', OrganizationUnit::class);
+        $this->authorize('create', [OrganizationUnit::class, $request->input('data.attributes.parent_id')]);
 
         $unit = $service->create($request->validated('data.attributes'));
 

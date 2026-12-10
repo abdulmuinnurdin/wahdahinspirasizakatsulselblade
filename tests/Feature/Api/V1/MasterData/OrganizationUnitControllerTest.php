@@ -347,6 +347,93 @@ class OrganizationUnitControllerTest extends TestCase
         $this->assertFalse($ids->contains((string) $provinceB->id));
     }
 
+    /**
+     * IDOR fix: user dengan scope sempit (hanya Provinsi A) tidak boleh membuat child
+     * unit di bawah parent (Provinsi B) yang berada di luar scope-nya, walau permission
+     * `organization.create` ada.
+     */
+    public function test_user_with_scoped_access_cannot_create_child_under_parent_outside_scope(): void
+    {
+        Permission::firstOrCreate(['name' => 'organization.create', 'guard_name' => 'web']);
+        $countryUnit = $this->createCountryUnit();
+        $service = app(OrganizationUnitService::class);
+
+        $provinceA = $service->create([
+            'unit_type' => OrganizationUnit::TYPE_PROVINCE,
+            'name' => 'Provinsi A',
+            'parent_id' => $countryUnit->id,
+            'province_id' => Province::factory()->create()->id,
+        ]);
+        $provinceB = $service->create([
+            'unit_type' => OrganizationUnit::TYPE_PROVINCE,
+            'name' => 'Provinsi B',
+            'parent_id' => $countryUnit->id,
+            'province_id' => Province::factory()->create()->id,
+        ]);
+
+        $user = User::factory()->create();
+        $user->givePermissionTo('organization.create');
+        UserAccess::factory()->create([
+            'user_id' => $user->id,
+            'access_level_id' => AccessLevel::query()->firstOrCreate(['code' => AccessLevel::PROVINCE], ['name' => AccessLevel::PROVINCE])->id,
+            'organization_unit_id' => $provinceA->id,
+        ]);
+
+        $response = $this->actingAs($user, 'sanctum')
+            ->postJson('/api/v1/organization-units', [
+                'data' => [
+                    'type' => 'organization-units',
+                    'attributes' => [
+                        'unit_type' => 'city',
+                        'name' => 'Kota di Provinsi B',
+                        'parent_id' => $provinceB->id,
+                        'city_id' => \App\Models\City\City::factory()->create(['province_id' => $provinceB->province_id])->id,
+                    ],
+                ],
+            ], ['Content-Type' => self::MEDIA_TYPE, 'Accept' => self::MEDIA_TYPE]);
+
+        $response->assertStatus(403);
+    }
+
+    /** Pasangan kasus positif dari test di atas: parent di DALAM scope tetap berhasil. */
+    public function test_user_with_scoped_access_can_create_child_under_parent_within_scope(): void
+    {
+        Permission::firstOrCreate(['name' => 'organization.create', 'guard_name' => 'web']);
+        $countryUnit = $this->createCountryUnit();
+        $service = app(OrganizationUnitService::class);
+
+        $provinceA = $service->create([
+            'unit_type' => OrganizationUnit::TYPE_PROVINCE,
+            'name' => 'Provinsi A',
+            'parent_id' => $countryUnit->id,
+            'province_id' => Province::factory()->create()->id,
+        ]);
+
+        $user = User::factory()->create();
+        $user->givePermissionTo('organization.create');
+        UserAccess::factory()->create([
+            'user_id' => $user->id,
+            'access_level_id' => AccessLevel::query()->firstOrCreate(['code' => AccessLevel::PROVINCE], ['name' => AccessLevel::PROVINCE])->id,
+            'organization_unit_id' => $provinceA->id,
+        ]);
+        $city = \App\Models\City\City::factory()->create(['province_id' => $provinceA->province_id]);
+
+        $response = $this->actingAs($user, 'sanctum')
+            ->postJson('/api/v1/organization-units', [
+                'data' => [
+                    'type' => 'organization-units',
+                    'attributes' => [
+                        'unit_type' => 'city',
+                        'name' => 'Kota di Provinsi A',
+                        'parent_id' => $provinceA->id,
+                        'city_id' => $city->id,
+                    ],
+                ],
+            ], ['Content-Type' => self::MEDIA_TYPE, 'Accept' => self::MEDIA_TYPE]);
+
+        $response->assertStatus(201);
+    }
+
     public function test_list_returns_empty_for_user_without_any_access_scope(): void
     {
         $this->createCountryUnit();
