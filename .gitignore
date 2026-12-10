@@ -7,6 +7,7 @@
 .phpunit.result.cache
 /.access
 /.claude
+/.claude-config-local
 /.prd
 /.tools
 /.codex
@@ -31,3 +32,9 @@ Homestead.json
 Homestead.yaml
 Thumbs.db
 CLAUDE.md
+/audit
+/claude-local.ps1
+/discuss.txt
+/diskusPRD3.txt
+/diskuss2.txt
+/mustahik_examples_dump.json
