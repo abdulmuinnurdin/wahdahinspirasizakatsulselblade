@@ -32,4 +32,20 @@ return [
         'menu' => 'Program List',
     ],
 
+    'campaigns' => [
+        'entity' => 'Campaign',
+        'subtitle' => 'Campaigns/activities under a Program',
+        'menu' => 'Campaigns',
+    ],
+
+    'campaigns_status_planned' => 'Planned',
+    'campaigns_status_ongoing' => 'Ongoing',
+    'campaigns_status_completed' => 'Completed',
+    'campaigns_status_cancelled' => 'Cancelled',
+    'campaigns_start_date' => 'Start Date',
+    'campaigns_end_date' => 'End Date',
+    'campaigns_period' => 'Period',
+    'campaigns_filter_program' => 'Filter by Program',
+    'campaigns_search' => 'Search campaign name...',
+
 ];

@@ -37,6 +37,7 @@ return [
         'fund_sources' => env('MASTERDATA_FUND_SOURCE_PAGE_SIZE', 10),
         'distribution_types' => env('MASTERDATA_DISTRIBUTION_TYPE_PAGE_SIZE', 10),
         'programs' => env('MASTERDATA_PROGRAM_PAGE_SIZE', 10),
+        'program_campaigns' => env('MASTERDATA_PROGRAM_CAMPAIGN_PAGE_SIZE', 10),
         'annual_goals' => env('MASTERDATA_ANNUAL_GOAL_PAGE_SIZE', 10),
     ],
 

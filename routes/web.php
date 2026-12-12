@@ -33,6 +33,7 @@ use App\Http\Controllers\MasterData\ProvinceController;
 use App\Http\Controllers\Mustahik\MustahikController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Program\AnnualGoalController;
+use App\Http\Controllers\Program\ProgramCampaignController;
 use App\Http\Controllers\Program\ProgramController;
 use Illuminate\Support\Facades\Route;
 
@@ -133,6 +134,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
             ->name('annual-goals');
         Route::get('/programs', [ProgramController::class, 'index'])
             ->name('programs');
+        Route::get('/campaigns', [ProgramCampaignController::class, 'index'])
+            ->name('campaigns');
     });
 
     // Donatur (.prd/feature/14-master-donatur.md) — sidebar sendiri "Donatur".

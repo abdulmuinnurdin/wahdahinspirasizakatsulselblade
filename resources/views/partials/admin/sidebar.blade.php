@@ -100,6 +100,7 @@
                     'master-data.distribution-types',
                     'program.annual-goals',
                     'program.programs',
+                    'program.campaigns',
                 ])
                     ? 'active'
                     : '' }}">
@@ -110,6 +111,8 @@
                             href="{{ route('program.annual-goals') }}">{{ __('program.annual_goals.menu') }}</a></li>
                     <li class="{{ request()->routeIs('program.programs') ? 'active' : '' }}"><a
                             href="{{ route('program.programs') }}">{{ __('program.programs.menu') }}</a></li>
+                    <li class="{{ request()->routeIs('program.campaigns') ? 'active' : '' }}"><a
+                            href="{{ route('program.campaigns') }}">{{ __('program.campaigns.menu') }}</a></li>
                     <li class="{{ request()->routeIs('master-data.program-clusters') ? 'active' : '' }}"><a
                             href="{{ route('master-data.program-clusters') }}">{{ __('master-data.program_clusters.entity') }}</a>
                     </li>
@@ -125,7 +128,7 @@
                     <li class="{{ request()->routeIs('master-data.distribution-types') ? 'active' : '' }}"><a
                             href="{{ route('master-data.distribution-types') }}">{{ __('master-data.distribution_types.entity') }}</a>
                     </li>
-                    {{-- Campaign, SPP & Approval, Dashboard: menyusul di sesi terpisah begitu
+                    {{-- SPP & Approval, Dashboard: menyusul di sesi terpisah begitu
                          route/controller-nya dibangun (.prd/feature/16-program-management.md). --}}
                 </ul>
             </li>

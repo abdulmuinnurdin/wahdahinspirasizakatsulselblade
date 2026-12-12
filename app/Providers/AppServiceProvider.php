@@ -28,6 +28,7 @@ use App\Models\OrganizationUnit\OrganizationUnit;
 use App\Models\Outlet\Outlet;
 use App\Models\Position\Position;
 use App\Models\Program\Program;
+use App\Models\ProgramCampaign\ProgramCampaign;
 use App\Models\ProgramCluster\ProgramCluster;
 use App\Models\ProgramField\ProgramField;
 use App\Models\Province\Province;
@@ -59,6 +60,7 @@ use App\Policies\OrganizationUnit\OrganizationUnitPolicy;
 use App\Policies\Outlet\OutletPolicy;
 use App\Policies\Position\PositionPolicy;
 use App\Policies\Program\ProgramPolicy;
+use App\Policies\ProgramCampaign\ProgramCampaignPolicy;
 use App\Policies\ProgramCluster\ProgramClusterPolicy;
 use App\Policies\ProgramField\ProgramFieldPolicy;
 use App\Policies\Province\ProvincePolicy;
@@ -125,6 +127,7 @@ class AppServiceProvider extends ServiceProvider
         Gate::policy(DistributionType::class, DistributionTypePolicy::class);
         Gate::policy(AnnualGoal::class, AnnualGoalPolicy::class);
         Gate::policy(Program::class, ProgramPolicy::class);
+        Gate::policy(ProgramCampaign::class, ProgramCampaignPolicy::class);
 
         Gate::define('log-viewer', function ($user) {
             return in_array($user->email, [

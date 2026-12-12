@@ -30,6 +30,7 @@ class MasterDataPagesSmokeTest extends TestCase
             'master-data.distribution-types' => ['master-data.distribution-types'],
             'program.annual-goals' => ['program.annual-goals'],
             'program.programs' => ['program.programs'],
+            'program.campaigns' => ['program.campaigns'],
         ];
     }
 

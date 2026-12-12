@@ -30,6 +30,10 @@ class ProgramCampaign extends Model
 
     public const STATUS_CANCELLED = 'cancelled';
 
+    public const STATUSES = [
+        self::STATUS_PLANNED, self::STATUS_ONGOING, self::STATUS_COMPLETED, self::STATUS_CANCELLED,
+    ];
+
     protected function casts(): array
     {
         return [

@@ -32,4 +32,20 @@ return [
         'menu' => 'Daftar Program',
     ],
 
+    'campaigns' => [
+        'entity' => 'Campaign',
+        'subtitle' => 'Campaign/Kegiatan di bawah Program',
+        'menu' => 'Campaign',
+    ],
+
+    'campaigns_status_planned' => 'Direncanakan',
+    'campaigns_status_ongoing' => 'Berjalan',
+    'campaigns_status_completed' => 'Selesai',
+    'campaigns_status_cancelled' => 'Dibatalkan',
+    'campaigns_start_date' => 'Tanggal Mulai',
+    'campaigns_end_date' => 'Tanggal Selesai',
+    'campaigns_period' => 'Periode',
+    'campaigns_filter_program' => 'Filter Program',
+    'campaigns_search' => 'Cari nama campaign...',
+
 ];

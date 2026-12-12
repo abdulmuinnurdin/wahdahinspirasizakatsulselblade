@@ -44,6 +44,7 @@ use App\Http\Controllers\Api\V1\MasterData\ProgramFieldController;
 use App\Http\Controllers\Api\V1\MasterData\ProvinceController;
 use App\Http\Controllers\Api\V1\Mustahik\MustahikController;
 use App\Http\Controllers\Api\V1\Program\AnnualGoalController;
+use App\Http\Controllers\Api\V1\Program\ProgramCampaignController;
 use App\Http\Controllers\Api\V1\Program\ProgramController;
 use App\Http\Controllers\Api\V1\TwoFactorController;
 use App\Http\Middleware\EnforceJsonApi;
@@ -233,6 +234,13 @@ Route::middleware(EnforceJsonApi::class)
             Route::post('/programs', [ProgramController::class, 'store']);
             Route::get('/programs/{program}', [ProgramController::class, 'show']);
             Route::patch('/programs/{program}', [ProgramController::class, 'update']);
+
+            // Campaign/Kegiatan (.prd/feature/16-program-management.md §3.8, FR-PRG-04):
+            // scope diwarisi dari Program induk. TANPA delete (SPP terikat ke Campaign).
+            Route::get('/program-campaigns', [ProgramCampaignController::class, 'index']);
+            Route::post('/program-campaigns', [ProgramCampaignController::class, 'store']);
+            Route::get('/program-campaigns/{programCampaign}', [ProgramCampaignController::class, 'show']);
+            Route::patch('/program-campaigns/{programCampaign}', [ProgramCampaignController::class, 'update']);
 
             // Donatur (.prd/feature/14-master-donatur.md): tanpa delete, hanya transisi status
             // (BR-DNT-14). List di-scope per wilayah lewat OrganizationUnitAccessService (BR-DNT-13).
