@@ -2,13 +2,14 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
 use App\Http\Services\FileUploadService;
 use App\Models\Amil\Amil;
 use App\Models\AmilAssignment\AmilAssignment;
 use App\Models\UserAccess\UserAccess;
 use App\Notifications\ResetPasswordNotification;
+use App\Notifications\VerifyEmailNotification;
 use Database\Factories\UserFactory;
+use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -23,7 +24,7 @@ use Spatie\Permission\Traits\HasRoles;
 
 #[Fillable(['name', 'email', 'password', 'language', 'avatar_path', 'last_active_assignment_id'])]
 #[Hidden(['password', 'remember_token', 'two_factor_secret', 'two_factor_recovery_codes'])]
-class User extends Authenticatable
+class User extends Authenticatable implements MustVerifyEmail
 {
     /** @use HasFactory<UserFactory> */
     use HasApiTokens, HasFactory, HasRoles, Notifiable;
@@ -34,6 +35,28 @@ class User extends Authenticatable
      */
     protected static function booted(): void
     {
+        // OQ-LGN-03 (.prd/Fix/PRD-Login.md): self-registration dimatikan, jadi akun dibuat
+        // lewat UserService (admin) — link verifikasi dikirim di sini, bukan via event
+        // Registered, supaya semua jalur pembuatan user ikut tercakup.
+        static::created(function (User $user) {
+            if (! $user->hasVerifiedEmail()) {
+                $user->sendEmailVerificationNotification();
+            }
+        });
+
+        // Email berubah = alamat baru belum terbukti dimiliki user -> wajib verifikasi ulang.
+        static::updating(function (User $user) {
+            if ($user->isDirty('email') && ! $user->isDirty('email_verified_at')) {
+                $user->email_verified_at = null;
+            }
+        });
+
+        static::updated(function (User $user) {
+            if ($user->wasChanged('email') && ! $user->hasVerifiedEmail()) {
+                $user->sendEmailVerificationNotification();
+            }
+        });
+
         static::deleting(function (User $user) {
             if ($user->avatar_path) {
                 App::make(FileUploadService::class)
@@ -93,6 +116,11 @@ class User extends Authenticatable
     public function sendPasswordResetNotification($token): void
     {
         $this->notify(new ResetPasswordNotification($token));
+    }
+
+    public function sendEmailVerificationNotification(): void
+    {
+        $this->notify(new VerifyEmailNotification());
     }
 
     public function userAccesses(): HasMany

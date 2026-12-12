@@ -39,4 +39,15 @@ return [
         'email_rights' => 'All rights reserved.',
     ],
 
+    'verify_email' => [
+        'email_subject' => 'Verify Email Address',
+        'email_heading' => 'Verify Your Email Address',
+        'email_greeting' => 'Hello, :name',
+        'email_body' => 'Please click the button below to verify the email address of your account.',
+        'email_button' => 'Verify Email',
+        'email_expiry' => 'This verification link will expire in :count minutes.',
+        'email_ignore' => 'If you do not own this account, no further action is required.',
+        'email_trouble' => 'If you\'re having trouble clicking the ":actionText" button, copy and paste the URL below into your web browser:',
+    ],
+
 ];

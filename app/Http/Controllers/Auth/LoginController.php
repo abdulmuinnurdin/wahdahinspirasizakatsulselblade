@@ -94,6 +94,17 @@ class LoginController extends Controller
         return $this->sendLoginResponse($request);
     }
 
+    /** Override default hardcode ThrottlesLogins (5) — nilai dari config/rate-limit.php. */
+    public function maxAttempts(): int
+    {
+        return (int) config('rate-limit.web_login.max_attempts');
+    }
+
+    public function decayMinutes(): int
+    {
+        return (int) config('rate-limit.web_login.decay_minutes');
+    }
+
     protected function authenticated(Request $request, $user)
     {
         $traceId = TraceId::current();

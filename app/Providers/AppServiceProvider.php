@@ -145,5 +145,19 @@ class AppServiceProvider extends ServiceProvider
                 config('rate-limit.two_factor_verify.max_attempts'),
             )->by($key !== '' ? $key : $request->ip());
         });
+
+        RateLimiter::for('password-reset', function (Request $request) {
+            return Limit::perMinutes(
+                config('rate-limit.password_reset.decay_minutes'),
+                config('rate-limit.password_reset.max_attempts'),
+            )->by(Str::lower((string) $request->input('email')).'|'.$request->ip());
+        });
+
+        RateLimiter::for('email-verification', function (Request $request) {
+            return Limit::perMinutes(
+                config('rate-limit.email_verification.decay_minutes'),
+                config('rate-limit.email_verification.max_attempts'),
+            )->by($request->user()?->id ?: $request->ip());
+        });
     }
 }

@@ -135,4 +135,120 @@ class AuthControllerTest extends TestCase
             ->assertStatus(401)
             ->assertJsonStructure(['errors' => [['status', 'title']]]);
     }
+
+    public function test_logout_all_revokes_every_token_of_the_user(): void
+    {
+        $user = User::factory()->create();
+        $otherUser = User::factory()->create();
+
+        $currentToken = $user->createToken('phone')->plainTextToken;
+        $otherDeviceToken = $user->createToken('laptop')->plainTextToken;
+        $otherUser->createToken('phone');
+
+        $response = $this->withHeader('Authorization', 'Bearer '.$currentToken)
+            ->deleteJson('/api/v1/auth/logout-all');
+
+        $response->assertNoContent();
+
+        $this->recordApiExample('v1', 'Auth', 'Logout All Devices', 'DELETE', '/api/v1/auth/logout-all', $response);
+
+        $this->assertDatabaseMissing('personal_access_tokens', ['tokenable_id' => $user->id]);
+        $this->assertDatabaseHas('personal_access_tokens', ['tokenable_id' => $otherUser->id]);
+
+        $this->app['auth']->forgetGuards();
+
+        $this->withHeader('Authorization', 'Bearer '.$otherDeviceToken)
+            ->getJson('/api/v1/auth/me')
+            ->assertStatus(401);
+    }
+
+    public function test_logout_only_revokes_current_token(): void
+    {
+        $user = User::factory()->create();
+
+        $currentToken = $user->createToken('phone')->plainTextToken;
+        $otherDeviceToken = $user->createToken('laptop')->plainTextToken;
+
+        $this->withHeader('Authorization', 'Bearer '.$currentToken)
+            ->deleteJson('/api/v1/auth/logout')
+            ->assertNoContent();
+
+        $this->app['auth']->forgetGuards();
+
+        $this->withHeader('Authorization', 'Bearer '.$otherDeviceToken)
+            ->getJson('/api/v1/auth/me')
+            ->assertStatus(200);
+    }
+
+    public function test_logout_all_requires_authentication(): void
+    {
+        $this->deleteJson('/api/v1/auth/logout-all')
+            ->assertStatus(401);
+    }
+
+    public function test_login_is_rate_limited_after_max_attempts(): void
+    {
+        config(['rate-limit.login.max_attempts' => 2]);
+
+        User::factory()->create([
+            'email' => 'amil@example.test',
+            'password' => Hash::make('secret123'),
+        ]);
+
+        $wrongPayload = $this->loginPayload(['email' => 'amil@example.test', 'password' => 'wrong-password']);
+
+        $this->postJsonApi('/api/v1/auth/login', $wrongPayload)->assertStatus(422);
+        $this->postJsonApi('/api/v1/auth/login', $wrongPayload)->assertStatus(422);
+
+        $response = $this->postJsonApi('/api/v1/auth/login', $this->loginPayload([
+            'email' => 'amil@example.test',
+            'password' => 'secret123',
+        ]));
+
+        $response->assertStatus(429)
+            ->assertHeader('Retry-After')
+            ->assertJsonPath('errors.0.status', '429');
+    }
+
+    public function test_login_rate_limit_is_scoped_per_email(): void
+    {
+        config(['rate-limit.login.max_attempts' => 1]);
+
+        User::factory()->create(['email' => 'other@example.test', 'password' => Hash::make('secret123')]);
+
+        $this->postJsonApi('/api/v1/auth/login', $this->loginPayload([
+            'email' => 'locked@example.test',
+            'password' => 'wrong-password',
+        ]))->assertStatus(422);
+
+        $this->postJsonApi('/api/v1/auth/login', $this->loginPayload([
+            'email' => 'other@example.test',
+            'password' => 'secret123',
+        ]))->assertStatus(200);
+    }
+
+    public function test_unverified_user_is_blocked_from_business_endpoints(): void
+    {
+        $user = User::factory()->unverified()->create();
+        $token = $user->createToken('phone')->plainTextToken;
+
+        $this->withHeader('Authorization', 'Bearer '.$token)
+            ->getJson('/api/v1/organization-units')
+            ->assertStatus(403)
+            ->assertJsonPath('errors.0.detail', 'Your email address is not verified.');
+    }
+
+    public function test_unverified_user_can_still_access_own_account_endpoints(): void
+    {
+        $user = User::factory()->unverified()->create();
+        $token = $user->createToken('phone')->plainTextToken;
+
+        $this->withHeader('Authorization', 'Bearer '.$token)
+            ->getJson('/api/v1/auth/me')
+            ->assertStatus(200);
+
+        $this->withHeader('Authorization', 'Bearer '.$token)
+            ->deleteJson('/api/v1/auth/logout-all')
+            ->assertNoContent();
+    }
 }

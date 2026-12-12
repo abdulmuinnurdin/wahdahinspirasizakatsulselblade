@@ -57,16 +57,23 @@ Route::middleware(EnforceJsonApi::class)
         Route::post('/auth/two-factor-challenge/resend', [AuthController::class, 'resendTwoFactorCode'])
             ->middleware('throttle:two-factor-verify');
 
-        Route::middleware('auth:sanctum')->group(function () {
-            Route::get('/auth/me', [AuthController::class, 'me']);
-            Route::delete('/auth/logout', [AuthController::class, 'logout']);
+        // `verified` (OQ-LGN-03): endpoint bisnis butuh email terverifikasi (403 kalau belum).
+        // Endpoint akun milik user sendiri (/auth/*) dikecualikan supaya user yang belum
+        // verifikasi tetap bisa cek profil, logout, dan mengelola 2FA.
+        Route::middleware(['auth:sanctum', 'verified'])->group(function () {
+            Route::withoutMiddleware('verified')->group(function () {
+                Route::get('/auth/me', [AuthController::class, 'me']);
+                Route::delete('/auth/logout', [AuthController::class, 'logout']);
+                // OQ-LGN-04: cabut SEMUA token milik user (device hilang/dicuri).
+                Route::delete('/auth/logout-all', [AuthController::class, 'logoutAll']);
 
-            // Self-service 2FA (akun milik user yang login sendiri, tidak ada :id).
-            Route::post('/auth/two-factor/totp/setup', [TwoFactorController::class, 'setupTotp']);
-            Route::post('/auth/two-factor/email/setup', [TwoFactorController::class, 'setupEmail']);
-            Route::post('/auth/two-factor/confirm', [TwoFactorController::class, 'confirm']);
-            Route::delete('/auth/two-factor', [TwoFactorController::class, 'disable']);
-            Route::post('/auth/two-factor/recovery-codes/regenerate', [TwoFactorController::class, 'regenerateRecoveryCodes']);
+                // Self-service 2FA (akun milik user yang login sendiri, tidak ada :id).
+                Route::post('/auth/two-factor/totp/setup', [TwoFactorController::class, 'setupTotp']);
+                Route::post('/auth/two-factor/email/setup', [TwoFactorController::class, 'setupEmail']);
+                Route::post('/auth/two-factor/confirm', [TwoFactorController::class, 'confirm']);
+                Route::delete('/auth/two-factor', [TwoFactorController::class, 'disable']);
+                Route::post('/auth/two-factor/recovery-codes/regenerate', [TwoFactorController::class, 'regenerateRecoveryCodes']);
+            });
 
             // Permission + access scope dicek via OrganizationUnitPolicy (Gate::authorize
             // di controller), bukan di route/middleware — lihat AppServiceProvider::boot().

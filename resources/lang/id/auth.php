@@ -38,4 +38,15 @@ return [
         'email_rights' => 'Hak cipta dilindungi.',
     ],
 
+    'verify_email' => [
+        'email_subject' => 'Verifikasi Alamat Email',
+        'email_heading' => 'Verifikasi Alamat Email Anda',
+        'email_greeting' => 'Halo, :name',
+        'email_body' => 'Klik tombol di bawah ini untuk memverifikasi alamat email akun Anda.',
+        'email_button' => 'Verifikasi Email',
+        'email_expiry' => 'Link verifikasi ini berlaku selama :count menit.',
+        'email_ignore' => 'Jika Anda tidak merasa memiliki akun ini, abaikan email ini.',
+        'email_trouble' => 'Jika tombol ":actionText" tidak bisa diklik, salin dan tempel URL berikut ke browser Anda:',
+    ],
+
 ];

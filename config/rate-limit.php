@@ -25,6 +25,26 @@ return [
         'decay_minutes' => env('RATE_LIMIT_LOGIN_DECAY', 1),
     ],
 
+    // POST /login (web) — dibaca LoginController::maxAttempts()/decayMinutes() untuk
+    // ThrottlesLogins bawaan laravel/ui (key email|IP), bukan RateLimiter::for().
+    'web_login' => [
+        'max_attempts' => env('RATE_LIMIT_WEB_LOGIN_MAX', 5),
+        'decay_minutes' => env('RATE_LIMIT_WEB_LOGIN_DECAY', 1),
+    ],
+
+    // POST /password/email (web, guest) — kirim email, wajib dibatasi agar tidak dipakai
+    // spam/enumerasi. Key email|IP.
+    'password_reset' => [
+        'max_attempts' => env('RATE_LIMIT_PASSWORD_RESET_MAX', 5),
+        'decay_minutes' => env('RATE_LIMIT_PASSWORD_RESET_DECAY', 1),
+    ],
+
+    // GET email/verify/{id}/{hash} + POST email/resend (web, auth) — key user_id.
+    'email_verification' => [
+        'max_attempts' => env('RATE_LIMIT_EMAIL_VERIFICATION_MAX', 6),
+        'decay_minutes' => env('RATE_LIMIT_EMAIL_VERIFICATION_DECAY', 1),
+    ],
+
     // POST /two-factor-challenge (web & API) — key by challenge token/user_id, fallback IP.
     'two_factor_verify' => [
         'max_attempts' => env('RATE_LIMIT_TWO_FACTOR_VERIFY_MAX', 5),

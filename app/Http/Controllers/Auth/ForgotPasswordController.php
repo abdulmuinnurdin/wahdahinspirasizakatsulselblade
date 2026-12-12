@@ -40,6 +40,12 @@ class ForgotPasswordController extends Controller
      */
     protected $channelLog = 'auth';
 
+    public function __construct()
+    {
+        $this->middleware('guest');
+        $this->middleware('throttle:password-reset')->only('sendResetLinkEmail');
+    }
+
     protected function sendResetLinkResponse(Request $request, $response)
     {
         $traceId = TraceId::current();

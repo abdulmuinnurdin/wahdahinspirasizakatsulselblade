@@ -110,4 +110,23 @@ class AuthController extends Controller
 
         return response()->noContent();
     }
+
+    /**
+     * OQ-LGN-04 (.prd/Fix/PRD-Login.md): cabut seluruh personal access token milik user,
+     * termasuk token yang dipakai request ini — untuk kasus device hilang/dicuri.
+     */
+    public function logoutAll(Request $request)
+    {
+        $traceId = TraceId::current();
+        $user = $request->user();
+
+        $revokedCount = $user->tokens()->delete();
+
+        Log::channel($this->channelLog)->info(
+            $this->headerLog.'LOGOUT_ALL => '.$traceId.' => logoutAll : SUCCESS',
+            ['trace_id' => $traceId, 'user_id' => $user->id, 'revoked_tokens' => $revokedCount]
+        );
+
+        return response()->noContent();
+    }
 }

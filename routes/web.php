@@ -37,7 +37,9 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-Auth::routes();
+// OQ-LGN-02/03 (.prd/Fix/PRD-Login.md): self-registration publik dimatikan (akun
+// diprovisioning admin lewat UserService), verifikasi email diaktifkan.
+Auth::routes(['register' => false, 'verify' => true]);
 
 // Login challenge 2FA — berdiri sendiri dari LoginController, middleware 'guest' sama
 // seperti login (lihat TwoFactorChallengeController::__construct()).
@@ -56,7 +58,8 @@ Route::get('/home', [HomeController::class, 'index'])->name('home');
 Route::post('/locale/{locale}', [LocaleController::class, 'switch'])
     ->name('locale.switch');
 
-Route::middleware('auth')->group(function () {
+// `verified`: user dengan email belum terverifikasi diarahkan ke verification.notice.
+Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');

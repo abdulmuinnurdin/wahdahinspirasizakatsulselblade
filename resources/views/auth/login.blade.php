@@ -59,7 +59,9 @@
             </div>
         </div>
         <div id="bottom_text">
-            {{ __("Don't have an account?") }} <a href="{{ route('register') }}">{{ __('Sign Up') }}</a><br>
+            @if (Route::has('register'))
+                {{ __("Don't have an account?") }} <a href="{{ route('register') }}">{{ __('Sign Up') }}</a><br>
+            @endif
             @if (Route::has('password.request'))
                 {{ __('Remind') }} <a href="{{ route('password.request') }}">{{ __('Password') }}</a>
             @endif
