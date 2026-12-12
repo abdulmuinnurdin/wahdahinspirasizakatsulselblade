@@ -2,10 +2,14 @@
 
 namespace App\Http\Controllers\Auth;
 
+use App\Actions\Auth\TwoFactor\StartTwoFactorChallengeAction;
 use App\Http\Controllers\Controller;
+use App\Models\User;
 use App\Support\TraceId;
 use Illuminate\Foundation\Auth\AuthenticatesUsers;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
 
 class LoginController extends Controller
@@ -46,15 +50,48 @@ class LoginController extends Controller
      */
     protected $redirectTo = '/dashboard';
 
-    /**
-     * Create a new controller instance.
-     *
-     * @return void
-     */
-    public function __construct()
+    public function __construct(private readonly StartTwoFactorChallengeAction $startTwoFactorChallengeAction)
     {
         $this->middleware('guest')->except('logout');
         $this->middleware('auth')->only('logout');
+    }
+
+    /**
+     * Override penuh method `login()` bawaan AuthenticatesUsers (bukan attemptLogin()) supaya
+     * bisa menyisipkan cabang 2FA SEBELUM Auth::login() dipanggil, sambil tetap menjaga
+     * urutan ThrottlesLogins yang sama (cek lockout -> gagal -> increment -> sendFailedLoginResponse).
+     */
+    public function login(Request $request)
+    {
+        $this->validateLogin($request);
+
+        if ($this->hasTooManyLoginAttempts($request)) {
+            $this->fireLockoutEvent($request);
+
+            return $this->sendLockoutResponse($request);
+        }
+
+        $user = User::query()->where($this->username(), $request->input($this->username()))->first();
+
+        if (! $user || ! Hash::check($request->input('password'), $user->password)) {
+            $this->incrementLoginAttempts($request);
+
+            return $this->sendFailedLoginResponse($request);
+        }
+
+        if ($user->hasTwoFactorEnabled()) {
+            // Password sudah benar -> bukan percobaan login gagal, jangan ikut hitungan lockout.
+            $this->clearLoginAttempts($request);
+
+            $challengeToken = $this->startTwoFactorChallengeAction->handle($user, 'web', $request->boolean('remember'));
+            $request->session()->put('two_factor_challenge_token', $challengeToken);
+
+            return redirect()->route('two-factor.challenge');
+        }
+
+        Auth::login($user, $request->boolean('remember'));
+
+        return $this->sendLoginResponse($request);
     }
 
     protected function authenticated(Request $request, $user)

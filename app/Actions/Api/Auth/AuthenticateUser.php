@@ -2,6 +2,7 @@
 
 namespace App\Actions\Api\Auth;
 
+use App\Actions\Auth\TwoFactor\StartTwoFactorChallengeAction;
 use App\Models\User;
 use App\Support\TraceId;
 use Illuminate\Support\Facades\Hash;
@@ -24,6 +25,13 @@ final class AuthenticateUser
      */
     protected $channelLog = 'auth';
 
+    public function __construct(private readonly StartTwoFactorChallengeAction $startTwoFactorChallengeAction)
+    {
+    }
+
+    /**
+     * @return array{two_factor_required: bool, user: ?User, token: ?string, method: ?string, challenge_token: ?string}
+     */
     public function handle(string $email, string $password, string $deviceName): array
     {
         $traceId = TraceId::current();
@@ -41,6 +49,23 @@ final class AuthenticateUser
             ]);
         }
 
+        if ($user->hasTwoFactorEnabled()) {
+            $challengeToken = $this->startTwoFactorChallengeAction->handle($user, 'api', false, $deviceName);
+
+            Log::channel($this->channelLog)->info(
+                $this->headerLog.'HANDLE => '.$traceId.' => handle : TWO_FACTOR_REQUIRED',
+                ['trace_id' => $traceId, 'user_id' => $user->id, 'device_name' => $deviceName]
+            );
+
+            return [
+                'two_factor_required' => true,
+                'user' => null,
+                'token' => null,
+                'method' => $user->two_factor_method,
+                'challenge_token' => $challengeToken,
+            ];
+        }
+
         $token = $user->createToken($deviceName)->plainTextToken;
 
         Log::channel($this->channelLog)->info(
@@ -48,6 +73,12 @@ final class AuthenticateUser
             ['trace_id' => $traceId, 'user_id' => $user->id, 'device_name' => $deviceName]
         );
 
-        return [$user, $token];
+        return [
+            'two_factor_required' => false,
+            'user' => $user,
+            'token' => $token,
+            'method' => null,
+            'challenge_token' => null,
+        ];
     }
 }

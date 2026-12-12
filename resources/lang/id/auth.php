@@ -16,4 +16,26 @@ return [
     'password' => 'Password yang dimasukkan salah.',
     'throttle' => 'Terlalu banyak percobaan login. Coba lagi dalam :seconds detik.',
 
+    'two_factor' => [
+        'challenge_title' => 'Verifikasi Dua Langkah',
+        'challenge_subtitle' => 'Masukkan kode verifikasi untuk melanjutkan.',
+        'code_label' => 'Kode Verifikasi',
+        'code_placeholder' => 'Masukkan 6 digit kode',
+        'recovery_code_label' => 'Atau gunakan recovery code',
+        'recovery_code_placeholder' => 'XXXX-XXXX',
+        'use_recovery_code' => 'Gunakan recovery code',
+        'use_code' => 'Gunakan kode verifikasi',
+        'resend_button' => 'Kirim ulang kode',
+        'code_resent' => 'Kode baru telah dikirim ke email Anda.',
+        'code_invalid' => 'Kode verifikasi tidak valid atau sudah tidak berlaku.',
+        'setup_not_pending' => 'Tidak ada setup 2FA yang menunggu konfirmasi.',
+        'not_enabled' => '2FA belum diaktifkan untuk akun ini.',
+        'email_subject' => 'Kode Verifikasi Dua Langkah',
+        'email_heading' => 'Kode Verifikasi Anda',
+        'email_body' => 'Gunakan kode berikut untuk menyelesaikan verifikasi dua langkah:',
+        'email_expiry' => 'Kode ini berlaku selama :count menit.',
+        'email_ignore' => 'Jika Anda tidak meminta kode ini, abaikan email ini.',
+        'email_rights' => 'Hak cipta dilindungi.',
+    ],
+
 ];

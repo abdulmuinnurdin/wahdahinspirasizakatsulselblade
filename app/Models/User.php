@@ -22,7 +22,7 @@ use Laravel\Sanctum\HasApiTokens;
 use Spatie\Permission\Traits\HasRoles;
 
 #[Fillable(['name', 'email', 'password', 'language', 'avatar_path', 'last_active_assignment_id'])]
-#[Hidden(['password', 'remember_token'])]
+#[Hidden(['password', 'remember_token', 'two_factor_secret', 'two_factor_recovery_codes'])]
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
@@ -78,7 +78,16 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'two_factor_secret' => 'encrypted',
+            'two_factor_confirmed_at' => 'datetime',
+            'two_factor_recovery_codes' => 'array',
         ];
+    }
+
+    /** Setup belum dikonfirmasi (two_factor_confirmed_at null) TIDAK dianggap aktif. */
+    public function hasTwoFactorEnabled(): bool
+    {
+        return $this->two_factor_method !== null && $this->two_factor_confirmed_at !== null;
     }
 
     public function sendPasswordResetNotification($token): void

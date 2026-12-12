@@ -59,9 +59,13 @@ use App\Policies\Province\ProvincePolicy;
 use App\Policies\Role\RolePolicy;
 use App\Policies\User\UserPolicy;
 use App\Policies\UserAccess\UserAccessPolicy;
+use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Http\Request;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Str;
 use Spatie\Permission\Models\Role;
 
 class AppServiceProvider extends ServiceProvider
@@ -117,6 +121,29 @@ class AppServiceProvider extends ServiceProvider
             return in_array($user->email, [
                 'abdulmuinnudin@gmail.com',
             ]);
+        });
+
+        // Limiter pertama di project ini (msd-laravel-rate-limiting). Key by email, fallback
+        // IP — mencegah credential-stuffing tanpa menebak 2FA sama sekali.
+        RateLimiter::for('login', function (Request $request) {
+            $key = Str::lower((string) $request->input('data.attributes.email', $request->input('email')))
+                .'|'.$request->ip();
+
+            return Limit::perMinutes(
+                config('rate-limit.login.decay_minutes'),
+                config('rate-limit.login.max_attempts'),
+            )->by($key);
+        });
+
+        // Key by challenge token (bukan IP saja) — penyerang dengan password valid yang
+        // hanya perlu menebak kode 2FA harus dibatasi per-challenge, bukan per-IP.
+        RateLimiter::for('two-factor-verify', function (Request $request) {
+            $key = (string) $request->input('data.attributes.challenge_token', $request->input('challenge_token'));
+
+            return Limit::perMinutes(
+                config('rate-limit.two_factor_verify.decay_minutes'),
+                config('rate-limit.two_factor_verify.max_attempts'),
+            )->by($key !== '' ? $key : $request->ip());
         });
     }
 }

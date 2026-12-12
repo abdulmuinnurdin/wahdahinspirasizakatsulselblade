@@ -17,4 +17,26 @@ return [
     'password' => 'The provided password is incorrect.',
     'throttle' => 'Too many login attempts. Please try again in :seconds seconds.',
 
+    'two_factor' => [
+        'challenge_title' => 'Two-Factor Verification',
+        'challenge_subtitle' => 'Enter the verification code to continue.',
+        'code_label' => 'Verification Code',
+        'code_placeholder' => 'Enter the 6-digit code',
+        'recovery_code_label' => 'Or use a recovery code',
+        'recovery_code_placeholder' => 'XXXX-XXXX',
+        'use_recovery_code' => 'Use a recovery code',
+        'use_code' => 'Use verification code',
+        'resend_button' => 'Resend code',
+        'code_resent' => 'A new code has been sent to your email.',
+        'code_invalid' => 'The verification code is invalid or has expired.',
+        'setup_not_pending' => 'There is no pending 2FA setup to confirm.',
+        'not_enabled' => '2FA is not enabled for this account.',
+        'email_subject' => 'Two-Factor Verification Code',
+        'email_heading' => 'Your Verification Code',
+        'email_body' => 'Use the following code to complete two-factor verification:',
+        'email_expiry' => 'This code expires in :count minutes.',
+        'email_ignore' => "If you didn't request this code, you can safely ignore this email.",
+        'email_rights' => 'All rights reserved.',
+    ],
+
 ];

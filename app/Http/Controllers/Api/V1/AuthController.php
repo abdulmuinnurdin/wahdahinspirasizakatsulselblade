@@ -3,8 +3,11 @@
 namespace App\Http\Controllers\Api\V1;
 
 use App\Actions\Api\Auth\AuthenticateUser;
+use App\Actions\Auth\TwoFactor\StartTwoFactorChallengeAction;
+use App\Actions\Auth\TwoFactor\VerifyTwoFactorChallengeAction;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\LoginRequest;
+use App\Http\Requests\Api\TwoFactorChallengeRequest;
 use App\JsonApi\JsonApi;
 use App\JsonApi\Serializers\UserSerializer;
 use App\Support\TraceId;
@@ -29,15 +32,54 @@ class AuthController extends Controller
 
     public function login(LoginRequest $request, AuthenticateUser $authenticateUser)
     {
-        [$user, $token] = $authenticateUser->handle(
+        $result = $authenticateUser->handle(
             $request->validated('data.attributes.email'),
             $request->validated('data.attributes.password'),
             $request->validated('data.attributes.device_name', 'api'),
         );
 
+        if ($result['two_factor_required']) {
+            return JsonApi::response(JsonApi::meta([
+                'two_factor_required' => true,
+                'method' => $result['method'],
+                'challenge_token' => $result['challenge_token'],
+            ]));
+        }
+
         return JsonApi::response(JsonApi::document(
-            UserSerializer::resource($user, ['token' => $token, 'token_type' => 'Bearer']),
+            UserSerializer::resource($result['user'], ['token' => $result['token'], 'token_type' => 'Bearer']),
         ));
+    }
+
+    public function twoFactorChallenge(TwoFactorChallengeRequest $request, VerifyTwoFactorChallengeAction $verifyTwoFactorChallengeAction)
+    {
+        $result = $verifyTwoFactorChallengeAction->handle(
+            $request->validated('data.attributes.challenge_token'),
+            'api',
+            $request->validated('data.attributes.code'),
+            $request->validated('data.attributes.recovery_code'),
+        );
+
+        if (! $result['ok']) {
+            return JsonApi::response(['errors' => [
+                JsonApi::error(422, 'Unprocessable Entity', __('auth.two_factor.code_invalid'), '/data/attributes/code', code: $result['reason']),
+            ]], 422);
+        }
+
+        $token = $result['user']->createToken($result['device_name'] ?? 'api')->plainTextToken;
+
+        return JsonApi::response(JsonApi::document(
+            UserSerializer::resource($result['user'], ['token' => $token, 'token_type' => 'Bearer']),
+        ));
+    }
+
+    public function resendTwoFactorCode(Request $request, StartTwoFactorChallengeAction $startTwoFactorChallengeAction)
+    {
+        $request->validate(['data.attributes.challenge_token' => ['required', 'string']]);
+
+        $startTwoFactorChallengeAction->resendEmailCode($request->input('data.attributes.challenge_token'));
+
+        return response()->noContent();
     }
 
     public function me(Request $request)

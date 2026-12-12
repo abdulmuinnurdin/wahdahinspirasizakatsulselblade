@@ -2,9 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\Profile\ConfirmTwoFactorRequest;
+use App\Http\Requests\Profile\DisableTwoFactorRequest;
+use App\Http\Requests\Profile\RegenerateRecoveryCodesRequest;
 use App\Http\Requests\UpdateProfileAvatarRequest;
 use App\Http\Requests\UpdateProfileRequest;
 use App\Http\Services\ProfileAvatarService;
+use App\Http\Services\TwoFactorAuthenticationService;
 use App\Support\TraceId;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -104,5 +108,98 @@ class ProfileController extends Controller
         );
 
         return redirect()->route('profile.edit')->with('status', __('profile.status.avatar_removed'));
+    }
+
+    public function setupTwoFactorTotp(Request $request, TwoFactorAuthenticationService $service): RedirectResponse
+    {
+        $traceId = TraceId::current();
+        $user = $request->user();
+
+        $result = $service->setupTotp($user);
+
+        Log::channel($this->channelLog)->info(
+            $this->headerLog.'SETUP_TWO_FACTOR_TOTP => '.$traceId.' => setupTwoFactorTotp : SUCCESS',
+            ['trace_id' => $traceId, 'user_id' => $user->id]
+        );
+
+        // secret & QR cuma tampil sekali di halaman berikutnya (flash, tidak disimpan di session permanen).
+        return redirect()->route('profile.edit')->with([
+            'two_factor_pending_secret' => $result['secret'],
+            'two_factor_pending_qr_svg' => $result['qr_code_svg'],
+        ]);
+    }
+
+    public function setupTwoFactorEmail(Request $request, TwoFactorAuthenticationService $service): RedirectResponse
+    {
+        $traceId = TraceId::current();
+        $user = $request->user();
+
+        $service->setupEmail($user);
+
+        Log::channel($this->channelLog)->info(
+            $this->headerLog.'SETUP_TWO_FACTOR_EMAIL => '.$traceId.' => setupTwoFactorEmail : SUCCESS',
+            ['trace_id' => $traceId, 'user_id' => $user->id]
+        );
+
+        return redirect()->route('profile.edit')->with('status', __('profile.status.two_factor_email_otp_sent'));
+    }
+
+    public function resendTwoFactorSetupEmailOtp(Request $request, TwoFactorAuthenticationService $service): RedirectResponse
+    {
+        $service->resendSetupEmailOtp($request->user());
+
+        return redirect()->route('profile.edit')->with('status', __('profile.status.two_factor_email_otp_sent'));
+    }
+
+    public function confirmTwoFactor(ConfirmTwoFactorRequest $request, TwoFactorAuthenticationService $service): RedirectResponse
+    {
+        $traceId = TraceId::current();
+        $user = $request->user();
+
+        $recoveryCodes = $service->confirm($user, $request->validated('code'));
+
+        Log::channel($this->channelLog)->info(
+            $this->headerLog.'CONFIRM_TWO_FACTOR => '.$traceId.' => confirmTwoFactor : SUCCESS',
+            ['trace_id' => $traceId, 'user_id' => $user->id]
+        );
+
+        // Recovery codes cuma tampil SEKALI di halaman berikutnya — tidak pernah lagi setelah ini.
+        return redirect()->route('profile.edit')->with([
+            'status' => __('profile.status.two_factor_enabled'),
+            'two_factor_recovery_codes' => $recoveryCodes,
+        ]);
+    }
+
+    public function disableTwoFactor(DisableTwoFactorRequest $request, TwoFactorAuthenticationService $service): RedirectResponse
+    {
+        $traceId = TraceId::current();
+        $user = $request->user();
+
+        $service->disable($user, $request->validated('password'));
+
+        Log::channel($this->channelLog)->info(
+            $this->headerLog.'DISABLE_TWO_FACTOR => '.$traceId.' => disableTwoFactor : SUCCESS',
+            ['trace_id' => $traceId, 'user_id' => $user->id]
+        );
+
+        return redirect()->route('profile.edit')->with('status', __('profile.status.two_factor_disabled'));
+    }
+
+    public function regenerateTwoFactorRecoveryCodes(RegenerateRecoveryCodesRequest $request, TwoFactorAuthenticationService $service): RedirectResponse
+    {
+        $traceId = TraceId::current();
+        $user = $request->user();
+
+        $recoveryCodes = $service->regenerateRecoveryCodes($user, $request->validated('password'));
+
+        Log::channel($this->channelLog)->info(
+            $this->headerLog.'REGENERATE_TWO_FACTOR_RECOVERY_CODES => '.$traceId.' => regenerateTwoFactorRecoveryCodes : SUCCESS',
+            ['trace_id' => $traceId, 'user_id' => $user->id]
+        );
+
+        return redirect()->route('profile.edit')->with([
+            'status' => __('profile.status.two_factor_recovery_codes_regenerated'),
+            'two_factor_recovery_codes' => $recoveryCodes,
+        ]);
     }
 }

@@ -14,6 +14,7 @@ final class UserSerializer
             'attributes' => [
                 'name' => $user->name,
                 'email' => $user->email,
+                'two_factor_enabled' => $user->hasTwoFactorEnabled(),
                 'roles' => $user->relationLoaded('roles') ? $user->roles->pluck('name')->values()->all() : [],
                 'access_scope_codes' => $user->relationLoaded('userAccesses')
                     ? $user->userAccesses

@@ -96,6 +96,100 @@
             </form>
         </x-admin.panel>
 
+        <x-admin.panel title="{{ __('profile.two_factor_section_title') }}" icon="pe-7s-shield">
+            <p class="text-muted">{{ __('profile.two_factor_help') }}</p>
+
+            @if(session('two_factor_recovery_codes'))
+                <div class="alert alert-warning">
+                    <h4>{{ __('profile.two_factor_recovery_codes_title') }}</h4>
+                    <p>{{ __('profile.two_factor_recovery_codes_help') }}</p>
+                    <ul class="list-unstyled" style="font-family: monospace; font-size: 14px;">
+                        @foreach(session('two_factor_recovery_codes') as $recoveryCode)
+                            <li>{{ $recoveryCode }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            @elseif(session('two_factor_pending_secret'))
+                <div class="alert alert-info">
+                    <p>{{ __('profile.two_factor_scan_qr_help') }}</p>
+                    <div class="text-center" style="margin: 10px 0;">
+                        {!! session('two_factor_pending_qr_svg') !!}
+                    </div>
+                    <p><small>{{ __('profile.two_factor_secret_fallback') }}</small> <code>{{ session('two_factor_pending_secret') }}</code></p>
+                </div>
+            @endif
+
+            @if($user->hasTwoFactorEnabled())
+                <p>
+                    <span class="label label-success">
+                        {{ __('profile.two_factor_status_enabled', ['method' => __('profile.two_factor_method_'.$user->two_factor_method)]) }}
+                    </span>
+                </p>
+
+                <form method="POST" action="{{ route('profile.two-factor.recovery-codes.regenerate') }}" class="form-inline" style="margin-bottom: 10px;">
+                    @csrf
+                    <x-admin.input
+                        name="password"
+                        type="password"
+                        :placeholder="__('profile.two_factor_password_label')"
+                    />
+                    <x-admin.button type="submit" variant="default" icon="fa fa-refresh"
+                        onclick="return confirm('{{ __('profile.two_factor_regenerate_confirm') }}');">
+                        {{ __('profile.two_factor_regenerate_button') }}
+                    </x-admin.button>
+                </form>
+
+                <form method="POST" action="{{ route('profile.two-factor.disable') }}" class="form-inline">
+                    @csrf
+                    @method('DELETE')
+                    <x-admin.input
+                        name="password"
+                        type="password"
+                        :placeholder="__('profile.two_factor_password_label')"
+                    />
+                    <x-admin.button type="submit" variant="danger" icon="fa fa-times"
+                        onclick="return confirm('{{ __('profile.two_factor_disable_confirm') }}');">
+                        {{ __('profile.two_factor_disable_button') }}
+                    </x-admin.button>
+                </form>
+            @elseif($user->two_factor_method)
+                {{-- Setup dimulai tapi belum dikonfirmasi --}}
+                <form method="POST" action="{{ route('profile.two-factor.confirm') }}" class="form-inline">
+                    @csrf
+                    <x-admin.input
+                        name="code"
+                        :label="__('profile.two_factor_confirm_label')"
+                        :placeholder="__('auth.two_factor.code_placeholder')"
+                    />
+                    <x-admin.button type="submit" variant="success" icon="fa fa-check">
+                        {{ __('profile.two_factor_confirm_button') }}
+                    </x-admin.button>
+                </form>
+
+                @if($user->two_factor_method === 'email')
+                    <form method="POST" action="{{ route('profile.two-factor.email.resend') }}" class="m-t-10">
+                        @csrf
+                        <button type="submit" class="btn btn-link btn-xs p-l-0">
+                            {{ __('auth.two_factor.resend_button') }}
+                        </button>
+                    </form>
+                @endif
+            @else
+                <form method="POST" action="{{ route('profile.two-factor.totp.setup') }}" class="m-r-5" style="display:inline;">
+                    @csrf
+                    <x-admin.button type="submit" variant="primary" icon="fa fa-mobile">
+                        {{ __('profile.two_factor_enable_totp_button') }}
+                    </x-admin.button>
+                </form>
+                <form method="POST" action="{{ route('profile.two-factor.email.setup') }}" style="display:inline;">
+                    @csrf
+                    <x-admin.button type="submit" variant="default" icon="fa fa-envelope">
+                        {{ __('profile.two_factor_enable_email_button') }}
+                    </x-admin.button>
+                </form>
+            @endif
+        </x-admin.panel>
+
         <x-admin.panel title="{{ __('profile.language_section_title') }}" icon="pe-7s-world">
             <p class="text-muted">{{ __('profile.language_help') }}</p>
 

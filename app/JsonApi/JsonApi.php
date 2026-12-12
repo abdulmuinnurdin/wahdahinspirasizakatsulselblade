@@ -14,6 +14,12 @@ final class JsonApi
         return ['jsonapi' => ['version' => '1.1'], 'data' => $data] + $members;
     }
 
+    /** Dokumen meta-only (TANPA key 'data') — untuk state transisi sah tanpa resource, misal "2FA required". */
+    public static function meta(array $meta): array
+    {
+        return ['jsonapi' => ['version' => '1.1'], 'meta' => $meta];
+    }
+
     public static function response(array $document, int $status = 200, array $headers = []): JsonResponse
     {
         return response()->json($document, $status, ['Content-Type' => self::MEDIA_TYPE] + $headers);
