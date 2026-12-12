@@ -74,11 +74,23 @@ class ProgramController extends Controller
         );
     }
 
-    public function update(UpdateProgramRequest $request, Program $program, ProgramService $service)
+    public function update(UpdateProgramRequest $request, Program $program, ProgramService $service, ProgramPolicy $policy)
     {
         $this->authorize('update', $program);
 
-        $program = $service->update($program, $request->validated('data.attributes', []));
+        $attributes = $request->validated('data.attributes', []);
+
+        // Cegah memindahkan Program ke unit di luar scope user (policy update hanya
+        // mengecek unit asal).
+        if (isset($attributes['organization_unit_id']) && (int) $attributes['organization_unit_id'] !== $program->organization_unit_id) {
+            abort_unless(
+                $policy->canCreateForUnit($request->user(), (int) $attributes['organization_unit_id']),
+                403,
+                'Anda tidak berhak memindahkan Program ke Unit Organisasi tersebut.',
+            );
+        }
+
+        $program = $service->update($program, $attributes);
 
         return JsonApi::response(JsonApi::document(
             ProgramSerializer::resource($program),
