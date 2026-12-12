@@ -74,11 +74,23 @@ class DonaturController extends Controller
         );
     }
 
-    public function update(UpdateDonaturRequest $request, Donatur $donatur, DonaturService $service)
+    public function update(UpdateDonaturRequest $request, Donatur $donatur, DonaturService $service, DonaturPolicy $policy)
     {
         $this->authorize('update', $donatur);
 
-        $donatur = $service->update($donatur, $request->validated('data.attributes', []));
+        $attributes = $request->validated('data.attributes', []);
+
+        // IDOR guard (BR-DNT-13): Policy `update` hanya mengecek Gerai ASAL; Gerai TUJUAN
+        // juga wajib dalam scope user, kalau tidak Donatur bisa "dipindah" ke wilayah lain.
+        if (isset($attributes['outlet_id']) && (int) $attributes['outlet_id'] !== $donatur->outlet_id) {
+            abort_unless(
+                $policy->canCreateForOutlet($request->user(), (int) $attributes['outlet_id']),
+                403,
+                'Anda tidak berhak memindahkan Donatur ke Gerai tersebut.',
+            );
+        }
+
+        $donatur = $service->update($donatur, $attributes);
 
         return JsonApi::response(JsonApi::document(
             DonaturSerializer::resource($donatur),

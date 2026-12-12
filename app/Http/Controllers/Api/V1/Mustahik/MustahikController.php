@@ -79,11 +79,23 @@ class MustahikController extends Controller
         );
     }
 
-    public function update(UpdateMustahikRequest $request, Mustahik $mustahik, MustahikService $service)
+    public function update(UpdateMustahikRequest $request, Mustahik $mustahik, MustahikService $service, MustahikPolicy $policy)
     {
         $this->authorize('update', $mustahik);
 
-        $mustahik = $service->update($mustahik, $request->validated('data.attributes', []));
+        $attributes = $request->validated('data.attributes', []);
+
+        // IDOR guard (BR-MHK-09): Policy `update` hanya mengecek Gerai ASAL; Gerai TUJUAN
+        // juga wajib dalam scope user, kalau tidak Mustahik bisa "dipindah" ke wilayah lain.
+        if (isset($attributes['outlet_id']) && (int) $attributes['outlet_id'] !== $mustahik->outlet_id) {
+            abort_unless(
+                $policy->canCreateForOutlet($request->user(), (int) $attributes['outlet_id']),
+                403,
+                'Anda tidak berhak memindahkan Mustahik ke Gerai tersebut.',
+            );
+        }
+
+        $mustahik = $service->update($mustahik, $attributes);
 
         return JsonApi::response(JsonApi::document(
             MustahikSerializer::resource($mustahik),
