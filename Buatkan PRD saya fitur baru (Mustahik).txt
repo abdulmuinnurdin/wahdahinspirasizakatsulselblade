@@ -1,0 +1,80 @@
+Buatkan PRD saya fitur baru (Mustahik)
+
+1. Data Mustahik
+ - Form awal berisi Table disertai dengan  fitur search by Negara/Provinsi/Kota,Gerai dan  teks yang ingin dicari 1 line seperti Data/Amil
+ - Disudut atas tombol berisi Tombol Add Mustahik
+
+Fieldnya 
+#Wajib
+- Code (otomatis)
+- Nama Lengkap
+- Alamat
+ ** Multi
+      Field	Keterangan
+      Alamat KTP	Alamat sesuai identitas
+      Alamat domisili	Tempat tinggal sekarang
+      Negara	Negara
+      Provinsi	Provinsi
+      Kabupaten/Kota	Kabupaten atau kota
+      Kecamatan	Kecamatan
+      Kelurahan/Desa	Kelurahan atau desa
+      Dusun/Lingkungan	Jika tersedia
+      RT	Nomor RT
+      RW	Nomor RW
+      Kode pos	Kode pos
+      Koordinat lokasi	Latitude dan longitude
+      Status domisili	Tetap / sementara / mengungsi
+- Nomor HP
+- Status (Active, Inactive) untuk insert awal status langsung active
+#Tambahan Identitas
+- Titik Koordinat (untuk Mobil harus bisa deteksi otomatis lokasi dan insert dengankan untuk web hanya form input)
+- Foto Rumah/Lokasi
+- Jenis Kelamin
+- Tempat lahir	Kondisional	Untuk kebutuhan identifikasi
+- Tanggal lahir	Opsional	Segmentasi dan layanan
+- Agama	Agama
+- NIK	Kondisional	Jika diperlukan untuk verifikasi
+- Nomor KK	Nomor Kartu Keluarga
+- Foto KTP
+- Foto KK
+- Status perkawinan	Belum menikah, menikah, cerai hidup, cerai mati
+- Foto profil	Foto calon mustahik
+- Status kependudukan	WNI / WNA
+
+#Tambahan Keluarga dan Tanggungan
+- Nama kepala keluarga	Kepala rumah tangga
+- Hubungan dengan kepala keluarga	Suami, istri, anak, orang tua, dan lainnya
+- Jumlah anggota keluarga	Total anggota keluarga
+- Jumlah tanggungan	Orang yang dibiayai
+- Jumlah anak	Anak dalam keluarga
+- Jumlah anak sekolah	Anak yang masih sekolah
+- Jumlah anak putus sekolah	Anak yang tidak melanjutkan sekolah
+- Jumlah lansia	Anggota keluarga lanjut usia
+- Jumlah penyandang disabilitas	Anggota keluarga disabilitas
+- Jumlah anggota tidak bekerja	Anggota yang tidak mempunyai pekerjaan
+- Status yatim/piatu	Jika relevan
+
+#Tambahan Data Pekerjaan dan Ekonomi
+- Pekerjaan utama	Buruh, petani, nelayan, pedagang, dan lainnya
+- Pekerjaan sampingan	Jika ada
+- Status pekerjaan	Tetap, kontrak, harian, tidak bekerja
+- Nama tempat kerja	Jika ada
+- Penghasilan utama	Penghasilan per bulan
+- Penghasilan tambahan	Pendapatan lainnya
+- Penghasilan pasangan	Jika ada
+- Penghasilan anggota keluarga	Jika ada
+- Total penghasilan keluarga	Hasil perhitungan
+- Pengeluaran makanan	Per bulan
+- Pengeluaran pendidikan	Per bulan
+- Pengeluaran kesehatan	Per bulan
+- Pengeluaran tempat tinggal	Per bulan
+- Pengeluaran transportasi	Per bulan
+- Cicilan atau utang	Jika ada
+- Jumlah utang	Nilai kewajiban
+- Sumber utang	Bank, koperasi, keluarga, dan lainnya
+- Aset produktif	Sawah, kebun, kendaraan usaha, dan lainnya
+- Aset nonproduktif	Rumah, kendaraan pribadi, dan lainnya
+-- /Promp 1---
+
+
+-- /Promp 2---

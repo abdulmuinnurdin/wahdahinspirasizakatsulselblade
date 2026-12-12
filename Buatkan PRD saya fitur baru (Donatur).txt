@@ -1,0 +1,45 @@
+Buatkan PRD saya fitur baru (Donatur)
+
+1. Donatur memiliki MasterData/Donatur/DonaturType
+    berisi
+  - id (auto increment)
+  - name
+2. Data Donatur
+ - Form awal berisi Table disertai dengan  fitur search by Negara/Provinsi/Kota,Gerai dan  teks yang ingin dicari
+ - Disudut atas tombol berisi Tombol Add Donatur
+
+-- /Promp 1---
+
+Fieldnya 
+#Wajib
+- Donor Type	Individu / Institusi
+- Nama
+- Alamat
+- Nomor HP
+- Status (Active, inactive, blocked) untuk insert awal status langsung active
+#Tambahan Identitas
+- Titik Koordinat (untuk Mobil harus bisa deteksi otomatis lokasi dan insert dengankan untuk web hanya form input)
+- Foto Rumah/Lokasi
+- Jenis Kelamin
+- Tempat lahir	Kondisional	Untuk kebutuhan identifikasi
+- Tanggal lahir	Opsional	Segmentasi dan layanan
+- NIK	Kondisional	Jika diperlukan untuk verifikasi
+- NPWP	Kondisional	Jika diperlukan untuk administrasi pajak
+- NPWZ	Direkomendasikan	Nomor Pokok Wajib Zakat
+- Foto KTP
+- Foto KK
+- Sumber informasi WIZ	(Mengetahui asal donatur)
+#Tambahan Pekerjaan
+- Pekerjaan	(Pegawai, pengusaha, dan lain-lain)
+- Nama perusahaan (Tempat bekerja)
+- Jabatan (Jabatan pekerjaan)
+- Bidang usaha (Jika pengusaha)
+- Penghasilan (Hanya untuk layanan yang relevan)
+- Pendidikan (Profil CRM)
+
+
+Field	Wajib?	Keterangan
+Donor Number / Nomor Donatur	Wajib	Nomor unik internal
+
+-- /Promp 2---
+
