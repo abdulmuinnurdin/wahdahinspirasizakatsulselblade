@@ -2,6 +2,7 @@
 
 namespace App\Models\AsnafCategory;
 
+use App\Models\Concerns\InvalidatesMasterDataCache;
 use Database\Factories\AsnafCategory\AsnafCategoryFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -12,6 +13,13 @@ class AsnafCategory extends Model
 {
     /** @use HasFactory<AsnafCategoryFactory> */
     use HasFactory;
+
+    use InvalidatesMasterDataCache;
+
+    public function masterDataCacheModule(): string
+    {
+        return 'asnaf_categories';
+    }
 
     protected function casts(): array
     {

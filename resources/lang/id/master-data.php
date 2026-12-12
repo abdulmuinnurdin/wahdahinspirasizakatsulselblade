@@ -100,4 +100,19 @@ return [
         'subtitle' => 'Master data bidang program',
     ],
 
+    'asnaf_categories' => [
+        'entity' => 'Kategori Asnaf',
+        'subtitle' => 'Master data kategori asnaf (8 golongan penerima zakat)',
+    ],
+
+    'fund_sources' => [
+        'entity' => 'Sumber Dana',
+        'subtitle' => 'Master data sumber dana penyaluran',
+    ],
+
+    'distribution_types' => [
+        'entity' => 'Jenis Penyaluran',
+        'subtitle' => 'Master data identifikasi/jenis penyaluran',
+    ],
+
 ];

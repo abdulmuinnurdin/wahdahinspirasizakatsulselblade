@@ -1,36 +1,39 @@
 <?php
 
-use App\Http\Controllers\Amil\AmilController;
-use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Access\RoleController;
 use App\Http\Controllers\Access\UserAccessController;
 use App\Http\Controllers\Access\UserController;
 use App\Http\Controllers\Administration\AuditLogController;
+use App\Http\Controllers\Amil\AmilController;
+use App\Http\Controllers\Auth\TwoFactorChallengeController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Donatur\DonaturController;
+use App\Http\Controllers\HomeController;
 use App\Http\Controllers\Hr\AttendanceController;
 use App\Http\Controllers\Hr\LeaveRequestController;
 use App\Http\Controllers\Hr\LeaveTypeController;
-use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LocaleController;
+use App\Http\Controllers\MasterData\AsnafCategoryController;
 use App\Http\Controllers\MasterData\BusinessFieldController;
 use App\Http\Controllers\MasterData\CityController;
 use App\Http\Controllers\MasterData\CountryController;
+use App\Http\Controllers\MasterData\DistributionTypeController;
 use App\Http\Controllers\MasterData\DocumentTypeController;
 use App\Http\Controllers\MasterData\DonaturTypeController;
 use App\Http\Controllers\MasterData\EducationLevelController;
 use App\Http\Controllers\MasterData\EmploymentTypeController;
+use App\Http\Controllers\MasterData\FundSourceController;
 use App\Http\Controllers\MasterData\OccupationController;
 use App\Http\Controllers\MasterData\OrganizationUnitController;
 use App\Http\Controllers\MasterData\OutletController;
-use App\Http\Controllers\Mustahik\MustahikController;
 use App\Http\Controllers\MasterData\PositionController;
 use App\Http\Controllers\MasterData\ProgramClusterController;
 use App\Http\Controllers\MasterData\ProgramFieldController;
 use App\Http\Controllers\MasterData\ProvinceController;
-use App\Http\Controllers\Auth\TwoFactorChallengeController;
+use App\Http\Controllers\Mustahik\MustahikController;
+use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Program\AnnualGoalController;
 use App\Http\Controllers\Program\ProgramController;
-use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -111,6 +114,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
             ->name('program-clusters');
         Route::get('/program-fields', [ProgramFieldController::class, 'index'])
             ->name('program-fields');
+        Route::get('/asnaf-categories', [AsnafCategoryController::class, 'index'])
+            ->name('asnaf-categories');
+        Route::get('/fund-sources', [FundSourceController::class, 'index'])
+            ->name('fund-sources');
+        Route::get('/distribution-types', [DistributionTypeController::class, 'index'])
+            ->name('distribution-types');
         // Route 'programs' lama dihapus — Program kini entitas kaya (PRD
         // .prd/feature/16-program-management.md), halamannya dibangun di sidebar group
         // "Program" tersendiri (bukan Master Data), menyusul di sesi terpisah.

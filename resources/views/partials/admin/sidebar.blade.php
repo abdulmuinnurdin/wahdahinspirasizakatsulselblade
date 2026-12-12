@@ -95,6 +95,9 @@
                 class="{{ request()->routeIs([
                     'master-data.program-clusters',
                     'master-data.program-fields',
+                    'master-data.asnaf-categories',
+                    'master-data.fund-sources',
+                    'master-data.distribution-types',
                     'program.annual-goals',
                     'program.programs',
                 ])
@@ -112,6 +115,15 @@
                     </li>
                     <li class="{{ request()->routeIs('master-data.program-fields') ? 'active' : '' }}"><a
                             href="{{ route('master-data.program-fields') }}">{{ __('master-data.program_fields.entity') }}</a>
+                    </li>
+                    <li class="{{ request()->routeIs('master-data.asnaf-categories') ? 'active' : '' }}"><a
+                            href="{{ route('master-data.asnaf-categories') }}">{{ __('master-data.asnaf_categories.entity') }}</a>
+                    </li>
+                    <li class="{{ request()->routeIs('master-data.fund-sources') ? 'active' : '' }}"><a
+                            href="{{ route('master-data.fund-sources') }}">{{ __('master-data.fund_sources.entity') }}</a>
+                    </li>
+                    <li class="{{ request()->routeIs('master-data.distribution-types') ? 'active' : '' }}"><a
+                            href="{{ route('master-data.distribution-types') }}">{{ __('master-data.distribution_types.entity') }}</a>
                     </li>
                     {{-- Campaign, SPP & Approval, Dashboard: menyusul di sesi terpisah begitu
                          route/controller-nya dibangun (.prd/feature/16-program-management.md). --}}

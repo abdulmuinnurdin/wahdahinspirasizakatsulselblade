@@ -1,5 +1,11 @@
 <?php
 
+use App\Http\Controllers\Api\V1\Access\AccessLevelController;
+use App\Http\Controllers\Api\V1\Access\PermissionController;
+use App\Http\Controllers\Api\V1\Access\RoleController;
+use App\Http\Controllers\Api\V1\Access\UserAccessController;
+use App\Http\Controllers\Api\V1\Access\UserController;
+use App\Http\Controllers\Api\V1\Administration\AuditLogController;
 use App\Http\Controllers\Api\V1\Amil\AmilAddressController;
 use App\Http\Controllers\Api\V1\Amil\AmilAvatarController;
 use App\Http\Controllers\Api\V1\Amil\AmilCertificationController;
@@ -8,28 +14,26 @@ use App\Http\Controllers\Api\V1\Amil\AmilDocumentController;
 use App\Http\Controllers\Api\V1\Amil\AmilEducationController;
 use App\Http\Controllers\Api\V1\Amil\AmilFamilyMemberController;
 use App\Http\Controllers\Api\V1\Amil\AmilPasswordController;
-use App\Http\Controllers\Api\V1\Access\AccessLevelController;
-use App\Http\Controllers\Api\V1\Access\PermissionController;
-use App\Http\Controllers\Api\V1\Access\RoleController;
-use App\Http\Controllers\Api\V1\Access\UserAccessController;
-use App\Http\Controllers\Api\V1\Access\UserController;
-use App\Http\Controllers\Api\V1\Administration\AuditLogController;
 use App\Http\Controllers\Api\V1\Amil\AmilTrainingController;
 use App\Http\Controllers\Api\V1\Amil\AssignmentController;
 use App\Http\Controllers\Api\V1\Amil\EmploymentController;
 use App\Http\Controllers\Api\V1\Amil\MembershipController;
 use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\ContextController;
+use App\Http\Controllers\Api\V1\Donatur\DonaturController;
 use App\Http\Controllers\Api\V1\Hr\AttendanceController;
 use App\Http\Controllers\Api\V1\Hr\LeaveRequestController;
 use App\Http\Controllers\Api\V1\Hr\LeaveTypeController;
+use App\Http\Controllers\Api\V1\MasterData\AsnafCategoryController;
 use App\Http\Controllers\Api\V1\MasterData\BusinessFieldController;
 use App\Http\Controllers\Api\V1\MasterData\CityController;
 use App\Http\Controllers\Api\V1\MasterData\CountryController;
+use App\Http\Controllers\Api\V1\MasterData\DistributionTypeController;
 use App\Http\Controllers\Api\V1\MasterData\DocumentTypeController;
 use App\Http\Controllers\Api\V1\MasterData\DonaturTypeController;
 use App\Http\Controllers\Api\V1\MasterData\EducationLevelController;
 use App\Http\Controllers\Api\V1\MasterData\EmploymentTypeController;
+use App\Http\Controllers\Api\V1\MasterData\FundSourceController;
 use App\Http\Controllers\Api\V1\MasterData\OccupationController;
 use App\Http\Controllers\Api\V1\MasterData\OrganizationUnitController;
 use App\Http\Controllers\Api\V1\MasterData\OrganizationUnitLogoController;
@@ -38,10 +42,9 @@ use App\Http\Controllers\Api\V1\MasterData\PositionController;
 use App\Http\Controllers\Api\V1\MasterData\ProgramClusterController;
 use App\Http\Controllers\Api\V1\MasterData\ProgramFieldController;
 use App\Http\Controllers\Api\V1\MasterData\ProvinceController;
+use App\Http\Controllers\Api\V1\Mustahik\MustahikController;
 use App\Http\Controllers\Api\V1\Program\AnnualGoalController;
 use App\Http\Controllers\Api\V1\Program\ProgramController;
-use App\Http\Controllers\Api\V1\Donatur\DonaturController;
-use App\Http\Controllers\Api\V1\Mustahik\MustahikController;
 use App\Http\Controllers\Api\V1\TwoFactorController;
 use App\Http\Middleware\EnforceJsonApi;
 use Illuminate\Support\Facades\Route;
@@ -188,6 +191,27 @@ Route::middleware(EnforceJsonApi::class)
             Route::patch('/program-fields/{programField}', [ProgramFieldController::class, 'update']);
             Route::post('/program-fields/{programField}/activate', [ProgramFieldController::class, 'activate']);
             Route::post('/program-fields/{programField}/deactivate', [ProgramFieldController::class, 'deactivate']);
+
+            // Master Kategori Asnaf / Sumber Dana / Jenis Penyaluran (.prd/feature/16-program-management.md
+            // §3.3–3.5, FR-PRG-01) — dipakai form SPP. Tanpa delete, hanya activate/deactivate.
+            Route::get('/asnaf-categories', [AsnafCategoryController::class, 'index']);
+            Route::post('/asnaf-categories', [AsnafCategoryController::class, 'store']);
+            Route::get('/asnaf-categories/{asnafCategory}', [AsnafCategoryController::class, 'show']);
+            Route::patch('/asnaf-categories/{asnafCategory}', [AsnafCategoryController::class, 'update']);
+            Route::post('/asnaf-categories/{asnafCategory}/activate', [AsnafCategoryController::class, 'activate']);
+            Route::post('/asnaf-categories/{asnafCategory}/deactivate', [AsnafCategoryController::class, 'deactivate']);
+            Route::get('/fund-sources', [FundSourceController::class, 'index']);
+            Route::post('/fund-sources', [FundSourceController::class, 'store']);
+            Route::get('/fund-sources/{fundSource}', [FundSourceController::class, 'show']);
+            Route::patch('/fund-sources/{fundSource}', [FundSourceController::class, 'update']);
+            Route::post('/fund-sources/{fundSource}/activate', [FundSourceController::class, 'activate']);
+            Route::post('/fund-sources/{fundSource}/deactivate', [FundSourceController::class, 'deactivate']);
+            Route::get('/distribution-types', [DistributionTypeController::class, 'index']);
+            Route::post('/distribution-types', [DistributionTypeController::class, 'store']);
+            Route::get('/distribution-types/{distributionType}', [DistributionTypeController::class, 'show']);
+            Route::patch('/distribution-types/{distributionType}', [DistributionTypeController::class, 'update']);
+            Route::post('/distribution-types/{distributionType}/activate', [DistributionTypeController::class, 'activate']);
+            Route::post('/distribution-types/{distributionType}/deactivate', [DistributionTypeController::class, 'deactivate']);
 
             // Route 'programs' lama dihapus — Program kini entitas kaya (program_code,
             // annual_goal_id, organization_unit_id, Campaign, SPP, approval berjenjang),
