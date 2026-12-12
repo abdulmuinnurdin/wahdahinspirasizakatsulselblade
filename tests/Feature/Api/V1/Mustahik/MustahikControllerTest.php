@@ -449,4 +449,41 @@ class MustahikControllerTest extends TestCase
             ->get("/api/v1/mustahiks/{$mustahik->id}/ktp-photo/download", ['Accept' => self::MEDIA_TYPE])
             ->assertStatus(403);
     }
+
+    /** AC-MHK-01: filter Negara saja, dan kombinasi Provinsi + Gerai. */
+    public function test_list_can_be_filtered_by_country_only(): void
+    {
+        $user = $this->userWithPermissions(self::PERMISSIONS);
+        $outletA = $this->createOutletWithOrganizationUnit();
+        $outletB = $this->createOutletWithOrganizationUnit();
+
+        Mustahik::factory()->forOutlet($outletA)->create();
+        Mustahik::factory()->forOutlet($outletB)->create();
+
+        $this->actingAs($user, 'sanctum')
+            ->getJson('/api/v1/mustahiks?filter[country_id]='.$outletA->city->province->country_id, ['Accept' => self::MEDIA_TYPE])
+            ->assertStatus(200)
+            ->assertJsonPath('meta.total', 1);
+    }
+
+    public function test_list_can_be_filtered_by_province_and_outlet_combination(): void
+    {
+        $user = $this->userWithPermissions(self::PERMISSIONS);
+        $outletA = $this->createOutletWithOrganizationUnit();
+        $siblingOutlet = Outlet::factory()->create(['city_id' => $outletA->city_id]);
+        OrganizationUnit::factory()->create([
+            'unit_type' => OrganizationUnit::TYPE_OUTLET,
+            'outlet_id' => $siblingOutlet->id,
+            'country_id' => null,
+        ]);
+
+        $match = Mustahik::factory()->forOutlet($outletA)->create();
+        Mustahik::factory()->forOutlet($siblingOutlet)->create();
+
+        $this->actingAs($user, 'sanctum')
+            ->getJson('/api/v1/mustahiks?filter[province_id]='.$outletA->city->province_id.'&filter[outlet_id]='.$outletA->id, ['Accept' => self::MEDIA_TYPE])
+            ->assertStatus(200)
+            ->assertJsonPath('meta.total', 1)
+            ->assertJsonPath('data.0.id', (string) $match->id);
+    }
 }

@@ -27,6 +27,7 @@ use App\Http\Controllers\MasterData\PositionController;
 use App\Http\Controllers\MasterData\ProgramClusterController;
 use App\Http\Controllers\MasterData\ProgramFieldController;
 use App\Http\Controllers\MasterData\ProvinceController;
+use App\Http\Controllers\Auth\TwoFactorChallengeController;
 use App\Http\Controllers\Program\AnnualGoalController;
 use App\Http\Controllers\Program\ProgramController;
 use App\Http\Controllers\ProfileController;
@@ -36,7 +37,19 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-Auth::routes();
+// OQ-LGN-02/03 (.prd/Fix/PRD-Login.md): self-registration publik dimatikan (akun
+// diprovisioning admin lewat UserService), verifikasi email diaktifkan.
+Auth::routes(['register' => false, 'verify' => true]);
+
+// Login challenge 2FA — berdiri sendiri dari LoginController, middleware 'guest' sama
+// seperti login (lihat TwoFactorChallengeController::__construct()).
+Route::get('/two-factor-challenge', [TwoFactorChallengeController::class, 'show'])
+    ->name('two-factor.challenge');
+Route::post('/two-factor-challenge', [TwoFactorChallengeController::class, 'store'])
+    ->middleware('throttle:two-factor-verify');
+Route::post('/two-factor-challenge/resend', [TwoFactorChallengeController::class, 'resend'])
+    ->name('two-factor.challenge.resend')
+    ->middleware('throttle:two-factor-verify');
 
 Route::get('/home', [HomeController::class, 'index'])->name('home');
 
@@ -45,12 +58,27 @@ Route::get('/home', [HomeController::class, 'index'])->name('home');
 Route::post('/locale/{locale}', [LocaleController::class, 'switch'])
     ->name('locale.switch');
 
-Route::middleware('auth')->group(function () {
+// `verified`: user dengan email belum terverifikasi diarahkan ke verification.notice.
+Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::post('/profile/avatar', [ProfileController::class, 'updateAvatar'])->name('profile.avatar.update');
     Route::delete('/profile/avatar', [ProfileController::class, 'removeAvatar'])->name('profile.avatar.destroy');
+
+    // Self-service 2FA — sejajar panel Avatar/Account/Language di profile/edit.blade.php.
+    Route::post('/profile/two-factor/totp', [ProfileController::class, 'setupTwoFactorTotp'])
+        ->name('profile.two-factor.totp.setup');
+    Route::post('/profile/two-factor/email', [ProfileController::class, 'setupTwoFactorEmail'])
+        ->name('profile.two-factor.email.setup');
+    Route::post('/profile/two-factor/email/resend', [ProfileController::class, 'resendTwoFactorSetupEmailOtp'])
+        ->name('profile.two-factor.email.resend');
+    Route::post('/profile/two-factor/confirm', [ProfileController::class, 'confirmTwoFactor'])
+        ->name('profile.two-factor.confirm');
+    Route::delete('/profile/two-factor', [ProfileController::class, 'disableTwoFactor'])
+        ->name('profile.two-factor.disable');
+    Route::post('/profile/two-factor/recovery-codes', [ProfileController::class, 'regenerateTwoFactorRecoveryCodes'])
+        ->name('profile.two-factor.recovery-codes.regenerate');
 
     // Master Data (00PRD/features/01-master-organization.md). Digating auth, berbeda
     // dari halaman /admin-ui/* demo lain yang masih terbuka publik.

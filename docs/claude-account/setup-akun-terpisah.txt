@@ -1,0 +1,50 @@
+KESIMPULAN DISKUSI: AKUN CLAUDE CODE TERPISAH UNTUK PROJECT INI
+================================================================
+
+Tujuan:
+Memakai akun/login Claude yang berbeda khusus saat kerja di folder project
+wahdahinspirasizakatsulsel-blade, tanpa mengganggu akun default/global di
+folder/project lain.
+
+Mekanisme:
+Claude Code membaca lokasi config (termasuk kredensial login) dari env var
+CLAUDE_CONFIG_DIR. Default-nya ~/.claude. Dengan mengarahkan env var ini ke
+folder lain saat berada di project ini, Claude Code akan login dan
+menyimpan sesi secara terpisah dari akun default.
+
+Yang sudah dibuat:
+1. .gitignore (root project)
+   - Ditambah entry: /.claude-config-local
+   - Folder ini akan berisi kredensial akun terpisah -> tidak boleh ke-commit.
+
+2. claude-local.ps1 (root project)
+   - Script manual: jalankan `.\claude-local.ps1` dari folder project ini
+     untuk langsung pakai akun terpisah pada sesi itu saja.
+
+3. PowerShell Profile (auto-switch)
+   Lokasi: C:\Users\abdul\OneDrive\Documents\WindowsPowerShell\Microsoft.PowerShell_profile.ps1
+   - Menimpa command `claude` dengan function yang mengecek current directory:
+     - Jika berada di dalam folder project ini (atau subfoldernya),
+       CLAUDE_CONFIG_DIR otomatis diarahkan ke:
+       D:\DATA - PROJECT\www\wahdahinspirasizakatsulsel-blade\.claude-config-local
+     - Jika di luar folder ini, env var tersebut dihapus -> otomatis balik
+       pakai akun default (~/.claude).
+   - Jadi cukup ketik `claude` seperti biasa di folder manapun; switch akun
+     terjadi otomatis berdasarkan lokasi folder saat ini.
+
+Cara pakai:
+1. Buka terminal PowerShell baru (supaya profile ter-load), atau jalankan:
+   . $PROFILE
+2. Masuk ke folder project ini, lalu jalankan `claude` seperti biasa.
+3. Saat pertama kali, Claude akan minta login -> login dengan akun yang
+   ingin dipakai khusus project ini.
+4. Keluar dari folder ini (cd ke project lain) -> `claude` otomatis pakai
+   akun default lagi.
+
+Catatan:
+- claude-local.ps1 tetap bisa dipakai sebagai cara manual/eksplisit kalau
+  suatu saat auto-switch dinonaktifkan atau profile tidak ter-load.
+- Folder .claude-config-local menyimpan kredensial sensitif -> jangan
+  pernah di-commit, sudah dicegah lewat .gitignore.
+- Kalau mau ganti kembali ke akun default secara manual di dalam folder
+  project ini, jalankan: Remove-Item Env:\CLAUDE_CONFIG_DIR

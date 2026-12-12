@@ -369,4 +369,41 @@ class DonaturControllerTest extends TestCase
         $this->assertSame(['status' => 'active'], $log->old_values);
         $this->assertSame(['status' => 'blocked'], $log->new_values);
     }
+
+    /** AC-DNT-02: filter Negara saja, dan kombinasi Provinsi + Gerai. */
+    public function test_list_can_be_filtered_by_country_only(): void
+    {
+        $user = $this->userWithPermissions(self::PERMISSIONS);
+        $outletA = $this->createOutletWithOrganizationUnit();
+        $outletB = $this->createOutletWithOrganizationUnit();
+
+        Donatur::factory()->forOutlet($outletA)->create();
+        Donatur::factory()->forOutlet($outletB)->create();
+
+        $this->actingAs($user, 'sanctum')
+            ->getJson('/api/v1/donaturs?filter[country_id]='.$outletA->city->province->country_id, ['Accept' => self::MEDIA_TYPE])
+            ->assertStatus(200)
+            ->assertJsonPath('meta.total', 1);
+    }
+
+    public function test_list_can_be_filtered_by_province_and_outlet_combination(): void
+    {
+        $user = $this->userWithPermissions(self::PERMISSIONS);
+        $outletA = $this->createOutletWithOrganizationUnit();
+        $siblingOutlet = Outlet::factory()->create(['city_id' => $outletA->city_id]);
+        OrganizationUnit::factory()->create([
+            'unit_type' => OrganizationUnit::TYPE_OUTLET,
+            'outlet_id' => $siblingOutlet->id,
+            'country_id' => null,
+        ]);
+
+        $match = Donatur::factory()->forOutlet($outletA)->create();
+        Donatur::factory()->forOutlet($siblingOutlet)->create();
+
+        $this->actingAs($user, 'sanctum')
+            ->getJson('/api/v1/donaturs?filter[province_id]='.$outletA->city->province_id.'&filter[outlet_id]='.$outletA->id, ['Accept' => self::MEDIA_TYPE])
+            ->assertStatus(200)
+            ->assertJsonPath('meta.total', 1)
+            ->assertJsonPath('data.0.id', (string) $match->id);
+    }
 }

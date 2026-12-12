@@ -27,6 +27,11 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
     'latitude', 'longitude', 'gender', 'birth_place', 'birth_date',
     'nik', 'npwp', 'npwz', 'wiz_information_source',
     'occupation_id', 'company_name', 'job_title', 'business_field_id', 'income', 'education_level_id',
+    // Diisi hanya oleh DonaturService::replacePhoto() — FormRequest create/update tidak
+    // memvalidasi kolom ini, jadi tidak bisa di-mass-assign dari input client.
+    'home_photo_disk', 'home_photo_path', 'home_photo_original_name',
+    'ktp_photo_disk', 'ktp_photo_path', 'ktp_photo_original_name',
+    'kk_photo_disk', 'kk_photo_path', 'kk_photo_original_name',
 ])]
 class Donatur extends Model
 {

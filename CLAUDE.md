@@ -26,6 +26,7 @@
 - Untuk setiap task membuat/mengubah fitur export Excel/CSV, WAJIB baca dan terapkan `./.claude/skills/msd-laravel-export/SKILL.md` sebelum menulis kode.
 - Untuk setiap task yang menyimpan/membuat field sensitif (email, no_hp/phone, NIK) ke database, WAJIB baca dan terapkan `./.claude/skills/msd-laravel-encrypt/SKILL.md` sebelum menulis kode.
 - Untuk setiap task yang membuat/mengubah route atau Controller halaman Blade dengan parameter ID di URL (route model binding, link ke halaman detail/edit), atau menambah field ID di response API yang dipakai membangun link halaman tersebut, WAJIB baca dan terapkan `./.claude/skills/msd-laravel-url/SKILL.md` sebelum menulis kode.
+- Setelah sebuah fix issue atau penambahan fitur selesai DAN test yang relevan sudah dijalankan dan lolos (hijau), WAJIB terapkan `./.claude/skills/msd-laravel-auto-commit/SKILL.md` — commit otomatis ke branch kerja saat ini tanpa menunggu instruksi eksplisit, kecuali saya bilang sebaliknya untuk task itu.
 - Di awal jawaban, sebutkan skill yang dipakai.
 
 ## Gaya jawaban
