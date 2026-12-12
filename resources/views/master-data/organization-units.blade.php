@@ -1,7 +1,7 @@
 @extends('layouts.admin', [
-    'title' => 'Adminpage - '.__('master-data.organization_units.entity'),
-    'headerTitle' => __('master-data.organization_units.entity'),
+    'title' => __('master-data.organization_units.entity').' - WIZ-Sulsel Portal',    'headerTitle' => __('master-data.organization_units.entity'),
     'headerSubtitle' => __('master-data.organization_units.subtitle', [
+        'global' => __('master-data.organization_units.unit_type_global'),
         'countries' => __('master-data.countries.entity'),
         'provinces' => __('master-data.provinces.entity'),
         'cities' => __('master-data.cities.entity'),
@@ -44,6 +44,15 @@
         'selectParentPlaceholder' => __('common.select_parent_placeholder'),
         'selectUnitTypeFirst' => __('common.select_unit_type_first'),
         'unitTypeRequired' => __('common.unit_type_required'),
+        'logoLabel' => __('master-data.organization_units.logo_label'),
+        'logoHint' => __('master-data.organization_units.logo_hint'),
+        'changeLogo' => __('master-data.organization_units.change_logo'),
+        'removeLogo' => __('master-data.organization_units.remove_logo'),
+        'removeLogoConfirm' => __('master-data.organization_units.remove_logo_confirm'),
+        'logoUpdated' => __('master-data.organization_units.logo_updated'),
+        'logoRemoved' => __('master-data.organization_units.logo_removed'),
+        'logoUploadFailed' => __('master-data.organization_units.logo_upload_failed'),
+        'logoRemoveFailed' => __('master-data.organization_units.logo_remove_failed'),
     ];
 
     $geography = [
@@ -95,6 +104,7 @@
                         <div class="col-sm-8">
                             <select class="form-control" id="ou-unit-type" required>
                                 <option value="">{{ __('common.select_choose') }}</option>
+                                <option value="global">{{ __('master-data.organization_units.unit_type_global') }}</option>
                                 <option value="country">{{ __('master-data.countries.entity') }}</option>
                                 <option value="province">{{ __('master-data.provinces.entity') }}</option>
                                 <option value="city">{{ __('master-data.cities.entity') }}</option>
@@ -146,6 +156,19 @@
                     <button type="submit" class="btn btn-primary" id="ou-submit"><i class="fa fa-floppy-o m-r-5"></i>{{ __('common.save') }}</button>
                     <button type="button" class="btn btn-default" id="ou-cancel" style="display:none;"><i class="fa fa-times m-r-5"></i>{{ __('common.cancel_edit') }}</button>
                 </form>
+
+                {{-- Logo organisasi: OPSIONAL, hanya tersedia setelah unit organisasi punya id (mode edit) --}}
+                <div id="ou-logo-wrapper" class="m-t-15" style="display:none;">
+                    <hr>
+                    <label>{{ __('master-data.organization_units.logo_label') }}</label>
+                    <p class="text-muted small">{{ __('master-data.organization_units.logo_hint') }}</p>
+                    <div class="m-b-10">
+                        <img id="ou-logo-preview" src="" alt="" style="max-width:120px;max-height:120px;display:none;" class="img-thumbnail">
+                    </div>
+                    <input type="file" id="ou-logo-input" accept="image/*" style="display:none;">
+                    <button type="button" class="btn btn-sm btn-default" id="ou-logo-change"><i class="fa fa-camera m-r-5"></i>{{ __('master-data.organization_units.change_logo') }}</button>
+                    <button type="button" class="btn btn-sm btn-danger" id="ou-logo-remove" style="display:none;"><i class="fa fa-trash-o m-r-5"></i>{{ __('master-data.organization_units.remove_logo') }}</button>
+                </div>
             </div>
         </div>
     </div>
@@ -219,12 +242,15 @@
         var I18N = @json($i18n);
         var GEOGRAPHY = @json($geography);
 
-        var state = { page: 1, totalPages: 1, editingId: null, search: '' };
+        var state = { page: 1, totalPages: 1, editingId: null, search: '', logoRemoveConfirmId: null };
         var searchDebounce = null;
         var parentNameCache = {};
 
+        /** Tipe parent yang ditampilkan di dropdown Parent. `country` opsional: boleh tanpa
+         *  parent (root berdiri sendiri) ATAU `global` (di bawah organisasi pusat, BR-ORG-12). */
         var EXPECTED_PARENT_TYPE = {
-            country: null,
+            global: null,
+            country: 'global',
             province: 'country',
             city: 'province',
             outlet: 'city',
@@ -238,16 +264,25 @@
             }, extra || {});
         }
 
-        function apiRequest(method, url, body) {
+        function apiRequest(method, url, body, isMultipart) {
             var deferred = $.Deferred();
-
-            $.ajax({
+            var ajaxOptions = {
                 method: method,
                 url: API_BASE + url,
-                headers: apiHeaders(),
-                data: body ? JSON.stringify(body) : undefined,
                 xhrFields: { withCredentials: true },
-            }).then(
+            };
+
+            if (isMultipart) {
+                ajaxOptions.data = body;
+                ajaxOptions.processData = false;
+                ajaxOptions.contentType = false;
+                ajaxOptions.headers = { 'Accept': MEDIA_TYPE, 'X-CSRF-TOKEN': csrfToken };
+            } else {
+                ajaxOptions.headers = apiHeaders();
+                ajaxOptions.data = body ? JSON.stringify(body) : undefined;
+            }
+
+            $.ajax(ajaxOptions).then(
                 function (data) { deferred.resolve({ ok: true, data: data }); },
                 function (xhr) { deferred.resolve({ ok: false, status: xhr.status, data: xhr.responseJSON }); }
             );
@@ -310,6 +345,21 @@
             $('#ou-cancel').hide();
             hideFormError();
             loadParentOptions(null);
+
+            state.logoRemoveConfirmId = null;
+            $('#ou-logo-wrapper').hide();
+            $('#ou-logo-preview').hide().attr('src', '');
+            $('#ou-logo-remove').hide();
+        }
+
+        function renderLogoPreview(logoUrl) {
+            if (logoUrl) {
+                $('#ou-logo-preview').attr('src', logoUrl + '?t=' + Date.now()).show();
+                $('#ou-logo-remove').show().html('<i class="fa fa-trash-o m-r-5"></i>' + I18N.removeLogo);
+            } else {
+                $('#ou-logo-preview').hide().attr('src', '');
+                $('#ou-logo-remove').hide();
+            }
         }
 
         var geographyLookupsPromise = null;
@@ -440,7 +490,7 @@
 
             if (!expectedParentType) {
                 $select.empty().append('<option value="">' + I18N.noParentRoot + '</option>');
-                $select.prop('disabled', unitType === 'country');
+                $select.prop('disabled', unitType === 'global');
 
                 return $.Deferred().resolve().promise();
             }
@@ -595,6 +645,10 @@
                 $('#ou-submit').html('<i class="fa fa-check m-r-5"></i>' + I18N.submitUpdate);
                 $('#ou-cancel').show();
                 hideFormError();
+
+                state.logoRemoveConfirmId = null;
+                $('#ou-logo-wrapper').show();
+                renderLogoPreview(attrs.logo_url);
             });
         }
 
@@ -660,7 +714,7 @@
             } else {
                 var unitType = $('#ou-unit-type').val();
 
-                if (!unitType || !GEOGRAPHY[unitType]) {
+                if (!unitType) {
                     showFormError(I18N.unitTypeRequired);
                     toastr.error(I18N.unitTypeRequired);
 
@@ -668,7 +722,10 @@
                 }
 
                 attributes.unit_type = unitType;
-                attributes[GEOGRAPHY[unitType].column] = $('#ou-geography').val() || null;
+
+                if (GEOGRAPHY[unitType]) {
+                    attributes[GEOGRAPHY[unitType].column] = $('#ou-geography').val() || null;
+                }
             }
 
             var $submit = $('#ou-submit');
@@ -694,6 +751,75 @@
                     showFormError(message);
                     toastr.error(message);
                 });
+        });
+
+        $('#ou-logo-change').on('click', function () {
+            $('#ou-logo-input').trigger('click');
+        });
+
+        $('#ou-logo-input').on('change', function () {
+            var file = this.files[0];
+            if (!file || !state.editingId) { return; }
+
+            var $change = $('#ou-logo-change');
+            var originalHtml = $change.html();
+            $change.prop('disabled', true).html('<i class="fa fa-spinner fa-spin m-r-5"></i>' + I18N.processing);
+
+            var formData = new FormData();
+            formData.append('logo', file);
+
+            apiRequest('POST', API_RESOURCE + '/' + state.editingId + '/logo', formData, true).then(function (result) {
+                $change.prop('disabled', false).html(originalHtml);
+                $('#ou-logo-input').val('');
+
+                if (result.ok) {
+                    toastr.success(I18N.logoUpdated);
+                    renderLogoPreview(result.data.data.attributes.logo_url);
+                    loadTable(state.page);
+
+                    return;
+                }
+
+                toastr.error(I18N.logoUploadFailed);
+            });
+        });
+
+        $('#ou-logo-remove').on('click', function () {
+            var id = state.editingId;
+            var $button = $(this);
+
+            if (state.logoRemoveConfirmId !== id) {
+                state.logoRemoveConfirmId = id;
+                var originalHtml = $button.html();
+                $button.html('<i class="fa fa-trash-o m-r-5"></i>' + I18N.removeLogoConfirm);
+
+                setTimeout(function () {
+                    if (state.logoRemoveConfirmId === id) {
+                        state.logoRemoveConfirmId = null;
+                        $button.html(originalHtml);
+                    }
+                }, 4000);
+
+                return;
+            }
+
+            state.logoRemoveConfirmId = null;
+            $button.prop('disabled', true).html('<i class="fa fa-spinner fa-spin m-r-5"></i>' + I18N.processing);
+
+            apiRequest('DELETE', API_RESOURCE + '/' + id + '/logo').then(function (result) {
+                $button.prop('disabled', false);
+
+                if (result.ok) {
+                    toastr.success(I18N.logoRemoved);
+                    renderLogoPreview(result.data.data.attributes.logo_url);
+                    loadTable(state.page);
+
+                    return;
+                }
+
+                $button.html('<i class="fa fa-trash-o m-r-5"></i>' + I18N.removeLogo);
+                toastr.error(I18N.logoRemoveFailed);
+            });
         });
 
         resetForm();

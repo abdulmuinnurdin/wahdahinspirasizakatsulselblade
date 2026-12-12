@@ -1,5 +1,5 @@
 @extends('layouts.admin', [
-    'title' => 'Adminpage - Responsive Bootstrap Admin Template Dashboard',
+    'title' => 'Responsive Bootstrap Admin Template Dashboard - WIZ-Sulsel Portal',
     'headerTitle' => 'Data Tables',
     'headerSubtitle' => 'Advanced interaction controls in any HTML table. <a href="https://datatables.net/examples/styling/bootstrap.html" target="_blank">https://datatables.net/examples/styling/bootstrap.html</a>',
     'breadcrumb' => 'Data Tables',

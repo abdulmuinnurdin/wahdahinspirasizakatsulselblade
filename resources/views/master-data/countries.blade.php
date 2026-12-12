@@ -1,5 +1,5 @@
 @extends('layouts.admin', [
-'title' => 'Adminpage - '.__('master-data.countries.entity'),
+'title' => __('master-data.countries.entity').' - WIZ-Sulsel Portal',
 'headerTitle' => __('master-data.countries.entity'),
 'headerSubtitle' => __('master-data.countries.subtitle'),
 'breadcrumb' => __('master-data.countries.entity'),

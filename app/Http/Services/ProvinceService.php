@@ -2,6 +2,7 @@
 
 namespace App\Http\Services;
 
+use App\Http\Services\Concerns\CachesMasterDataList;
 use App\Models\Province\Province;
 use App\Support\TraceId;
 use Illuminate\Pagination\LengthAwarePaginator;
@@ -9,6 +10,8 @@ use Illuminate\Support\Facades\Log;
 
 class ProvinceService
 {
+    use CachesMasterDataList;
+
     /**
      * @var string
      */
@@ -19,36 +22,48 @@ class ProvinceService
      */
     protected $channelLog = 'frontend';
 
+    protected function masterDataCacheModule(): string
+    {
+        return 'provinces';
+    }
+
     /**
      * @param array{country_id?: int|string|null, is_active?: bool|null, search?: string|null} $filters
      * @param array<int, string> $with
      */
     public function list(array $filters, int $size, int $page, array $with = []): LengthAwarePaginator
     {
-        $query = Province::query();
+        return $this->rememberMasterDataList(
+            $filters + ['with' => $with],
+            $size,
+            $page,
+            function () use ($filters, $size, $page, $with) {
+                $query = Province::query();
 
-        if ($with !== []) {
-            $query->with($with);
-        }
+                if ($with !== []) {
+                    $query->with($with);
+                }
 
-        if (array_key_exists('country_id', $filters) && $filters['country_id'] !== null) {
-            $query->where('country_id', $filters['country_id']);
-        }
+                if (array_key_exists('country_id', $filters) && $filters['country_id'] !== null) {
+                    $query->where('country_id', $filters['country_id']);
+                }
 
-        if (array_key_exists('is_active', $filters) && $filters['is_active'] !== null) {
-            $query->where('is_active', $filters['is_active']);
-        }
+                if (array_key_exists('is_active', $filters) && $filters['is_active'] !== null) {
+                    $query->where('is_active', $filters['is_active']);
+                }
 
-        if (array_key_exists('search', $filters) && filled($filters['search'])) {
-            $search = $filters['search'];
+                if (array_key_exists('search', $filters) && filled($filters['search'])) {
+                    $search = $filters['search'];
 
-            $query->where(function ($query) use ($search) {
-                $query->where('name', 'like', "%{$search}%")
-                    ->orWhere('code', 'like', "%{$search}%");
-            });
-        }
+                    $query->where(function ($query) use ($search) {
+                        $query->where('name', 'like', "%{$search}%")
+                            ->orWhere('code', 'like', "%{$search}%");
+                    });
+                }
 
-        return $query->orderBy('name')->paginate($size, ['*'], 'page', $page);
+                return $query->orderBy('name')->paginate($size, ['*'], 'page', $page);
+            }
+        );
     }
 
     /** @param array<int, string> $with */

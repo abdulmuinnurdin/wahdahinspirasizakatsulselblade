@@ -1,5 +1,5 @@
 @extends('layouts.admin', [
-    'title' => 'Adminpage - Responsive Bootstrap Admin Template Dashboard',
+    'title' => 'Responsive Bootstrap Admin Template Dashboard - WIZ-Sulsel Portal',
     'headerTitle' => 'Free Bootstrap Wizard',
     'headerSubtitle' => 'This is a free responsive Bootstrap form wizard. Download it on <a href="http://azmind.com/bootstrap-wizard/" target="_blank"> AZMIND</a>, customize and use it as you like!',
     'breadcrumb' => 'Form wizard',

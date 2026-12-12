@@ -1,5 +1,5 @@
 @extends('layouts.admin', [
-    'title' => 'Adminpage - Responsive Bootstrap Admin Template Dashboard',
+    'title' => 'Responsive Bootstrap Admin Template Dashboard - WIZ-Sulsel Portal',
     'headerTitle' => 'Summernote Editor',
     'headerSubtitle' => 'Supper simple WYSIWYG editor on bootstrap',
     'breadcrumb' => 'Text Editor',

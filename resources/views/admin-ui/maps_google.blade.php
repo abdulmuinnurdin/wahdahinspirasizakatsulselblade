@@ -1,5 +1,5 @@
 @extends('layouts.admin', [
-    'title' => 'Adminpage - Responsive Bootstrap Admin Template Dashboard',
+    'title' => 'Responsive Bootstrap Admin Template Dashboard - WIZ-Sulsel Portal',
     'headerTitle' => 'Google Maps',
     'headerSubtitle' => 'Google Maps API allows you to display maps on your web site',
     'breadcrumb' => 'Google Maps',

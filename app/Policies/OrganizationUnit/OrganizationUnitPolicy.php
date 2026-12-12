@@ -39,14 +39,26 @@ class OrganizationUnitPolicy
     }
 
     /**
-     * NOTE: create() belum memeriksa scope terhadap `parent_id` yang diminta (unit baru
-     * belum punya id/scope sendiri). Untuk saat ini hanya permission generik yang dicek —
-     * validasi "parent_id harus berada dalam scope user" adalah perbaikan lanjutan,
-     * dicatat di sini supaya tidak dilupakan, bukan diasumsikan sudah aman.
+     * Unit baru belum punya id/scope sendiri, jadi scope dicek terhadap `parent_id` yang
+     * diminta, bukan terhadap unit itu sendiri (beda dari view/update/manage). Tanpa ini,
+     * user dengan scope sempit (mis. 1 provinsi) bisa membuat child unit di bawah parent
+     * milik scope lain (IDOR) — hanya permission generik yang tercek sebelumnya.
+     *
+     * `parent_id` null (root unit global/country, lihat BR-ORG-12) tidak punya scope induk
+     * untuk dicek — permission generik `organization.create` sudah cukup, sama seperti
+     * sebelumnya (keputusan siapa boleh bikin root unit ada di level permission, bukan di sini).
      */
-    public function create(User $user): bool
+    public function create(User $user, ?int $parentId = null): bool
     {
-        return $user->hasPermissionTo('organization.create', self::GUARD);
+        if (! $user->hasPermissionTo('organization.create', self::GUARD)) {
+            return false;
+        }
+
+        if ($parentId === null) {
+            return true;
+        }
+
+        return $this->accessService->canAccessUnit($user, $parentId);
     }
 
     public function update(User $user, OrganizationUnit $organizationUnit): bool

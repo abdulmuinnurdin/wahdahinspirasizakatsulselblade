@@ -31,4 +31,14 @@ class OrganizationUnitFactory extends Factory
             'is_active' => true,
         ];
     }
+
+    /** Unit root `global` (BR-ORG-12): tidak terikat geografi mana pun, tidak boleh punya parent. */
+    public function global(): static
+    {
+        return $this->state(fn () => [
+            'parent_id' => null,
+            'unit_type' => OrganizationUnit::TYPE_GLOBAL,
+            'country_id' => null,
+        ]);
+    }
 }

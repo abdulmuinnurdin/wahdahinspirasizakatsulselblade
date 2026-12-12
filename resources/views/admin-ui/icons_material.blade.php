@@ -1,5 +1,5 @@
 @extends('layouts.admin', [
-    'title' => 'Adminpage - Responsive Bootstrap Admin Template Dashboard',
+    'title' => 'Responsive Bootstrap Admin Template Dashboard - WIZ-Sulsel Portal',
     'headerTitle' => 'Material Icons',
     'headerSubtitle' => 'Access over 900 material system icons, available in a variety of sizes and densities, and as a web font.',
     'breadcrumb' => 'Material Icons',

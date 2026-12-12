@@ -1,5 +1,5 @@
 @extends('layouts.admin', [
-'title' => 'Adminpage - '.__('master-data.education_levels.entity'),
+'title' => __('master-data.education_levels.entity').' - WIZ-Sulsel Portal',
 'headerTitle' => __('master-data.education_levels.entity'),
 'headerSubtitle' => __('master-data.education_levels.subtitle'),
 'breadcrumb' => __('master-data.education_levels.entity'),

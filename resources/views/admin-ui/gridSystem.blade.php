@@ -1,5 +1,5 @@
 @extends('layouts.admin', [
-    'title' => 'Adminpage - Responsive Bootstrap Admin Template Dashboard',
+    'title' => 'Responsive Bootstrap Admin Template Dashboard - WIZ-Sulsel Portal',
     'headerTitle' => 'Grid System',
     'headerSubtitle' => 'Grid Options - based on Bootstrap Grid system overview',
     'breadcrumb' => 'Grid System',

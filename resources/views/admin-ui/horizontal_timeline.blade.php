@@ -1,5 +1,5 @@
 @extends('layouts.admin', [
-    'title' => 'Adminpage - Responsive Bootstrap Admin Template Dashboard',
+    'title' => 'Responsive Bootstrap Admin Template Dashboard - WIZ-Sulsel Portal',
     'headerTitle' => 'Horizontal Timeline',
     'headerSubtitle' => 'An easy to customize, horizontal timeline powered by CSS and jQuery.',
     'breadcrumb' => 'Timeline',

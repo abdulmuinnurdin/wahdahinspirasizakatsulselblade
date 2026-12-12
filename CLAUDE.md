@@ -24,6 +24,8 @@
 - Untuk setiap task terkait role/permission/hak akses/Policy, WAJIB baca dan terapkan `./.claude/skills/msd-laravel-authorization/SKILL.md` sebelum menulis kode.
 - Untuk setiap task yang menyentuh data hierarkis/tree (Organization Unit, parent-child, closure table, ancestor/descendant), WAJIB baca dan terapkan `./.claude/skills/msd-laravel-hierarchical-data/SKILL.md` sebelum menulis kode.
 - Untuk setiap task membuat/mengubah fitur export Excel/CSV, WAJIB baca dan terapkan `./.claude/skills/msd-laravel-export/SKILL.md` sebelum menulis kode.
+- Untuk setiap task yang menyimpan/membuat field sensitif (email, no_hp/phone, NIK) ke database, WAJIB baca dan terapkan `./.claude/skills/msd-laravel-encrypt/SKILL.md` sebelum menulis kode.
+- Untuk setiap task yang membuat/mengubah route atau Controller halaman Blade dengan parameter ID di URL (route model binding, link ke halaman detail/edit), atau menambah field ID di response API yang dipakai membangun link halaman tersebut, WAJIB baca dan terapkan `./.claude/skills/msd-laravel-url/SKILL.md` sebelum menulis kode.
 - Di awal jawaban, sebutkan skill yang dipakai.
 
 ## Gaya jawaban

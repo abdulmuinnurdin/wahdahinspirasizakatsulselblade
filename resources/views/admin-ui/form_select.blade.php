@@ -1,5 +1,5 @@
 @extends('layouts.admin', [
-    'title' => 'Adminpage - Responsive Bootstrap Admin Template Dashboard',
+    'title' => 'Responsive Bootstrap Admin Template Dashboard - WIZ-Sulsel Portal',
     'headerTitle' => 'Jquery.sumoselect & select2',
     'headerSubtitle' => 'A jQuery Single/Multi Select plugin which can be used on almost any device',
     'breadcrumb' => 'Select',

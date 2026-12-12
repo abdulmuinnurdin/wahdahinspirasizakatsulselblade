@@ -1,5 +1,5 @@
 @extends('layouts.admin', [
-'title' => 'Adminpage - '.__('hr.leave_requests.entity'),
+'title' => __('hr.leave_requests.entity').' - WIZ-Sulsel Portal',
 'headerTitle' => __('hr.leave_requests.entity'),
 'headerSubtitle' => __('hr.leave_requests.subtitle'),
 'breadcrumb' => __('hr.leave_requests.entity'),

@@ -1,5 +1,5 @@
 @extends('layouts.admin', [
-    'title' => 'Adminpage - Responsive Bootstrap Admin Template Dashboard',
+    'title' => 'Responsive Bootstrap Admin Template Dashboard - WIZ-Sulsel Portal',
     'headerTitle' => 'Font Awesome',
     'headerSubtitle' => 'The complete set of 675 icons in Font Awesome 4.7.0',
     'breadcrumb' => 'Font Awesome',

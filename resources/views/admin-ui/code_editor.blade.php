@@ -1,5 +1,5 @@
 @extends('layouts.admin', [
-    'title' => 'Adminpage - Responsive Bootstrap Admin Template Dashboard',
+    'title' => 'Responsive Bootstrap Admin Template Dashboard - WIZ-Sulsel Portal',
     'headerTitle' => 'Code editor',
     'headerSubtitle' => 'The sublime keymap defines many Sublime Text-specific bindings for CodeMirror. See the code below for an overview.',
     'breadcrumb' => 'Code editor',

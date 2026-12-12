@@ -2,6 +2,7 @@
 
 namespace App\Http\Services;
 
+use App\Http\Services\Concerns\CachesMasterDataList;
 use App\Models\Country\Country;
 use App\Support\TraceId;
 use Illuminate\Pagination\LengthAwarePaginator;
@@ -9,6 +10,8 @@ use Illuminate\Support\Facades\Log;
 
 class CountryService
 {
+    use CachesMasterDataList;
+
     /**
      * @var string
      */
@@ -19,25 +22,32 @@ class CountryService
      */
     protected $channelLog = 'frontend';
 
+    protected function masterDataCacheModule(): string
+    {
+        return 'countries';
+    }
+
     /** @param array{is_active?: bool|null, search?: string|null} $filters */
     public function list(array $filters, int $size, int $page): LengthAwarePaginator
     {
-        $query = Country::query();
+        return $this->rememberMasterDataList($filters, $size, $page, function () use ($filters, $size, $page) {
+            $query = Country::query();
 
-        if (array_key_exists('is_active', $filters) && $filters['is_active'] !== null) {
-            $query->where('is_active', $filters['is_active']);
-        }
+            if (array_key_exists('is_active', $filters) && $filters['is_active'] !== null) {
+                $query->where('is_active', $filters['is_active']);
+            }
 
-        if (array_key_exists('search', $filters) && filled($filters['search'])) {
-            $search = $filters['search'];
+            if (array_key_exists('search', $filters) && filled($filters['search'])) {
+                $search = $filters['search'];
 
-            $query->where(function ($query) use ($search) {
-                $query->where('name', 'like', "%{$search}%")
-                    ->orWhere('code', 'like', "%{$search}%");
-            });
-        }
+                $query->where(function ($query) use ($search) {
+                    $query->where('name', 'like', "%{$search}%")
+                        ->orWhere('code', 'like', "%{$search}%");
+                });
+            }
 
-        return $query->orderBy('name')->paginate($size, ['*'], 'page', $page);
+            return $query->orderBy('name')->paginate($size, ['*'], 'page', $page);
+        });
     }
 
     public function show(Country $country): Country

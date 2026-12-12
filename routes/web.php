@@ -6,20 +6,29 @@ use App\Http\Controllers\Access\RoleController;
 use App\Http\Controllers\Access\UserAccessController;
 use App\Http\Controllers\Access\UserController;
 use App\Http\Controllers\Administration\AuditLogController;
+use App\Http\Controllers\Donatur\DonaturController;
 use App\Http\Controllers\Hr\AttendanceController;
 use App\Http\Controllers\Hr\LeaveRequestController;
 use App\Http\Controllers\Hr\LeaveTypeController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LocaleController;
+use App\Http\Controllers\MasterData\BusinessFieldController;
 use App\Http\Controllers\MasterData\CityController;
 use App\Http\Controllers\MasterData\CountryController;
 use App\Http\Controllers\MasterData\DocumentTypeController;
+use App\Http\Controllers\MasterData\DonaturTypeController;
 use App\Http\Controllers\MasterData\EducationLevelController;
 use App\Http\Controllers\MasterData\EmploymentTypeController;
+use App\Http\Controllers\MasterData\OccupationController;
 use App\Http\Controllers\MasterData\OrganizationUnitController;
 use App\Http\Controllers\MasterData\OutletController;
+use App\Http\Controllers\Mustahik\MustahikController;
 use App\Http\Controllers\MasterData\PositionController;
+use App\Http\Controllers\MasterData\ProgramClusterController;
+use App\Http\Controllers\MasterData\ProgramFieldController;
 use App\Http\Controllers\MasterData\ProvinceController;
+use App\Http\Controllers\Program\AnnualGoalController;
+use App\Http\Controllers\Program\ProgramController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
@@ -64,13 +73,53 @@ Route::middleware('auth')->group(function () {
             ->name('education-levels');
         Route::get('/document-types', [DocumentTypeController::class, 'index'])
             ->name('document-types');
+        Route::get('/donatur-types', [DonaturTypeController::class, 'index'])
+            ->name('donatur-types');
+        Route::get('/occupations', [OccupationController::class, 'index'])
+            ->name('occupations');
+        Route::get('/business-fields', [BusinessFieldController::class, 'index'])
+            ->name('business-fields');
+        Route::get('/program-clusters', [ProgramClusterController::class, 'index'])
+            ->name('program-clusters');
+        Route::get('/program-fields', [ProgramFieldController::class, 'index'])
+            ->name('program-fields');
+        // Route 'programs' lama dihapus — Program kini entitas kaya (PRD
+        // .prd/feature/16-program-management.md), halamannya dibangun di sidebar group
+        // "Program" tersendiri (bukan Master Data), menyusul di sesi terpisah.
     });
 
-    // Amil (.prd/feature/05-amil-profile-personal-data.md) — sidebar sendiri, terpisah
-    // dari Master Data sesuai permintaan user.
+    // Program (.prd/feature/16-program-management.md) — sidebar sendiri "Program",
+    // terpisah dari "Master Data". Goals Tahunan dulu; Daftar Program/Campaign/SPP &
+    // Approval/Dashboard menyusul bertahap.
+    Route::prefix('program')->name('program.')->group(function () {
+        Route::get('/annual-goals', [AnnualGoalController::class, 'index'])
+            ->name('annual-goals');
+        Route::get('/programs', [ProgramController::class, 'index'])
+            ->name('programs');
+    });
+
+    // Donatur (.prd/feature/14-master-donatur.md) — sidebar sendiri "Donatur".
+    Route::prefix('donatur')->name('donatur.')->group(function () {
+        Route::get('/', [DonaturController::class, 'index'])->name('index');
+        Route::get('/create', [DonaturController::class, 'create'])->name('create');
+        Route::get('/{donatur}/edit', [DonaturController::class, 'edit'])->name('edit');
+        Route::get('/{donatur}', [DonaturController::class, 'show'])->name('show');
+    });
+
+    // Mustahik (.prd/feature/15-master-mustahik.md) — submenu di grup sidebar yang sama
+    // dengan Amil/Donatur.
+    Route::prefix('mustahik')->name('mustahik.')->group(function () {
+        Route::get('/', [MustahikController::class, 'index'])->name('index');
+    });
+
+    // Amil (.prd/feature/05-amil-profile-personal-data.md) — submenu "Amil" di bawah
+    // grup sidebar "Data" (terpisah dari grup "Master Data"), sesuai permintaan user.
     Route::prefix('amil')->name('amil.')->group(function () {
         Route::get('/', [AmilController::class, 'index'])->name('index');
+        // /create didaftar SEBELUM /{amil} supaya tidak tertangkap wildcard-nya.
+        Route::get('/create', [AmilController::class, 'create'])->name('create');
         Route::get('/{amil}', [AmilController::class, 'show'])->name('show');
+        Route::get('/{amil}/edit', [AmilController::class, 'edit'])->name('edit');
     });
 
     // Administration (.prd/feature/09-audit-trail.md FR-AUD-03): menu "Administration -> Audit Trail".

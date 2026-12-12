@@ -7,8 +7,9 @@ return [
     | Amil Pagination
     |--------------------------------------------------------------------------
     |
-    | Dipakai BERSAMA oleh controller API dan controller halaman Blade (sidebar
-    | "Amil", terpisah dari Master Data), sama polanya dengan config/masterdata.php.
+    | Dipakai BERSAMA oleh controller API dan controller halaman Blade (menu
+    | "Data > Amil" di sidebar, terpisah dari Master Data), sama polanya dengan
+    | config/masterdata.php.
     |
     */
 

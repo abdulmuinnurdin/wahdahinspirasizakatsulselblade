@@ -1,5 +1,5 @@
 @extends('layouts.admin', [
-    'title' => 'Adminpage - Responsive Bootstrap Admin Template Dashboard',
+    'title' => 'Responsive Bootstrap Admin Template Dashboard - WIZ-Sulsel Portal',
     'headerTitle' => 'File upload',
     'headerSubtitle' => 'DropzoneJS is an open source library that provides drag’n’drop file uploads with image previews.',
     'breadcrumb' => 'File upload',

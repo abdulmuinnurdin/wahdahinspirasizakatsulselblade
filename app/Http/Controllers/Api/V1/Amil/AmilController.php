@@ -26,6 +26,10 @@ class AmilController extends Controller
 
         $paginator = $service->list([
             'search' => $request->string('filter.search')->toString() ?: null,
+            'country_id' => $request->input('filter.country_id'),
+            'province_id' => $request->input('filter.province_id'),
+            'city_id' => $request->input('filter.city_id'),
+            'outlet_id' => $request->input('filter.outlet_id'),
         ], $size, $page);
 
         return JsonApi::response(JsonApi::document(
@@ -47,7 +51,7 @@ class AmilController extends Controller
     {
         $this->authorize('create', Amil::class);
 
-        $amil = $service->create($request->validated('data.attributes'));
+        $amil = $service->create($request->validated('data.attributes'), $request->user());
 
         return JsonApi::response(
             JsonApi::document(AmilSerializer::resource($amil)),

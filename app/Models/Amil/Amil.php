@@ -23,7 +23,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 
-#[Fillable(['user_id', 'code', 'full_name', 'place_of_birth', 'date_of_birth', 'phone', 'avatar_path', 'started_at', 'status'])]
+#[Fillable(['user_id', 'code', 'full_name', 'place_of_birth', 'date_of_birth', 'phone', 'started_at', 'status'])]
 class Amil extends Model
 {
     /** @use HasFactory<AmilFactory> */

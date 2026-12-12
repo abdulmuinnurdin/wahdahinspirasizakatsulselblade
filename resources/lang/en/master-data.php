@@ -34,7 +34,17 @@ return [
 
     'organization_units' => [
         'entity' => 'Organization Unit',
-        'subtitle' => 'Organization structure: :countries, :provinces, :cities, :outlets',
+        'subtitle' => 'Organization structure: :global, :countries, :provinces, :cities, :outlets',
+        'unit_type_global' => 'Headquarters (Global)',
+        'logo_label' => 'Organization Logo',
+        'logo_hint' => 'Optional. Save the unit first, then upload a logo.',
+        'change_logo' => 'Change Logo',
+        'remove_logo' => 'Remove Logo',
+        'remove_logo_confirm' => 'Confirm Remove?',
+        'logo_updated' => 'Logo updated successfully.',
+        'logo_removed' => 'Logo removed successfully.',
+        'logo_upload_failed' => 'Failed to upload logo.',
+        'logo_remove_failed' => 'Failed to remove logo.',
     ],
 
     'positions' => [
@@ -59,6 +69,33 @@ return [
     'document_types' => [
         'entity' => 'Document Type',
         'subtitle' => 'Document type master data',
+    ],
+
+    'donatur_types' => [
+        'entity' => 'Donatur Type',
+        'subtitle' => 'Donatur type master data (Individual/Institution)',
+    ],
+
+    'occupations' => [
+        'entity' => 'Occupation',
+        'subtitle' => 'Donatur occupation master data',
+        'is_entrepreneur_column' => 'Entrepreneur?',
+        'is_entrepreneur_hint' => 'Check if this occupation is an entrepreneur/business owner (requires Business Field in the Donatur form).',
+    ],
+
+    'business_fields' => [
+        'entity' => 'Business Field',
+        'subtitle' => 'Donatur business field master data',
+    ],
+
+    'program_clusters' => [
+        'entity' => 'Program Cluster',
+        'subtitle' => 'Program cluster master data',
+    ],
+
+    'program_fields' => [
+        'entity' => 'Program Field',
+        'subtitle' => 'Program field master data',
     ],
 
 ];

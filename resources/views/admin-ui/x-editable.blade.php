@@ -1,5 +1,5 @@
 @extends('layouts.admin', [
-    'title' => 'Adminpage - Responsive Bootstrap Admin Template Dashboard',
+    'title' => 'Responsive Bootstrap Admin Template Dashboard - WIZ-Sulsel Portal',
     'headerTitle' => 'X-editable Table',
     'headerSubtitle' => 'In-place editing with Twitter Bootstrap, jQuery UI or pure jQuery',
     'breadcrumb' => 'X-editable',

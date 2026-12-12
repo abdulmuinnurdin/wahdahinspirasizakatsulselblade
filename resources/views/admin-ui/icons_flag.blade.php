@@ -1,5 +1,5 @@
 @extends('layouts.admin', [
-    'title' => 'Adminpage - Responsive Bootstrap Admin Template Dashboard',
+    'title' => 'Responsive Bootstrap Admin Template Dashboard - WIZ-Sulsel Portal',
     'headerTitle' => 'Flag Icons',
     'headerSubtitle' => 'A collection of all country flags in SVG — plus the CSS for easier integration.',
     'breadcrumb' => 'Fixed',

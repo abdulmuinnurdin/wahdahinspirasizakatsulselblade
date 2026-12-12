@@ -3,6 +3,7 @@
 namespace App\Models\Outlet;
 
 use App\Models\City\City;
+use App\Models\Concerns\InvalidatesMasterDataCache;
 use Database\Factories\Outlet\OutletFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -14,6 +15,12 @@ class Outlet extends Model
 {
     /** @use HasFactory<OutletFactory> */
     use HasFactory;
+    use InvalidatesMasterDataCache;
+
+    public function masterDataCacheModule(): string
+    {
+        return 'outlets';
+    }
 
     protected function casts(): array
     {

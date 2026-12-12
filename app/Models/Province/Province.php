@@ -3,6 +3,7 @@
 namespace App\Models\Province;
 
 use App\Models\City\City;
+use App\Models\Concerns\InvalidatesMasterDataCache;
 use App\Models\Country\Country;
 use Database\Factories\Province\ProvinceFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -16,6 +17,12 @@ class Province extends Model
 {
     /** @use HasFactory<ProvinceFactory> */
     use HasFactory;
+    use InvalidatesMasterDataCache;
+
+    public function masterDataCacheModule(): string
+    {
+        return 'provinces';
+    }
 
     protected function casts(): array
     {

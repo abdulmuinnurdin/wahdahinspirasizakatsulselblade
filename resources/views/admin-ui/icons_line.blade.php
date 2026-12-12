@@ -1,5 +1,5 @@
 @extends('layouts.admin', [
-    'title' => 'Adminpage - Responsive Bootstrap Admin Template Dashboard',
+    'title' => 'Responsive Bootstrap Admin Template Dashboard - WIZ-Sulsel Portal',
     'headerTitle' => 'Themify Icons',
     'headerSubtitle' => 'Used by designers & developers for design mockups, print and web projects (SVG format is included).',
     'breadcrumb' => 'Themify Icons',

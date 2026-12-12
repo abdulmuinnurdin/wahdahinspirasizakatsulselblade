@@ -1,59 +1,158 @@
 <div class="sidebar" role="navigation">
     <div class="sidebar-nav navbar-collapse">
         @auth
-        <div class="sidebar-user-panel" style="padding: 15px; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.1);">
-            <a href="{{ route('profile.edit') }}" title="Update Profile" style="display: block; color: inherit;">
-                @if(auth()->user()->avatarUrl())
-                <img src="{{ auth()->user()->avatarUrl() }}" class="img-circle" alt="{{ auth()->user()->name }}" style="width: 50px; height: 50px; object-fit: cover;">
-                @else
-                <div class="img-circle bg-primary" style="width: 50px; height: 50px; line-height: 50px; margin: 0 auto; font-weight: 600; color: white;">{{ auth()->user()->initials() }}</div>
-                @endif
-                <div style="margin-top: 8px; font-weight: 600; color: white;">{{ auth()->user()->name }}</div>
-                <small style="color: white;"></i>{{ auth()->user()->email }}</i></small>
-            </a>
-        </div>
+            <div class="sidebar-user-panel"
+                style="padding: 15px; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.1);">
+                <a href="{{ route('profile.edit') }}" title="Update Profile" style="display: block; color: inherit;">
+                    @if (auth()->user()->avatarUrl())
+                        <img src="{{ auth()->user()->avatarUrl() }}" class="img-circle" alt="{{ auth()->user()->name }}"
+                            style="width: 50px; height: 50px; object-fit: cover;">
+                    @else
+                        <div class="img-circle bg-primary"
+                            style="width: 50px; height: 50px; line-height: 50px; margin: 0 auto; font-weight: 600; color: white;">
+                            {{ auth()->user()->initials() }}</div>
+                    @endif
+                    <div style="margin-top: 8px; font-weight: 600; color: white;">{{ auth()->user()->name }}</div>
+                    <small style="color: white;"></i>{{ auth()->user()->email }}</i></small>
+                </a>
+            </div>
         @endauth
         <ul class="nav" id="side-menu">
-            <li class="{{ request()->routeIs('dashboard') ? 'active' : '' }}"><a href="{{ route('dashboard') }}" class="material-ripple"><i class="material-icons">home</i> {{ __('common.dashboard') }}</a></li>
+            <li class="{{ request()->routeIs('dashboard') ? 'active' : '' }}"><a href="{{ route('dashboard') }}"
+                    class="material-ripple"><i class="material-icons">home</i> {{ __('common.dashboard') }}</a></li>
             <li class="nav-heading "> <span>Main Navigation&nbsp;&nbsp;&nbsp;&nbsp;------</span></li>
-            <li>
-                <a href="#" class="material-ripple"><i class="material-icons">supervisor_account</i> {{ __('access.menu') }}<span class="fa arrow"></span></a>
+            <li
+                class="{{ request()->routeIs(['access.users', 'access.roles', 'access.user-accesses']) ? 'active' : '' }}">
+                <a href="#" class="material-ripple"><i class="material-icons">supervisor_account</i>
+                    {{ __('access.menu') }}<span class="fa arrow"></span></a>
                 <ul class="nav nav-second-level">
-                    <li class="{{ request()->routeIs('access.users') ? 'active' : '' }}"><a href="{{ route('access.users') }}">{{ __('access.users.entity') }}</a></li>
-                    <li class="{{ request()->routeIs('access.roles') ? 'active' : '' }}"><a href="{{ route('access.roles') }}">{{ __('access.roles.entity') }}</a></li>
-                    <li class="{{ request()->routeIs('access.user-accesses') ? 'active' : '' }}"><a href="{{ route('access.user-accesses') }}">{{ __('access.user_accesses.entity') }}</a></li>
+                    <li class="{{ request()->routeIs('access.users') ? 'active' : '' }}"><a
+                            href="{{ route('access.users') }}">{{ __('access.users.entity') }}</a></li>
+                    <li class="{{ request()->routeIs('access.roles') ? 'active' : '' }}"><a
+                            href="{{ route('access.roles') }}">{{ __('access.roles.entity') }}</a></li>
+                    <li class="{{ request()->routeIs('access.user-accesses') ? 'active' : '' }}"><a
+                            href="{{ route('access.user-accesses') }}">{{ __('access.user_accesses.entity') }}</a>
+                    </li>
                 </ul>
             </li>
-            <li>
-                <a href="#" class="material-ripple"><i class="material-icons">list</i> {{ __('common.master_data_menu') }}<span class="fa arrow"></span></a>
+            <li
+                class="{{ request()->routeIs([
+                    'master-data.countries',
+                    'master-data.provinces',
+                    'master-data.cities',
+                    'master-data.outlets',
+                    'master-data.organization-units',
+                    'master-data.positions',
+                    'master-data.employment-types',
+                    'master-data.education-levels',
+                    'master-data.document-types',
+                    'master-data.donatur-types',
+                    'master-data.occupations',
+                    'master-data.business-fields',
+                ])
+                    ? 'active'
+                    : '' }}">
+                <a href="#" class="material-ripple"><i class="material-icons">list</i>
+                    {{ __('common.master_data_menu') }}<span class="fa arrow"></span></a>
                 <ul class="nav nav-second-level">
-                    <li class="{{ request()->routeIs('master-data.countries') ? 'active' : '' }}"><a href="{{ route('master-data.countries') }}">{{ __('master-data.countries.entity') }}</a></li>
-                    <li class="{{ request()->routeIs('master-data.provinces') ? 'active' : '' }}"><a href="{{ route('master-data.provinces') }}">{{ __('master-data.provinces.entity') }}</a></li>
-                    <li class="{{ request()->routeIs('master-data.cities') ? 'active' : '' }}"><a href="{{ route('master-data.cities') }}">{{ __('master-data.cities.entity') }}</a></li>
-                    <li class="{{ request()->routeIs('master-data.outlets') ? 'active' : '' }}"><a href="{{ route('master-data.outlets') }}">{{ __('master-data.outlets.entity') }}</a></li>
-                    <li class="{{ request()->routeIs('master-data.organization-units') ? 'active' : '' }}"><a href="{{ route('master-data.organization-units') }}">{{ __('master-data.organization_units.entity') }}</a></li>
-                    <li class="{{ request()->routeIs('master-data.positions') ? 'active' : '' }}"><a href="{{ route('master-data.positions') }}">{{ __('master-data.positions.entity') }}</a></li>
-                    <li class="{{ request()->routeIs('master-data.employment-types') ? 'active' : '' }}"><a href="{{ route('master-data.employment-types') }}">{{ __('master-data.employment_types.entity') }}</a></li>
-                    <li class="{{ request()->routeIs('master-data.education-levels') ? 'active' : '' }}"><a href="{{ route('master-data.education-levels') }}">{{ __('master-data.education_levels.entity') }}</a></li>
-                    <li class="{{ request()->routeIs('master-data.document-types') ? 'active' : '' }}"><a href="{{ route('master-data.document-types') }}">{{ __('master-data.document_types.entity') }}</a></li>
+                    <li class="{{ request()->routeIs('master-data.countries') ? 'active' : '' }}"><a
+                            href="{{ route('master-data.countries') }}">{{ __('master-data.countries.entity') }}</a>
+                    </li>
+                    <li class="{{ request()->routeIs('master-data.provinces') ? 'active' : '' }}"><a
+                            href="{{ route('master-data.provinces') }}">{{ __('master-data.provinces.entity') }}</a>
+                    </li>
+                    <li class="{{ request()->routeIs('master-data.cities') ? 'active' : '' }}"><a
+                            href="{{ route('master-data.cities') }}">{{ __('master-data.cities.entity') }}</a></li>
+                    <li class="{{ request()->routeIs('master-data.outlets') ? 'active' : '' }}"><a
+                            href="{{ route('master-data.outlets') }}">{{ __('master-data.outlets.entity') }}</a></li>
+                    <li class="{{ request()->routeIs('master-data.organization-units') ? 'active' : '' }}"><a
+                            href="{{ route('master-data.organization-units') }}">{{ __('master-data.organization_units.entity') }}</a>
+                    </li>
+                    <li class="{{ request()->routeIs('master-data.positions') ? 'active' : '' }}"><a
+                            href="{{ route('master-data.positions') }}">{{ __('master-data.positions.entity') }}</a>
+                    </li>
+                    <li class="{{ request()->routeIs('master-data.employment-types') ? 'active' : '' }}"><a
+                            href="{{ route('master-data.employment-types') }}">{{ __('master-data.employment_types.entity') }}</a>
+                    </li>
+                    <li class="{{ request()->routeIs('master-data.education-levels') ? 'active' : '' }}"><a
+                            href="{{ route('master-data.education-levels') }}">{{ __('master-data.education_levels.entity') }}</a>
+                    </li>
+                    <li class="{{ request()->routeIs('master-data.document-types') ? 'active' : '' }}"><a
+                            href="{{ route('master-data.document-types') }}">{{ __('master-data.document_types.entity') }}</a>
+                    </li>
+                    <li class="{{ request()->routeIs('master-data.donatur-types') ? 'active' : '' }}"><a
+                            href="{{ route('master-data.donatur-types') }}">{{ __('master-data.donatur_types.entity') }}</a>
+                    </li>
+                    <li class="{{ request()->routeIs('master-data.occupations') ? 'active' : '' }}"><a
+                            href="{{ route('master-data.occupations') }}">{{ __('master-data.occupations.entity') }}</a>
+                    </li>
+                    <li class="{{ request()->routeIs('master-data.business-fields') ? 'active' : '' }}"><a
+                            href="{{ route('master-data.business-fields') }}">{{ __('master-data.business_fields.entity') }}</a>
+                    </li>
+                </ul>
+            </li>
+            <li
+                class="{{ request()->routeIs([
+                    'master-data.program-clusters',
+                    'master-data.program-fields',
+                    'program.annual-goals',
+                    'program.programs',
+                ])
+                    ? 'active'
+                    : '' }}">
+                <a href="#" class="material-ripple"><i class="material-icons">receipt</i>
+                    {{ __('program.menu_group') }}<span class="fa arrow"></span></a>
+                <ul class="nav nav-second-level">
+                    <li class="{{ request()->routeIs('program.annual-goals') ? 'active' : '' }}"><a
+                            href="{{ route('program.annual-goals') }}">{{ __('program.annual_goals.menu') }}</a></li>
+                    <li class="{{ request()->routeIs('program.programs') ? 'active' : '' }}"><a
+                            href="{{ route('program.programs') }}">{{ __('program.programs.menu') }}</a></li>
+                    <li class="{{ request()->routeIs('master-data.program-clusters') ? 'active' : '' }}"><a
+                            href="{{ route('master-data.program-clusters') }}">{{ __('master-data.program_clusters.entity') }}</a>
+                    </li>
+                    <li class="{{ request()->routeIs('master-data.program-fields') ? 'active' : '' }}"><a
+                            href="{{ route('master-data.program-fields') }}">{{ __('master-data.program_fields.entity') }}</a>
+                    </li>
+                    {{-- Campaign, SPP & Approval, Dashboard: menyusul di sesi terpisah begitu
+                         route/controller-nya dibangun (.prd/feature/16-program-management.md). --}}
+                </ul>
+            </li>
+            <li class="{{ request()->routeIs(['administration.audit-logs']) ? 'active' : '' }}">
+                <a href="#" class="material-ripple"><i class="material-icons">verified_user</i>
+                    {{ __('administration.menu') }}<span class="fa arrow"></span></a>
+                <ul class="nav nav-second-level">
+                    <li class="{{ request()->routeIs('administration.audit-logs') ? 'active' : '' }}"><a
+                            href="{{ route('administration.audit-logs') }}">{{ __('administration.audit_logs.entity') }}</a>
+                    </li>
+                </ul>
+            </li>
+            <li class="nav-heading "> <span>Main Navigation&nbsp;&nbsp;&nbsp;&nbsp;------</span></li>
+            <li class="{{ request()->routeIs(['amil.*', 'donatur.*', 'mustahik.*']) ? 'active' : '' }}">
+                <a href="#" class="material-ripple"><i class="material-icons">folder</i>
+                    {{ __('amil.menu_group') }}<span class="fa arrow"></span></a>
+                <ul class="nav nav-second-level">
+                    <li class="{{ request()->routeIs('amil.*') ? 'active' : '' }}"><a
+                            href="{{ route('amil.index') }}">{{ __('amil.menu') }}</a></li>
+                    <li class="{{ request()->routeIs('donatur.*') ? 'active' : '' }}"><a
+                            href="{{ route('donatur.index') }}">{{ __('donatur.menu') }}</a></li>
+                    <li class="{{ request()->routeIs('mustahik.*') ? 'active' : '' }}"><a
+                            href="{{ route('mustahik.index') }}">{{ __('mustahik.menu') }}</a></li>
+                </ul>
+            </li>
+            <li
+                class="{{ request()->routeIs(['hr.leave-requests', 'hr.leave-types', 'hr.attendances']) ? 'active' : '' }}">
+                <a href="#" class="material-ripple"><i class="material-icons">event_available</i>
+                    {{ __('hr.menu') }}<span class="fa arrow"></span></a>
+                <ul class="nav nav-second-level">
+                    <li class="{{ request()->routeIs('hr.leave-requests') ? 'active' : '' }}"><a
+                            href="{{ route('hr.leave-requests') }}">{{ __('hr.leave_requests.entity') }}</a></li>
+                    <li class="{{ request()->routeIs('hr.leave-types') ? 'active' : '' }}"><a
+                            href="{{ route('hr.leave-types') }}">{{ __('hr.leave_types.entity') }}</a></li>
+                    <li class="{{ request()->routeIs('hr.attendances') ? 'active' : '' }}"><a
+                            href="{{ route('hr.attendances') }}">{{ __('hr.attendances.entity') }}</a></li>
                 </ul>
             </li>
             <li class="nav-heading "> <span>Operation Navigation&nbsp;&nbsp;&nbsp;&nbsp;------</span></li>
-            <li class="{{ request()->routeIs('amil.*') ? 'active' : '' }}"><a href="{{ route('amil.index') }}" class="material-ripple"><i class="material-icons">person</i> {{ __('amil.menu') }}</a></li>
-            <li>
-                <a href="#" class="material-ripple"><i class="material-icons">verified_user</i> {{ __('administration.menu') }}<span class="fa arrow"></span></a>
-                <ul class="nav nav-second-level">
-                    <li class="{{ request()->routeIs('administration.audit-logs') ? 'active' : '' }}"><a href="{{ route('administration.audit-logs') }}">{{ __('administration.audit_logs.entity') }}</a></li>
-                </ul>
-            </li>
-            <li>
-                <a href="#" class="material-ripple"><i class="material-icons">event_available</i> {{ __('hr.menu') }}<span class="fa arrow"></span></a>
-                <ul class="nav nav-second-level">
-                    <li class="{{ request()->routeIs('hr.leave-requests') ? 'active' : '' }}"><a href="{{ route('hr.leave-requests') }}">{{ __('hr.leave_requests.entity') }}</a></li>
-                    <li class="{{ request()->routeIs('hr.leave-types') ? 'active' : '' }}"><a href="{{ route('hr.leave-types') }}">{{ __('hr.leave_types.entity') }}</a></li>
-                    <li class="{{ request()->routeIs('hr.attendances') ? 'active' : '' }}"><a href="{{ route('hr.attendances') }}">{{ __('hr.attendances.entity') }}</a></li>
-                </ul>
-            </li>
             <!-- <li>
                 <a href="#" class="material-ripple"><i class="material-icons">bubble_chart</i> Charts<span class="fa arrow"></span></a>
                 <ul class="nav nav-second-level">
