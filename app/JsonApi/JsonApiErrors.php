@@ -56,6 +56,14 @@ final class JsonApiErrors
             $error['meta'] = ['exception' => $e::class];
         }
 
-        return JsonApi::response(['errors' => [$error]], $status);
+        $response = JsonApi::response(['errors' => [$error]], $status);
+
+        // Header bawaan exception (mis. Retry-After / X-RateLimit-* dari 429 throttle)
+        // wajib ikut diteruskan, supaya client tahu kapan boleh mencoba lagi.
+        if ($e instanceof HttpExceptionInterface) {
+            $response->headers->add($e->getHeaders());
+        }
+
+        return $response;
     }
 }
