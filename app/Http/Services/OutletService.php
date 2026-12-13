@@ -66,7 +66,7 @@ class OutletService
         $outlet = Outlet::query()->create($attributes);
 
         Log::channel($this->channelLog)->info(
-            $this->headerLog . 'CREATE => ' . $traceId . ' => create : SUCCESS',
+            $this->headerLog.'CREATE => '.$traceId.' => create : SUCCESS',
             ['trace_id' => $traceId, 'outlet_id' => $outlet->id]
         );
 
@@ -80,7 +80,7 @@ class OutletService
         $outlet->update($attributes);
 
         Log::channel($this->channelLog)->info(
-            $this->headerLog . 'UPDATE => ' . $traceId . ' => update : SUCCESS',
+            $this->headerLog.'UPDATE => '.$traceId.' => update : SUCCESS',
             ['trace_id' => $traceId, 'outlet_id' => $outlet->id]
         );
 
@@ -104,7 +104,7 @@ class OutletService
         $outlet->update(['is_active' => $isActive]);
 
         Log::channel($this->channelLog)->info(
-            $this->headerLog . ($isActive ? 'ACTIVATE' : 'DEACTIVATE') . ' => ' . $traceId . ' => setActive : SUCCESS',
+            $this->headerLog.($isActive ? 'ACTIVATE' : 'DEACTIVATE').' => '.$traceId.' => setActive : SUCCESS',
             ['trace_id' => $traceId, 'outlet_id' => $outlet->id, 'is_active' => $isActive]
         );
 

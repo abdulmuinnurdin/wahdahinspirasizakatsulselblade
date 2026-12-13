@@ -6,9 +6,11 @@ use App\Models\Amil\Amil;
 use App\Models\AmilDocument\AmilDocument;
 use App\Models\Document\Document;
 use App\Models\DocumentType\DocumentType;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
+use Spatie\Permission\Models\Permission;
 use Tests\Concerns\GrantsFullAccess;
 use Tests\TestCase;
 
@@ -168,8 +170,8 @@ class AmilDocumentControllerTest extends TestCase
     public function test_user_without_permission_cannot_download_document(): void
     {
         Storage::fake('local');
-        \Spatie\Permission\Models\Permission::firstOrCreate(['name' => 'amil.view', 'guard_name' => 'web']);
-        $user = \App\Models\User::factory()->create();
+        Permission::firstOrCreate(['name' => 'amil.view', 'guard_name' => 'web']);
+        $user = User::factory()->create();
         $amil = Amil::factory()->create();
         $document = Document::factory()->create();
         AmilDocument::factory()->create(['amil_id' => $amil->id, 'document_id' => $document->id]);

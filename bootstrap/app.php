@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Middleware\AssignTraceId;
+use App\Http\Middleware\SetLocale;
 use App\JsonApi\JsonApiErrors;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -18,11 +20,11 @@ return Application::configure(basePath: dirname(__DIR__))
         // Supaya halaman Blade (session login) bisa panggil /api/v1/* lewat cookie,
         // bukan hanya Bearer token. Lihat 00PRD/features/01-master-organization.md.
         $middleware->statefulApi();
-        $middleware->append(\App\Http\Middleware\AssignTraceId::class);
+        $middleware->append(AssignTraceId::class);
 
         // Multi-bahasa khusus halaman Blade (bukan API). Lihat
         // ./.claude/skills/msd-laravel-i18n/SKILL.md bagian 5.
-        $middleware->web(append: [\App\Http\Middleware\SetLocale::class]);
+        $middleware->web(append: [SetLocale::class]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

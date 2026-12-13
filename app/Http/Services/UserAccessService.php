@@ -158,7 +158,7 @@ class UserAccessService
 
         if ($unit === null || ! in_array($unit->unit_type, $allowedTypes, true)) {
             throw ValidationException::withMessages([
-                'data.attributes.organization_unit_id' => "Unit organisasi harus bertipe [".implode(', ', $allowedTypes)."] untuk access level {$accessLevel->code}.",
+                'data.attributes.organization_unit_id' => 'Unit organisasi harus bertipe ['.implode(', ', $allowedTypes)."] untuk access level {$accessLevel->code}.",
             ]);
         }
     }

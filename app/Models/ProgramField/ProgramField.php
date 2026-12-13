@@ -19,6 +19,7 @@ class ProgramField extends Model
 {
     /** @use HasFactory<ProgramFieldFactory> */
     use HasFactory;
+
     use InvalidatesMasterDataCache;
 
     public function masterDataCacheModule(): string

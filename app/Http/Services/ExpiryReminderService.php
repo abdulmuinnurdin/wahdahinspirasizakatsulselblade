@@ -2,6 +2,7 @@
 
 namespace App\Http\Services;
 
+use App\Models\Amil\Amil;
 use App\Models\AmilCertification\AmilCertification;
 use App\Models\AmilDocument\AmilDocument;
 use App\Models\AmilEmployment\AmilEmployment;
@@ -14,6 +15,7 @@ use App\Notifications\ExpiryReminderNotification;
 use App\Support\TraceId;
 use App\Support\TransactionRetry;
 use Illuminate\Support\Facades\Log;
+use Spatie\Permission\Models\Permission;
 
 /**
  * Scan harian 4 sumber tanggal kadaluarsa (.prd/feature/12-expiry-reminder.md FR-EXP-01/02).
@@ -65,7 +67,7 @@ class ExpiryReminderService
             ];
         }
 
-        if (! empty($digestItems) && \Spatie\Permission\Models\Permission::where('name', 'amil.manage')->where('guard_name', 'web')->exists()) {
+        if (! empty($digestItems) && Permission::where('name', 'amil.manage')->where('guard_name', 'web')->exists()) {
             $hrAdmins = User::query()->permission('amil.manage')->get();
 
             foreach ($hrAdmins as $admin) {
@@ -81,7 +83,7 @@ class ExpiryReminderService
         return count($digestItems);
     }
 
-    /** @return list<array{source_type: string, source_id: int, source_label: string, item_name: string, amil: \App\Models\Amil\Amil|null}> */
+    /** @return list<array{source_type: string, source_id: int, source_label: string, item_name: string, amil: Amil|null}> */
     private function collectCandidates(string $targetDate): array
     {
         $candidates = [];

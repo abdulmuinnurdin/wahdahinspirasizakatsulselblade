@@ -2,9 +2,10 @@
 
 namespace App\Http\Controllers\Auth;
 
-use App\Support\TraceId;
 use App\Http\Controllers\Controller;
+use App\Support\TraceId;
 use Illuminate\Foundation\Auth\VerifiesEmails;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 
@@ -72,7 +73,7 @@ class VerificationController extends Controller
 
         if ($request->user()->hasVerifiedEmail()) {
             return $request->wantsJson()
-                        ? new \Illuminate\Http\JsonResponse([], 204)
+                        ? new JsonResponse([], 204)
                         : redirect($this->redirectPath());
         }
 
@@ -84,7 +85,7 @@ class VerificationController extends Controller
         );
 
         return $request->wantsJson()
-                    ? new \Illuminate\Http\JsonResponse([], 202)
+                    ? new JsonResponse([], 202)
                     : back()->with('resent', true);
     }
 }

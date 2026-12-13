@@ -4,8 +4,8 @@ namespace App\Http\Services;
 
 use App\Models\City\City;
 use App\Models\Donatur\Donatur;
-use App\Models\Outlet\Outlet;
 use App\Models\OrganizationUnit\OrganizationUnit;
+use App\Models\Outlet\Outlet;
 use App\Models\Province\Province;
 use App\Models\User;
 use App\Support\TraceId;
@@ -36,8 +36,7 @@ class DonaturService
         private OrganizationUnitAccessService $accessService,
         private FileUploadService $fileUploadService,
         private AuditService $auditService,
-    ) {
-    }
+    ) {}
 
     /**
      * @param  array{status?: ?string, country_id?: ?int, province_id?: ?int, city_id?: ?int, outlet_id?: ?int, search?: ?string}  $filters

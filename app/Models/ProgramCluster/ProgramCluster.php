@@ -17,6 +17,7 @@ class ProgramCluster extends Model
 {
     /** @use HasFactory<ProgramClusterFactory> */
     use HasFactory;
+
     use InvalidatesMasterDataCache;
 
     public function masterDataCacheModule(): string

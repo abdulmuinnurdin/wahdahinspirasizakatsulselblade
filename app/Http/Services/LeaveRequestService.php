@@ -2,13 +2,14 @@
 
 namespace App\Http\Services;
 
+use App\JsonApi\JsonApi;
 use App\Models\Amil\Amil;
+use App\Models\AmilAssignment\AmilAssignment;
 use App\Models\LeaveRequest\LeaveRequest;
 use App\Models\OrganizationUnitClosure\OrganizationUnitClosure;
 use App\Models\User;
 use App\Support\TraceId;
 use App\Support\TransactionRetry;
-use App\JsonApi\JsonApi;
 use Illuminate\Http\Exceptions\HttpResponseException;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Log;
@@ -163,7 +164,7 @@ class LeaveRequestService
         );
 
         foreach ($unitIds as $unitId) {
-            $holderAssignment = \App\Models\AmilAssignment\AmilAssignment::query()
+            $holderAssignment = AmilAssignment::query()
                 ->where('organization_unit_id', $unitId)
                 ->where('is_primary', true)
                 ->where('status', 'active')

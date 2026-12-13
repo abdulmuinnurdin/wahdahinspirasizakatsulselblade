@@ -7,6 +7,7 @@ use App\Models\OrganizationUnit\OrganizationUnit;
 use App\Models\User;
 use App\Models\UserAccess\UserAccess;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role;
 use Tests\Concerns\GrantsFullAccess;
 use Tests\TestCase;
@@ -29,7 +30,7 @@ class UserAccessControllerTest extends TestCase
 
     public function test_user_without_permission_cannot_lookup_users(): void
     {
-        \Spatie\Permission\Models\Permission::firstOrCreate(['name' => 'user-access.view', 'guard_name' => 'web']);
+        Permission::firstOrCreate(['name' => 'user-access.view', 'guard_name' => 'web']);
         $user = User::factory()->create();
 
         $this->actingAs($user, 'sanctum')
@@ -207,7 +208,7 @@ class UserAccessControllerTest extends TestCase
     /** Privilege-escalation guard (2026-12-02): grantor scope PROVINCE tidak boleh grant ALL. */
     public function test_grantor_without_all_scope_cannot_grant_all_level(): void
     {
-        \Spatie\Permission\Models\Permission::firstOrCreate(['name' => 'user-access.create', 'guard_name' => 'web']);
+        Permission::firstOrCreate(['name' => 'user-access.create', 'guard_name' => 'web']);
         $provinceLevel = AccessLevel::query()->firstOrCreate(['code' => AccessLevel::PROVINCE], ['name' => 'Province']);
         $allLevel = AccessLevel::query()->firstOrCreate(['code' => AccessLevel::ALL], ['name' => 'All']);
         $country = OrganizationUnit::factory()->create(['unit_type' => OrganizationUnit::TYPE_COUNTRY, 'parent_id' => null]);
@@ -233,7 +234,7 @@ class UserAccessControllerTest extends TestCase
     /** Privilege-escalation guard: grantor scope PROVINCE A tidak boleh grant unit di PROVINCE B. */
     public function test_grantor_cannot_grant_scope_outside_own_accessible_units(): void
     {
-        \Spatie\Permission\Models\Permission::firstOrCreate(['name' => 'user-access.create', 'guard_name' => 'web']);
+        Permission::firstOrCreate(['name' => 'user-access.create', 'guard_name' => 'web']);
         $provinceLevel = AccessLevel::query()->firstOrCreate(['code' => AccessLevel::PROVINCE], ['name' => 'Province']);
         $country = OrganizationUnit::factory()->create(['unit_type' => OrganizationUnit::TYPE_COUNTRY, 'parent_id' => null]);
         $provinceA = OrganizationUnit::factory()->create(['unit_type' => OrganizationUnit::TYPE_PROVINCE, 'parent_id' => $country->id]);

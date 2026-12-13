@@ -67,8 +67,8 @@ class ProvinceController extends Controller
     }
 
     /**
-     * @param iterable<Province> $provinces
-     * @param array<int, string> $with
+     * @param  iterable<Province>  $provinces
+     * @param  array<int, string>  $with
      * @return array<int, array<string, mixed>>
      */
     private function includedFor(iterable $provinces, array $with): array

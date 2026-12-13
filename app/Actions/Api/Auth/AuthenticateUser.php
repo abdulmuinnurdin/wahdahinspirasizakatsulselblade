@@ -25,9 +25,7 @@ final class AuthenticateUser
      */
     protected $channelLog = 'auth';
 
-    public function __construct(private readonly StartTwoFactorChallengeAction $startTwoFactorChallengeAction)
-    {
-    }
+    public function __construct(private readonly StartTwoFactorChallengeAction $startTwoFactorChallengeAction) {}
 
     /**
      * @return array{two_factor_required: bool, user: ?User, token: ?string, method: ?string, challenge_token: ?string}

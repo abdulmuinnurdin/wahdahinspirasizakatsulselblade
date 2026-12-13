@@ -25,8 +25,7 @@ final class VerifyTwoFactorChallengeAction
     public function __construct(
         private readonly TotpCodeVerifier $totpCodeVerifier,
         private readonly AuditService $auditService,
-    ) {
-    }
+    ) {}
 
     /** @return array{ok: bool, reason: ?string, user: ?User, remember: bool, device_name: ?string} */
     public function handle(string $token, string $context, ?string $code, ?string $recoveryCode): array

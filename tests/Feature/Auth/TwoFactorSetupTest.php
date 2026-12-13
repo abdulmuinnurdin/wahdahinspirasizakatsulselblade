@@ -39,7 +39,7 @@ class TwoFactorSetupTest extends TestCase
             ->assertSessionHas('two_factor_pending_secret');
 
         $secret = session('two_factor_pending_secret');
-        $validCode = (new Google2FA())->getCurrentOtp($secret);
+        $validCode = (new Google2FA)->getCurrentOtp($secret);
 
         $this->actingAs($user)
             ->post(route('profile.two-factor.confirm'), ['code' => $validCode])
@@ -77,7 +77,7 @@ class TwoFactorSetupTest extends TestCase
     public function test_web_user_can_disable_two_factor_with_correct_password(): void
     {
         $user = User::factory()->create(['password' => Hash::make('secret123')]);
-        $secret = (new Google2FA())->generateSecretKey();
+        $secret = (new Google2FA)->generateSecretKey();
         $user->forceFill([
             'two_factor_method' => 'totp',
             'two_factor_secret' => $secret,
@@ -96,7 +96,7 @@ class TwoFactorSetupTest extends TestCase
     public function test_web_disable_fails_with_wrong_password(): void
     {
         $user = User::factory()->create(['password' => Hash::make('secret123')]);
-        $secret = (new Google2FA())->generateSecretKey();
+        $secret = (new Google2FA)->generateSecretKey();
         $user->forceFill([
             'two_factor_method' => 'totp',
             'two_factor_secret' => $secret,
@@ -128,7 +128,7 @@ class TwoFactorSetupTest extends TestCase
         $setupResponse->assertStatus(200)->assertJsonStructure(['meta' => ['secret', 'qr_code_svg']]);
 
         $secret = $setupResponse->json('meta.secret');
-        $validCode = (new Google2FA())->getCurrentOtp($secret);
+        $validCode = (new Google2FA)->getCurrentOtp($secret);
 
         $confirmResponse = $this->postJsonApi('/api/v1/auth/two-factor/confirm', [
             'data' => ['type' => 'two-factor-confirmations', 'attributes' => ['code' => $validCode]],
@@ -160,7 +160,7 @@ class TwoFactorSetupTest extends TestCase
         $user = User::factory()->create(['password' => Hash::make('secret123')]);
         $user->forceFill([
             'two_factor_method' => 'totp',
-            'two_factor_secret' => (new Google2FA())->generateSecretKey(),
+            'two_factor_secret' => (new Google2FA)->generateSecretKey(),
             'two_factor_confirmed_at' => now(),
             'two_factor_recovery_codes' => [Hash::make('X')],
         ])->save();

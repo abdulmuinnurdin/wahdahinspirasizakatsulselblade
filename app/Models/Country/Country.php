@@ -15,6 +15,7 @@ class Country extends Model
 {
     /** @use HasFactory<CountryFactory> */
     use HasFactory;
+
     use InvalidatesMasterDataCache;
 
     public function masterDataCacheModule(): string

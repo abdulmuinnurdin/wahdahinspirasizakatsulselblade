@@ -28,8 +28,8 @@ class ProvinceService
     }
 
     /**
-     * @param array{country_id?: int|string|null, is_active?: bool|null, search?: string|null} $filters
-     * @param array<int, string> $with
+     * @param  array{country_id?: int|string|null, is_active?: bool|null, search?: string|null}  $filters
+     * @param  array<int, string>  $with
      */
     public function list(array $filters, int $size, int $page, array $with = []): LengthAwarePaginator
     {

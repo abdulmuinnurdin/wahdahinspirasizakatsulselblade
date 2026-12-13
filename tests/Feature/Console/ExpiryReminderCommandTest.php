@@ -12,6 +12,7 @@ use App\Notifications\ExpiryReminderDigestNotification;
 use App\Notifications\ExpiryReminderNotification;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Notification;
+use Spatie\Permission\Models\Permission;
 use Tests\TestCase;
 
 class ExpiryReminderCommandTest extends TestCase
@@ -68,7 +69,7 @@ class ExpiryReminderCommandTest extends TestCase
     {
         Notification::fake();
         $hrAdmin = User::factory()->create();
-        \Spatie\Permission\Models\Permission::firstOrCreate(['name' => 'amil.manage', 'guard_name' => 'web']);
+        Permission::firstOrCreate(['name' => 'amil.manage', 'guard_name' => 'web']);
         $hrAdmin->givePermissionTo('amil.manage');
 
         $amil = Amil::factory()->create();

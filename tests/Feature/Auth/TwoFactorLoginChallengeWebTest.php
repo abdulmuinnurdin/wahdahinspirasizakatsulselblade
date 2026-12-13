@@ -14,7 +14,7 @@ class TwoFactorLoginChallengeWebTest extends TestCase
 
     private function createUserWithTotp(string $password = 'secret123'): array
     {
-        $secret = (new Google2FA())->generateSecretKey();
+        $secret = (new Google2FA)->generateSecretKey();
 
         $user = User::factory()->create([
             'password' => Hash::make($password),
@@ -44,7 +44,7 @@ class TwoFactorLoginChallengeWebTest extends TestCase
         $this->post('/login', ['email' => $user->email, 'password' => 'secret123']);
         $sessionIdBeforeChallenge = session()->getId();
 
-        $validCode = (new Google2FA())->getCurrentOtp($secret);
+        $validCode = (new Google2FA)->getCurrentOtp($secret);
 
         $response = $this->post('/two-factor-challenge', ['code' => $validCode]);
 

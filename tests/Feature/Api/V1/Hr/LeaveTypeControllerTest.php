@@ -3,6 +3,8 @@
 namespace Tests\Feature\Api\V1\Hr;
 
 use App\Models\LeaveType\LeaveType;
+use App\Models\User;
+use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\Concerns\GrantsFullAccess;
 use Tests\TestCase;
@@ -49,8 +51,8 @@ class LeaveTypeControllerTest extends TestCase
 
     public function test_user_without_permission_cannot_create_leave_type(): void
     {
-        $this->seed(\Database\Seeders\RolesAndPermissionsSeeder::class);
-        $user = \App\Models\User::factory()->create();
+        $this->seed(RolesAndPermissionsSeeder::class);
+        $user = User::factory()->create();
 
         $this->actingAs($user, 'sanctum')
             ->postJson('/api/v1/leave-types', [

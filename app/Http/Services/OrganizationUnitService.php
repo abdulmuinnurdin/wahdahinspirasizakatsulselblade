@@ -49,7 +49,7 @@ class OrganizationUnitService
      * activate/deactivate) sudah ditangani OrganizationUnitPolicy::canAccessUnit(), tapi
      * collection ini belum sebelum perbaikan ini.
      *
-     * @param array{unit_type?: string|null, parent_id?: int|string|null, is_active?: bool|null} $filters
+     * @param  array{unit_type?: string|null, parent_id?: int|string|null, is_active?: bool|null}  $filters
      */
     public function list(array $filters, int $size, int $page, User $user): LengthAwarePaginator
     {

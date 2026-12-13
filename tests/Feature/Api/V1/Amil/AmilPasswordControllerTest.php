@@ -5,6 +5,7 @@ namespace Tests\Feature\Api\V1\Amil;
 use App\Models\Amil\Amil;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
+use Spatie\Permission\Models\Permission;
 use Tests\Concerns\GrantsFullAccess;
 use Tests\TestCase;
 
@@ -50,7 +51,7 @@ class AmilPasswordControllerTest extends TestCase
     public function test_reset_password_requires_amil_manage_permission(): void
     {
         $user = $this->userWithPermissions(['amil.view']);
-        \Spatie\Permission\Models\Permission::firstOrCreate(['name' => 'amil.manage', 'guard_name' => 'web']);
+        Permission::firstOrCreate(['name' => 'amil.manage', 'guard_name' => 'web']);
         $amil = Amil::factory()->create();
 
         $response = $this->actingAs($user, 'sanctum')

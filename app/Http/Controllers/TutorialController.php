@@ -31,9 +31,7 @@ class TutorialController extends Controller
      */
     protected $channelLog = 'frontend';
 
-    public function __construct(private TutorialService $tutorials)
-    {
-    }
+    public function __construct(private TutorialService $tutorials) {}
 
     public function index(): RedirectResponse|View
     {

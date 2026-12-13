@@ -17,6 +17,7 @@ class Province extends Model
 {
     /** @use HasFactory<ProvinceFactory> */
     use HasFactory;
+
     use InvalidatesMasterDataCache;
 
     public function masterDataCacheModule(): string

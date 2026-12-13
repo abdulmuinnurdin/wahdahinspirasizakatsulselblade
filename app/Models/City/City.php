@@ -17,6 +17,7 @@ class City extends Model
 {
     /** @use HasFactory<CityFactory> */
     use HasFactory;
+
     use InvalidatesMasterDataCache;
 
     public function masterDataCacheModule(): string

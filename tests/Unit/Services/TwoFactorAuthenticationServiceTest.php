@@ -56,7 +56,7 @@ class TwoFactorAuthenticationServiceTest extends TestCase
     {
         $user = User::factory()->create();
         $setup = $this->service->setupTotp($user);
-        $validCode = (new Google2FA())->getCurrentOtp($setup['secret']);
+        $validCode = (new Google2FA)->getCurrentOtp($setup['secret']);
 
         $recoveryCodes = $this->service->confirm($user, $validCode);
 
@@ -84,7 +84,7 @@ class TwoFactorAuthenticationServiceTest extends TestCase
     {
         $user = User::factory()->create(['password' => Hash::make('secret123')]);
         $setup = $this->service->setupTotp($user);
-        $this->service->confirm($user, (new Google2FA())->getCurrentOtp($setup['secret']));
+        $this->service->confirm($user, (new Google2FA)->getCurrentOtp($setup['secret']));
 
         $this->service->disable($user, 'secret123');
 
@@ -102,7 +102,7 @@ class TwoFactorAuthenticationServiceTest extends TestCase
     {
         $user = User::factory()->create(['password' => Hash::make('secret123')]);
         $setup = $this->service->setupTotp($user);
-        $this->service->confirm($user, (new Google2FA())->getCurrentOtp($setup['secret']));
+        $this->service->confirm($user, (new Google2FA)->getCurrentOtp($setup['secret']));
 
         $this->expectException(ValidationException::class);
 
@@ -113,7 +113,7 @@ class TwoFactorAuthenticationServiceTest extends TestCase
     {
         $user = User::factory()->create(['password' => Hash::make('secret123')]);
         $setup = $this->service->setupTotp($user);
-        $oldCodes = $this->service->confirm($user, (new Google2FA())->getCurrentOtp($setup['secret']));
+        $oldCodes = $this->service->confirm($user, (new Google2FA)->getCurrentOtp($setup['secret']));
 
         $newCodes = $this->service->regenerateRecoveryCodes($user, 'secret123');
 

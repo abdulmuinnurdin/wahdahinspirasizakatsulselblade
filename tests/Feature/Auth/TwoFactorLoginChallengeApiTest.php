@@ -24,7 +24,7 @@ class TwoFactorLoginChallengeApiTest extends TestCase
 
     private function createUserWithTotp(string $password = 'secret123'): array
     {
-        $secret = (new Google2FA())->generateSecretKey();
+        $secret = (new Google2FA)->generateSecretKey();
 
         $user = User::factory()->create([
             'password' => Hash::make($password),
@@ -67,7 +67,7 @@ class TwoFactorLoginChallengeApiTest extends TestCase
         ]);
 
         $challengeToken = $loginResponse->json('meta.challenge_token');
-        $validCode = (new Google2FA())->getCurrentOtp($secret);
+        $validCode = (new Google2FA)->getCurrentOtp($secret);
 
         $response = $this->postJsonApi('/api/v1/auth/two-factor-challenge', [
             'data' => [
@@ -145,7 +145,7 @@ class TwoFactorLoginChallengeApiTest extends TestCase
 
     public function test_resend_email_otp_returns_no_content_for_valid_or_invalid_token(): void
     {
-        $secret = (new Google2FA())->generateSecretKey();
+        $secret = (new Google2FA)->generateSecretKey();
         $user = User::factory()->create([
             'password' => Hash::make('secret123'),
             'two_factor_method' => 'email',

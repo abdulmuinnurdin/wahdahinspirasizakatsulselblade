@@ -12,6 +12,7 @@ use App\Models\OrganizationUnit\OrganizationUnit;
 use App\Models\Outlet\Outlet;
 use App\Models\Province\Province;
 use App\Models\User;
+use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\Concerns\GrantsFullAccess;
 use Tests\TestCase;
@@ -211,7 +212,7 @@ class DonaturControllerTest extends TestCase
     /** User tanpa access scope sama sekali melihat list kosong (bukan 403, bukan semua data). */
     public function test_user_without_any_organization_unit_scope_sees_empty_list(): void
     {
-        $this->seed(\Database\Seeders\RolesAndPermissionsSeeder::class);
+        $this->seed(RolesAndPermissionsSeeder::class);
         $user = User::factory()->create();
         $user->givePermissionTo(self::PERMISSIONS);
 
@@ -261,7 +262,7 @@ class DonaturControllerTest extends TestCase
 
     public function test_user_without_permission_cannot_create_donatur(): void
     {
-        $this->seed(\Database\Seeders\RolesAndPermissionsSeeder::class);
+        $this->seed(RolesAndPermissionsSeeder::class);
         $user = User::factory()->create();
         $outlet = $this->createOutletWithOrganizationUnit();
 
@@ -278,7 +279,7 @@ class DonaturControllerTest extends TestCase
      */
     public function test_user_with_update_but_without_manage_permission_cannot_transition_status(): void
     {
-        $this->seed(\Database\Seeders\RolesAndPermissionsSeeder::class);
+        $this->seed(RolesAndPermissionsSeeder::class);
         $user = $this->userWithPermissions(['donatur.view', 'donatur.update']);
         $outlet = $this->createOutletWithOrganizationUnit();
         $donatur = Donatur::factory()->forOutlet($outlet)->create(['status' => Donatur::STATUS_ACTIVE]);

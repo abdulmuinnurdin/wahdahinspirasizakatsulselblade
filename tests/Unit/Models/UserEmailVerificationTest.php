@@ -21,12 +21,12 @@ class UserEmailVerificationTest extends TestCase
 
     public function test_user_implements_must_verify_email(): void
     {
-        $this->assertInstanceOf(MustVerifyEmail::class, new User());
+        $this->assertInstanceOf(MustVerifyEmail::class, new User);
     }
 
     public function test_verification_notification_is_queued(): void
     {
-        $this->assertInstanceOf(ShouldQueue::class, new VerifyEmailNotification());
+        $this->assertInstanceOf(ShouldQueue::class, new VerifyEmailNotification);
     }
 
     public function test_user_created_by_admin_receives_verification_link(): void

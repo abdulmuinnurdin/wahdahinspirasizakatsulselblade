@@ -32,7 +32,19 @@ Yang sudah dibuat:
    - Jadi cukup ketik `claude` seperti biasa di folder manapun; switch akun
      terjadi otomatis berdasarkan lokasi folder saat ini.
 
-Cara pakai:
+4. claude-local.cmd (root project) - untuk CMD
+   - Sudah di-.gitignore (/claude-local.cmd).
+   - Isi:
+       @echo off
+       set "CLAUDE_CONFIG_DIR=%~dp0.claude-config-local"
+       if not exist "%CLAUDE_CONFIG_DIR%" mkdir "%CLAUDE_CONFIG_DIR%"
+       cd /d "%~dp0"
+       claude %*
+   - %~dp0 = folder tempat file .cmd berada, jadi file ini portable:
+     copy ke folder lain -> otomatis bikin config lokal
+     (.claude-config-local) khusus folder itu.
+
+Cara pakai (PowerShell):
 1. Buka terminal PowerShell baru (supaya profile ter-load), atau jalankan:
    . $PROFILE
 2. Masuk ke folder project ini, lalu jalankan `claude` seperti biasa.
@@ -40,6 +52,26 @@ Cara pakai:
    ingin dipakai khusus project ini.
 4. Keluar dari folder ini (cd ke project lain) -> `claude` otomatis pakai
    akun default lagi.
+
+Cara pakai (CMD):
+Profile PowerShell TIDAK berlaku di CMD, jadi pakai salah satu cara ini:
+1. Jalankan claude-local.cmd dari folder project (atau double-click file).
+   Config .claude-config-local di sini sudah berisi login -> langsung
+   pakai akun project ini.
+2. Manual (hanya berlaku di jendela CMD itu saja):
+     set "CLAUDE_CONFIG_DIR=D:\DATA - PROJECT\www\wahdahinspirasizakatsulsel-blade\.claude-config-local"
+     claude
+3. Akun lain lagi: arahkan ke folder kosong, Claude akan minta login:
+     set "CLAUDE_CONFIG_DIR=%USERPROFILE%\.claude-akun2"
+     claude
+4. Pakai claude-local.cmd di folder lain: copy file ke folder itu lalu
+   jalankan -> config baru dibuat di folder itu, login sekali.
+   Jika folder itu git repo, tambahkan /.claude-config-local ke .gitignore.
+- Cek akun yang aktif: ketik /status di dalam Claude.
+- JANGAN pakai `setx` -> mengubah env var permanen untuk semua terminal,
+  termasuk akun default.
+- Jangan taruh claude-local.cmd di PATH: karena pakai %~dp0, semua folder
+  akan berbagi satu config milik lokasi file tersebut.
 
 Catatan:
 - claude-local.ps1 tetap bisa dipakai sebagai cara manual/eksplisit kalau

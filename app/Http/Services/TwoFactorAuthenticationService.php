@@ -26,8 +26,7 @@ class TwoFactorAuthenticationService
     public function __construct(
         private readonly TotpCodeVerifier $totpCodeVerifier,
         private readonly AuditService $auditService,
-    ) {
-    }
+    ) {}
 
     /** @return array{secret: string, qr_code_svg: string} */
     public function setupTotp(User $user): array
