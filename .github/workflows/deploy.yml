@@ -31,3 +31,13 @@ jobs:
             php artisan route:cache
             php artisan view:cache
             php artisan queue:restart
+            # Laravel scheduler (routes/console.php): pasang/perbarui 1 baris cron milik
+            # aplikasi ini saja, ditandai marker berisi path deploy. Idempotent: baris lama
+            # dengan marker yang sama diganti, entri cron lain di server tidak disentuh.
+            APP_DIR="$(pwd)"
+            PHP_BIN="$(command -v php)"
+            CRON_MARKER="# laravel-scheduler:${APP_DIR}"
+            CRON_LINE="* * * * * cd ${APP_DIR} && ${PHP_BIN} artisan schedule:run >> /dev/null 2>&1 ${CRON_MARKER}"
+            { crontab -l 2>/dev/null | grep -vF "${CRON_MARKER}" || true; echo "${CRON_LINE}"; } | crontab -
+            crontab -l | grep -F "${CRON_MARKER}"
+            php artisan schedule:list
