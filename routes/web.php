@@ -36,6 +36,7 @@ use App\Http\Controllers\Program\AnnualGoalController;
 use App\Http\Controllers\Program\ProgramCampaignController;
 use App\Http\Controllers\Program\ProgramController;
 use App\Http\Controllers\Program\ProgramDisbursementController;
+use App\Http\Controllers\TutorialController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -66,6 +67,17 @@ Route::post('/locale/{locale}', [LocaleController::class, 'switch'])
 // `verified`: user dengan email belum terverifikasi diarahkan ke verification.notice.
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+
+    // Tutorial penggunaan aplikasi (mode baca), dibuka di tab baru dari ikon navbar.
+    Route::prefix('tutorial')->name('tutorial.')->group(function () {
+        Route::get('/', [TutorialController::class, 'index'])->name('index');
+        Route::get('/{slug}', [TutorialController::class, 'show'])
+            ->where('slug', '[a-z0-9-]+')
+            ->name('show');
+        Route::get('/{slug}/pdf', [TutorialController::class, 'pdf'])
+            ->where('slug', '[a-z0-9-]+')
+            ->name('pdf');
+    });
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::post('/profile/avatar', [ProfileController::class, 'updateAvatar'])->name('profile.avatar.update');

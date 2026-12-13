@@ -1,0 +1,70 @@
+<?php
+
+namespace Tests\Unit\Services;
+
+use App\Http\Services\TutorialService;
+use Illuminate\Support\Facades\File;
+use Tests\TestCase;
+
+class TutorialServiceTest extends TestCase
+{
+    private string $directory;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->directory = storage_path('framework/testing/tutorial-'.uniqid());
+        File::ensureDirectoryExists($this->directory);
+        File::put($this->directory.'/02-donatur.md', "# Data Donatur\n\nIsi donatur.");
+        File::put($this->directory.'/01-login.md', "# Login\n\nIsi **login**.\n\n<script>alert(1)</script>");
+        File::put($this->directory.'/03-tanpa-judul.md', 'Tidak ada heading.');
+        File::put($this->directory.'/catatan.txt', 'bukan bab');
+    }
+
+    protected function tearDown(): void
+    {
+        File::deleteDirectory($this->directory);
+
+        parent::tearDown();
+    }
+
+    public function test_chapters_are_ordered_by_number_prefix_with_slug_and_title(): void
+    {
+        $chapters = (new TutorialService($this->directory))->chapters();
+
+        $this->assertSame(['login', 'donatur', 'tanpa-judul'], $chapters->pluck('slug')->all());
+        $this->assertSame('Login', $chapters[0]['title']);
+        $this->assertSame('Data Donatur', $chapters[1]['title']);
+    }
+
+    public function test_title_falls_back_to_file_name_when_chapter_has_no_heading(): void
+    {
+        $chapters = (new TutorialService($this->directory))->chapters();
+
+        $this->assertSame('03 Tanpa Judul', $chapters[2]['title']);
+    }
+
+    public function test_find_renders_markdown_and_links_neighbour_chapters(): void
+    {
+        $chapter = (new TutorialService($this->directory))->find('donatur');
+
+        $this->assertStringContainsString('<h1>Data Donatur</h1>', $chapter['html']);
+        $this->assertSame('login', $chapter['previous']['slug']);
+        $this->assertSame('tanpa-judul', $chapter['next']['slug']);
+    }
+
+    public function test_find_strips_raw_html_from_markdown(): void
+    {
+        $chapter = (new TutorialService($this->directory))->find('login');
+
+        $this->assertStringContainsString('<strong>login</strong>', $chapter['html']);
+        $this->assertStringNotContainsString('<script>', $chapter['html']);
+        $this->assertNull($chapter['previous']);
+    }
+
+    public function test_find_returns_null_for_unknown_slug(): void
+    {
+        $this->assertNull((new TutorialService($this->directory))->find('tidak-ada'));
+    }
+}
