@@ -63,6 +63,18 @@ class TutorialServiceTest extends TestCase
         $this->assertNull($chapter['previous']);
     }
 
+    public function test_shipped_chapters_have_heading_title_and_unique_slug(): void
+    {
+        $chapters = (new TutorialService)->chapters();
+
+        $this->assertNotEmpty($chapters);
+        $this->assertSame($chapters->count(), $chapters->pluck('slug')->unique()->count());
+
+        foreach ($chapters as $chapter) {
+            $this->assertStringStartsWith('# ', file_get_contents($chapter['path']), $chapter['path']);
+        }
+    }
+
     public function test_find_returns_null_for_unknown_slug(): void
     {
         $this->assertNull((new TutorialService($this->directory))->find('tidak-ada'));

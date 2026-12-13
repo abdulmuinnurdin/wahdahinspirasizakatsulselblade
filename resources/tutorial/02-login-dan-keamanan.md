@@ -87,7 +87,7 @@ Selalu logout jika Anda memakai komputer bersama.
 
 | Pesan | Penyebab | Yang harus dilakukan |
 |---|---|---|
-| Email atau password salah | Salah ketik email atau password | Periksa kembali, pastikan tombol Caps Lock tidak aktif. Jika tetap gagal, pakai **Lupa Password** |
-| Terlalu banyak percobaan login | Gagal login berkali-kali dalam waktu singkat | Tunggu beberapa menit, lalu coba lagi |
+| Email atau password tidak sesuai dengan data kami | Salah ketik email atau password | Periksa kembali, pastikan tombol Caps Lock tidak aktif. Jika tetap gagal, pakai **Lupa Password** |
+| Terlalu banyak percobaan login. Coba lagi dalam ... detik | Gagal login berkali-kali dalam waktu singkat | Tunggu beberapa menit, lalu coba lagi |
 | Kode verifikasi tidak valid atau sudah tidak berlaku | Kode salah atau sudah kedaluwarsa | Masukkan kode terbaru. Untuk kode email, klik **Kirim ulang kode** |
 | Diminta verifikasi email | Email akun belum diverifikasi | Klik tautan verifikasi di email Anda |
