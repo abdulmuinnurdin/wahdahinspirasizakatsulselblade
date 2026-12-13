@@ -30,6 +30,7 @@ use App\Models\Position\Position;
 use App\Models\Program\Program;
 use App\Models\ProgramCampaign\ProgramCampaign;
 use App\Models\ProgramCluster\ProgramCluster;
+use App\Models\ProgramDisbursement\ProgramDisbursement;
 use App\Models\ProgramField\ProgramField;
 use App\Models\Province\Province;
 use App\Models\User;
@@ -62,6 +63,7 @@ use App\Policies\Position\PositionPolicy;
 use App\Policies\Program\ProgramPolicy;
 use App\Policies\ProgramCampaign\ProgramCampaignPolicy;
 use App\Policies\ProgramCluster\ProgramClusterPolicy;
+use App\Policies\ProgramDisbursement\ProgramDisbursementPolicy;
 use App\Policies\ProgramField\ProgramFieldPolicy;
 use App\Policies\Province\ProvincePolicy;
 use App\Policies\Role\RolePolicy;
@@ -128,6 +130,7 @@ class AppServiceProvider extends ServiceProvider
         Gate::policy(AnnualGoal::class, AnnualGoalPolicy::class);
         Gate::policy(Program::class, ProgramPolicy::class);
         Gate::policy(ProgramCampaign::class, ProgramCampaignPolicy::class);
+        Gate::policy(ProgramDisbursement::class, ProgramDisbursementPolicy::class);
 
         Gate::define('log-viewer', function ($user) {
             return in_array($user->email, [

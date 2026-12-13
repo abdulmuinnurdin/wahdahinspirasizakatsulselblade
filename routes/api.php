@@ -46,6 +46,7 @@ use App\Http\Controllers\Api\V1\Mustahik\MustahikController;
 use App\Http\Controllers\Api\V1\Program\AnnualGoalController;
 use App\Http\Controllers\Api\V1\Program\ProgramCampaignController;
 use App\Http\Controllers\Api\V1\Program\ProgramController;
+use App\Http\Controllers\Api\V1\Program\ProgramDisbursementController;
 use App\Http\Controllers\Api\V1\TwoFactorController;
 use App\Http\Middleware\EnforceJsonApi;
 use Illuminate\Support\Facades\Route;
@@ -241,6 +242,16 @@ Route::middleware(EnforceJsonApi::class)
             Route::post('/program-campaigns', [ProgramCampaignController::class, 'store']);
             Route::get('/program-campaigns/{programCampaign}', [ProgramCampaignController::class, 'show']);
             Route::patch('/program-campaigns/{programCampaign}', [ProgramCampaignController::class, 'update']);
+
+            // SPP & Approval berjenjang (.prd/feature/16-program-management.md FR-PRG-05..08).
+            // TANPA delete. Approve/reject/disburse lewat endpoint aksi (row-locked di Service).
+            Route::get('/program-disbursements', [ProgramDisbursementController::class, 'index']);
+            Route::post('/program-disbursements', [ProgramDisbursementController::class, 'store']);
+            Route::get('/program-disbursements/{programDisbursement}', [ProgramDisbursementController::class, 'show']);
+            Route::patch('/program-disbursements/{programDisbursement}', [ProgramDisbursementController::class, 'update']);
+            Route::post('/program-disbursements/{programDisbursement}/approve', [ProgramDisbursementController::class, 'approve']);
+            Route::post('/program-disbursements/{programDisbursement}/reject', [ProgramDisbursementController::class, 'reject']);
+            Route::post('/program-disbursements/{programDisbursement}/disburse', [ProgramDisbursementController::class, 'disburse']);
 
             // Donatur (.prd/feature/14-master-donatur.md): tanpa delete, hanya transisi status
             // (BR-DNT-14). List di-scope per wilayah lewat OrganizationUnitAccessService (BR-DNT-13).

@@ -35,6 +35,7 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Program\AnnualGoalController;
 use App\Http\Controllers\Program\ProgramCampaignController;
 use App\Http\Controllers\Program\ProgramController;
+use App\Http\Controllers\Program\ProgramDisbursementController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -136,6 +137,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
             ->name('programs');
         Route::get('/campaigns', [ProgramCampaignController::class, 'index'])
             ->name('campaigns');
+        Route::get('/disbursements', [ProgramDisbursementController::class, 'index'])
+            ->name('disbursements');
     });
 
     // Donatur (.prd/feature/14-master-donatur.md) — sidebar sendiri "Donatur".
