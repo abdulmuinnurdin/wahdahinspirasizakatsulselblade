@@ -40,6 +40,12 @@ class LeaveTypeService
         return $leaveType;
     }
 
+    /** Saran kode berikutnya untuk form "Tambah" (.prd/feature/18-master-data-code-auto-generate.md BR-CODE-04 — flat, sequential polos). */
+    public function suggestCode(CodeGeneratorService $codeGenerator): string
+    {
+        return $codeGenerator->nextSequential(LeaveType::class);
+    }
+
     public function create(array $attributes): LeaveType
     {
         $traceId = TraceId::current();

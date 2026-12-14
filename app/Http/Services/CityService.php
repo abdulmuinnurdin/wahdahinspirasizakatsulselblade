@@ -4,6 +4,7 @@ namespace App\Http\Services;
 
 use App\Http\Services\Concerns\CachesMasterDataList;
 use App\Models\City\City;
+use App\Models\Province\Province;
 use App\Support\TraceId;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Log;
@@ -57,6 +58,24 @@ class CityService
     public function show(City $city): City
     {
         return $city;
+    }
+
+    /** Saran kode berikutnya (.prd/feature/18-master-data-code-auto-generate.md BR-CODE-03: `{province.code}-{seq}`). */
+    public function suggestCode(?int $provinceId, CodeGeneratorService $codeGenerator): ?string
+    {
+        if ($provinceId === null) {
+            return null;
+        }
+
+        $province = Province::query()->find($provinceId);
+
+        if ($province === null) {
+            return null;
+        }
+
+        $sequence = $codeGenerator->nextSequential(City::class, ['province_id' => $provinceId]);
+
+        return "{$province->code}-{$sequence}";
     }
 
     public function create(array $attributes): City

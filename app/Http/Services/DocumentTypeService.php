@@ -45,6 +45,12 @@ class DocumentTypeService
         return $documentType;
     }
 
+    /** Saran kode berikutnya untuk form "Tambah" (.prd/feature/18-master-data-code-auto-generate.md BR-CODE-04 — flat, sequential polos). */
+    public function suggestCode(CodeGeneratorService $codeGenerator): string
+    {
+        return $codeGenerator->nextSequential(DocumentType::class);
+    }
+
     public function create(array $attributes): DocumentType
     {
         $traceId = TraceId::current();

@@ -461,4 +461,19 @@ class OrganizationUnitControllerTest extends TestCase
             'country_id' => $country->id,
         ]);
     }
+
+    /** PRD 18 (.prd/feature/18-master-data-code-auto-generate.md) BR-CODE-03: basis dari parent_id sendiri. */
+    public function test_next_code_endpoint_suggests_code_based_on_parent(): void
+    {
+        $user = $this->userWithPermissions([
+            'organization.view', 'organization.create', 'organization.update', 'organization.manage',
+        ]);
+        $parent = OrganizationUnit::factory()->create(['code' => '0001', 'parent_id' => null]);
+
+        $response = $this->actingAs($user, 'sanctum')
+            ->getJson('/api/v1/organization-units/next-code?parent_id='.$parent->id, ['Accept' => self::MEDIA_TYPE]);
+
+        $response->assertStatus(200)
+            ->assertJsonPath('data.code', '0001-0001');
+    }
 }

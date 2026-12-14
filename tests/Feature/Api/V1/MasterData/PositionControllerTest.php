@@ -327,4 +327,17 @@ class PositionControllerTest extends TestCase
         $response->assertStatus(422)
             ->assertJsonPath('errors.0.source.pointer', '/data/attributes/eligible_unit_types/0');
     }
+
+    /** PRD 18 (.prd/feature/18-master-data-code-auto-generate.md) BR-CODE-04: flat, sequential polos. */
+    public function test_next_code_endpoint_returns_sequential_code_without_prefix(): void
+    {
+        $user = $this->userWithPermissions(self::PERMISSIONS);
+        Position::factory()->create(['code' => '0001']);
+
+        $response = $this->actingAs($user, 'sanctum')
+            ->getJson('/api/v1/positions/next-code', ['Accept' => self::MEDIA_TYPE]);
+
+        $response->assertStatus(200)
+            ->assertJsonPath('data.code', '0002');
+    }
 }

@@ -3,6 +3,7 @@
 namespace App\Http\Services;
 
 use App\Http\Services\Concerns\CachesMasterDataList;
+use App\Models\Country\Country;
 use App\Models\Province\Province;
 use App\Support\TraceId;
 use Illuminate\Pagination\LengthAwarePaginator;
@@ -74,6 +75,27 @@ class ProvinceService
         }
 
         return $province;
+    }
+
+    /**
+     * Saran kode berikutnya untuk form "Tambah" (.prd/feature/18-master-data-code-auto-generate.md
+     * BR-CODE-03: `{country.code}-{seq}`). Null kalau `countryId` belum dipilih di form.
+     */
+    public function suggestCode(?int $countryId, CodeGeneratorService $codeGenerator): ?string
+    {
+        if ($countryId === null) {
+            return null;
+        }
+
+        $country = Country::query()->find($countryId);
+
+        if ($country === null) {
+            return null;
+        }
+
+        $sequence = $codeGenerator->nextSequential(Province::class, ['country_id' => $countryId]);
+
+        return "{$country->code}-{$sequence}";
     }
 
     public function create(array $attributes): Province

@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api\V1\MasterData;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\StoreOrganizationUnitRequest;
 use App\Http\Requests\Api\UpdateOrganizationUnitRequest;
+use App\Http\Services\CodeGeneratorService;
 use App\Http\Services\OrganizationUnitService;
 use App\JsonApi\JsonApi;
 use App\JsonApi\Serializers\OrganizationUnitSerializer;
@@ -42,6 +43,16 @@ class OrganizationUnitController extends Controller
         return JsonApi::response(JsonApi::document(
             OrganizationUnitSerializer::resource($service->show($organizationUnit)),
         ));
+    }
+
+    /** Saran kode berikutnya untuk form "Tambah" (.prd/feature/18-master-data-code-auto-generate.md). */
+    public function nextCode(Request $request, OrganizationUnitService $service, CodeGeneratorService $codeGenerator)
+    {
+        $this->authorize('create', OrganizationUnit::class);
+
+        $code = $service->suggestCode($request->integer('parent_id') ?: null, $codeGenerator);
+
+        return JsonApi::response(JsonApi::document(['code' => $code]));
     }
 
     public function store(StoreOrganizationUnitRequest $request, OrganizationUnitService $service)

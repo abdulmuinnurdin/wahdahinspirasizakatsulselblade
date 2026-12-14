@@ -3,6 +3,7 @@
 namespace App\Http\Services;
 
 use App\Http\Services\Concerns\CachesMasterDataList;
+use App\Models\City\City;
 use App\Models\Outlet\Outlet;
 use App\Support\TraceId;
 use Illuminate\Pagination\LengthAwarePaginator;
@@ -57,6 +58,24 @@ class OutletService
     public function show(Outlet $outlet): Outlet
     {
         return $outlet;
+    }
+
+    /** Saran kode berikutnya (.prd/feature/18-master-data-code-auto-generate.md BR-CODE-03: `{city.code}-{seq}`). */
+    public function suggestCode(?int $cityId, CodeGeneratorService $codeGenerator): ?string
+    {
+        if ($cityId === null) {
+            return null;
+        }
+
+        $city = City::query()->find($cityId);
+
+        if ($city === null) {
+            return null;
+        }
+
+        $sequence = $codeGenerator->nextSequential(Outlet::class, ['city_id' => $cityId]);
+
+        return "{$city->code}-{$sequence}";
     }
 
     public function create(array $attributes): Outlet

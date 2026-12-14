@@ -203,6 +203,30 @@ $i18n = [
             $('#md-submit').prop('disabled', false).html('<i class="fa fa-floppy-o m-r-5"></i>' + I18N.submitSave);
             $('#md-cancel').hide();
             hideFormError();
+            suggestCode();
+        }
+
+        /**
+         * Saran kode otomatis untuk form "Tambah" (.prd/feature/18-master-data-code-auto-generate.md
+         * BR-CODE-04: flat, sequential polos). Field tetap bisa diedit manual — BR-CODE-05:
+         * tidak menimpa kode yang sudah diketik ulang oleh user.
+         */
+        var lastSuggestedCode = null;
+
+        function suggestCode() {
+            apiRequest('GET', API_RESOURCE + '/next-code').then(function(result) {
+                if (!result.ok || !result.data.data || !result.data.data.code) {
+                    return;
+                }
+
+                var suggested = result.data.data.code;
+                var current = $('#md-code').val();
+
+                if (!current || current === lastSuggestedCode) {
+                    $('#md-code').val(suggested);
+                    lastSuggestedCode = suggested;
+                }
+            });
         }
 
         function statusBadge(isActive) {

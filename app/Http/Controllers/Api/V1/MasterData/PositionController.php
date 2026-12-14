@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api\V1\MasterData;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\StorePositionRequest;
 use App\Http\Requests\Api\UpdatePositionRequest;
+use App\Http\Services\CodeGeneratorService;
 use App\Http\Services\PositionService;
 use App\JsonApi\JsonApi;
 use App\JsonApi\Serializers\PositionSerializer;
@@ -42,6 +43,14 @@ class PositionController extends Controller
         return JsonApi::response(JsonApi::document(
             PositionSerializer::resource($service->show($position)),
         ));
+    }
+
+    /** Saran kode berikutnya untuk form "Tambah" (.prd/feature/18-master-data-code-auto-generate.md). */
+    public function nextCode(PositionService $service, CodeGeneratorService $codeGenerator)
+    {
+        $this->authorize('create', Position::class);
+
+        return JsonApi::response(JsonApi::document(['code' => $service->suggestCode($codeGenerator)]));
     }
 
     public function store(StorePositionRequest $request, PositionService $service)

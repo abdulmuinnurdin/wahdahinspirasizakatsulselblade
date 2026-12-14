@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api\V1\MasterData;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\StoreOutletRequest;
 use App\Http\Requests\Api\UpdateOutletRequest;
+use App\Http\Services\CodeGeneratorService;
 use App\Http\Services\OutletService;
 use App\JsonApi\JsonApi;
 use App\JsonApi\Serializers\OutletSerializer;
@@ -43,6 +44,16 @@ class OutletController extends Controller
         return JsonApi::response(JsonApi::document(
             OutletSerializer::resource($service->show($outlet)),
         ));
+    }
+
+    /** Saran kode berikutnya untuk form "Tambah" (.prd/feature/18-master-data-code-auto-generate.md). */
+    public function nextCode(Request $request, OutletService $service, CodeGeneratorService $codeGenerator)
+    {
+        $this->authorize('create', Outlet::class);
+
+        $code = $service->suggestCode($request->integer('city_id') ?: null, $codeGenerator);
+
+        return JsonApi::response(JsonApi::document(['code' => $code]));
     }
 
     public function store(StoreOutletRequest $request, OutletService $service)

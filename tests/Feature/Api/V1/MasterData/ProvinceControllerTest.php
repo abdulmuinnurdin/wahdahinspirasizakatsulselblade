@@ -272,4 +272,18 @@ class ProvinceControllerTest extends TestCase
             ->assertJsonCount(1, 'data')
             ->assertJsonPath('data.0.attributes.code', 'SB');
     }
+
+    /** PRD 18 (.prd/feature/18-master-data-code-auto-generate.md) BR-CODE-03: basis dari Country.code. */
+    public function test_next_code_endpoint_suggests_code_based_on_country(): void
+    {
+        $user = $this->userWithPermissions(self::PERMISSIONS);
+        $country = Country::factory()->create(['code' => '0001']);
+        Province::factory()->create(['country_id' => $country->id, 'code' => '0001-0001']);
+
+        $response = $this->actingAs($user, 'sanctum')
+            ->getJson('/api/v1/provinces/next-code?country_id='.$country->id, ['Accept' => self::MEDIA_TYPE]);
+
+        $response->assertStatus(200)
+            ->assertJsonPath('data.code', '0001-0002');
+    }
 }

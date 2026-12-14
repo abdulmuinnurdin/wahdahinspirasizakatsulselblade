@@ -262,8 +262,37 @@
                 $('#md-submit').prop('disabled', false).html('<i class="fa fa-floppy-o m-r-5"></i>' + I18N.submitSave);
                 $('#md-cancel').hide();
                 hideFormError();
+                lastSuggestedCode = null;
 
                 return loadParentOptions(null);
+            }
+
+            /**
+             * Saran kode otomatis saat pilihan parent berubah (.prd/feature/18-master-data-code-auto-generate.md
+             * BR-CODE-03: `{parent.code}-{seq}`). Field tetap bisa diedit manual — BR-CODE-05:
+             * tidak menimpa kode yang sudah diketik ulang oleh user, dan tidak dipanggil saat
+             * sedang mengedit baris existing (lihat binding 'change' di bawah).
+             */
+            var lastSuggestedCode = null;
+
+            function suggestCode(parentId) {
+                if (!parentId) {
+                    return;
+                }
+
+                apiRequest('GET', API_RESOURCE + '/next-code?' + PARENT_COLUMN + '=' + parentId).then(function (result) {
+                    if (!result.ok || !result.data.data || !result.data.data.code) {
+                        return;
+                    }
+
+                    var suggested = result.data.data.code;
+                    var current = $('#md-code').val();
+
+                    if (!current || current === lastSuggestedCode) {
+                        $('#md-code').val(suggested);
+                        lastSuggestedCode = suggested;
+                    }
+                });
             }
 
             function statusBadge(isActive) {
@@ -413,6 +442,12 @@
             });
 
             $('#md-cancel').on('click', resetForm);
+
+            $('#md-parent').on('change', function () {
+                if (!state.editingId) {
+                    suggestCode($(this).val());
+                }
+            });
 
             $('#md-form').on('submit', function (e) {
                 e.preventDefault();

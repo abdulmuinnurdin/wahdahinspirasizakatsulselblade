@@ -55,6 +55,12 @@ class CountryService
         return $country;
     }
 
+    /** Saran kode berikutnya untuk form "Tambah" (.prd/feature/18-master-data-code-auto-generate.md BR-CODE-04 — root, sequential polos). */
+    public function suggestCode(CodeGeneratorService $codeGenerator): string
+    {
+        return $codeGenerator->nextSequential(Country::class);
+    }
+
     public function create(array $attributes): Country
     {
         $traceId = TraceId::current();

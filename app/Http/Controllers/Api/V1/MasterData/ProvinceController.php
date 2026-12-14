@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api\V1\MasterData;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\StoreProvinceRequest;
 use App\Http\Requests\Api\UpdateProvinceRequest;
+use App\Http\Services\CodeGeneratorService;
 use App\Http\Services\ProvinceService;
 use App\JsonApi\JsonApi;
 use App\JsonApi\Serializers\CountrySerializer;
@@ -89,6 +90,16 @@ class ProvinceController extends Controller
         }
 
         return array_values($included);
+    }
+
+    /** Saran kode berikutnya untuk form "Tambah" (.prd/feature/18-master-data-code-auto-generate.md). */
+    public function nextCode(Request $request, ProvinceService $service, CodeGeneratorService $codeGenerator)
+    {
+        $this->authorize('create', Province::class);
+
+        $code = $service->suggestCode($request->integer('country_id') ?: null, $codeGenerator);
+
+        return JsonApi::response(JsonApi::document(['code' => $code]));
     }
 
     public function store(StoreProvinceRequest $request, ProvinceService $service)

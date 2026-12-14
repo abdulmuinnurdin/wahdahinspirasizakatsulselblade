@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api\V1\Hr;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\StoreLeaveTypeRequest;
 use App\Http\Requests\Api\UpdateLeaveTypeRequest;
+use App\Http\Services\CodeGeneratorService;
 use App\Http\Services\LeaveTypeService;
 use App\JsonApi\JsonApi;
 use App\JsonApi\Serializers\LeaveTypeSerializer;
@@ -42,6 +43,14 @@ class LeaveTypeController extends Controller
         return JsonApi::response(JsonApi::document(
             LeaveTypeSerializer::resource($service->show($leaveType)),
         ));
+    }
+
+    /** Saran kode berikutnya untuk form "Tambah" (.prd/feature/18-master-data-code-auto-generate.md). */
+    public function nextCode(LeaveTypeService $service, CodeGeneratorService $codeGenerator)
+    {
+        $this->authorize('create', LeaveType::class);
+
+        return JsonApi::response(JsonApi::document(['code' => $service->suggestCode($codeGenerator)]));
     }
 
     public function store(StoreLeaveTypeRequest $request, LeaveTypeService $service)
