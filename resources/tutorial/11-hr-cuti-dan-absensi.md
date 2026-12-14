@@ -61,6 +61,8 @@ WIZ** di bab **Data Amil**.
 ### Check-in dan check-out
 
 1. Di bagian **Check-in / Check-out**, isi **Assignment ID** dengan ID assignment aktif.
+   ID assignment **belum tampil** di tab **Amanah Di WIZ**. Mintalah ID-nya kepada
+   administrator sistem.
 2. Klik **Check-in** saat mulai bekerja. Jam masuk tercatat otomatis.
 3. Klik **Check-out** saat pulang. Jam pulang tercatat otomatis.
 

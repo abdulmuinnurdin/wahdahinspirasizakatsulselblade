@@ -55,8 +55,13 @@ Outlet**. Struktur inilah yang menentukan wilayah kerja pengguna dan jalur appro
 
 1. Pilih **Tipe Unit**: Pusat (Global), Negara, Provinsi, Kota, atau Outlet.
 2. Isi **Nama** dan **Kode**.
-3. Pilih **Induk**, yaitu unit satu tingkat di atasnya. Untuk unit paling atas, pilih **-- tanpa induk (root) --**.
-4. Klik **Simpan**.
+3. Untuk tipe selain Pusat, pilih **data wilayah** yang diwakili unit ini. Label isian berubah
+   sesuai tipe: **Negara**, **Provinsi**, **Kota**, atau **Outlet**. Contohnya, unit tipe
+   Outlet "Gerai Panakkukang" dihubungkan ke Outlet *Panakkukang*. Isian ini **wajib**, karena
+   data Donatur dan Mustahik hanya terlihat oleh pengguna yang wilayah kerjanya mencakup
+   Outlet tersebut.
+4. Pilih **Induk**, yaitu unit satu tingkat di atasnya. Untuk unit paling atas, pilih **-- tanpa induk (root) --**.
+5. Klik **Simpan**.
 
 ### Menambah logo
 
