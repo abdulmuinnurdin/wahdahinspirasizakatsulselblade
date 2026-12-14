@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\StoreAmilRequest;
 use App\Http\Requests\Api\UpdateAmilRequest;
 use App\Http\Services\AmilService;
+use App\Http\Services\CodeGeneratorService;
 use App\JsonApi\JsonApi;
 use App\JsonApi\Serializers\AmilSerializer;
 use App\Models\Amil\Amil;
@@ -45,6 +46,14 @@ class AmilController extends Controller
         return JsonApi::response(JsonApi::document(
             AmilSerializer::resource($service->show($amil)),
         ));
+    }
+
+    /** Saran kode untuk tombol "Generate" di amil.create (.prd/feature/18-master-data-code-auto-generate.md BR-CODE-06). */
+    public function nextCode(AmilService $service, CodeGeneratorService $codeGenerator)
+    {
+        $this->authorize('create', Amil::class);
+
+        return JsonApi::response(JsonApi::document(['code' => $service->suggestCode($codeGenerator)]));
     }
 
     public function store(StoreAmilRequest $request, AmilService $service)

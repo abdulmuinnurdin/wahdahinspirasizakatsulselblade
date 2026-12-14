@@ -24,6 +24,8 @@ $i18n = [
 'selectOrganizationUnitPlaceholder' => __('common.select_organization_unit_placeholder'),
 'passwordMismatch' => __('amil.password_mismatch'),
 'passwordTooShort' => __('amil.password_too_short'),
+'generatingCode' => __('common.processing'),
+'generateCodeFailed' => __('amil.generate_code_failed'),
 ];
 @endphp
 
@@ -75,7 +77,12 @@ $i18n = [
                                 <h4 class="m-t-0">{{ __('amil.card_account_data') }}</h4>
                                 <div class="form-group">
                                     <label for="md-code">{{ __('common.code_column') }} <span class="text-danger">*</span></label>
-                                    <input type="text" class="form-control" id="md-code" required>
+                                    <div class="input-group">
+                                        <input type="text" class="form-control" id="md-code" required>
+                                        <span class="input-group-btn">
+                                            <button type="button" class="btn btn-default" id="md-generate-code"><i class="fa fa-magic m-r-5"></i>{{ __('amil.generate_code_button') }}</button>
+                                        </span>
+                                    </div>
                                 </div>
                                 <div class="form-group">
                                     <label for="md-full-name">{{ __('amil.full_name_column') }} <span class="text-danger">*</span></label>
@@ -134,8 +141,8 @@ $i18n = [
                                 <h4 class="m-t-0">{{ __('amil.card_role_scope_data') }}</h4>
                                 <p class="text-muted">{{ __('amil.role_scope_optional_hint') }}</p>
                                 <div class="form-group">
-                                    <label for="md-role">{{ __('amil.role_label') }}</label>
-                                    <select class="form-control" id="md-role">
+                                    <label for="md-role">{{ __('amil.role_label') }} <span class="text-danger">*</span></label>
+                                    <select class="form-control" id="md-role" required>
                                         <option value="">{{ __('amil.select_role_placeholder') }}</option>
                                     </select>
                                 </div>
@@ -377,7 +384,10 @@ $i18n = [
         /* ---------- Role select ---------- */
 
         function loadRoleOptions() {
-            return apiRequest('GET', '/roles?page[size]=100').then(function(result) {
+            // BR-AMIL-ROLE-02 (.prd/feature/17-amil-role-scope-access-create.md): super-admin
+            // disembunyikan dari pilihan — dijamin juga di backend lewat StoreAmilRequest,
+            // filter ini hanya mencegah tampil di UI.
+            return apiRequest('GET', '/roles?filter[exclude_name]=super-admin&page[size]=100').then(function(result) {
                 var $select = $('#md-role').empty().append('<option value="">' + I18N.selectRolePlaceholder + '</option>');
 
                 if (!result.ok) {
@@ -505,6 +515,26 @@ $i18n = [
                     showFormError(message);
                     toastr.error(message);
                 });
+        });
+
+        /* ---------- Kode Amil: tombol Generate manual (.prd/feature/18-master-data-code-auto-generate.md BR-CODE-06) ---------- */
+
+        $('#md-generate-code').on('click', function () {
+            var $button = $(this);
+            var originalHtml = $button.html();
+            $button.prop('disabled', true).html('<i class="fa fa-spinner fa-spin m-r-5"></i>' + I18N.generatingCode);
+
+            apiRequest('GET', '/amils/next-code').then(function (result) {
+                $button.prop('disabled', false).html(originalHtml);
+
+                if (!result.ok || !result.data.data || !result.data.data.code) {
+                    toastr.error(I18N.generateCodeFailed);
+
+                    return;
+                }
+
+                $('#md-code').val(result.data.data.code);
+            });
         });
 
         /* ---------- Init ---------- */
