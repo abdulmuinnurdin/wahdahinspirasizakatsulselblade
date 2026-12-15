@@ -165,6 +165,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
     // dengan Amil/Donatur.
     Route::prefix('mustahik')->name('mustahik.')->group(function () {
         Route::get('/', [MustahikController::class, 'index'])->name('index');
+        // msd-laravel-url: ID di URL berupa token terenkripsi ({mustahik:encrypted}).
+        Route::get('/{mustahik:encrypted}', [MustahikController::class, 'show'])->name('show');
+        Route::get('/{mustahik:encrypted}/edit', [MustahikController::class, 'edit'])->name('edit');
     });
 
     // Amil (.prd/feature/05-amil-profile-personal-data.md) — submenu "Amil" di bawah

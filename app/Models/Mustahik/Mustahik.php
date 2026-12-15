@@ -8,6 +8,7 @@ use App\Models\Country\Country;
 use App\Models\Occupation\Occupation;
 use App\Models\Outlet\Outlet;
 use App\Models\Province\Province;
+use App\Traits\HasEncryptedRouteBinding;
 use Database\Factories\Mustahik\MustahikFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -44,7 +45,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class Mustahik extends Model
 {
     /** @use HasFactory<MustahikFactory> */
-    use HasFactory;
+    use HasEncryptedRouteBinding, HasFactory;
 
     public const STATUS_ACTIVE = 'active';
 
