@@ -25,6 +25,8 @@ return [
     'user_id_hint' => 'Masukkan ID pengguna yang sudah terdaftar (belum punya profil Amil lain).',
 
     'create_subtitle' => 'Tambah data Amil baru beserta akun masuk',
+    'register_heading' => 'Daftarkan Amil',
+    'register_subheading' => 'Isi formulir ini untuk mendapatkan akses langsung',
     'card_account_data' => 'Data Akun',
     'card_profile_data' => 'Data Profil Amil',
     'card_role_scope_data' => 'Peran & Cakupan Akses',
@@ -61,6 +63,8 @@ return [
     'role_label' => 'Peran',
     'scope_access_label' => 'Cakupan Akses',
     'active_since_label' => 'Aktif Sejak',
+    'assignment_label' => 'Amanah',
+    'assignment_position_label' => 'Amanah/Jabatan',
 
     'membership_label' => 'Status Keanggotaan',
     'membership_help' => 'Keanggotaan menandai mulai aktifnya seorang Amil di WIZ. Saat keanggotaan diakhiri, seluruh penugasan (amanah), jabatan kepegawaian, dan peran (hak akses) Amil ini akan ikut diakhiri/dicabut otomatis.',
