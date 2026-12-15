@@ -2,7 +2,7 @@
 
 return [
 
-    'menu' => 'HR',
+    'menu' => 'SDM',
 
     'leave_types' => [
         'entity' => 'Jenis Cuti',
@@ -11,7 +11,7 @@ return [
 
     'leave_requests' => [
         'entity' => 'Pengajuan Cuti',
-        'subtitle' => 'Pengajuan dan approval cuti Amil',
+        'subtitle' => 'Pengajuan dan persetujuan cuti Amil',
         'amil_column' => 'Amil',
         'leave_type_column' => 'Jenis Cuti',
         'start_date_column' => 'Mulai',
@@ -30,19 +30,19 @@ return [
     'attendances' => [
         'entity' => 'Absensi',
         'subtitle' => 'Catatan kehadiran harian Amil',
-        'assignment_column' => 'Assignment',
+        'assignment_column' => 'Amanah',
         'date_column' => 'Tanggal',
         'check_in_column' => 'Jam Masuk',
         'check_out_column' => 'Jam Pulang',
         'status_column' => 'Status',
         'note_column' => 'Keterangan',
-        'check_in_action' => 'Check-in',
-        'check_out_action' => 'Check-out',
-        'assignment_select_placeholder' => 'Pilih assignment aktif',
+        'check_in_action' => 'Absen Masuk',
+        'check_out_action' => 'Absen Pulang',
+        'assignment_select_placeholder' => 'Pilih amanah aktif',
         'status_hadir' => 'Hadir',
         'status_izin' => 'Izin',
         'status_sakit' => 'Sakit',
-        'status_alpha' => 'Alpha',
+        'status_alpha' => 'Alpa',
     ],
 
     'expiry_reminder' => [

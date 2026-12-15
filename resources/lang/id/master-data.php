@@ -16,22 +16,22 @@ return [
 
     'countries' => [
         'entity' => 'Negara',
-        'subtitle' => 'Master data negara',
+        'subtitle' => 'Data master negara',
     ],
 
     'provinces' => [
         'entity' => 'Provinsi',
-        'subtitle' => 'Master data provinsi',
+        'subtitle' => 'Data master provinsi',
     ],
 
     'cities' => [
         'entity' => 'Kota',
-        'subtitle' => 'Master data kota/kabupaten',
+        'subtitle' => 'Data master kota/kabupaten',
     ],
 
     'outlets' => [
-        'entity' => 'Outlet',
-        'subtitle' => 'Master data gerai/outlet',
+        'entity' => 'Gerai',
+        'subtitle' => 'Data master gerai/outlet',
     ],
 
     'organization_units' => [
@@ -51,68 +51,68 @@ return [
 
     'positions' => [
         'entity' => 'Jabatan',
-        'subtitle' => 'Master data jabatan/amanah',
-        'eligibility_label' => 'Eligibility Level Unit',
+        'subtitle' => 'Data master jabatan/amanah',
+        'eligibility_label' => 'Level Unit yang Diizinkan',
         'eligibility_hint' => 'Kosongkan semua agar jabatan ini bisa dipakai di semua level unit organisasi.',
         'eligibility_all_levels' => 'Semua level',
     ],
 
     'employment_types' => [
         'entity' => 'Jenis Hubungan Kerja',
-        'subtitle' => 'Master data jenis hubungan kerja',
+        'subtitle' => 'Data master jenis hubungan kerja',
     ],
 
     'education_levels' => [
         'entity' => 'Tingkat Pendidikan',
-        'subtitle' => 'Master data tingkat pendidikan',
+        'subtitle' => 'Data master tingkat pendidikan',
         'sort_order_column' => 'Urutan',
     ],
 
     'document_types' => [
         'entity' => 'Jenis Dokumen',
-        'subtitle' => 'Master data jenis dokumen',
+        'subtitle' => 'Data master jenis dokumen',
     ],
 
     'donatur_types' => [
         'entity' => 'Jenis Donatur',
-        'subtitle' => 'Master data jenis donatur (Individu/Institusi)',
+        'subtitle' => 'Data master jenis donatur (Individu/Institusi)',
     ],
 
     'occupations' => [
         'entity' => 'Pekerjaan',
-        'subtitle' => 'Master data pekerjaan donatur',
+        'subtitle' => 'Data master pekerjaan donatur',
         'is_entrepreneur_column' => 'Pengusaha?',
         'is_entrepreneur_hint' => 'Centang jika pekerjaan ini tergolong pengusaha/wirausaha (mewajibkan Bidang Usaha di form Donatur).',
     ],
 
     'business_fields' => [
         'entity' => 'Bidang Usaha',
-        'subtitle' => 'Master data bidang usaha donatur',
+        'subtitle' => 'Data master bidang usaha donatur',
     ],
 
     'program_clusters' => [
         'entity' => 'Klaster Program',
-        'subtitle' => 'Master data klaster program',
+        'subtitle' => 'Data master klaster program',
     ],
 
     'program_fields' => [
         'entity' => 'Bidang Program',
-        'subtitle' => 'Master data bidang program',
+        'subtitle' => 'Data master bidang program',
     ],
 
     'asnaf_categories' => [
         'entity' => 'Kategori Asnaf',
-        'subtitle' => 'Master data kategori asnaf (8 golongan penerima zakat)',
+        'subtitle' => 'Data master kategori asnaf (8 golongan penerima zakat)',
     ],
 
     'fund_sources' => [
         'entity' => 'Sumber Dana',
-        'subtitle' => 'Master data sumber dana penyaluran',
+        'subtitle' => 'Data master sumber dana penyaluran',
     ],
 
     'distribution_types' => [
         'entity' => 'Jenis Penyaluran',
-        'subtitle' => 'Master data identifikasi/jenis penyaluran',
+        'subtitle' => 'Data master identifikasi/jenis penyaluran',
     ],
 
 ];
