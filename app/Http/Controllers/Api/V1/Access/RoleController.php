@@ -27,6 +27,7 @@ class RoleController extends Controller
 
         $paginator = $service->list([
             'search' => $request->string('filter.search')->toString() ?: null,
+            'exclude_name' => $request->string('filter.exclude_name')->toString() ?: null,
         ], $size, $page);
 
         return JsonApi::response(JsonApi::document(

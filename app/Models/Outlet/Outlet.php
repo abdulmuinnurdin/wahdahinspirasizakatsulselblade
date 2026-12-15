@@ -15,6 +15,7 @@ class Outlet extends Model
 {
     /** @use HasFactory<OutletFactory> */
     use HasFactory;
+
     use InvalidatesMasterDataCache;
 
     public function masterDataCacheModule(): string

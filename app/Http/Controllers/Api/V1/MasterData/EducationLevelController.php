@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api\V1\MasterData;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\StoreEducationLevelRequest;
 use App\Http\Requests\Api\UpdateEducationLevelRequest;
+use App\Http\Services\CodeGeneratorService;
 use App\Http\Services\EducationLevelService;
 use App\JsonApi\JsonApi;
 use App\JsonApi\Serializers\EducationLevelSerializer;
@@ -42,6 +43,14 @@ class EducationLevelController extends Controller
         return JsonApi::response(JsonApi::document(
             EducationLevelSerializer::resource($service->show($educationLevel)),
         ));
+    }
+
+    /** Saran kode berikutnya untuk form "Tambah" (.prd/feature/18-master-data-code-auto-generate.md). */
+    public function nextCode(EducationLevelService $service, CodeGeneratorService $codeGenerator)
+    {
+        $this->authorize('create', EducationLevel::class);
+
+        return JsonApi::response(JsonApi::document(['code' => $service->suggestCode($codeGenerator)]));
     }
 
     public function store(StoreEducationLevelRequest $request, EducationLevelService $service)

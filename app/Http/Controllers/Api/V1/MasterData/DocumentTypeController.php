@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api\V1\MasterData;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\StoreDocumentTypeRequest;
 use App\Http\Requests\Api\UpdateDocumentTypeRequest;
+use App\Http\Services\CodeGeneratorService;
 use App\Http\Services\DocumentTypeService;
 use App\JsonApi\JsonApi;
 use App\JsonApi\Serializers\DocumentTypeSerializer;
@@ -42,6 +43,14 @@ class DocumentTypeController extends Controller
         return JsonApi::response(JsonApi::document(
             DocumentTypeSerializer::resource($service->show($documentType)),
         ));
+    }
+
+    /** Saran kode berikutnya untuk form "Tambah" (.prd/feature/18-master-data-code-auto-generate.md). */
+    public function nextCode(DocumentTypeService $service, CodeGeneratorService $codeGenerator)
+    {
+        $this->authorize('create', DocumentType::class);
+
+        return JsonApi::response(JsonApi::document(['code' => $service->suggestCode($codeGenerator)]));
     }
 
     public function store(StoreDocumentTypeRequest $request, DocumentTypeService $service)

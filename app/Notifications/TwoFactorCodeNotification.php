@@ -26,9 +26,7 @@ class TwoFactorCodeNotification extends Notification implements ShouldQueue
 
     public int $tries = 2;
 
-    public function __construct(public string $code)
-    {
-    }
+    public function __construct(public string $code) {}
 
     public function backoff(): array
     {

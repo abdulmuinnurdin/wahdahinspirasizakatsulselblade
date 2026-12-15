@@ -19,7 +19,10 @@
 /.prd
 /.zed
 /auth.json
+/docs/claude-account/
+/docs/prd/
 /node_modules
+/public/adminer
 /public/build
 /public/fonts-manifest.dev.json
 /public/hot
@@ -34,6 +37,7 @@ Thumbs.db
 CLAUDE.md
 /audit
 /claude-local.ps1
+/claude-local.cmd
 /discuss.txt
 /diskusPRD3.txt
 /diskuss2.txt

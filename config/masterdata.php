@@ -33,7 +33,12 @@ return [
         'mustahiks' => env('MASTERDATA_MUSTAHIK_PAGE_SIZE', 10),
         'program_clusters' => env('MASTERDATA_PROGRAM_CLUSTER_PAGE_SIZE', 10),
         'program_fields' => env('MASTERDATA_PROGRAM_FIELD_PAGE_SIZE', 10),
+        'asnaf_categories' => env('MASTERDATA_ASNAF_CATEGORY_PAGE_SIZE', 10),
+        'fund_sources' => env('MASTERDATA_FUND_SOURCE_PAGE_SIZE', 10),
+        'distribution_types' => env('MASTERDATA_DISTRIBUTION_TYPE_PAGE_SIZE', 10),
         'programs' => env('MASTERDATA_PROGRAM_PAGE_SIZE', 10),
+        'program_campaigns' => env('MASTERDATA_PROGRAM_CAMPAIGN_PAGE_SIZE', 10),
+        'program_disbursements' => env('MASTERDATA_PROGRAM_DISBURSEMENT_PAGE_SIZE', 10),
         'annual_goals' => env('MASTERDATA_ANNUAL_GOAL_PAGE_SIZE', 10),
     ],
 

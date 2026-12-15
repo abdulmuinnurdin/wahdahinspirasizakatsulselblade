@@ -16,9 +16,7 @@ use PragmaRX\Google2FA\Google2FA;
  */
 final class TotpCodeVerifier
 {
-    public function __construct(private readonly Google2FA $google2fa)
-    {
-    }
+    public function __construct(private readonly Google2FA $google2fa) {}
 
     public function generateSecret(): string
     {
@@ -35,7 +33,7 @@ final class TotpCodeVerifier
     {
         $uri = $this->google2fa->getQRCodeUrl($issuer, $holderEmail, $secret);
 
-        $renderer = new ImageRenderer(new RendererStyle(200), new SvgImageBackEnd());
+        $renderer = new ImageRenderer(new RendererStyle(200), new SvgImageBackEnd);
 
         return (new Writer($renderer))->writeString($uri);
     }

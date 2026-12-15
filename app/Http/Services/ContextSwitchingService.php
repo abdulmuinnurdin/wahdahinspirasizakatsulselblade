@@ -5,6 +5,7 @@ namespace App\Http\Services;
 use App\Models\AmilAssignment\AmilAssignment;
 use App\Models\User;
 use App\Support\TraceId;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\ValidationException;
 
@@ -72,8 +73,8 @@ class ContextSwitchingService
         return $assignment;
     }
 
-    /** @return \Illuminate\Support\Collection<int, AmilAssignment> */
-    public function activeAssignmentsFor(User $user): \Illuminate\Support\Collection
+    /** @return Collection<int, AmilAssignment> */
+    public function activeAssignmentsFor(User $user): Collection
     {
         if (! $user->amil) {
             return collect();

@@ -4,6 +4,7 @@ namespace Tests\Feature\Api\V1\MasterData;
 
 use App\Models\BusinessField\BusinessField;
 use App\Models\User;
+use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\Concerns\GrantsFullAccess;
 use Tests\TestCase;
@@ -67,7 +68,7 @@ class BusinessFieldControllerTest extends TestCase
 
     public function test_user_without_permission_cannot_list_business_fields(): void
     {
-        $this->seed(\Database\Seeders\RolesAndPermissionsSeeder::class);
+        $this->seed(RolesAndPermissionsSeeder::class);
         $user = User::factory()->create();
 
         $this->actingAs($user, 'sanctum')

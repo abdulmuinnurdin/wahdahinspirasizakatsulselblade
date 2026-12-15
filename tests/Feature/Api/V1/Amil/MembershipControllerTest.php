@@ -2,9 +2,16 @@
 
 namespace Tests\Feature\Api\V1\Amil;
 
+use App\Http\Services\EmploymentService;
 use App\Models\Amil\Amil;
+use App\Models\AmilAssignment\AmilAssignment;
+use App\Models\AmilEmployment\AmilEmployment;
 use App\Models\OrganizationMember\OrganizationMember;
+use App\Models\User;
+use App\Models\UserAccess\UserAccess;
+use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Spatie\Permission\Models\Permission;
 use Tests\Concerns\GrantsFullAccess;
 use Tests\TestCase;
 
@@ -28,8 +35,8 @@ class MembershipControllerTest extends TestCase
 
     public function test_user_without_permission_cannot_create_membership(): void
     {
-        \Spatie\Permission\Models\Permission::firstOrCreate(['name' => 'membership.create', 'guard_name' => 'web']);
-        $user = \App\Models\User::factory()->create();
+        Permission::firstOrCreate(['name' => 'membership.create', 'guard_name' => 'web']);
+        $user = User::factory()->create();
         $amil = Amil::factory()->create();
 
         $this->actingAs($user, 'sanctum')
@@ -41,8 +48,8 @@ class MembershipControllerTest extends TestCase
 
     public function test_user_without_permission_cannot_end_membership(): void
     {
-        \Spatie\Permission\Models\Permission::firstOrCreate(['name' => 'membership.manage', 'guard_name' => 'web']);
-        $user = \App\Models\User::factory()->create();
+        Permission::firstOrCreate(['name' => 'membership.manage', 'guard_name' => 'web']);
+        $user = User::factory()->create();
         $amil = Amil::factory()->create();
         OrganizationMember::factory()->create(['amil_id' => $amil->id]);
 
@@ -111,11 +118,11 @@ class MembershipControllerTest extends TestCase
     public function test_ending_membership_revokes_user_roles_and_access(): void
     {
         $user = $this->userWithPermissions(self::PERMISSIONS);
-        $this->seed(\Database\Seeders\RolesAndPermissionsSeeder::class);
-        $targetUser = \App\Models\User::factory()->create();
+        $this->seed(RolesAndPermissionsSeeder::class);
+        $targetUser = User::factory()->create();
         $targetUser->assignRole('super-admin');
         $amil = Amil::factory()->create(['user_id' => $targetUser->id]);
-        \App\Models\UserAccess\UserAccess::factory()->create(['user_id' => $targetUser->id, 'is_active' => true]);
+        UserAccess::factory()->create(['user_id' => $targetUser->id, 'is_active' => true]);
         $membership = OrganizationMember::factory()->create(['amil_id' => $amil->id]);
 
         $this->actingAs($user, 'sanctum')
@@ -135,8 +142,8 @@ class MembershipControllerTest extends TestCase
         $user = $this->userWithPermissions(self::PERMISSIONS);
         $amil = Amil::factory()->create();
         $membership = OrganizationMember::factory()->create(['amil_id' => $amil->id]);
-        $assignmentA = \App\Models\AmilAssignment\AmilAssignment::factory()->create(['organization_member_id' => $membership->id]);
-        $assignmentB = \App\Models\AmilAssignment\AmilAssignment::factory()->create(['organization_member_id' => $membership->id]);
+        $assignmentA = AmilAssignment::factory()->create(['organization_member_id' => $membership->id]);
+        $assignmentB = AmilAssignment::factory()->create(['organization_member_id' => $membership->id]);
 
         $this->actingAs($user, 'sanctum')
             ->postJson("/api/v1/amils/{$amil->id}/membership/end", [
@@ -154,7 +161,7 @@ class MembershipControllerTest extends TestCase
         $user = $this->userWithPermissions(self::PERMISSIONS);
         $amil = Amil::factory()->create();
         $membership = OrganizationMember::factory()->create(['amil_id' => $amil->id]);
-        $employment = \App\Models\AmilEmployment\AmilEmployment::factory()->create(['amil_id' => $amil->id]);
+        $employment = AmilEmployment::factory()->create(['amil_id' => $amil->id]);
 
         $this->actingAs($user, 'sanctum')
             ->postJson("/api/v1/amils/{$amil->id}/membership/end", [
@@ -171,16 +178,16 @@ class MembershipControllerTest extends TestCase
         $user = $this->userWithPermissions(self::PERMISSIONS);
         $amil = Amil::factory()->create();
         $membership = OrganizationMember::factory()->create(['amil_id' => $amil->id]);
-        $assignment = \App\Models\AmilAssignment\AmilAssignment::factory()->create([
+        $assignment = AmilAssignment::factory()->create([
             'organization_member_id' => $membership->id,
             'status' => 'active',
         ]);
-        \App\Models\AmilEmployment\AmilEmployment::factory()->create([
+        AmilEmployment::factory()->create([
             'amil_id' => $amil->id,
             'status' => 'active',
         ]);
 
-        $this->mock(\App\Http\Services\EmploymentService::class, function ($mock) {
+        $this->mock(EmploymentService::class, function ($mock) {
             $mock->shouldReceive('end')->once()->andThrow(new \RuntimeException('simulated employment end failure'));
         });
 
@@ -211,7 +218,7 @@ class MembershipControllerTest extends TestCase
     public function test_amil_and_membership_can_be_created_together_atomically(): void
     {
         $user = $this->userWithPermissions(['amil.view', 'amil.create', 'amil.update', 'amil.manage']);
-        $targetUser = \App\Models\User::factory()->create();
+        $targetUser = User::factory()->create();
 
         $response = $this->actingAs($user, 'sanctum')
             ->postJson('/api/v1/amils', [

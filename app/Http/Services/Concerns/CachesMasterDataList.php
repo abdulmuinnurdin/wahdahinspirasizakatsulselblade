@@ -20,7 +20,7 @@ trait CachesMasterDataList
     abstract protected function masterDataCacheModule(): string;
 
     /**
-     * @param array<string, mixed> $filters
+     * @param  array<string, mixed>  $filters
      *
      * Tidak pakai Cache::remember() langsung: store default 'database' menyimpan
      * object ter-serialize, dan entry lama bisa gagal di-unserialize (jadi

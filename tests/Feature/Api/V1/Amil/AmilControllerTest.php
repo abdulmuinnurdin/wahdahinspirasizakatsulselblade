@@ -338,6 +338,7 @@ class AmilControllerTest extends TestCase
     public function test_authenticated_user_can_create_amil_with_new_user_account(): void
     {
         $user = $this->userWithPermissions(self::PERMISSIONS);
+        $role = Role::create(['name' => 'amil-biasa', 'guard_name' => 'web']);
 
         $payload = [
             'data' => [
@@ -350,6 +351,7 @@ class AmilControllerTest extends TestCase
                         'email' => 'amil.baru@example.test',
                         'password' => 'password123',
                     ],
+                    'role' => $role->name,
                 ],
             ],
         ];
@@ -399,6 +401,89 @@ class AmilControllerTest extends TestCase
         $this->assertDatabaseHas('user_accesses', ['user_id' => $newUserId, 'access_level_id' => $accessLevel->id]);
     }
 
+    /** BR-AMIL-ROLE-01 (.prd/feature/17-amil-role-scope-access-create.md): role wajib saat buat User baru sekaligus. */
+    public function test_create_amil_with_new_user_requires_role(): void
+    {
+        $user = $this->userWithPermissions(self::PERMISSIONS);
+
+        $payload = [
+            'data' => [
+                'type' => 'amils',
+                'attributes' => [
+                    'code' => 'AMIL-NOROLE',
+                    'full_name' => 'Amil Tanpa Role',
+                    'user' => [
+                        'name' => 'Amil Tanpa Role',
+                        'email' => 'amil.norole@example.test',
+                        'password' => 'password123',
+                    ],
+                ],
+            ],
+        ];
+
+        $response = $this->actingAs($user, 'sanctum')
+            ->postJson('/api/v1/amils', $payload, ['Content-Type' => self::MEDIA_TYPE, 'Accept' => self::MEDIA_TYPE]);
+
+        $response->assertStatus(422)
+            ->assertJsonPath('errors.0.source.pointer', '/data/attributes/role');
+
+        $this->assertDatabaseMissing('users', ['email' => 'amil.norole@example.test']);
+    }
+
+    /** BR-AMIL-ROLE-02: super-admin tidak boleh di-assign lewat jalur create Amil, walau dikirim langsung ke API. */
+    public function test_create_amil_with_new_user_cannot_assign_super_admin_role(): void
+    {
+        $user = $this->userWithPermissions(self::PERMISSIONS);
+        Role::create(['name' => 'super-admin', 'guard_name' => 'web']);
+
+        $payload = [
+            'data' => [
+                'type' => 'amils',
+                'attributes' => [
+                    'code' => 'AMIL-SUPERADMIN',
+                    'full_name' => 'Amil Super Admin',
+                    'user' => [
+                        'name' => 'Amil Super Admin',
+                        'email' => 'amil.superadmin@example.test',
+                        'password' => 'password123',
+                    ],
+                    'role' => 'super-admin',
+                ],
+            ],
+        ];
+
+        $response = $this->actingAs($user, 'sanctum')
+            ->postJson('/api/v1/amils', $payload, ['Content-Type' => self::MEDIA_TYPE, 'Accept' => self::MEDIA_TYPE]);
+
+        $response->assertStatus(422)
+            ->assertJsonPath('errors.0.source.pointer', '/data/attributes/role');
+
+        $this->assertDatabaseMissing('users', ['email' => 'amil.superadmin@example.test']);
+    }
+
+    /** Jalur user_id (link ke User existing) TIDAK terdampak — role tetap opsional di sana. */
+    public function test_create_amil_with_existing_user_id_does_not_require_role(): void
+    {
+        $user = $this->userWithPermissions(self::PERMISSIONS);
+        $existingUser = User::factory()->create();
+
+        $payload = [
+            'data' => [
+                'type' => 'amils',
+                'attributes' => [
+                    'code' => 'AMIL-EXISTINGUSER',
+                    'full_name' => 'Amil User Existing',
+                    'user_id' => $existingUser->id,
+                ],
+            ],
+        ];
+
+        $response = $this->actingAs($user, 'sanctum')
+            ->postJson('/api/v1/amils', $payload, ['Content-Type' => self::MEDIA_TYPE, 'Accept' => self::MEDIA_TYPE]);
+
+        $response->assertStatus(201);
+    }
+
     /**
      * BR-AMIL-04/BR-MEM-07 diperluas: User baru yang dibuat bersamaan Amil juga HARUS
      * ikut rollback kalau langkah lain di transaction gagal — tidak boleh ada User
@@ -407,6 +492,7 @@ class AmilControllerTest extends TestCase
     public function test_amil_creation_with_new_user_rolls_back_user_when_membership_creation_fails(): void
     {
         $user = $this->userWithPermissions(self::PERMISSIONS);
+        $role = Role::create(['name' => 'amil-biasa', 'guard_name' => 'web']);
 
         $this->mock(MembershipService::class, function ($mock) {
             $mock->shouldReceive('create')->once()->andThrow(new \RuntimeException('simulated membership failure'));
@@ -424,6 +510,7 @@ class AmilControllerTest extends TestCase
                         'email' => 'amil.rollback@example.test',
                         'password' => 'password123',
                     ],
+                    'role' => $role->name,
                 ],
             ],
         ];
@@ -461,5 +548,18 @@ class AmilControllerTest extends TestCase
             ], ['Content-Type' => self::MEDIA_TYPE, 'Accept' => self::MEDIA_TYPE]);
 
         $response->assertStatus(403);
+    }
+
+    /** PRD 18 (.prd/feature/18-master-data-code-auto-generate.md) BR-CODE-06: tombol Generate manual, prefix AMIL-. */
+    public function test_next_code_endpoint_returns_amil_prefixed_sequential_code(): void
+    {
+        $user = $this->userWithPermissions(self::PERMISSIONS);
+        Amil::factory()->create(['code' => 'AMIL-0001']);
+
+        $response = $this->actingAs($user, 'sanctum')
+            ->getJson('/api/v1/amils/next-code', ['Accept' => self::MEDIA_TYPE]);
+
+        $response->assertStatus(200)
+            ->assertJsonPath('data.code', 'AMIL-0002');
     }
 }

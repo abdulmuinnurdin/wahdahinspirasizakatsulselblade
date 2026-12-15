@@ -16,7 +16,7 @@ class TotpCodeVerifierTest extends TestCase
     {
         parent::setUp();
 
-        $this->google2fa = new Google2FA();
+        $this->google2fa = new Google2FA;
         $this->verifier = new TotpCodeVerifier($this->google2fa);
     }
 

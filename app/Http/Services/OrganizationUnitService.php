@@ -49,7 +49,7 @@ class OrganizationUnitService
      * activate/deactivate) sudah ditangani OrganizationUnitPolicy::canAccessUnit(), tapi
      * collection ini belum sebelum perbaikan ini.
      *
-     * @param array{unit_type?: string|null, parent_id?: int|string|null, is_active?: bool|null} $filters
+     * @param  array{unit_type?: string|null, parent_id?: int|string|null, is_active?: bool|null}  $filters
      */
     public function list(array $filters, int $size, int $page, User $user): LengthAwarePaginator
     {
@@ -69,6 +69,28 @@ class OrganizationUnitService
         }
 
         return $query->orderBy('id')->paginate($size, ['*'], 'page', $page);
+    }
+
+    /**
+     * Saran kode berikutnya untuk form "Tambah" (.prd/feature/18-master-data-code-auto-generate.md
+     * BR-CODE-03: basis `parent_id` milik unit ini sendiri, bukan FK geografis — berlaku
+     * untuk semua `unit_type` termasuk `global`/root). Null parent = root, sequential polos.
+     */
+    public function suggestCode(?int $parentId, CodeGeneratorService $codeGenerator): string
+    {
+        if ($parentId === null) {
+            return $codeGenerator->nextSequential(OrganizationUnit::class, ['parent_id' => null]);
+        }
+
+        $parent = OrganizationUnit::query()->find($parentId);
+
+        if ($parent === null) {
+            return $codeGenerator->nextSequential(OrganizationUnit::class, ['parent_id' => null]);
+        }
+
+        $sequence = $codeGenerator->nextSequential(OrganizationUnit::class, ['parent_id' => $parentId]);
+
+        return "{$parent->code}-{$sequence}";
     }
 
     public function show(OrganizationUnit $unit): OrganizationUnit

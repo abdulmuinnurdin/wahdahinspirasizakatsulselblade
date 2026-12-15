@@ -25,6 +25,12 @@
             @endauth -->
             <li><a id="fullscreen" href="#"><i class="material-icons">fullscreen</i> </a></li>
             <!-- /.Fullscreen -->
+            <li>
+                <a href="{{ route('tutorial.index') }}" target="_blank" rel="noopener" title="{{ __('tutorial.navbar_title') }}">
+                    <i class="material-icons">chrome_reader_mode</i>
+                </a>
+            </li>
+            <!-- /.Tutorial -->
         </ul>
         <ul class="nav navbar-top-links navbar-right">
             <!-- /.Dropdown -->

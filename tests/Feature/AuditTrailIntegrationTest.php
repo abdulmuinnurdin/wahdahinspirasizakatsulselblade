@@ -11,6 +11,7 @@ use App\Models\Amil\Amil;
 use App\Models\OrganizationMember\OrganizationMember;
 use App\Models\User;
 use App\Models\UserAccess\UserAccess;
+use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Spatie\Permission\Models\Role;
 use Tests\TestCase;
@@ -50,7 +51,7 @@ class AuditTrailIntegrationTest extends TestCase
     public function test_ending_membership_logs_full_offboarding_event_chain(): void
     {
         $targetUser = User::factory()->create();
-        $this->seed(\Database\Seeders\RolesAndPermissionsSeeder::class);
+        $this->seed(RolesAndPermissionsSeeder::class);
         $targetUser->assignRole('super-admin');
         $amil = Amil::factory()->create(['user_id' => $targetUser->id]);
         UserAccess::factory()->create(['user_id' => $targetUser->id, 'is_active' => true]);

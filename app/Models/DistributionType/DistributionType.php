@@ -2,6 +2,7 @@
 
 namespace App\Models\DistributionType;
 
+use App\Models\Concerns\InvalidatesMasterDataCache;
 use Database\Factories\DistributionType\DistributionTypeFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -12,6 +13,13 @@ class DistributionType extends Model
 {
     /** @use HasFactory<DistributionTypeFactory> */
     use HasFactory;
+
+    use InvalidatesMasterDataCache;
+
+    public function masterDataCacheModule(): string
+    {
+        return 'distribution_types';
+    }
 
     protected function casts(): array
     {

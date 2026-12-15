@@ -27,7 +27,7 @@ class OrganizationUnitAccessServiceTest extends TestCase
     {
         parent::setUp();
 
-        $this->service = new OrganizationUnitAccessService();
+        $this->service = new OrganizationUnitAccessService;
         $this->organizationUnitService = app(OrganizationUnitService::class);
     }
 

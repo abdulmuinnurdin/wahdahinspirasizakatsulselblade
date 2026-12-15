@@ -33,7 +33,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  *   update langsung ke kolom status di luar Service begitu Service-nya dibangun.
  */
 #[Fillable([
-    'disbursement_code', 'campaign_id', 'organization_unit_id', 'activity_date',
+    'disbursement_code', 'campaign_id', 'organization_unit_id', 'submitted_by', 'activity_date',
     'asnaf_category_id', 'mustahik_count', 'pm_count', 'requested_amount',
     'fund_source_id', 'distribution_type_id', 'notes', 'status',
     'current_tier_organization_unit_id', 'disbursed_at', 'disbursed_by',
@@ -52,6 +52,14 @@ class ProgramDisbursement extends Model
     public const STATUS_REJECTED = 'rejected';
 
     public const STATUS_DISBURSED = 'disbursed';
+
+    public const STATUSES = [
+        self::STATUS_SUBMITTED, self::STATUS_IN_REVIEW, self::STATUS_APPROVED,
+        self::STATUS_REJECTED, self::STATUS_DISBURSED,
+    ];
+
+    /** Status yang masih dalam proses approval (belum final). */
+    public const IN_PROGRESS_STATUSES = [self::STATUS_SUBMITTED, self::STATUS_IN_REVIEW];
 
     protected function casts(): array
     {
@@ -92,6 +100,16 @@ class ProgramDisbursement extends Model
     public function distributionType(): BelongsTo
     {
         return $this->belongsTo(DistributionType::class);
+    }
+
+    public function submittedBy(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'submitted_by');
+    }
+
+    public function isInProgress(): bool
+    {
+        return in_array($this->status, self::IN_PROGRESS_STATUSES, true);
     }
 
     public function disbursedBy(): BelongsTo

@@ -98,4 +98,19 @@ return [
         'subtitle' => 'Program field master data',
     ],
 
+    'asnaf_categories' => [
+        'entity' => 'Asnaf Category',
+        'subtitle' => 'Asnaf category master data (8 zakat recipient groups)',
+    ],
+
+    'fund_sources' => [
+        'entity' => 'Fund Source',
+        'subtitle' => 'Disbursement fund source master data',
+    ],
+
+    'distribution_types' => [
+        'entity' => 'Distribution Type',
+        'subtitle' => 'Distribution type master data',
+    ],
+
 ];

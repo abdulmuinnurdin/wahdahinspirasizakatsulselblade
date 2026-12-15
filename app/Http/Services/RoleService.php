@@ -33,13 +33,23 @@ class RoleService
 
     public function __construct(private readonly AuditService $auditService) {}
 
-    /** @param array{search?: string|null} $filters */
+    /**
+     * @param  array{search?: string|null, exclude_name?: string|null}  $filters
+     *
+     * `exclude_name` dipakai dropdown Role di halaman amil.create (.prd/feature/17-amil-role-scope-access-create.md)
+     * untuk menyembunyikan role `super-admin` dari pilihan — TIDAK mengubah default GET /roles
+     * untuk menu manajemen Role sendiri, karena filter ini hanya aktif kalau eksplisit dikirim.
+     */
     public function list(array $filters, int $size, int $page): LengthAwarePaginator
     {
         $query = Role::query()->withCount('permissions');
 
         if (array_key_exists('search', $filters) && filled($filters['search'])) {
             $query->where('name', 'like', '%'.$filters['search'].'%');
+        }
+
+        if (array_key_exists('exclude_name', $filters) && filled($filters['exclude_name'])) {
+            $query->where('name', '!=', $filters['exclude_name']);
         }
 
         return $query->orderBy('name')->paginate($size, ['*'], 'page', $page);

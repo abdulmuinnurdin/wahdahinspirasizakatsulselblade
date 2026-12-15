@@ -1,36 +1,42 @@
 <?php
 
-use App\Http\Controllers\Amil\AmilController;
-use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Access\RoleController;
 use App\Http\Controllers\Access\UserAccessController;
 use App\Http\Controllers\Access\UserController;
 use App\Http\Controllers\Administration\AuditLogController;
+use App\Http\Controllers\Amil\AmilController;
+use App\Http\Controllers\Auth\TwoFactorChallengeController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Donatur\DonaturController;
+use App\Http\Controllers\HomeController;
 use App\Http\Controllers\Hr\AttendanceController;
 use App\Http\Controllers\Hr\LeaveRequestController;
 use App\Http\Controllers\Hr\LeaveTypeController;
-use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LocaleController;
+use App\Http\Controllers\MasterData\AsnafCategoryController;
 use App\Http\Controllers\MasterData\BusinessFieldController;
 use App\Http\Controllers\MasterData\CityController;
 use App\Http\Controllers\MasterData\CountryController;
+use App\Http\Controllers\MasterData\DistributionTypeController;
 use App\Http\Controllers\MasterData\DocumentTypeController;
 use App\Http\Controllers\MasterData\DonaturTypeController;
 use App\Http\Controllers\MasterData\EducationLevelController;
 use App\Http\Controllers\MasterData\EmploymentTypeController;
+use App\Http\Controllers\MasterData\FundSourceController;
 use App\Http\Controllers\MasterData\OccupationController;
 use App\Http\Controllers\MasterData\OrganizationUnitController;
 use App\Http\Controllers\MasterData\OutletController;
-use App\Http\Controllers\Mustahik\MustahikController;
 use App\Http\Controllers\MasterData\PositionController;
 use App\Http\Controllers\MasterData\ProgramClusterController;
 use App\Http\Controllers\MasterData\ProgramFieldController;
 use App\Http\Controllers\MasterData\ProvinceController;
-use App\Http\Controllers\Auth\TwoFactorChallengeController;
-use App\Http\Controllers\Program\AnnualGoalController;
-use App\Http\Controllers\Program\ProgramController;
+use App\Http\Controllers\Mustahik\MustahikController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\Program\AnnualGoalController;
+use App\Http\Controllers\Program\ProgramCampaignController;
+use App\Http\Controllers\Program\ProgramController;
+use App\Http\Controllers\Program\ProgramDisbursementController;
+use App\Http\Controllers\TutorialController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -61,6 +67,17 @@ Route::post('/locale/{locale}', [LocaleController::class, 'switch'])
 // `verified`: user dengan email belum terverifikasi diarahkan ke verification.notice.
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+
+    // Tutorial penggunaan aplikasi (mode baca), dibuka di tab baru dari ikon navbar.
+    Route::prefix('tutorial')->name('tutorial.')->group(function () {
+        Route::get('/', [TutorialController::class, 'index'])->name('index');
+        Route::get('/{slug}', [TutorialController::class, 'show'])
+            ->where('slug', '[a-z0-9-]+')
+            ->name('show');
+        Route::get('/{slug}/pdf', [TutorialController::class, 'pdf'])
+            ->where('slug', '[a-z0-9-]+')
+            ->name('pdf');
+    });
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::post('/profile/avatar', [ProfileController::class, 'updateAvatar'])->name('profile.avatar.update');
@@ -111,6 +128,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
             ->name('program-clusters');
         Route::get('/program-fields', [ProgramFieldController::class, 'index'])
             ->name('program-fields');
+        Route::get('/asnaf-categories', [AsnafCategoryController::class, 'index'])
+            ->name('asnaf-categories');
+        Route::get('/fund-sources', [FundSourceController::class, 'index'])
+            ->name('fund-sources');
+        Route::get('/distribution-types', [DistributionTypeController::class, 'index'])
+            ->name('distribution-types');
         // Route 'programs' lama dihapus — Program kini entitas kaya (PRD
         // .prd/feature/16-program-management.md), halamannya dibangun di sidebar group
         // "Program" tersendiri (bukan Master Data), menyusul di sesi terpisah.
@@ -124,6 +147,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
             ->name('annual-goals');
         Route::get('/programs', [ProgramController::class, 'index'])
             ->name('programs');
+        Route::get('/campaigns', [ProgramCampaignController::class, 'index'])
+            ->name('campaigns');
+        Route::get('/disbursements', [ProgramDisbursementController::class, 'index'])
+            ->name('disbursements');
     });
 
     // Donatur (.prd/feature/14-master-donatur.md) — sidebar sendiri "Donatur".
@@ -138,6 +165,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
     // dengan Amil/Donatur.
     Route::prefix('mustahik')->name('mustahik.')->group(function () {
         Route::get('/', [MustahikController::class, 'index'])->name('index');
+        // /create didaftar SEBELUM /{mustahik:encrypted} supaya tidak tertangkap wildcard-nya.
+        Route::get('/create', [MustahikController::class, 'create'])->name('create');
+        // msd-laravel-url: ID di URL berupa token terenkripsi ({mustahik:encrypted}).
+        Route::get('/{mustahik:encrypted}', [MustahikController::class, 'show'])->name('show');
+        Route::get('/{mustahik:encrypted}/edit', [MustahikController::class, 'edit'])->name('edit');
     });
 
     // Amil (.prd/feature/05-amil-profile-personal-data.md) — submenu "Amil" di bawah

@@ -18,7 +18,7 @@ class AuditServiceTest extends TestCase
     {
         parent::setUp();
 
-        $this->service = new AuditService();
+        $this->service = new AuditService;
     }
 
     public function test_log_records_actor_and_values(): void

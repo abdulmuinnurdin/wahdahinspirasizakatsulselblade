@@ -36,8 +36,13 @@ class StoreAmilRequest extends JsonApiFormRequest
             // BR-AMIL-04/BR-MEM-07: opsional, sekaligus buat membership dalam transaction yang sama.
             'data.attributes.create_membership' => ['sometimes', 'boolean'],
             'data.attributes.membership_starts_at' => ['sometimes', 'nullable', 'date'],
-            // Opsional, hanya relevan saat 'user' (akun baru) dikirim — lihat halaman amil.create.
-            'data.attributes.role' => ['sometimes', 'nullable', 'string', Rule::exists('roles', 'name')->where('guard_name', 'web')],
+            // BR-AMIL-ROLE-01/02 (.prd/feature/17-amil-role-scope-access-create.md): wajib hanya
+            // saat 'user' (akun baru) dikirim — jalur user_id (existing) tetap opsional seperti
+            // sebelumnya. `super-admin` dikecualikan dari pilihan yang valid di kedua jalur.
+            'data.attributes.role' => [
+                'required_with:data.attributes.user', 'nullable', 'string',
+                Rule::exists('roles', 'name')->where('guard_name', 'web')->where(fn ($query) => $query->where('name', '!=', 'super-admin')),
+            ],
             'data.attributes.access_level_id' => ['sometimes', 'nullable', 'integer', 'exists:access_levels,id'],
             'data.attributes.organization_unit_id' => ['sometimes', 'nullable', 'integer', 'exists:organization_units,id'],
         ];

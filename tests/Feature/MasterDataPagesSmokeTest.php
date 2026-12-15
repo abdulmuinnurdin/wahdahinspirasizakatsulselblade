@@ -23,6 +23,15 @@ class MasterDataPagesSmokeTest extends TestCase
             'master-data.employment-types' => ['master-data.employment-types'],
             'master-data.education-levels' => ['master-data.education-levels'],
             'master-data.document-types' => ['master-data.document-types'],
+            'master-data.program-clusters' => ['master-data.program-clusters'],
+            'master-data.program-fields' => ['master-data.program-fields'],
+            'master-data.asnaf-categories' => ['master-data.asnaf-categories'],
+            'master-data.fund-sources' => ['master-data.fund-sources'],
+            'master-data.distribution-types' => ['master-data.distribution-types'],
+            'program.annual-goals' => ['program.annual-goals'],
+            'program.programs' => ['program.programs'],
+            'program.campaigns' => ['program.campaigns'],
+            'program.disbursements' => ['program.disbursements'],
         ];
     }
 

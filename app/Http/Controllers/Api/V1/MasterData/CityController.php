@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\StoreCityRequest;
 use App\Http\Requests\Api\UpdateCityRequest;
 use App\Http\Services\CityService;
+use App\Http\Services\CodeGeneratorService;
 use App\JsonApi\JsonApi;
 use App\JsonApi\Serializers\CitySerializer;
 use App\Models\City\City;
@@ -43,6 +44,16 @@ class CityController extends Controller
         return JsonApi::response(JsonApi::document(
             CitySerializer::resource($service->show($city)),
         ));
+    }
+
+    /** Saran kode berikutnya untuk form "Tambah" (.prd/feature/18-master-data-code-auto-generate.md). */
+    public function nextCode(Request $request, CityService $service, CodeGeneratorService $codeGenerator)
+    {
+        $this->authorize('create', City::class);
+
+        $code = $service->suggestCode($request->integer('province_id') ?: null, $codeGenerator);
+
+        return JsonApi::response(JsonApi::document(['code' => $code]));
     }
 
     public function store(StoreCityRequest $request, CityService $service)

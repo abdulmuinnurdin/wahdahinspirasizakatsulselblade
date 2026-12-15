@@ -7,7 +7,9 @@ use App\Models\AmilAssignment\AmilAssignment;
 use App\Models\OrganizationMember\OrganizationMember;
 use App\Models\OrganizationUnit\OrganizationUnit;
 use App\Models\Position\Position;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Spatie\Permission\Models\Permission;
 use Tests\Concerns\GrantsFullAccess;
 use Tests\TestCase;
 
@@ -39,8 +41,8 @@ class AssignmentControllerTest extends TestCase
 
     public function test_user_without_permission_cannot_create_assignment(): void
     {
-        \Spatie\Permission\Models\Permission::firstOrCreate(['name' => 'assignment.create', 'guard_name' => 'web']);
-        $user = \App\Models\User::factory()->create();
+        Permission::firstOrCreate(['name' => 'assignment.create', 'guard_name' => 'web']);
+        $user = User::factory()->create();
         $amil = $this->amilWithActiveMembership();
         $unit = OrganizationUnit::factory()->create();
         $position = Position::factory()->create();
@@ -54,8 +56,8 @@ class AssignmentControllerTest extends TestCase
 
     public function test_user_without_permission_cannot_list_assignments(): void
     {
-        \Spatie\Permission\Models\Permission::firstOrCreate(['name' => 'assignment.view', 'guard_name' => 'web']);
-        $user = \App\Models\User::factory()->create();
+        Permission::firstOrCreate(['name' => 'assignment.view', 'guard_name' => 'web']);
+        $user = User::factory()->create();
         $amil = $this->amilWithActiveMembership();
 
         $this->actingAs($user, 'sanctum')
@@ -65,8 +67,8 @@ class AssignmentControllerTest extends TestCase
 
     public function test_user_without_permission_cannot_end_assignment(): void
     {
-        \Spatie\Permission\Models\Permission::firstOrCreate(['name' => 'assignment.manage', 'guard_name' => 'web']);
-        $user = \App\Models\User::factory()->create();
+        Permission::firstOrCreate(['name' => 'assignment.manage', 'guard_name' => 'web']);
+        $user = User::factory()->create();
         $amil = $this->amilWithActiveMembership();
         $assignment = AmilAssignment::factory()->create(['organization_member_id' => $amil->membership->id]);
 

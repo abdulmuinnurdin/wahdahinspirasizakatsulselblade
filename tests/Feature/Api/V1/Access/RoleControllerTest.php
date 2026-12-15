@@ -173,6 +173,23 @@ class RoleControllerTest extends TestCase
         $this->assertDatabaseHas('roles', ['id' => $role->id]);
     }
 
+    /** PRD 17 (.prd/feature/17-amil-role-scope-access-create.md) — dipakai dropdown amil.create. */
+    public function test_roles_list_can_exclude_a_role_by_name(): void
+    {
+        $user = $this->userWithPermissions(self::PERMISSIONS);
+        Role::create(['name' => 'super-admin', 'guard_name' => 'web']);
+        Role::create(['name' => 'amil-biasa', 'guard_name' => 'web']);
+
+        $response = $this->actingAs($user, 'sanctum')
+            ->getJson('/api/v1/roles?filter[exclude_name]=super-admin', ['Accept' => self::MEDIA_TYPE]);
+
+        $response->assertStatus(200);
+
+        $names = collect($response->json('data'))->pluck('attributes.name');
+        $this->assertTrue($names->contains('amil-biasa'));
+        $this->assertFalse($names->contains('super-admin'));
+    }
+
     public function test_super_admin_role_cannot_be_deleted(): void
     {
         $user = $this->userWithPermissions(self::PERMISSIONS);

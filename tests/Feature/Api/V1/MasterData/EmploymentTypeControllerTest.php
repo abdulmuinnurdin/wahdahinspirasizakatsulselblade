@@ -4,6 +4,7 @@ namespace Tests\Feature\Api\V1\MasterData;
 
 use App\Models\EmploymentType\EmploymentType;
 use App\Models\User;
+use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\Concerns\GrantsFullAccess;
 use Tests\TestCase;
@@ -81,7 +82,7 @@ class EmploymentTypeControllerTest extends TestCase
 
     public function test_user_without_permission_cannot_create_employment_type(): void
     {
-        $this->seed(\Database\Seeders\RolesAndPermissionsSeeder::class);
+        $this->seed(RolesAndPermissionsSeeder::class);
         $user = User::factory()->create();
 
         $response = $this->actingAs($user, 'sanctum')

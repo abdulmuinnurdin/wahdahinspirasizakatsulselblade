@@ -12,7 +12,7 @@ trait RecordsApiExamples
      * Hanya aktif saat RECORD_API_EXAMPLES=true, supaya `php artisan test` normal tidak menulis file
      * setiap kali jalan. Jalankan: RECORD_API_EXAMPLES=true php artisan test --filter=Api
      *
-     * @param array|null $requestBody Body request yang dikirim (data.attributes dsb), null kalau tanpa body.
+     * @param  array|null  $requestBody  Body request yang dikirim (data.attributes dsb), null kalau tanpa body.
      */
     protected function recordApiExample(
         string $version,

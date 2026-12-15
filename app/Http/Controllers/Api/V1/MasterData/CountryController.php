@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api\V1\MasterData;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\StoreCountryRequest;
 use App\Http\Requests\Api\UpdateCountryRequest;
+use App\Http\Services\CodeGeneratorService;
 use App\Http\Services\CountryService;
 use App\JsonApi\JsonApi;
 use App\JsonApi\Serializers\CountrySerializer;
@@ -42,6 +43,14 @@ class CountryController extends Controller
         return JsonApi::response(JsonApi::document(
             CountrySerializer::resource($service->show($country)),
         ));
+    }
+
+    /** Saran kode berikutnya untuk form "Tambah" (.prd/feature/18-master-data-code-auto-generate.md). */
+    public function nextCode(CountryService $service, CodeGeneratorService $codeGenerator)
+    {
+        $this->authorize('create', Country::class);
+
+        return JsonApi::response(JsonApi::document(['code' => $service->suggestCode($codeGenerator)]));
     }
 
     public function store(StoreCountryRequest $request, CountryService $service)

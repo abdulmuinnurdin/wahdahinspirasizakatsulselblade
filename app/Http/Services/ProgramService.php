@@ -29,7 +29,7 @@ class ProgramService
     ) {}
 
     /**
-     * @param array{annual_goal_id?: int|string|null, cluster_id?: int|string|null, field_id?: int|string|null, organization_unit_id?: int|string|null, status?: string|null, search?: string|null} $filters
+     * @param  array{annual_goal_id?: int|string|null, cluster_id?: int|string|null, field_id?: int|string|null, organization_unit_id?: int|string|null, status?: string|null, search?: string|null}  $filters
      */
     public function list(User $user, array $filters, int $size, int $page): LengthAwarePaginator
     {

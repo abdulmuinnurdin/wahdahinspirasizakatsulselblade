@@ -3,9 +3,13 @@
 namespace Tests\Feature\Api\V1\Amil;
 
 use App\Models\Amil\Amil;
+use App\Models\AmilAssignment\AmilAssignment;
 use App\Models\AmilEmployment\AmilEmployment;
 use App\Models\EmploymentType\EmploymentType;
+use App\Models\OrganizationMember\OrganizationMember;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Spatie\Permission\Models\Permission;
 use Tests\Concerns\GrantsFullAccess;
 use Tests\TestCase;
 
@@ -29,8 +33,8 @@ class EmploymentControllerTest extends TestCase
 
     public function test_user_without_permission_cannot_create_employment(): void
     {
-        \Spatie\Permission\Models\Permission::firstOrCreate(['name' => 'employment.create', 'guard_name' => 'web']);
-        $user = \App\Models\User::factory()->create();
+        Permission::firstOrCreate(['name' => 'employment.create', 'guard_name' => 'web']);
+        $user = User::factory()->create();
         $amil = Amil::factory()->create();
         $employmentType = EmploymentType::factory()->create();
 
@@ -43,8 +47,8 @@ class EmploymentControllerTest extends TestCase
 
     public function test_user_without_permission_cannot_list_employments(): void
     {
-        \Spatie\Permission\Models\Permission::firstOrCreate(['name' => 'employment.view', 'guard_name' => 'web']);
-        $user = \App\Models\User::factory()->create();
+        Permission::firstOrCreate(['name' => 'employment.view', 'guard_name' => 'web']);
+        $user = User::factory()->create();
         $amil = Amil::factory()->create();
 
         $this->actingAs($user, 'sanctum')
@@ -54,8 +58,8 @@ class EmploymentControllerTest extends TestCase
 
     public function test_user_without_permission_cannot_end_employment(): void
     {
-        \Spatie\Permission\Models\Permission::firstOrCreate(['name' => 'employment.manage', 'guard_name' => 'web']);
-        $user = \App\Models\User::factory()->create();
+        Permission::firstOrCreate(['name' => 'employment.manage', 'guard_name' => 'web']);
+        $user = User::factory()->create();
         $amil = Amil::factory()->create();
         $employment = AmilEmployment::factory()->create(['amil_id' => $amil->id]);
 
@@ -160,8 +164,8 @@ class EmploymentControllerTest extends TestCase
         $user = $this->userWithPermissions(array_merge(self::PERMISSIONS, ['assignment.view', 'assignment.create', 'assignment.manage']));
         $amil = Amil::factory()->create();
         $employment = AmilEmployment::factory()->create(['amil_id' => $amil->id]);
-        $membership = \App\Models\OrganizationMember\OrganizationMember::factory()->create(['amil_id' => $amil->id]);
-        $assignment = \App\Models\AmilAssignment\AmilAssignment::factory()->create([
+        $membership = OrganizationMember::factory()->create(['amil_id' => $amil->id]);
+        $assignment = AmilAssignment::factory()->create([
             'organization_member_id' => $membership->id,
             'amil_employment_id' => $employment->id,
             'status' => 'active',

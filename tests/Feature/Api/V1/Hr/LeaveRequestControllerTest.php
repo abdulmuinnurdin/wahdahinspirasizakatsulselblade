@@ -9,6 +9,7 @@ use App\Models\LeaveType\LeaveType;
 use App\Models\OrganizationMember\OrganizationMember;
 use App\Models\OrganizationUnit\OrganizationUnit;
 use App\Models\User;
+use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\Concerns\GrantsFullAccess;
 use Tests\TestCase;
@@ -88,7 +89,7 @@ class LeaveRequestControllerTest extends TestCase
         [$requesterAmil] = $this->makeRequesterAndApprover();
         $leaveType = LeaveType::factory()->create();
         $leaveRequest = LeaveRequest::factory()->create(['amil_id' => $requesterAmil->id, 'leave_type_id' => $leaveType->id]);
-        $this->seed(\Database\Seeders\RolesAndPermissionsSeeder::class);
+        $this->seed(RolesAndPermissionsSeeder::class);
         $randomUser = User::factory()->create();
 
         $this->actingAs($randomUser, 'sanctum')

@@ -4,9 +4,9 @@ namespace Tests\Feature\Api\V1\Hr;
 
 use App\Models\Amil\Amil;
 use App\Models\AmilAssignment\AmilAssignment;
-use App\Models\AmilAttendance\AmilAttendance;
 use App\Models\OrganizationMember\OrganizationMember;
 use App\Models\User;
+use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\Concerns\GrantsFullAccess;
 use Tests\TestCase;
@@ -29,7 +29,7 @@ class AttendanceControllerTest extends TestCase
             'status' => AmilAssignment::STATUS_ACTIVE,
         ]);
 
-        $this->seed(\Database\Seeders\RolesAndPermissionsSeeder::class);
+        $this->seed(RolesAndPermissionsSeeder::class);
         $amil->user->givePermissionTo('attendance.create');
 
         return [$amil, $assignment];
@@ -54,7 +54,7 @@ class AttendanceControllerTest extends TestCase
     public function test_user_cannot_check_in_on_assignment_belonging_to_other_amil(): void
     {
         [, $assignment] = $this->makeOwnAssignment();
-        $this->seed(\Database\Seeders\RolesAndPermissionsSeeder::class);
+        $this->seed(RolesAndPermissionsSeeder::class);
         $otherUser = User::factory()->create();
 
         $this->actingAs($otherUser, 'sanctum')
@@ -71,7 +71,7 @@ class AttendanceControllerTest extends TestCase
             'status' => AmilAssignment::STATUS_ENDED,
         ]);
 
-        $this->seed(\Database\Seeders\RolesAndPermissionsSeeder::class);
+        $this->seed(RolesAndPermissionsSeeder::class);
         $amil->user->givePermissionTo('attendance.create');
 
         $this->actingAs($amil->user, 'sanctum')

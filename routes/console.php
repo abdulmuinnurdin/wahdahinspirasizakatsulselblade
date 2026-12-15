@@ -10,3 +10,6 @@ Artisan::command('inspire', function () {
 
 // .prd/feature/12-expiry-reminder.md FR-EXP-01: scan harian H-30.
 Schedule::command('simpeg:expiry-reminder')->daily();
+
+// .prd/feature/16-program-management.md BR-PRG-10c: ganti approver SPP yang kehilangan hak.
+Schedule::command('program:sync-disbursement-approvals')->everyFifteenMinutes()->withoutOverlapping();

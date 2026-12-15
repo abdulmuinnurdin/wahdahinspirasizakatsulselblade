@@ -119,6 +119,16 @@ class AmilService
         }
     }
 
+    /**
+     * Saran kode untuk tombol "Generate" di amil.create (.prd/feature/18-master-data-code-auto-generate.md
+     * BR-CODE-06) — bukan auto-fill otomatis seperti master data lain, basis parent tidak
+     * relevan di sini karena assignment ke organization unit baru dibuat setelah Amil ada.
+     */
+    public function suggestCode(CodeGeneratorService $codeGenerator): string
+    {
+        return 'AMIL-'.$codeGenerator->nextSequential(Amil::class);
+    }
+
     public function show(Amil $amil): Amil
     {
         return $amil->loadMissing(['user.roles', 'user.userAccesses.accessLevel', 'addresses', 'familyMembers', 'educations.educationLevel', 'certifications', 'trainings', 'documents.documentType', 'membership', 'assignments.organizationUnit.ancestorClosures', 'assignments.position', 'employments.employmentType']);

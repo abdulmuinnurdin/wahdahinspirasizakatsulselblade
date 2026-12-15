@@ -344,6 +344,7 @@
             $('#ou-submit').prop('disabled', false).html('<i class="fa fa-floppy-o m-r-5"></i>' + I18N.submitSave);
             $('#ou-cancel').hide();
             hideFormError();
+            lastSuggestedCode = null;
             loadParentOptions(null);
 
             state.logoRemoveConfirmId = null;
@@ -481,6 +482,33 @@
                         $select.append($('<option>').val(resource.id).text(geographyOptionLabel(unitType, resource)));
                     });
                 });
+            });
+        }
+
+        /**
+         * Saran kode otomatis saat pilihan Parent (#ou-parent) berubah
+         * (.prd/feature/18-master-data-code-auto-generate.md BR-CODE-03: basis `parent_id`
+         * milik unit ini sendiri — berlaku untuk semua unit_type termasuk global/root).
+         * Field tetap bisa diedit manual — BR-CODE-05: tidak menimpa kode yang sudah
+         * diketik ulang oleh user, dan tidak dipanggil saat sedang mengedit baris existing.
+         */
+        var lastSuggestedCode = null;
+
+        function suggestCode(parentId) {
+            var url = API_RESOURCE + '/next-code' + (parentId ? '?parent_id=' + parentId : '');
+
+            apiRequest('GET', url).then(function (result) {
+                if (!result.ok || !result.data.data || !result.data.data.code) {
+                    return;
+                }
+
+                var suggested = result.data.data.code;
+                var current = $('#ou-code').val();
+
+                if (!current || current === lastSuggestedCode) {
+                    $('#ou-code').val(suggested);
+                    lastSuggestedCode = suggested;
+                }
             });
         }
 
@@ -688,7 +716,18 @@
         $('#ou-unit-type').on('change', function () {
             var type = $(this).val();
             loadGeographyOptions(type);
-            loadParentOptions(type);
+
+            loadParentOptions(type).then(function () {
+                if (!state.editingId) {
+                    suggestCode($('#ou-parent').val() || null);
+                }
+            });
+        });
+
+        $('#ou-parent').on('change', function () {
+            if (!state.editingId) {
+                suggestCode($(this).val() || null);
+            }
         });
 
         $('#ou-cancel').on('click', resetForm);

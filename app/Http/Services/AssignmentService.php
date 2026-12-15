@@ -8,6 +8,7 @@ use App\Models\OrganizationUnit\OrganizationUnit;
 use App\Models\Position\Position;
 use App\Support\TraceId;
 use App\Support\TransactionRetry;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\ValidationException;
 
@@ -27,7 +28,7 @@ class AssignmentService
     public function __construct(private readonly AuditService $auditService) {}
 
     /** FR-ASG-05: seluruh assignment (aktif + histori) milik satu Amil, dengan filter status opsional. */
-    public function listForAmil(Amil $amil, ?string $status = null): \Illuminate\Support\Collection
+    public function listForAmil(Amil $amil, ?string $status = null): Collection
     {
         $membership = $amil->membership;
 

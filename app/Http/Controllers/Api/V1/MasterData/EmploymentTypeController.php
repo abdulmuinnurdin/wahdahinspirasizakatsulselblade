@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api\V1\MasterData;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\StoreEmploymentTypeRequest;
 use App\Http\Requests\Api\UpdateEmploymentTypeRequest;
+use App\Http\Services\CodeGeneratorService;
 use App\Http\Services\EmploymentTypeService;
 use App\JsonApi\JsonApi;
 use App\JsonApi\Serializers\EmploymentTypeSerializer;
@@ -42,6 +43,14 @@ class EmploymentTypeController extends Controller
         return JsonApi::response(JsonApi::document(
             EmploymentTypeSerializer::resource($service->show($employmentType)),
         ));
+    }
+
+    /** Saran kode berikutnya untuk form "Tambah" (.prd/feature/18-master-data-code-auto-generate.md). */
+    public function nextCode(EmploymentTypeService $service, CodeGeneratorService $codeGenerator)
+    {
+        $this->authorize('create', EmploymentType::class);
+
+        return JsonApi::response(JsonApi::document(['code' => $service->suggestCode($codeGenerator)]));
     }
 
     public function store(StoreEmploymentTypeRequest $request, EmploymentTypeService $service)

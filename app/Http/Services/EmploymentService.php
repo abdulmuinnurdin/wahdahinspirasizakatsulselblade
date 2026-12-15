@@ -6,6 +6,7 @@ use App\Models\Amil\Amil;
 use App\Models\AmilEmployment\AmilEmployment;
 use App\Support\TraceId;
 use App\Support\TransactionRetry;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\ValidationException;
 
@@ -25,7 +26,7 @@ class EmploymentService
     public function __construct(private readonly AuditService $auditService) {}
 
     /** FR-EMP-03: riwayat employment (aktif + histori) milik satu Amil. */
-    public function listForAmil(Amil $amil): \Illuminate\Support\Collection
+    public function listForAmil(Amil $amil): Collection
     {
         return $amil->employments()
             ->with('employmentType')

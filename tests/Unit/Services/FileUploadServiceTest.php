@@ -15,7 +15,7 @@ class FileUploadServiceTest extends TestCase
     {
         parent::setUp();
 
-        $this->service = new FileUploadService();
+        $this->service = new FileUploadService;
     }
 
     public function test_store_saves_document_to_local_disk_with_uuid_filename(): void

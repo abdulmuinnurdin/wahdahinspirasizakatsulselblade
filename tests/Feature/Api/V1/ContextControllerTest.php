@@ -7,6 +7,7 @@ use App\Models\AmilAssignment\AmilAssignment;
 use App\Models\OrganizationMember\OrganizationMember;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Spatie\Permission\Models\Permission;
 use Tests\TestCase;
 
 class ContextControllerTest extends TestCase
@@ -140,7 +141,7 @@ class ContextControllerTest extends TestCase
     public function test_switching_assignment_does_not_change_user_permissions(): void
     {
         $user = User::factory()->create();
-        $user->givePermissionTo(\Spatie\Permission\Models\Permission::firstOrCreate(['name' => 'amil.view', 'guard_name' => 'web']));
+        $user->givePermissionTo(Permission::firstOrCreate(['name' => 'amil.view', 'guard_name' => 'web']));
         $amil = Amil::factory()->create(['user_id' => $user->id]);
         $membership = OrganizationMember::factory()->create(['amil_id' => $amil->id]);
         $assignment = AmilAssignment::factory()->create(['organization_member_id' => $membership->id]);

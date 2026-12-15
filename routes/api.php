@@ -1,5 +1,11 @@
 <?php
 
+use App\Http\Controllers\Api\V1\Access\AccessLevelController;
+use App\Http\Controllers\Api\V1\Access\PermissionController;
+use App\Http\Controllers\Api\V1\Access\RoleController;
+use App\Http\Controllers\Api\V1\Access\UserAccessController;
+use App\Http\Controllers\Api\V1\Access\UserController;
+use App\Http\Controllers\Api\V1\Administration\AuditLogController;
 use App\Http\Controllers\Api\V1\Amil\AmilAddressController;
 use App\Http\Controllers\Api\V1\Amil\AmilAvatarController;
 use App\Http\Controllers\Api\V1\Amil\AmilCertificationController;
@@ -8,28 +14,26 @@ use App\Http\Controllers\Api\V1\Amil\AmilDocumentController;
 use App\Http\Controllers\Api\V1\Amil\AmilEducationController;
 use App\Http\Controllers\Api\V1\Amil\AmilFamilyMemberController;
 use App\Http\Controllers\Api\V1\Amil\AmilPasswordController;
-use App\Http\Controllers\Api\V1\Access\AccessLevelController;
-use App\Http\Controllers\Api\V1\Access\PermissionController;
-use App\Http\Controllers\Api\V1\Access\RoleController;
-use App\Http\Controllers\Api\V1\Access\UserAccessController;
-use App\Http\Controllers\Api\V1\Access\UserController;
-use App\Http\Controllers\Api\V1\Administration\AuditLogController;
 use App\Http\Controllers\Api\V1\Amil\AmilTrainingController;
 use App\Http\Controllers\Api\V1\Amil\AssignmentController;
 use App\Http\Controllers\Api\V1\Amil\EmploymentController;
 use App\Http\Controllers\Api\V1\Amil\MembershipController;
 use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\ContextController;
+use App\Http\Controllers\Api\V1\Donatur\DonaturController;
 use App\Http\Controllers\Api\V1\Hr\AttendanceController;
 use App\Http\Controllers\Api\V1\Hr\LeaveRequestController;
 use App\Http\Controllers\Api\V1\Hr\LeaveTypeController;
+use App\Http\Controllers\Api\V1\MasterData\AsnafCategoryController;
 use App\Http\Controllers\Api\V1\MasterData\BusinessFieldController;
 use App\Http\Controllers\Api\V1\MasterData\CityController;
 use App\Http\Controllers\Api\V1\MasterData\CountryController;
+use App\Http\Controllers\Api\V1\MasterData\DistributionTypeController;
 use App\Http\Controllers\Api\V1\MasterData\DocumentTypeController;
 use App\Http\Controllers\Api\V1\MasterData\DonaturTypeController;
 use App\Http\Controllers\Api\V1\MasterData\EducationLevelController;
 use App\Http\Controllers\Api\V1\MasterData\EmploymentTypeController;
+use App\Http\Controllers\Api\V1\MasterData\FundSourceController;
 use App\Http\Controllers\Api\V1\MasterData\OccupationController;
 use App\Http\Controllers\Api\V1\MasterData\OrganizationUnitController;
 use App\Http\Controllers\Api\V1\MasterData\OrganizationUnitLogoController;
@@ -38,10 +42,11 @@ use App\Http\Controllers\Api\V1\MasterData\PositionController;
 use App\Http\Controllers\Api\V1\MasterData\ProgramClusterController;
 use App\Http\Controllers\Api\V1\MasterData\ProgramFieldController;
 use App\Http\Controllers\Api\V1\MasterData\ProvinceController;
-use App\Http\Controllers\Api\V1\Program\AnnualGoalController;
-use App\Http\Controllers\Api\V1\Program\ProgramController;
-use App\Http\Controllers\Api\V1\Donatur\DonaturController;
 use App\Http\Controllers\Api\V1\Mustahik\MustahikController;
+use App\Http\Controllers\Api\V1\Program\AnnualGoalController;
+use App\Http\Controllers\Api\V1\Program\ProgramCampaignController;
+use App\Http\Controllers\Api\V1\Program\ProgramController;
+use App\Http\Controllers\Api\V1\Program\ProgramDisbursementController;
 use App\Http\Controllers\Api\V1\TwoFactorController;
 use App\Http\Middleware\EnforceJsonApi;
 use Illuminate\Support\Facades\Route;
@@ -79,6 +84,8 @@ Route::middleware(EnforceJsonApi::class)
             // di controller), bukan di route/middleware — lihat AppServiceProvider::boot().
             Route::get('/organization-units', [OrganizationUnitController::class, 'index']);
             Route::post('/organization-units', [OrganizationUnitController::class, 'store']);
+            // next-code WAJIB sebelum {organizationUnit} supaya tidak ditangkap route model binding (.prd/feature/18-master-data-code-auto-generate.md).
+            Route::get('/organization-units/next-code', [OrganizationUnitController::class, 'nextCode']);
             Route::get('/organization-units/{organizationUnit}', [OrganizationUnitController::class, 'show']);
             Route::patch('/organization-units/{organizationUnit}', [OrganizationUnitController::class, 'update']);
             Route::post('/organization-units/{organizationUnit}/activate', [OrganizationUnitController::class, 'activate']);
@@ -93,6 +100,7 @@ Route::middleware(EnforceJsonApi::class)
             // Master geografi: tanpa delete, hanya activate/deactivate (konsisten dengan Organization Unit).
             Route::get('/countries', [CountryController::class, 'index']);
             Route::post('/countries', [CountryController::class, 'store']);
+            Route::get('/countries/next-code', [CountryController::class, 'nextCode']);
             Route::get('/countries/{country}', [CountryController::class, 'show']);
             Route::patch('/countries/{country}', [CountryController::class, 'update']);
             Route::post('/countries/{country}/activate', [CountryController::class, 'activate']);
@@ -100,6 +108,7 @@ Route::middleware(EnforceJsonApi::class)
 
             Route::get('/provinces', [ProvinceController::class, 'index']);
             Route::post('/provinces', [ProvinceController::class, 'store']);
+            Route::get('/provinces/next-code', [ProvinceController::class, 'nextCode']);
             Route::get('/provinces/{province}', [ProvinceController::class, 'show']);
             Route::patch('/provinces/{province}', [ProvinceController::class, 'update']);
             Route::post('/provinces/{province}/activate', [ProvinceController::class, 'activate']);
@@ -107,6 +116,7 @@ Route::middleware(EnforceJsonApi::class)
 
             Route::get('/cities', [CityController::class, 'index']);
             Route::post('/cities', [CityController::class, 'store']);
+            Route::get('/cities/next-code', [CityController::class, 'nextCode']);
             Route::get('/cities/{city}', [CityController::class, 'show']);
             Route::patch('/cities/{city}', [CityController::class, 'update']);
             Route::post('/cities/{city}/activate', [CityController::class, 'activate']);
@@ -114,6 +124,7 @@ Route::middleware(EnforceJsonApi::class)
 
             Route::get('/outlets', [OutletController::class, 'index']);
             Route::post('/outlets', [OutletController::class, 'store']);
+            Route::get('/outlets/next-code', [OutletController::class, 'nextCode']);
             Route::get('/outlets/{outlet}', [OutletController::class, 'show']);
             Route::patch('/outlets/{outlet}', [OutletController::class, 'update']);
             Route::post('/outlets/{outlet}/activate', [OutletController::class, 'activate']);
@@ -122,6 +133,7 @@ Route::middleware(EnforceJsonApi::class)
             // Master jabatan/amanah (.prd/feature/02-master-position.md): tanpa delete, hanya activate/deactivate.
             Route::get('/positions', [PositionController::class, 'index']);
             Route::post('/positions', [PositionController::class, 'store']);
+            Route::get('/positions/next-code', [PositionController::class, 'nextCode']);
             Route::get('/positions/{position}', [PositionController::class, 'show']);
             Route::patch('/positions/{position}', [PositionController::class, 'update']);
             Route::post('/positions/{position}/activate', [PositionController::class, 'activate']);
@@ -129,6 +141,7 @@ Route::middleware(EnforceJsonApi::class)
 
             Route::get('/employment-types', [EmploymentTypeController::class, 'index']);
             Route::post('/employment-types', [EmploymentTypeController::class, 'store']);
+            Route::get('/employment-types/next-code', [EmploymentTypeController::class, 'nextCode']);
             Route::get('/employment-types/{employmentType}', [EmploymentTypeController::class, 'show']);
             Route::patch('/employment-types/{employmentType}', [EmploymentTypeController::class, 'update']);
             Route::post('/employment-types/{employmentType}/activate', [EmploymentTypeController::class, 'activate']);
@@ -137,6 +150,7 @@ Route::middleware(EnforceJsonApi::class)
             // Master pendidikan/dokumen (.prd/feature/04-master-education-document.md): tanpa delete, hanya activate/deactivate.
             Route::get('/education-levels', [EducationLevelController::class, 'index']);
             Route::post('/education-levels', [EducationLevelController::class, 'store']);
+            Route::get('/education-levels/next-code', [EducationLevelController::class, 'nextCode']);
             Route::get('/education-levels/{educationLevel}', [EducationLevelController::class, 'show']);
             Route::patch('/education-levels/{educationLevel}', [EducationLevelController::class, 'update']);
             Route::post('/education-levels/{educationLevel}/activate', [EducationLevelController::class, 'activate']);
@@ -144,6 +158,7 @@ Route::middleware(EnforceJsonApi::class)
 
             Route::get('/document-types', [DocumentTypeController::class, 'index']);
             Route::post('/document-types', [DocumentTypeController::class, 'store']);
+            Route::get('/document-types/next-code', [DocumentTypeController::class, 'nextCode']);
             Route::get('/document-types/{documentType}', [DocumentTypeController::class, 'show']);
             Route::patch('/document-types/{documentType}', [DocumentTypeController::class, 'update']);
             Route::post('/document-types/{documentType}/activate', [DocumentTypeController::class, 'activate']);
@@ -189,6 +204,27 @@ Route::middleware(EnforceJsonApi::class)
             Route::post('/program-fields/{programField}/activate', [ProgramFieldController::class, 'activate']);
             Route::post('/program-fields/{programField}/deactivate', [ProgramFieldController::class, 'deactivate']);
 
+            // Master Kategori Asnaf / Sumber Dana / Jenis Penyaluran (.prd/feature/16-program-management.md
+            // §3.3–3.5, FR-PRG-01) — dipakai form SPP. Tanpa delete, hanya activate/deactivate.
+            Route::get('/asnaf-categories', [AsnafCategoryController::class, 'index']);
+            Route::post('/asnaf-categories', [AsnafCategoryController::class, 'store']);
+            Route::get('/asnaf-categories/{asnafCategory}', [AsnafCategoryController::class, 'show']);
+            Route::patch('/asnaf-categories/{asnafCategory}', [AsnafCategoryController::class, 'update']);
+            Route::post('/asnaf-categories/{asnafCategory}/activate', [AsnafCategoryController::class, 'activate']);
+            Route::post('/asnaf-categories/{asnafCategory}/deactivate', [AsnafCategoryController::class, 'deactivate']);
+            Route::get('/fund-sources', [FundSourceController::class, 'index']);
+            Route::post('/fund-sources', [FundSourceController::class, 'store']);
+            Route::get('/fund-sources/{fundSource}', [FundSourceController::class, 'show']);
+            Route::patch('/fund-sources/{fundSource}', [FundSourceController::class, 'update']);
+            Route::post('/fund-sources/{fundSource}/activate', [FundSourceController::class, 'activate']);
+            Route::post('/fund-sources/{fundSource}/deactivate', [FundSourceController::class, 'deactivate']);
+            Route::get('/distribution-types', [DistributionTypeController::class, 'index']);
+            Route::post('/distribution-types', [DistributionTypeController::class, 'store']);
+            Route::get('/distribution-types/{distributionType}', [DistributionTypeController::class, 'show']);
+            Route::patch('/distribution-types/{distributionType}', [DistributionTypeController::class, 'update']);
+            Route::post('/distribution-types/{distributionType}/activate', [DistributionTypeController::class, 'activate']);
+            Route::post('/distribution-types/{distributionType}/deactivate', [DistributionTypeController::class, 'deactivate']);
+
             // Route 'programs' lama dihapus — Program kini entitas kaya (program_code,
             // annual_goal_id, organization_unit_id, Campaign, SPP, approval berjenjang),
             // endpoint JSON:API-nya dibangun menyusul di sesi terpisah, bukan di bawah
@@ -209,6 +245,23 @@ Route::middleware(EnforceJsonApi::class)
             Route::post('/programs', [ProgramController::class, 'store']);
             Route::get('/programs/{program}', [ProgramController::class, 'show']);
             Route::patch('/programs/{program}', [ProgramController::class, 'update']);
+
+            // Campaign/Kegiatan (.prd/feature/16-program-management.md §3.8, FR-PRG-04):
+            // scope diwarisi dari Program induk. TANPA delete (SPP terikat ke Campaign).
+            Route::get('/program-campaigns', [ProgramCampaignController::class, 'index']);
+            Route::post('/program-campaigns', [ProgramCampaignController::class, 'store']);
+            Route::get('/program-campaigns/{programCampaign}', [ProgramCampaignController::class, 'show']);
+            Route::patch('/program-campaigns/{programCampaign}', [ProgramCampaignController::class, 'update']);
+
+            // SPP & Approval berjenjang (.prd/feature/16-program-management.md FR-PRG-05..08).
+            // TANPA delete. Approve/reject/disburse lewat endpoint aksi (row-locked di Service).
+            Route::get('/program-disbursements', [ProgramDisbursementController::class, 'index']);
+            Route::post('/program-disbursements', [ProgramDisbursementController::class, 'store']);
+            Route::get('/program-disbursements/{programDisbursement}', [ProgramDisbursementController::class, 'show']);
+            Route::patch('/program-disbursements/{programDisbursement}', [ProgramDisbursementController::class, 'update']);
+            Route::post('/program-disbursements/{programDisbursement}/approve', [ProgramDisbursementController::class, 'approve']);
+            Route::post('/program-disbursements/{programDisbursement}/reject', [ProgramDisbursementController::class, 'reject']);
+            Route::post('/program-disbursements/{programDisbursement}/disburse', [ProgramDisbursementController::class, 'disburse']);
 
             // Donatur (.prd/feature/14-master-donatur.md): tanpa delete, hanya transisi status
             // (BR-DNT-14). List di-scope per wilayah lewat OrganizationUnitAccessService (BR-DNT-13).
@@ -273,6 +326,7 @@ Route::middleware(EnforceJsonApi::class)
             // Amil profile (.prd/feature/05-amil-profile-personal-data.md). Tanpa delete.
             Route::get('/amils', [AmilController::class, 'index']);
             Route::post('/amils', [AmilController::class, 'store']);
+            Route::get('/amils/next-code', [AmilController::class, 'nextCode']);
             Route::get('/amils/{amil}', [AmilController::class, 'show']);
             Route::patch('/amils/{amil}', [AmilController::class, 'update']);
 
@@ -333,6 +387,7 @@ Route::middleware(EnforceJsonApi::class)
             // Leave Management (.prd/feature/10-leave-management.md).
             Route::get('/leave-types', [LeaveTypeController::class, 'index']);
             Route::post('/leave-types', [LeaveTypeController::class, 'store']);
+            Route::get('/leave-types/next-code', [LeaveTypeController::class, 'nextCode']);
             Route::get('/leave-types/{leaveType}', [LeaveTypeController::class, 'show']);
             Route::patch('/leave-types/{leaveType}', [LeaveTypeController::class, 'update']);
             Route::post('/leave-types/{leaveType}/activate', [LeaveTypeController::class, 'activate']);

@@ -4,11 +4,13 @@ namespace Tests\Feature\Api\V1\MasterData;
 
 use App\Http\Services\OrganizationUnitService;
 use App\Models\AccessLevel\AccessLevel;
+use App\Models\City\City;
 use App\Models\Country\Country;
 use App\Models\OrganizationUnit\OrganizationUnit;
 use App\Models\Province\Province;
 use App\Models\User;
 use App\Models\UserAccess\UserAccess;
+use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Spatie\Permission\Models\Permission;
 use Tests\Concerns\GrantsFullAccess;
@@ -280,7 +282,7 @@ class OrganizationUnitControllerTest extends TestCase
         // Seed katalog permission (produksi selalu lewat seeder ini) supaya baris
         // permission-nya ADA tapi TIDAK di-assign ke user — skenario nyata "user tanpa
         // hak", beda dari "permission belum pernah di-seed sama sekali" (itu salah konfigurasi).
-        $this->seed(\Database\Seeders\RolesAndPermissionsSeeder::class);
+        $this->seed(RolesAndPermissionsSeeder::class);
         $user = User::factory()->create();
         $country = Country::factory()->create();
 
@@ -387,7 +389,7 @@ class OrganizationUnitControllerTest extends TestCase
                         'unit_type' => 'city',
                         'name' => 'Kota di Provinsi B',
                         'parent_id' => $provinceB->id,
-                        'city_id' => \App\Models\City\City::factory()->create(['province_id' => $provinceB->province_id])->id,
+                        'city_id' => City::factory()->create(['province_id' => $provinceB->province_id])->id,
                     ],
                 ],
             ], ['Content-Type' => self::MEDIA_TYPE, 'Accept' => self::MEDIA_TYPE]);
@@ -416,7 +418,7 @@ class OrganizationUnitControllerTest extends TestCase
             'access_level_id' => AccessLevel::query()->firstOrCreate(['code' => AccessLevel::PROVINCE], ['name' => AccessLevel::PROVINCE])->id,
             'organization_unit_id' => $provinceA->id,
         ]);
-        $city = \App\Models\City\City::factory()->create(['province_id' => $provinceA->province_id]);
+        $city = City::factory()->create(['province_id' => $provinceA->province_id]);
 
         $response = $this->actingAs($user, 'sanctum')
             ->postJson('/api/v1/organization-units', [
@@ -458,5 +460,20 @@ class OrganizationUnitControllerTest extends TestCase
             'name' => 'Indonesia',
             'country_id' => $country->id,
         ]);
+    }
+
+    /** PRD 18 (.prd/feature/18-master-data-code-auto-generate.md) BR-CODE-03: basis dari parent_id sendiri. */
+    public function test_next_code_endpoint_suggests_code_based_on_parent(): void
+    {
+        $user = $this->userWithPermissions([
+            'organization.view', 'organization.create', 'organization.update', 'organization.manage',
+        ]);
+        $parent = OrganizationUnit::factory()->create(['code' => '0001', 'parent_id' => null]);
+
+        $response = $this->actingAs($user, 'sanctum')
+            ->getJson('/api/v1/organization-units/next-code?parent_id='.$parent->id, ['Accept' => self::MEDIA_TYPE]);
+
+        $response->assertStatus(200)
+            ->assertJsonPath('data.code', '0001-0001');
     }
 }

@@ -17,9 +17,7 @@ class DonaturPolicy
 {
     private const GUARD = 'web';
 
-    public function __construct(private OrganizationUnitAccessService $accessService)
-    {
-    }
+    public function __construct(private OrganizationUnitAccessService $accessService) {}
 
     public function viewAny(User $user): bool
     {

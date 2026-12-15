@@ -1,5 +1,6 @@
 <?php
 
+use App\Logging\TraceIdTap;
 use Monolog\Handler\NullHandler;
 use Monolog\Handler\StreamHandler;
 use Monolog\Handler\SyslogUdpHandler;
@@ -140,7 +141,7 @@ return [
             'path' => storage_path('logs/cron/cron.log'),
             'level' => env('LOG_LEVEL', 'debug'),
             'days' => 7,
-            'tap' => [\App\Logging\TraceIdTap::class],
+            'tap' => [TraceIdTap::class],
         ],
 
         'frontend' => [
@@ -148,14 +149,14 @@ return [
             'path' => storage_path('logs/frontend/frontend.log'),
             'level' => env('LOG_LEVEL', 'debug'),
             'days' => 30,
-            'tap' => [\App\Logging\TraceIdTap::class],
+            'tap' => [TraceIdTap::class],
         ],
 
         'urgent' => [
             'driver' => 'single',
             'path' => storage_path('logs/urgent/urgent.log'),
             'level' => 'error',
-            'tap' => [\App\Logging\TraceIdTap::class],
+            'tap' => [TraceIdTap::class],
         ],
 
         'api' => [
@@ -163,7 +164,7 @@ return [
             'path' => storage_path('logs/api/api.log'),
             'level' => env('LOG_LEVEL', 'debug'),
             'days' => 30,
-            'tap' => [\App\Logging\TraceIdTap::class],
+            'tap' => [TraceIdTap::class],
         ],
 
         'queue' => [
@@ -171,7 +172,7 @@ return [
             'path' => storage_path('logs/queue/queue.log'),
             'level' => env('LOG_LEVEL', 'debug'),
             'days' => 7,
-            'tap' => [\App\Logging\TraceIdTap::class],
+            'tap' => [TraceIdTap::class],
         ],
 
         'auth' => [
@@ -179,7 +180,7 @@ return [
             'path' => storage_path('logs/auth/auth.log'),
             'level' => env('LOG_LEVEL', 'debug'),
             'days' => 90,
-            'tap' => [\App\Logging\TraceIdTap::class],
+            'tap' => [TraceIdTap::class],
         ],
 
         'database' => [
@@ -187,7 +188,7 @@ return [
             'path' => storage_path('logs/database/database.log'),
             'level' => env('LOG_LEVEL', 'debug'),
             'days' => 3,
-            'tap' => [\App\Logging\TraceIdTap::class],
+            'tap' => [TraceIdTap::class],
         ],
 
     ],
