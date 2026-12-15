@@ -47,6 +47,8 @@ class DashboardLanguageTest extends TestCase
             ->assertSeeText('Operation Navigation')
             ->assertSeeText('User Access')
             ->assertSeeText('My Profile')
+            ->assertSeeText('Donor Data')
+            ->assertDontSeeText('Donatur')
             ->assertSeeText('Logout')
             ->assertDontSeeText('Navigasi Utama')
             ->assertDontSeeText('Hak Akses Pengguna')
