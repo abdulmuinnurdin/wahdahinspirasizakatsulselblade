@@ -15,6 +15,8 @@ return [
     'home' => 'Home',
     'dashboard' => 'Dashboard',
     'master_data_menu' => 'Master Data',
+    'nav_heading_main' => 'Main Navigation',
+    'nav_heading_operation' => 'Operation Navigation',
 
     'add' => 'Add :entity',
     'edit' => 'Edit :entity',

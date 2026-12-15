@@ -16,6 +16,8 @@ return [
     'home' => 'Beranda',
     'dashboard' => 'Dasbor',
     'master_data_menu' => 'Data Master',
+    'nav_heading_main' => 'Navigasi Utama',
+    'nav_heading_operation' => 'Navigasi Operasional',
 
     'add' => 'Tambah :entity',
     'edit' => 'Ubah :entity',

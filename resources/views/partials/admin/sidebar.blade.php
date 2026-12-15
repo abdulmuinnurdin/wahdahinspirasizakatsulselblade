@@ -3,7 +3,7 @@
         @auth
             <div class="sidebar-user-panel"
                 style="padding: 15px; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.1);">
-                <a href="{{ route('profile.edit') }}" title="Update Profile" style="display: block; color: inherit;">
+                <a href="{{ route('profile.edit') }}" title="{{ __('profile.title') }}" style="display: block; color: inherit;">
                     @if (auth()->user()->avatarUrl())
                         <img src="{{ auth()->user()->avatarUrl() }}" class="img-circle" alt="{{ auth()->user()->name }}"
                             style="width: 50px; height: 50px; object-fit: cover;">
@@ -20,7 +20,7 @@
         <ul class="nav" id="side-menu">
             <li class="{{ request()->routeIs('dashboard') ? 'active' : '' }}"><a href="{{ route('dashboard') }}"
                     class="material-ripple"><i class="material-icons">home</i> {{ __('common.dashboard') }}</a></li>
-            <li class="nav-heading "> <span>Main Navigation&nbsp;&nbsp;&nbsp;&nbsp;------</span></li>
+            <li class="nav-heading "> <span>{{ __('common.nav_heading_main') }}&nbsp;&nbsp;&nbsp;&nbsp;------</span></li>
             <li
                 class="{{ request()->routeIs(['access.users', 'access.roles', 'access.user-accesses']) ? 'active' : '' }}">
                 <a href="#" class="material-ripple"><i class="material-icons">supervisor_account</i>
@@ -144,7 +144,7 @@
                     </li>
                 </ul>
             </li>
-            <li class="nav-heading "> <span>Main Navigation&nbsp;&nbsp;&nbsp;&nbsp;------</span></li>
+            <li class="nav-heading "> <span>{{ __('common.nav_heading_main') }}&nbsp;&nbsp;&nbsp;&nbsp;------</span></li>
             <li class="{{ request()->routeIs(['amil.*', 'donatur.*', 'mustahik.*']) ? 'active' : '' }}">
                 <a href="#" class="material-ripple"><i class="material-icons">folder</i>
                     {{ __('amil.menu_group') }}<span class="fa arrow"></span></a>
@@ -170,7 +170,7 @@
                             href="{{ route('hr.attendances') }}">{{ __('hr.attendances.entity') }}</a></li>
                 </ul>
             </li>
-            <li class="nav-heading "> <span>Operation Navigation&nbsp;&nbsp;&nbsp;&nbsp;------</span></li>
+            <li class="nav-heading "> <span>{{ __('common.nav_heading_operation') }}&nbsp;&nbsp;&nbsp;&nbsp;------</span></li>
             <!-- <li>
                 <a href="#" class="material-ripple"><i class="material-icons">bubble_chart</i> Charts<span class="fa arrow"></span></a>
                 <ul class="nav nav-second-level">

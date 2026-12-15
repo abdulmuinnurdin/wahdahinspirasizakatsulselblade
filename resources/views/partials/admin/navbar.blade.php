@@ -1,7 +1,7 @@
 <nav class="navbar navbar-fixed-top">
     <div class="navbar-header">
         <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
-            <span class="sr-only">Toggle navigation</span>
+            <span class="sr-only">{{ __('Toggle navigation') }}</span>
             <i class="material-icons">apps</i>
         </button>
         <a class="navbar-brand" href="{{ route('dashboard') }}">
@@ -58,11 +58,11 @@
                 </a>
                 <ul class="dropdown-menu dropdown-user">
                     <!-- /.Update Profile -->
-                    <li><a href="{{ route('profile.edit') }}"><i class="ti-user"></i>&nbsp; Profile</a></li>
+                    <li><a href="{{ route('profile.edit') }}"><i class="ti-user"></i>&nbsp; {{ __('profile.breadcrumb') }}</a></li>
                     <li>
                         <a href="{{ route('logout') }}"
                             onclick="event.preventDefault(); document.getElementById('logout-form-dropdown').submit();">
-                            <i class="ti-layout-sidebar-left"></i>&nbsp; Logout
+                            <i class="ti-layout-sidebar-left"></i>&nbsp; {{ __('Logout') }}
                         </a>
                         <form id="logout-form-dropdown" action="{{ route('logout') }}" method="POST" class="hidden">
                             @csrf
