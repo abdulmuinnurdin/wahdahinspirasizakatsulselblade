@@ -13,6 +13,7 @@
 @php
     $i18n = [
         'none' => '-',
+        'primary' => __('amil.is_primary_column'),
         'loadEntityFailed' => __('common.load_entity_failed', ['entity' => __('amil.entity')]),
         'relationshipWife' => __('amil.relationship_wife'),
         'relationshipChild' => __('amil.relationship_child'),
@@ -81,8 +82,8 @@
                             <li><span>{{ __('amil.role_label') }}: <strong id="dt-role">-</strong></span></li>
                             <li><span>{{ __('amil.scope_access_label') }}: <strong id="dt-scope-access">-</strong></span>
                             </li>
-                            <li><span>Unit Organisasi: <strong id="dt-unit-organisasi">-</strong></span></li>
-                            <li><span>Amanah/Jabatan: <strong id="dt-jabatan">-</strong></span></li>
+                            <li><span>{{ __('amil.unit_organisasi_label') }}: <strong id="dt-unit-organisasi">-</strong></span></li>
+                            <li><span>{{ __('amil.assignment_position_label') }}: <strong id="dt-jabatan">-</strong></span></li>
                         </ul>
 
                         <hr>
@@ -120,9 +121,6 @@
                     </div>
                 </div>
             </div>
-        </div>
-        <div class="panel-footer">
-            This is standard panel footer
         </div>
     </div>
 @endsection
@@ -274,7 +272,7 @@
                 }
 
                 fillList('#dt-address-list', '#dt-address-count', attrs.addresses || [], function(item) {
-                    var primary = item.is_primary ? ' <span class="label label-success">Utama</span>' :
+                    var primary = item.is_primary ? ' <span class="label label-success">' + I18N.primary + '</span>' :
                         '';
 
                     return $('<span>').html(
@@ -312,7 +310,7 @@
                 });
 
                 fillList('#dt-assignment-list', '#dt-assignment-count', assignments, function(item) {
-                    var primary = item.is_primary ? ' <span class="label label-success">Utama</span>' :
+                    var primary = item.is_primary ? ' <span class="label label-success">' + I18N.primary + '</span>' :
                         '';
 
                     return $('<span>').html(

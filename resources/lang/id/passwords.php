@@ -12,10 +12,10 @@ return [
     |
     */
 
-    'reset' => 'Password Anda telah berhasil direset.',
-    'sent' => 'Kami telah mengirimkan link reset password ke email Anda.',
+    'reset' => 'Kata sandi Anda telah berhasil diatur ulang.',
+    'sent' => 'Kami telah mengirimkan tautan atur ulang kata sandi ke email Anda.',
     'throttled' => 'Mohon tunggu sebelum mencoba lagi.',
-    'token' => 'Token reset password ini tidak valid.',
+    'token' => 'Token atur ulang kata sandi ini tidak valid.',
     'user' => 'Kami tidak menemukan pengguna dengan alamat email tersebut.',
 
 ];

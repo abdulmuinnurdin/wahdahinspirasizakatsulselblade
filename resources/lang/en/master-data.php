@@ -72,20 +72,20 @@ return [
     ],
 
     'donatur_types' => [
-        'entity' => 'Donatur Type',
-        'subtitle' => 'Donatur type master data (Individual/Institution)',
+        'entity' => 'Donor Type',
+        'subtitle' => 'Donor type master data (Individual/Institution)',
     ],
 
     'occupations' => [
         'entity' => 'Occupation',
-        'subtitle' => 'Donatur occupation master data',
+        'subtitle' => 'Donor occupation master data',
         'is_entrepreneur_column' => 'Entrepreneur?',
-        'is_entrepreneur_hint' => 'Check if this occupation is an entrepreneur/business owner (requires Business Field in the Donatur form).',
+        'is_entrepreneur_hint' => 'Check if this occupation is an entrepreneur/business owner (requires Business Field in the Donor form).',
     ],
 
     'business_fields' => [
         'entity' => 'Business Field',
-        'subtitle' => 'Donatur business field master data',
+        'subtitle' => 'Donor business field master data',
     ],
 
     'program_clusters' => [

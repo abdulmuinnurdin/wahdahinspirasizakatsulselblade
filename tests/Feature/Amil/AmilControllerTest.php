@@ -47,6 +47,31 @@ class AmilControllerTest extends TestCase
             ->assertOk();
     }
 
+    public function test_create_show_and_edit_pages_render_without_hardcoded_indonesian_for_english_user(): void
+    {
+        $user = User::factory()->create(['language' => 'en']);
+        $amil = Amil::factory()->create();
+
+        $this->actingAs($user)
+            ->get(route('amil.create'))
+            ->assertOk()
+            ->assertSeeText('Register Amil')
+            ->assertDontSeeText('Daftarkan Amil');
+
+        $this->actingAs($user)
+            ->get(route('amil.show', $amil))
+            ->assertOk()
+            ->assertSeeText('Assignment/Position')
+            ->assertDontSeeText('Amanah/Jabatan')
+            ->assertDontSeeText('This is standard panel footer');
+
+        $this->actingAs($user)
+            ->get(route('amil.edit', $amil))
+            ->assertOk()
+            ->assertSeeText('Active Since')
+            ->assertDontSeeText('Aktif Sejak :');
+    }
+
     public function test_guest_is_redirected_to_login(): void
     {
         $this->get(route('amil.index'))

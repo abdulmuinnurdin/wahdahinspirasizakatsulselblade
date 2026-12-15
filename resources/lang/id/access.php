@@ -12,24 +12,26 @@ return [
     |
     */
 
-    'menu' => 'Access',
+    'menu' => 'Akses',
 
     'users' => [
-        'entity' => 'User',
-        'subtitle' => 'Kelola akun user',
+        'entity' => 'Pengguna',
+        'subtitle' => 'Kelola akun pengguna',
     ],
 
     'roles' => [
-        'entity' => 'Role',
-        'subtitle' => 'Master data role & permission',
-        'permissions_label' => 'Permission',
-        'permissions_count_column' => 'Jumlah Permission',
-        'edit_permissions_label' => 'Edit Permission',
+        'entity' => 'Peran',
+        'subtitle' => 'Data master peran & izin akses',
+        'permissions_label' => 'Izin Akses',
+        'permissions_count_column' => 'Jumlah Izin Akses',
+        'edit_permissions_label' => 'Ubah Izin Akses',
+        'category_access' => 'Akses & Peran',
+        'category_other' => 'Lainnya',
     ],
 
     'user_accesses' => [
         'entity' => 'Hak Akses Pengguna',
-        'subtitle' => 'Kelola role dan access scope per pengguna',
+        'subtitle' => 'Kelola peran dan cakupan akses per pengguna',
     ],
 
 ];

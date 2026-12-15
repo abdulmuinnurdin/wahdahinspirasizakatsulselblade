@@ -38,7 +38,7 @@ return [
     'can' => ':attribute berisi nilai yang tidak diizinkan.',
     'confirmed' => 'Konfirmasi :attribute tidak cocok.',
     'contains' => ':attribute belum memiliki nilai yang wajib diisi.',
-    'current_password' => 'Password salah.',
+    'current_password' => 'Kata sandi salah.',
     'date' => ':attribute bukan tanggal yang valid.',
     'date_equals' => ':attribute harus tanggal yang sama dengan :date.',
     'date_format' => ':attribute tidak cocok dengan format :format.',
@@ -59,7 +59,7 @@ return [
     'enum' => ':attribute yang dipilih tidak valid.',
     'exists' => ':attribute yang dipilih tidak valid.',
     'extensions' => ':attribute harus memiliki salah satu ekstensi berikut: :values.',
-    'file' => ':attribute harus berupa file.',
+    'file' => ':attribute harus berupa berkas.',
     'filled' => ':attribute harus diisi.',
     'gt' => [
         'array' => ':attribute harus memiliki lebih dari :value item.',
@@ -105,8 +105,8 @@ return [
         'string' => ':attribute tidak boleh lebih besar dari :max karakter.',
     ],
     'max_digits' => ':attribute tidak boleh lebih dari :max digit.',
-    'mimes' => ':attribute harus berupa file dengan tipe: :values.',
-    'mimetypes' => ':attribute harus berupa file dengan tipe: :values.',
+    'mimes' => ':attribute harus berupa berkas dengan tipe: :values.',
+    'mimetypes' => ':attribute harus berupa berkas dengan tipe: :values.',
     'min' => [
         'array' => ':attribute harus memiliki setidaknya :min item.',
         'file' => ':attribute harus berukuran setidaknya :min kilobyte.',

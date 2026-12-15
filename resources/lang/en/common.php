@@ -15,6 +15,8 @@ return [
     'home' => 'Home',
     'dashboard' => 'Dashboard',
     'master_data_menu' => 'Master Data',
+    'nav_heading_main' => 'Main Navigation',
+    'nav_heading_operation' => 'Operation Navigation',
 
     'add' => 'Add :entity',
     'edit' => 'Edit :entity',
@@ -86,6 +88,7 @@ return [
     'entity_deleted' => ':entity deleted successfully.',
     'delete_failed' => 'Failed to delete data.',
     'confirm_delete_label' => 'Confirm Delete?',
+    'close' => 'Close',
 
     'role_name_column' => 'Role Name',
     'role_name_placeholder' => 'Role name',

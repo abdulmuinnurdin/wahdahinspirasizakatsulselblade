@@ -50,8 +50,8 @@ $i18n = [
                 <div class="row">
                     <div class="col-sm-12 col-md-8 col-md-offset-2 col-lg-6 col-lg-offset-3  text-center">
                         <form id="md-form" class="f1">
-                            <h3 class="m-t-0">Daftarkan Amil</h3>
-                            <p>Isi formulir ini untuk mendapatkan akses langsung</p>
+                            <h3 class="m-t-0">{{ __('amil.register_heading') }}</h3>
+                            <p>{{ __('amil.register_subheading') }}</p>
 
                             {{-- Wizard step (public/form_wizard.html): f1-steps/f1-progress/f1-step, 3 langkah --}}
                             <div class="f1-steps">

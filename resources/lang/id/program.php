@@ -15,16 +15,16 @@ return [
     'menu_group' => 'Program',
 
     'annual_goals' => [
-        'entity' => 'Goals Tahunan',
+        'entity' => 'Target Tahunan',
         'subtitle' => 'Target tahunan yang menjadi induk Program',
-        'menu' => 'Goals Tahunan',
+        'menu' => 'Target Tahunan',
     ],
 
-    'annual_goals_status_draft' => 'Draft',
+    'annual_goals_status_draft' => 'Draf',
     'annual_goals_status_active' => 'Aktif',
     'annual_goals_status_closed' => 'Ditutup',
-    'annual_goals_select_year_first' => 'Pilih tahun untuk menampilkan Goals Tahunan.',
-    'annual_goals_no_goal_for_year' => 'Belum ada Goals Tahunan untuk tahun ini.',
+    'annual_goals_select_year_first' => 'Pilih tahun untuk menampilkan Target Tahunan.',
+    'annual_goals_no_goal_for_year' => 'Belum ada Target Tahunan untuk tahun ini.',
 
     'programs' => [
         'entity' => 'Program',
@@ -33,9 +33,9 @@ return [
     ],
 
     'campaigns' => [
-        'entity' => 'Campaign',
-        'subtitle' => 'Campaign/Kegiatan di bawah Program',
-        'menu' => 'Campaign',
+        'entity' => 'Kampanye',
+        'subtitle' => 'Kampanye/Kegiatan di bawah Program',
+        'menu' => 'Kampanye',
     ],
 
     'campaigns_status_planned' => 'Direncanakan',
@@ -46,12 +46,12 @@ return [
     'campaigns_end_date' => 'Tanggal Selesai',
     'campaigns_period' => 'Periode',
     'campaigns_filter_program' => 'Filter Program',
-    'campaigns_search' => 'Cari nama campaign...',
+    'campaigns_search' => 'Cari nama kampanye...',
 
     'disbursements' => [
         'entity' => 'SPP',
-        'subtitle' => 'Surat Permintaan Pencairan dana kegiatan & approval berjenjang',
-        'menu' => 'SPP & Approval',
+        'subtitle' => 'Surat Permintaan Pencairan dana kegiatan & persetujuan berjenjang',
+        'menu' => 'SPP & Persetujuan',
     ],
 
     'disbursements_tab_awaiting_me' => 'Menunggu Saya',
@@ -61,7 +61,7 @@ return [
     'disbursements_tab_disbursed' => 'Dicairkan',
     'disbursements_tab_all' => 'Semua',
     'disbursements_status_submitted' => 'Diajukan',
-    'disbursements_status_in_review' => 'Dalam Review',
+    'disbursements_status_in_review' => 'Dalam Peninjauan',
     'disbursements_status_approved' => 'Disetujui',
     'disbursements_status_rejected' => 'Ditolak',
     'disbursements_status_disbursed' => 'Dicairkan',
@@ -74,7 +74,7 @@ return [
     'disbursements_pm_count' => 'Jumlah Penerima Manfaat',
     'disbursements_requested_amount' => 'Total Permintaan Dana',
     'disbursements_notes' => 'Catatan',
-    'disbursements_current_tier' => 'Tahap Approval',
+    'disbursements_current_tier' => 'Tahap Persetujuan',
     'disbursements_search' => 'Cari kode SPP...',
     'disbursements_detail' => 'Detail',
     'disbursements_approve' => 'Setujui',
@@ -84,9 +84,9 @@ return [
     'disbursements_reject_note_required' => 'Alasan penolakan wajib diisi.',
     'disbursements_disbursed_at' => 'Tanggal Pencairan',
     'disbursements_submitted_by' => 'Diajukan Oleh',
-    'disbursements_approval_history' => 'Riwayat Approval',
+    'disbursements_approval_history' => 'Riwayat Persetujuan',
     'disbursements_tier' => 'Tahap',
-    'disbursements_approver' => 'Approver',
+    'disbursements_approver' => 'Pemberi Persetujuan',
     'disbursements_decision' => 'Keputusan',
     'disbursements_decided_at' => 'Waktu',
     'disbursements_decision_pending' => 'Menunggu',

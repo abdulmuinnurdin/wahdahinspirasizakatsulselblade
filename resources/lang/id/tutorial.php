@@ -16,7 +16,7 @@ return [
     'navbar_title' => 'Tutorial Penggunaan Aplikasi',
     'page_title' => 'Tutorial Penggunaan Aplikasi',
     'table_of_contents' => 'Daftar Isi',
-    'download_pdf' => 'Download PDF',
+    'download_pdf' => 'Unduh PDF',
     'previous_chapter' => 'Bab sebelumnya',
     'next_chapter' => 'Bab berikutnya',
     'empty' => 'Belum ada bab tutorial.',

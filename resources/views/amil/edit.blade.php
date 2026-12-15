@@ -128,7 +128,7 @@
                     <div class="card-content-languages">
                         <div class="card-content-languages-group">
                             <div>
-                                <h4>User</h4>
+                                <h4>{{ __('access.users.entity') }}</h4>
                             </div>
                             <div>
                                 <ul>
@@ -138,7 +138,7 @@
                         </div>
                         <div class="card-content-languages-group">
                             <div>
-                                <h4>Email</h4>
+                                <h4>{{ __('common.email_column') }}</h4>
                             </div>
                             <div>
                                 <ul>
@@ -179,17 +179,17 @@
                 <div class="card-footer">
                     <div class="card-footer-stats" style="flex-wrap: wrap;">
                         <div style="flex: 1 0 50%;">
-                            <p><i class="pe-7s-culture"></i> Unit</p>
+                            <p><i class="pe-7s-culture"></i> {{ __('amil.unit_organisasi_label') }}</p>
                             <span class="stats-small" id="amil-unit-organisasi">-</span>
                         </div>
                         <div style="flex: 1 0 50%;">
-                            <p><i class="pe-7s-network"></i> Amanah</p>
+                            <p><i class="pe-7s-network"></i> {{ __('amil.assignment_label') }}</p>
                             <span class="stats-small" id="amil-jabatan">-</span>
                         </div>
                     </div>
 
                     <div class="card-footer-message">
-                        <i class="pe-7s-check"></i> Aktif Sejak : <span class="stats-small" id="amil-active-since">-</span>
+                        <i class="pe-7s-check"></i> {{ __('amil.active_since_label') }} : <span class="stats-small" id="amil-active-since">-</span>
                     </div>
                 </div>
                 <br>

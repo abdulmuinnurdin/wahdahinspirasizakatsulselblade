@@ -12,15 +12,15 @@ return [
     |
     */
 
-    'menu' => 'Donatur Data',
+    'menu' => 'Donor Data',
 
     'donaturs' => [
-        'entity' => 'Donatur',
-        'subtitle' => 'Donatur data',
+        'entity' => 'Donor',
+        'subtitle' => 'Donor data',
     ],
 
-    'add_label' => 'Add Donatur',
-    'create_subtitle' => 'Add new donatur data',
+    'add_label' => 'Add Donor',
+    'create_subtitle' => 'Add new donor data',
     'card_main_data' => 'Main Data',
     'card_identity_data' => 'Identity Data',
     'card_occupation_data' => 'Occupation Data',
@@ -31,7 +31,7 @@ return [
     'wizard_step_identity' => 'Identity Data',
     'wizard_step_occupation' => 'Occupation Data',
     'wizard_step_upload' => 'Upload Data',
-    'created_continue_hint' => 'Donatur data saved successfully. Continue uploading photos/documents below, then click Back to List.',
+    'created_continue_hint' => 'Donor data saved successfully. Continue uploading photos/documents below, then click Back to List.',
     'status_active' => 'Active',
     'status_inactive' => 'Inactive',
     'status_blocked' => 'Blocked',
@@ -39,8 +39,8 @@ return [
     'deactivate_action' => 'Deactivate',
     'block_action' => 'Block',
 
-    'donatur_code_column' => 'Donatur Code',
-    'donatur_type_column' => 'Donatur Type',
+    'donatur_code_column' => 'Donor Code',
+    'donatur_type_column' => 'Donor Type',
     'address_column' => 'Address',
     'phone_column' => 'Phone',
     'country_column' => 'Country',
@@ -71,7 +71,7 @@ return [
     'occupation_search_placeholder' => 'Type to search occupation...',
     'occupation_add_new' => 'Add ":name" as new occupation',
     'occupation_added' => 'New occupation added successfully.',
-    'upload_after_save_hint' => 'Save the Donatur data first before uploading photos/documents.',
+    'upload_after_save_hint' => 'Save the Donor data first before uploading photos/documents.',
     'upload_label' => 'Upload',
     'download_label' => 'Download',
     'view_file_label' => 'View File',
