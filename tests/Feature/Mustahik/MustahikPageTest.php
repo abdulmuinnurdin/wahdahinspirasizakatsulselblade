@@ -45,6 +45,18 @@ class MustahikPageTest extends TestCase
             ->assertSee(__('mustahik.mustahiks.entity'));
     }
 
+    public function test_list_page_links_add_button_to_create_page_without_inline_form(): void
+    {
+        $user = User::factory()->create();
+
+        $this->actingAs($user)
+            ->get(route('mustahik.index'))
+            ->assertOk()
+            ->assertSee('href="'.route('mustahik.create').'"', false)
+            ->assertDontSee('id="md-form-panel"', false)
+            ->assertDontSee('id="md-form"', false);
+    }
+
     public function test_guest_cannot_view_mustahik_page(): void
     {
         $this->get(route('mustahik.index'))
