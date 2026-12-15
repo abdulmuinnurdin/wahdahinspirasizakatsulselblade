@@ -20,33 +20,34 @@ Kolom tabel: **Kode Mustahik**, **Nama**, **Kota**, **Gerai**, dan **Status**.
 
 ## 2. Menambah Mustahik
 
-1. Klik **Add Mustahik**. Form **Add Mustahik** tampil di halaman yang sama.
-2. Isi form yang terbagi menjadi empat bagian (dijelaskan di bawah).
-3. Klik **Simpan**. **Kode Mustahik** dibuat otomatis dan status awal **Aktif**.
-4. Setelah tersimpan, unggah foto di bagian **Tambahan Identitas** (lihat bagian 3).
+Klik **Add Mustahik** di pojok atas. Form terdiri dari enam langkah. Kolom bertanda **\*** wajib
+diisi. Gunakan **Lanjut** dan **Sebelumnya** untuk berpindah langkah.
 
-### Bagian A: Data Wajib
+### Langkah 1: Data Utama
 
-| Isian | Penjelasan |
-|---|---|
-| Nama | Nama lengkap mustahik |
-| No. HP | Nomor HP yang bisa dihubungi |
-| Status Domisili | **Tetap**, **Sementara**, atau **Mengungsi** |
-| Alamat KTP | Alamat sesuai KTP |
-| Alamat Domisili | Alamat tempat tinggal saat ini |
-| Negara → Provinsi → Kota → Gerai | Pilih berurutan. Gerai hanya yang ada di wilayah kerja Anda |
-| Kecamatan | Nama kecamatan |
-| Kelurahan/Desa | Nama kelurahan/desa |
+| Isian | Wajib? | Penjelasan |
+|---|---|---|
+| Nama | Ya | Nama lengkap mustahik |
+| No. HP | Ya | Nomor HP yang bisa dihubungi |
+| Status Domisili | Ya | **Tetap**, **Sementara**, atau **Mengungsi** |
 
-Kolom lain di bagian ini boleh dikosongkan: **Dusun/Lingkungan**, **RT**, **RW**, **Kode Pos**,
-**Latitude**, dan **Longitude**.
+### Langkah 2: Alamat & Lokasi
 
-### Bagian B: Tambahan Identitas (opsional)
+| Isian | Wajib? | Penjelasan |
+|---|---|---|
+| Alamat KTP | Ya | Alamat sesuai KTP |
+| Alamat Domisili | Ya | Alamat tempat tinggal saat ini |
+| Negara → Provinsi → Kota → Gerai | Ya | Pilih berurutan. Gerai hanya yang ada di wilayah kerja Anda |
+| Kecamatan, Kelurahan/Desa | Ya | Diketik manual |
+| Dusun/Lingkungan, RT, RW, Kode Pos | Tidak | Isi jika tersedia |
+| Latitude, Longitude | Tidak | Titik koordinat rumah/lokasi mustahik |
 
-Jenis Kelamin, Tempat Lahir, Tanggal Lahir, Agama, **NIK**, **No. KK**, **Status Perkawinan**
+### Langkah 3: Identitas (opsional)
+
+Jenis Kelamin, Agama, Tempat Lahir, Tanggal Lahir, **NIK**, **No. KK**, **Status Perkawinan**
 (Belum Menikah, Menikah, Cerai Hidup, Cerai Mati), dan **Status Kependudukan** (WNI/WNA).
 
-### Bagian C: Tambahan Keluarga dan Tanggungan (opsional)
+### Langkah 4: Keluarga (opsional)
 
 | Isian | Penjelasan |
 |---|---|
@@ -57,32 +58,40 @@ Jenis Kelamin, Tempat Lahir, Tanggal Lahir, Agama, **NIK**, **No. KK**, **Status
 | Jumlah Lansia, Penyandang Disabilitas, Anggota Tidak Bekerja | Kondisi anggota keluarga |
 | Status Yatim/Piatu | Yatim, Piatu, Yatim Piatu, atau Tidak |
 
-### Bagian D: Tambahan Pekerjaan dan Ekonomi (opsional)
+### Langkah 5: Pekerjaan & Ekonomi (opsional)
 
 | Kelompok | Isian |
 |---|---|
-| Pekerjaan | Pekerjaan (ketik untuk mencari, atau tambah pekerjaan baru), Pekerjaan Sampingan, Status Pekerjaan (Tetap, Kontrak, Harian, Tidak Bekerja), Nama Tempat Kerja, Bidang Usaha |
-| Penghasilan | Penghasilan Utama, Penghasilan Tambahan, Penghasilan Pasangan, Penghasilan Anggota Keluarga Lain, Total Penghasilan Keluarga |
+| Pekerjaan | Pekerjaan (ketik untuk mencari, atau pilih **Tambah "..." sebagai pekerjaan baru**), Bidang Usaha (**wajib** jika pekerjaan tergolong pengusaha), Pekerjaan Sampingan, Status Pekerjaan (Tetap, Kontrak, Harian, Tidak Bekerja), Nama Tempat Kerja |
+| Penghasilan | Penghasilan Utama, Penghasilan Tambahan, Penghasilan Pasangan, Penghasilan Anggota Keluarga Lain. **Total Penghasilan Keluarga** dihitung otomatis |
 | Pengeluaran | Makanan, Pendidikan, Kesehatan, Tempat Tinggal, Transportasi |
 | Utang & Aset | Jumlah Utang/Cicilan, Sumber Utang, Aset Produktif, Aset Nonproduktif |
 
-> Semakin lengkap bagian C dan D, semakin mudah tim menilai kelayakan mustahik.
+> Semakin lengkap langkah 4 dan 5, semakin mudah tim menilai kelayakan mustahik.
 
-## 3. Mengunggah Foto
+### Langkah 6: Data Upload, lalu Simpan
 
-Tombol **Unggah** di bagian **Tambahan Identitas** baru aktif **setelah data disimpan**.
+1. Klik **Simpan**. Muncul pesan bahwa data Mustahik berhasil disimpan. **Kode Mustahik** dibuat otomatis dan status awal langsung **Aktif**.
+2. Setelah tersimpan, tombol **Unggah** bisa dipakai untuk **Foto Profil**, **Foto Rumah/Lokasi**, **Foto KTP**, dan **Foto KK**.
+3. Pilih file **PDF, JPG, atau PNG**, maksimal **5 MB**. Muncul pesan *"File berhasil diunggah."*
+4. Klik **Detail** untuk melihat hasilnya, atau **Kembali ke Daftar**.
 
-1. Klik **Unggah** pada foto yang diinginkan: **Foto Rumah/Lokasi**, **Foto Profil**, **Foto KTP**, atau **Foto KK**.
-2. Pilih file **PDF, JPG, atau PNG**, maksimal **5 MB**.
-3. Muncul pesan *"File berhasil diunggah."* Klik **Unduh** untuk melihat file yang sudah tersimpan.
+> Seluruh foto mustahik bersifat rahasia dan hanya bisa dibuka lewat tombol **Unduh** atau
+> **Lihat File** oleh pengguna yang berhak.
+
+## 3. Melihat Detail Mustahik
+
+Klik **Detail** pada baris mustahik untuk melihat seluruh data dalam satu halaman, termasuk
+foto yang sudah diunggah (klik ikon file untuk melihat, **Unduh** untuk menyimpan). Jika
+koordinat terisi, klik **Buka di Peta** untuk melihat lokasi.
 
 ## 4. Mengubah Mustahik
 
-1. Klik **Edit** pada baris mustahik di tabel. Data tampil di form.
-2. Ubah isian yang diperlukan, lalu klik **Simpan**.
-3. Klik **Batal Edit** jika tidak jadi mengubah.
+1. Klik **Edit** pada baris mustahik (atau tombol **Edit** di halaman Detail).
+2. Semua data tampil dalam satu halaman. Ubah isian yang diperlukan. Foto bisa diganti dengan mengunggah ulang.
+3. Klik **Update**. Klik **Batal Edit** jika tidak jadi mengubah.
 
-Anda tidak bisa memindahkan mustahik ke gerai di luar wilayah kerja Anda.
+Anda tidak bisa membuka, mengubah, atau memindahkan mustahik ke gerai di luar wilayah kerja Anda.
 
 ## 5. Mengubah Status Mustahik
 
@@ -93,7 +102,7 @@ Anda tidak bisa memindahkan mustahik ke gerai di luar wilayah kerja Anda.
 
 | Pesan | Penyebab | Yang harus dilakukan |
 |---|---|---|
-| Simpan data Mustahik terlebih dahulu sebelum mengunggah foto/dokumen | Tombol unggah diklik sebelum data disimpan | Klik **Simpan** dulu |
+| Simpan data Mustahik terlebih dahulu sebelum mengunggah foto/dokumen | Tombol unggah dipakai sebelum data disimpan | Klik **Simpan** di langkah terakhir dulu |
 | Gagal mengunggah file | Format atau ukuran file tidak sesuai | Gunakan PDF/JPG/PNG maksimal 5 MB |
-| ... wajib diisi | Ada kolom di **Data Wajib** yang kosong | Lengkapi kolom yang disebutkan di pesan |
+| ... wajib diisi | Ada kolom wajib (**\***) yang kosong | Form otomatis pindah ke langkah yang bermasalah; lengkapi kolom yang ditandai |
 | Gerai tidak bisa dipilih | Gerai berada di luar wilayah kerja Anda | Hubungi administrator |
