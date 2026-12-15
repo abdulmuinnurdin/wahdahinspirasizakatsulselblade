@@ -88,6 +88,7 @@ return [
     'entity_deleted' => ':entity deleted successfully.',
     'delete_failed' => 'Failed to delete data.',
     'confirm_delete_label' => 'Confirm Delete?',
+    'close' => 'Close',
 
     'role_name_column' => 'Role Name',
     'role_name_placeholder' => 'Role name',

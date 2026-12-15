@@ -6,7 +6,7 @@
         <div class="col-sm-12">
             <div class="error-text">
                 <h1>4<span class="error bounce">0</span><span class="m-l-90">4</span></h1>
-                <h3><span>Page</span><br class="hidden-xs"> Not Found</h3>
+                <h3>{{ __('Page Not Found') }}</h3>
             </div>
         </div>
     </div>

@@ -25,6 +25,8 @@ return [
         'permissions_label' => 'Permissions',
         'permissions_count_column' => 'Permission Count',
         'edit_permissions_label' => 'Edit Permissions',
+        'category_access' => 'Access & Roles',
+        'category_other' => 'Other',
     ],
 
     'user_accesses' => [

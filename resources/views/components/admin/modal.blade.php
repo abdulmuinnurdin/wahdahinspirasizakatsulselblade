@@ -9,7 +9,7 @@
     <div class="modal-dialog{{ $size ? ' ' . $size : '' }}" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <button type="button" class="close" data-dismiss="modal" aria-label="{{ __('common.close') }}"><span aria-hidden="true">&times;</span></button>
                 @if($title)<h4 class="modal-title">{{ $title }}</h4>@endif
             </div>
             <div class="modal-body">

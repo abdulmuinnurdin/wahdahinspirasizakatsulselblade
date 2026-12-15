@@ -50,6 +50,11 @@ $i18n = [
 'deleteLabel' => __('common.delete_label'),
 'confirmDeleteLabel' => __('common.confirm_delete_label'),
 'editPermissionsLabel' => __('access.roles.edit_permissions_label'),
+'categoryAccess' => __('access.roles.category_access'),
+'categoryMasterData' => __('common.master_data_menu'),
+'categoryAmil' => __('amil.entity'),
+'categoryAdministration' => __('administration.menu'),
+'categoryOther' => __('access.roles.category_other'),
 'loading' => __('common.loading'),
 'processing' => __('common.processing'),
 'noData' => __('common.no_data'),
@@ -401,11 +406,11 @@ $i18n = [
         };
 
         var CATEGORY_META = {
-            'access': { label: 'Access & Roles', icon: 'fa fa-lock', order: 1 },
-            'master-data': { label: 'Master Data', icon: 'fa fa-list-alt', order: 2 },
-            'amil': { label: 'Amil', icon: 'fa fa-user', order: 3 },
-            'administration': { label: 'Administration', icon: 'fa fa-cogs', order: 4 },
-            'other': { label: 'Other', icon: 'fa fa-folder-o', order: 99 },
+            'access': { label: I18N.categoryAccess, icon: 'fa fa-lock', order: 1 },
+            'master-data': { label: I18N.categoryMasterData, icon: 'fa fa-list-alt', order: 2 },
+            'amil': { label: I18N.categoryAmil, icon: 'fa fa-user', order: 3 },
+            'administration': { label: I18N.categoryAdministration, icon: 'fa fa-cogs', order: 4 },
+            'other': { label: I18N.categoryOther, icon: 'fa fa-folder-o', order: 99 },
         };
 
         function groupPermissions(permissions) {

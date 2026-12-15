@@ -25,6 +25,8 @@ return [
         'permissions_label' => 'Izin Akses',
         'permissions_count_column' => 'Jumlah Izin Akses',
         'edit_permissions_label' => 'Ubah Izin Akses',
+        'category_access' => 'Akses & Peran',
+        'category_other' => 'Lainnya',
     ],
 
     'user_accesses' => [

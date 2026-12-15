@@ -89,6 +89,7 @@ return [
     'entity_deleted' => ':entity berhasil dihapus.',
     'delete_failed' => 'Gagal menghapus data.',
     'confirm_delete_label' => 'Yakin Hapus?',
+    'close' => 'Tutup',
 
     'role_name_column' => 'Nama Peran',
     'role_name_placeholder' => 'Nama peran',
