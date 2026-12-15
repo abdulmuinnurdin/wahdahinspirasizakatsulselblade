@@ -4,11 +4,11 @@
 **Login sebagai:** `admin.gerai@example.com` / `Demo12345!` (Admin Gerai, scope Gerai Demo Panakkukang).
 **Menu:** *Sidebar → Data → Mustahik*
 
-Alur yang diuji: tambah mustahik (empat bagian form) → upload foto → edit → ubah status → cek scope.
+Alur yang diuji: tambah mustahik (wizard enam langkah) → upload foto → detail → edit → ubah status → cek scope.
 
 ## 1. Mustahik Lengkap — klik **Add Mustahik**
 
-### Bagian A: Data Wajib
+### Langkah 1–2: Data Utama + Alamat & Lokasi
 
 | Isian | Nilai |
 |---|---|
@@ -25,7 +25,7 @@ Alur yang diuji: tambah mustahik (empat bagian form) → upload foto → edit �
 | Kode Pos | 90231 |
 | Latitude / Longitude | -5.1500 / 119.4400 |
 
-### Bagian B: Tambahan Identitas
+### Langkah 3: Identitas
 
 | Isian | Nilai |
 |---|---|
@@ -38,7 +38,7 @@ Alur yang diuji: tambah mustahik (empat bagian form) → upload foto → edit �
 | Status Perkawinan | Cerai Mati |
 | Status Kependudukan | WNI |
 
-### Bagian C: Keluarga dan Tanggungan
+### Langkah 4: Keluarga
 
 | Isian | Nilai |
 |---|---|
@@ -54,7 +54,7 @@ Alur yang diuji: tambah mustahik (empat bagian form) → upload foto → edit �
 | Anggota Tidak Bekerja | 3 |
 | Status Yatim/Piatu | Tidak |
 
-### Bagian D: Pekerjaan dan Ekonomi
+### Langkah 5: Pekerjaan & Ekonomi
 
 | Isian | Nilai |
 |---|---|
@@ -77,7 +77,7 @@ Alur yang diuji: tambah mustahik (empat bagian form) → upload foto → edit �
 | Aset Produktif | Gerobak kue |
 | Aset Nonproduktif | Televisi |
 
-Klik **Simpan**.
+Klik **Lanjut** ke langkah 6 (Data Upload) → **Simpan**.
 
 **Hasil:** **Kode Mustahik** terisi otomatis, status **Aktif**.
 
@@ -105,12 +105,13 @@ Klik **Simpan**.
 | Kecamatan | Tamalanrea |
 | Kelurahan/Desa | Kelurahan Demo Dua |
 
-Klik **Simpan** → berhasil walau bagian B–D kosong.
+Klik **Lanjut** sampai langkah 6 → **Simpan** → berhasil walau langkah 3–5 kosong.
 
 ## 3. Edit dan Status
 
-1. **Edit** Rahmat Demo → Status Domisili **Sementara** → **Simpan**.
-2. **Nonaktifkan** Rahmat Demo → status **Nonaktif**. **Aktifkan** → **Aktif** lagi.
+1. **Detail** Rahmat Demo → semua data tampil dalam satu halaman, URL tidak memuat ID angka.
+2. **Edit** Rahmat Demo → Status Domisili **Sementara** → **Update**.
+3. **Nonaktifkan** Rahmat Demo → status **Nonaktif**. **Aktifkan** → **Aktif** lagi.
 
 ## 4. Uji Negatif
 
@@ -126,6 +127,8 @@ Klik **Simpan** → berhasil walau bagian B–D kosong.
 | Aksi | Hasil yang diharapkan |
 |---|---|
 | Login `operator.sulbar@example.com`, buka Mustahik | Fatimah Demo dan Rahmat Demo **tidak** terlihat |
+| Buka URL Detail Fatimah Demo (disalin dari akun Admin Gerai) | Halaman **403** — di luar wilayah kerja |
+| Ganti token di URL Detail dengan angka ID | Halaman **404** |
 | Cari `081200000301` di tabel | **Tidak** ditemukan. HP Mustahik dienkripsi dan tidak ikut pencarian teks |
 | Cek tabel `mustahiks` di database (developer) | Kolom `nik`, `no_kk`, `phone` berisi ciphertext, bukan angka asli |
 

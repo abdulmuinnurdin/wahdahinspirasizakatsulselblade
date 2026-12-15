@@ -17,6 +17,8 @@ final class MustahikSerializer
             'type' => 'mustahiks',
             'id' => (string) $mustahik->getKey(),
             'attributes' => [
+                // msd-laravel-url §2.5: token untuk href halaman Blade show/edit; `id` tetap plain.
+                'url_key' => $mustahik->encryptedRouteKey(),
                 'mustahik_code' => $mustahik->mustahik_code,
                 'name' => $mustahik->name,
                 'ktp_address' => $mustahik->ktp_address,
