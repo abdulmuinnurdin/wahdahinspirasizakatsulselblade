@@ -51,6 +51,31 @@ class MustahikPageTest extends TestCase
             ->assertRedirect(route('login'));
     }
 
+    public function test_user_with_create_permission_can_open_create_page(): void
+    {
+        ['user' => $user] = $this->scopedUserWithMustahiks();
+
+        $this->actingAs($user)
+            ->get(route('mustahik.create'))
+            ->assertOk()
+            ->assertViewIs('mustahik.create')
+            ->assertSee(__('mustahik.wizard_step_upload'));
+    }
+
+    public function test_user_without_create_permission_cannot_open_create_page(): void
+    {
+        // Baris permission tetap ada di DB (hanya tidak di-assign) — skenario "tidak berhak", bukan misconfiguration.
+        ['user' => $user] = $this->scopedUserWithMustahiks(['mustahik.view', 'mustahik.create']);
+        $user->revokePermissionTo('mustahik.create');
+
+        $this->actingAs($user)->get(route('mustahik.create'))->assertForbidden();
+    }
+
+    public function test_guest_is_redirected_from_create_page(): void
+    {
+        $this->get(route('mustahik.create'))->assertRedirect(route('login'));
+    }
+
     public function test_show_page_resolves_mustahik_from_encrypted_token(): void
     {
         ['user' => $user, 'mustahik' => $mustahik] = $this->scopedUserWithMustahiks();

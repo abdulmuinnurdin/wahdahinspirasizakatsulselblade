@@ -20,6 +20,13 @@ class MustahikController extends Controller
         ]);
     }
 
+    public function create(): View
+    {
+        $this->authorize('create', Mustahik::class);
+
+        return view('mustahik.create');
+    }
+
     public function show(Mustahik $mustahik): View
     {
         $this->authorize('view', $mustahik);

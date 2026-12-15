@@ -165,6 +165,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     // dengan Amil/Donatur.
     Route::prefix('mustahik')->name('mustahik.')->group(function () {
         Route::get('/', [MustahikController::class, 'index'])->name('index');
+        // /create didaftar SEBELUM /{mustahik:encrypted} supaya tidak tertangkap wildcard-nya.
+        Route::get('/create', [MustahikController::class, 'create'])->name('create');
         // msd-laravel-url: ID di URL berupa token terenkripsi ({mustahik:encrypted}).
         Route::get('/{mustahik:encrypted}', [MustahikController::class, 'show'])->name('show');
         Route::get('/{mustahik:encrypted}/edit', [MustahikController::class, 'edit'])->name('edit');
