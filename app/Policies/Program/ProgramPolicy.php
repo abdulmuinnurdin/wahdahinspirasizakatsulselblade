@@ -29,6 +29,22 @@ class ProgramPolicy
             && $this->accessService->canAccessUnit($user, $program->organization_unit_id);
     }
 
+    /**
+     * Dashboard Monitoring (FR-PRG-10) menampilkan total nominal SPP, jadi butuh hak lihat
+     * Program DAN hak lihat SPP.
+     */
+    public function monitorAny(User $user): bool
+    {
+        return $user->checkPermissionTo('program.view', self::GUARD)
+            && $user->checkPermissionTo('program-disbursement.view', self::GUARD);
+    }
+
+    public function monitor(User $user, Program $program): bool
+    {
+        return $this->monitorAny($user)
+            && $this->accessService->canAccessUnit($user, $program->organization_unit_id);
+    }
+
     public function create(User $user): bool
     {
         return $user->hasPermissionTo('program.create', self::GUARD);

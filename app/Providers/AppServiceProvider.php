@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Contracts\CampaignDonationSource;
 use App\Models\Amil\Amil;
 use App\Models\AmilAssignment\AmilAssignment;
 use App\Models\AmilAttendance\AmilAttendance;
@@ -69,6 +70,7 @@ use App\Policies\Province\ProvincePolicy;
 use App\Policies\Role\RolePolicy;
 use App\Policies\User\UserPolicy;
 use App\Policies\UserAccess\UserAccessPolicy;
+use App\Support\UnavailableCampaignDonationSource;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
@@ -85,7 +87,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        // Ganti ke implementasi nyata saat modul Transaksi Donasi ada (PRD 16 §2.3).
+        $this->app->bind(CampaignDonationSource::class, UnavailableCampaignDonationSource::class);
     }
 
     /**
