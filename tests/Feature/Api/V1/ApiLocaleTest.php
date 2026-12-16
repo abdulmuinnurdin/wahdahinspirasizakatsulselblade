@@ -54,4 +54,21 @@ class ApiLocaleTest extends TestCase
         $response->assertStatus(422);
         $this->assertStringContainsString('is required', $response->json('errors.0.detail'));
     }
+
+    public function test_validation_detail_uses_translated_field_name_instead_of_raw_path(): void
+    {
+        $idDetails = collect($this->postEmptyCountry('id')->json('errors'))->pluck('detail')->implode(' | ');
+
+        $this->assertStringContainsString('nama wajib diisi', strtolower($idDetails));
+        $this->assertStringContainsString('kode wajib diisi', strtolower($idDetails));
+        $this->assertStringNotContainsString('data.attributes', $idDetails);
+    }
+
+    public function test_english_validation_detail_uses_english_field_name(): void
+    {
+        $enDetails = collect($this->postEmptyCountry('en')->json('errors'))->pluck('detail')->implode(' | ');
+
+        $this->assertStringContainsString('The name field is required.', $enDetails);
+        $this->assertStringNotContainsString('data.attributes', $enDetails);
+    }
 }
