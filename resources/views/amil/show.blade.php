@@ -25,6 +25,7 @@
         'assignmentStatusEnded' => __('amil.assignment_status_ended'),
         'active' => __('common.active'),
         'noData' => __('common.no_data'),
+        'dateRangeSeparator' => __('common.date_range_separator'),
     ];
 @endphp
 
@@ -298,14 +299,14 @@
                 fillList('#dt-certification-list', null, attrs.certifications || [], function(item) {
                     return $('<span>').text(
                         item.name + ' — ' + item.issuer + ' (' + (item.issued_at_formatted || '-') +
-                        (item.expires_at ? ' s/d ' + item.expires_at_formatted : '') + ')'
+                        (item.expires_at ? ' ' + I18N.dateRangeSeparator + ' ' + item.expires_at_formatted : '') + ')'
                     );
                 });
 
                 fillList('#dt-training-list', null, attrs.trainings || [], function(item) {
                     return $('<span>').text(
                         item.name + ' — ' + item.organizer + ' (' + (item.start_date_formatted || '-') +
-                        (item.end_date ? ' s/d ' + item.end_date_formatted : '') + ')'
+                        (item.end_date ? ' ' + I18N.dateRangeSeparator + ' ' + item.end_date_formatted : '') + ')'
                     );
                 });
 
@@ -317,7 +318,7 @@
                         (item.organization_unit_name || '-') + ' — ' + (item.position_name || '-') +
                         ' ' +
                         assignmentStatusBadge(item.status) + primary +
-                        '<br><small class="text-muted">' + (item.starts_at_formatted || '-') + ' s/d ' + (item
+                        '<br><small class="text-muted">' + (item.starts_at_formatted || '-') + ' ' + I18N.dateRangeSeparator + ' ' + (item
                             .ends_at_formatted || '-') + '</small>'
                     );
                 });
