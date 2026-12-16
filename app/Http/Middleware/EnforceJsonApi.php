@@ -15,7 +15,7 @@ class EnforceJsonApi
             && $request->getContent() !== ''
             && ! $this->hasAllowedContentType((string) $request->header('Content-Type'))) {
             return JsonApi::response(['errors' => [
-                JsonApi::error(415, 'Unsupported Media Type', 'Gunakan application/vnd.api+json tanpa parameter selain ext dan profile.'),
+                JsonApi::error(415, 'Unsupported Media Type', __('errors.json_api.unsupported_media_type')),
             ]], 415);
         }
 

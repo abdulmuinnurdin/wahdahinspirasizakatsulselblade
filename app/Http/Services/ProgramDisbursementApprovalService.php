@@ -89,7 +89,7 @@ class ProgramDisbursementApprovalService
         });
 
         if (! $ok) {
-            $this->conflict('Hanya SPP berstatus Disetujui yang bisa ditandai Dicairkan.');
+            $this->conflict(__('errors.disbursement.only_approved_can_disburse'));
         }
 
         Log::channel($this->channelLog)->info(
@@ -191,12 +191,12 @@ class ProgramDisbursementApprovalService
         });
 
         if ($result === 'conflict') {
-            $this->conflict('SPP ini sudah tidak dalam proses approval.');
+            $this->conflict(__('errors.disbursement.not_in_approval'));
         }
 
         if ($result === 'forbidden') {
             throw new HttpResponseException(JsonApi::response(['errors' => [
-                JsonApi::error(403, 'Forbidden', 'Anda bukan approver pada tahap SPP yang sedang berjalan.'),
+                JsonApi::error(403, 'Forbidden', __('errors.disbursement.not_approver')),
             ]], 403));
         }
 

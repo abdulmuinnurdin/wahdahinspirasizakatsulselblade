@@ -57,7 +57,7 @@ class LeaveRequestService
         $traceId = TraceId::current();
 
         if ($attributes['end_date'] < $attributes['start_date']) {
-            throw ValidationException::withMessages(['end_date' => 'end_date tidak boleh lebih awal dari start_date.']);
+            throw ValidationException::withMessages(['end_date' => __('errors.leave.end_before_start')]);
         }
 
         $leaveRequest = LeaveRequest::query()->create([
@@ -84,7 +84,7 @@ class LeaveRequestService
 
         if ($leaveRequest->isProcessed()) {
             throw new HttpResponseException(JsonApi::response(['errors' => [
-                JsonApi::error(409, 'Conflict', 'Leave request yang sudah diproses tidak dapat dihapus (BR-LEAVE-05).'),
+                JsonApi::error(409, 'Conflict', __('errors.leave.processed_cannot_delete')),
             ]], 409));
         }
 
@@ -112,7 +112,7 @@ class LeaveRequestService
 
         if ($leaveRequest->isProcessed()) {
             throw new HttpResponseException(JsonApi::response(['errors' => [
-                JsonApi::error(409, 'Conflict', 'Leave request ini sudah diproses sebelumnya (BR-LEAVE-05).'),
+                JsonApi::error(409, 'Conflict', __('errors.leave.already_processed')),
             ]], 409));
         }
 

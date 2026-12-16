@@ -90,7 +90,7 @@ class StoreMustahikRequest extends JsonApiFormRequest
             if ($occupationId && Occupation::query()->whereKey($occupationId)->where('is_entrepreneur', true)->exists() && ! $businessFieldId) {
                 $validator->errors()->add(
                     'data.attributes.business_field_id',
-                    'Bidang Usaha wajib diisi untuk Pekerjaan bertipe pengusaha.',
+                    __('errors.donatur.business_field_required'),
                 );
             }
         });

@@ -62,7 +62,7 @@ class ProgramController extends Controller
         abort_unless(
             $policy->canCreateForUnit($request->user(), (int) $attributes['organization_unit_id']),
             403,
-            'Anda tidak berhak membuat Program di Unit Organisasi tersebut.',
+            __('errors.scope.program_create'),
         );
 
         $program = $service->create($attributes);
@@ -86,7 +86,7 @@ class ProgramController extends Controller
             abort_unless(
                 $policy->canCreateForUnit($request->user(), (int) $attributes['organization_unit_id']),
                 403,
-                'Anda tidak berhak memindahkan Program ke Unit Organisasi tersebut.',
+                __('errors.scope.program_move'),
             );
         }
 

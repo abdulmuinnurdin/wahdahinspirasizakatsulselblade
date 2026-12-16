@@ -1,0 +1,123 @@
+<?php
+
+return [
+
+    /*
+    |--------------------------------------------------------------------------
+    | Business Error Messages
+    |--------------------------------------------------------------------------
+    |
+    | Pesan error bisnis/validasi dari Service, Controller, FormRequest, dan
+    | JsonApiErrors (field `detail` JSON:API). Key wajib 1:1 sama dengan
+    | resources/lang/en/errors.php sesuai msd-laravel-i18n §2. Kode BR-xxx
+    | di komentar = rujukan aturan bisnis di PRD.
+    |
+    */
+
+    'auth' => [
+        'invalid_credentials' => 'Email atau kata sandi salah.',
+    ],
+
+    'json_api' => [
+        'type_mismatch' => 'Tipe resource tidak sesuai endpoint.',
+        'unsupported_media_type' => 'Gunakan application/vnd.api+json tanpa parameter selain ext dan profile.',
+        'unauthenticated' => 'Kredensial tidak valid atau token tidak ditemukan.',
+        'forbidden' => 'Anda tidak berhak mengakses data ini.',
+        'server_error' => 'Terjadi kesalahan pada server.',
+    ],
+
+    'locale' => [
+        'unsupported' => 'Bahasa tidak didukung.',
+    ],
+
+    'scope' => [
+        'donatur_create' => 'Anda tidak berhak membuat Donatur di Gerai tersebut.',
+        'donatur_move' => 'Anda tidak berhak memindahkan Donatur ke Gerai tersebut.',
+        'mustahik_create' => 'Anda tidak berhak membuat Mustahik di Gerai tersebut.',
+        'mustahik_move' => 'Anda tidak berhak memindahkan Mustahik ke Gerai tersebut.',
+        'campaign_create' => 'Anda tidak berhak membuat Kampanye di Program tersebut.',
+        'program_create' => 'Anda tidak berhak membuat Program di Unit Organisasi tersebut.',
+        'program_move' => 'Anda tidak berhak memindahkan Program ke Unit Organisasi tersebut.',
+        'disbursement_submit' => 'Anda tidak berhak mengajukan SPP untuk Kegiatan tersebut.',
+    ],
+
+    'location' => [
+        'outlet_not_found' => 'Gerai tidak ditemukan.',
+        'city_mismatch' => 'Kota harus sesuai dengan Gerai yang dipilih.',
+        'province_mismatch' => 'Provinsi harus sesuai dengan Kota yang dipilih.',
+        'country_mismatch' => 'Negara harus sesuai dengan Provinsi yang dipilih.',
+    ],
+
+    'donatur' => [
+        'type_inactive' => 'Jenis Donatur tidak ditemukan atau sudah nonaktif.',  // BR-DNT-01
+        'business_field_required' => 'Bidang Usaha wajib diisi untuk Pekerjaan bertipe pengusaha.',  // BR-DNT-09 / BR-MHK
+    ],
+
+    'assignment' => [
+        'no_membership' => 'Amil belum punya keanggotaan aktif.',  // BR-MEM-06
+        'position_not_eligible' => 'Jabatan ini tidak diizinkan untuk level unit organisasi tujuan.',  // BR-POS-04
+        'ends_before_starts' => 'Tanggal berakhir tidak boleh lebih awal daripada tanggal mulai.',  // BR-ASG-09
+        'ended_cannot_be_primary' => 'Amanah yang sudah berakhir tidak bisa dijadikan utama.',
+        'duplicate_active_in_unit' => 'Amil sudah punya amanah aktif di unit ini.',  // BR-ASG-03
+        'ended_for_attendance' => 'Amanah ini sudah berakhir, tidak dapat dipakai untuk absensi.',  // AC-ATT-02
+        'context_invalid' => 'Amanah tidak ditemukan, bukan milik Anda, atau tidak aktif.',
+    ],
+
+    'employment' => [
+        'active_exists' => 'Amil ini sudah punya hubungan kerja aktif — akhiri dulu sebelum membuat yang baru.',  // BR-EMP-06
+    ],
+
+    'membership' => [
+        'already_exists' => 'Amil ini sudah memiliki keanggotaan.',  // BR-MEM-01
+    ],
+
+    'leave' => [
+        'end_before_start' => 'Tanggal selesai tidak boleh lebih awal dari tanggal mulai.',
+        'processed_cannot_delete' => 'Pengajuan cuti yang sudah diproses tidak dapat dihapus.',  // BR-LEAVE-05
+        'already_processed' => 'Pengajuan cuti ini sudah diproses sebelumnya.',  // BR-LEAVE-05
+    ],
+
+    'upload' => [
+        'avatar_not_image' => 'Berkas foto profil tidak dapat diproses sebagai gambar.',
+    ],
+
+    'organization_unit' => [
+        'parent_required' => 'Unit bertipe :type harus memiliki induk.',  // BR-ORG-02/03/04
+        'parent_type_invalid' => 'Unit bertipe :type harus memiliki induk bertipe salah satu dari: :allowed.',  // BR-ORG-11/12
+        'no_parent_allowed' => 'tidak ada (unit ini harus menjadi root)',
+        'column_required' => ':column wajib diisi untuk unit bertipe :type.',
+        'column_forbidden' => ':column tidak boleh diisi untuk unit bertipe :type.',
+        'name_taken' => 'Nama unit organisasi ":name" sudah digunakan.',
+        'code_taken' => 'Kode unit organisasi ":code" sudah digunakan.',
+        'self_parent' => 'Unit tidak boleh menjadi induk dari dirinya sendiri.',
+        'circular' => 'Induk baru menyebabkan hierarki melingkar.',
+    ],
+
+    'disbursement' => [
+        'only_approved_can_disburse' => 'Hanya SPP berstatus Disetujui yang bisa ditandai Dicairkan.',
+        'not_in_approval' => 'SPP ini sudah tidak dalam proses persetujuan.',
+        'not_approver' => 'Anda bukan pemberi persetujuan pada tahap SPP yang sedang berjalan.',
+        'edit_locked' => 'SPP hanya bisa diubah sebelum ada keputusan pemberi persetujuan.',  // BR-PRG-14
+        'no_unit' => 'Anda belum memiliki unit organisasi aktif, sehingga tidak bisa mengajukan SPP.',
+        'choose_unit' => 'Pilih unit organisasi pengaju (Anda terdaftar di lebih dari satu unit).',
+        'unit_not_owned' => 'Unit pengaju harus salah satu unit organisasi Anda sendiri.',
+    ],
+
+    'role' => [
+        'super_admin_update' => 'Peran super-admin tidak dapat diubah.',
+        'super_admin_delete' => 'Peran super-admin tidak dapat dihapus.',
+        'in_use' => 'Peran masih dipakai oleh pengguna lain, cabut semua penetapannya terlebih dahulu.',
+    ],
+
+    'user' => [
+        'cannot_delete_self' => 'Pengguna tidak dapat menghapus akun sendiri.',
+    ],
+
+    'user_access' => [
+        'outside_own_scope' => 'Anda tidak dapat memberi cakupan akses di luar cakupan yang Anda miliki sendiri.',
+        'all_level_without_unit' => 'Tingkat akses ALL tidak boleh menyertakan unit organisasi.',  // BR-ACC-04
+        'unit_required' => 'Unit organisasi wajib diisi untuk tingkat akses ini.',
+        'unit_type_invalid' => 'Unit organisasi harus bertipe :types untuk tingkat akses :level.',
+    ],
+
+];

@@ -38,6 +38,13 @@ return [
         'entity' => 'Unit Organisasi',
         'subtitle' => 'Struktur organisasi: :global, :countries, :provinces, :cities, :outlets',
         'unit_type_global' => 'Pusat (Global)',
+        'unit_types' => [
+            'global' => 'Pusat (Global)',
+            'country' => 'Negara',
+            'province' => 'Provinsi',
+            'city' => 'Kota',
+            'outlet' => 'Gerai',
+        ],
         'logo_label' => 'Logo Organisasi',
         'logo_hint' => 'Opsional. Simpan setelah unit organisasi dibuat, lalu unggah logo.',
         'change_logo' => 'Ganti Logo',

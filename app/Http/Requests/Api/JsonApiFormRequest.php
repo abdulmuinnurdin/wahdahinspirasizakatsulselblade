@@ -44,7 +44,7 @@ abstract class JsonApiFormRequest extends FormRequest
     {
         if ($this->input('data.type') !== $this->type()) {
             throw new HttpResponseException(JsonApi::response(['errors' => [
-                JsonApi::error(409, 'Conflict', 'Tipe resource tidak sesuai endpoint.', '/data/type'),
+                JsonApi::error(409, 'Conflict', __('errors.json_api.type_mismatch'), '/data/type'),
             ]], 409));
         }
     }

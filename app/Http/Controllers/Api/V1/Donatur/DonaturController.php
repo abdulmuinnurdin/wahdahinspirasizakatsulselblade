@@ -62,7 +62,7 @@ class DonaturController extends Controller
         abort_unless(
             $policy->canCreateForOutlet($request->user(), (int) $attributes['outlet_id']),
             403,
-            'Anda tidak berhak membuat Donatur di Gerai tersebut.',
+            __('errors.scope.donatur_create'),
         );
 
         $donatur = $service->create($attributes);
@@ -86,7 +86,7 @@ class DonaturController extends Controller
             abort_unless(
                 $policy->canCreateForOutlet($request->user(), (int) $attributes['outlet_id']),
                 403,
-                'Anda tidak berhak memindahkan Donatur ke Gerai tersebut.',
+                __('errors.scope.donatur_move'),
             );
         }
 

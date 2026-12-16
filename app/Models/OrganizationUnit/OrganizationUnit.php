@@ -64,6 +64,14 @@ class OrganizationUnit extends Model
     /** unit_type yang boleh dibuat tanpa parent (root) — BR-ORG-01/11. */
     public const ROOT_ALLOWED_TYPES = [self::TYPE_GLOBAL, self::TYPE_COUNTRY];
 
+    /** Label unit_type sesuai locale aktif, untuk pesan error/tampilan (msd-laravel-i18n). */
+    public static function unitTypeLabel(string $unitType): string
+    {
+        $key = "master-data.organization_units.unit_types.{$unitType}";
+
+        return trans()->has($key) ? __($key) : $unitType;
+    }
+
     protected function casts(): array
     {
         return [

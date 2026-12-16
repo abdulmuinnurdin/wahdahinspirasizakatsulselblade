@@ -152,7 +152,7 @@ class ProgramDisbursementService
 
         if (! $updated) {
             throw new HttpResponseException(JsonApi::response(['errors' => [
-                JsonApi::error(409, 'Conflict', 'SPP hanya bisa diedit sebelum ada keputusan approver (BR-PRG-14).'),
+                JsonApi::error(409, 'Conflict', __('errors.disbursement.edit_locked')),
             ]], 409));
         }
 
@@ -179,7 +179,7 @@ class ProgramDisbursementService
 
         if ($unitIds->isEmpty()) {
             throw ValidationException::withMessages([
-                $pointer => 'Anda belum memiliki unit organisasi aktif, sehingga tidak bisa mengajukan SPP.',
+                $pointer => __('errors.disbursement.no_unit'),
             ]);
         }
 
@@ -189,13 +189,13 @@ class ProgramDisbursementService
             }
 
             throw ValidationException::withMessages([
-                $pointer => 'Pilih unit organisasi pengaju (Anda terdaftar di lebih dari satu unit).',
+                $pointer => __('errors.disbursement.choose_unit'),
             ]);
         }
 
         if (! $unitIds->contains((int) $requested)) {
             throw ValidationException::withMessages([
-                $pointer => 'Unit pengaju harus salah satu unit organisasi Anda sendiri.',
+                $pointer => __('errors.disbursement.unit_not_owned'),
             ]);
         }
 

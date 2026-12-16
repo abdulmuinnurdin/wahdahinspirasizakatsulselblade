@@ -39,7 +39,7 @@ class MembershipService
         $traceId = TraceId::current();
 
         if ($amil->membership()->exists()) {
-            throw ValidationException::withMessages(['amil_id' => 'Amil ini sudah memiliki membership (BR-MEM-01).']);
+            throw ValidationException::withMessages(['amil_id' => __('errors.membership.already_exists')]);
         }
 
         // Status default DB TIDAK ikut ter-refresh otomatis ke model in-memory setelah

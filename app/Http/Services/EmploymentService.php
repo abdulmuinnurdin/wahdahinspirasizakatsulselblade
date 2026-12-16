@@ -42,7 +42,7 @@ class EmploymentService
         $hasActive = $amil->employments()->where('status', AmilEmployment::STATUS_ACTIVE)->exists();
 
         if ($hasActive) {
-            throw ValidationException::withMessages(['employment_type_id' => 'Amil ini sudah punya employment aktif — akhiri dulu sebelum membuat yang baru (BR-EMP-06).']);
+            throw ValidationException::withMessages(['employment_type_id' => __('errors.employment.active_exists')]);
         }
 
         $employment = TransactionRetry::run(function () use ($amil, $attributes) {

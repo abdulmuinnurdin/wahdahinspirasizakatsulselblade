@@ -88,7 +88,7 @@ class UserService
     {
         if ($user->is($actingUser)) {
             throw new HttpResponseException(JsonApi::response(['errors' => [
-                JsonApi::error(409, 'Conflict', 'User tidak dapat menghapus akun sendiri.'),
+                JsonApi::error(409, 'Conflict', __('errors.user.cannot_delete_self')),
             ]], 409));
         }
 

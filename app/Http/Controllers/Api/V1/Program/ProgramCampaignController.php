@@ -60,7 +60,7 @@ class ProgramCampaignController extends Controller
         abort_unless(
             $policy->canCreateForProgram($request->user(), $program),
             403,
-            'Anda tidak berhak membuat Campaign di Program tersebut.',
+            __('errors.scope.campaign_create'),
         );
 
         $campaign = $service->create($attributes);

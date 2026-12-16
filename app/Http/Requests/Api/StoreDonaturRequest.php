@@ -59,7 +59,7 @@ class StoreDonaturRequest extends JsonApiFormRequest
             if ($donaturTypeId && ! DonaturType::query()->whereKey($donaturTypeId)->where('is_active', true)->exists()) {
                 $validator->errors()->add(
                     'data.attributes.donatur_type_id',
-                    'Jenis Donatur tidak ditemukan atau sudah nonaktif.',
+                    __('errors.donatur.type_inactive'),
                 );
             }
 
@@ -70,7 +70,7 @@ class StoreDonaturRequest extends JsonApiFormRequest
             if ($occupationId && Occupation::query()->whereKey($occupationId)->where('is_entrepreneur', true)->exists() && ! $businessFieldId) {
                 $validator->errors()->add(
                     'data.attributes.business_field_id',
-                    'Bidang Usaha wajib diisi untuk Pekerjaan bertipe pengusaha.',
+                    __('errors.donatur.business_field_required'),
                 );
             }
         });
