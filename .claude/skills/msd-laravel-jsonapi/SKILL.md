@@ -183,6 +183,23 @@ Aturan relationship:
 - `data` untuk to-one: resource identifier `{type, id}` atau `null`. Untuk to-many: array identifier.
 - Gunakan FK (`author_id`) untuk linkage, bukan memuat relasi. Hindari `$this->author->id` yang memicu lazy loading.
 
+### Format tanggal dan uang (WAJIB)
+
+Setiap attribute tanggal, datetime, dan uang dikirim berpasangan: nilai mentah di field aslinya, teks siap tampil di `{attribute}_formatted` lewat `App\Support\ApiFormat`. Jangan mengganti nilai mentah dengan teks, karena form edit, validasi, dan client memakainya. Jangan memformat ulang di JavaScript/Blade.
+
+```php
+'start_date' => $campaign->start_date?->toDateString(),
+'start_date_formatted' => ApiFormat::date($campaign->start_date),              // 15 Desember 2026
+'created_at' => $log->created_at?->toIso8601String(),
+'created_at_formatted' => ApiFormat::datetime($log->created_at),               // 15 Desember 2026, 15:12 (WITA)
+'target_amount' => $campaign->target_amount,
+'target_amount_formatted' => ApiFormat::rupiah($campaign->target_amount),      // Rp. 5.000,-
+```
+
+- Kolom `datetime` yang diinput user tanpa jam (mis. `expires_at`, `disbursed_at`) memakai `date()`, supaya tidak menampilkan jam palsu.
+- `null` tetap `null`. Zona waktu dan bahasa bulan diatur di `config/api-format.php`.
+- `tests/Unit/JsonApi/SerializerFormattedFieldsTest.php` gagal kalau pasangannya lupa ditambahkan. Deteksi uang berdasarkan nama `*income`, `*expense`, `*amount`; kalau memakai nama lain, perluas pola di test itu.
+
 ## 4. Compound document (`included`)
 
 Aturan:
@@ -553,6 +570,7 @@ Sebelum menyatakan selesai, pastikan:
 - [ ] `id` berupa string.
 - [ ] `attributes` tidak berisi `id`, `type`, `relationships`, `links`, atau `meta`.
 - [ ] Objek kosong ditulis `{}`, bukan `[]`.
+- [ ] Attribute tanggal/uang punya pasangan `_formatted` dari `App\Support\ApiFormat`.
 - [ ] Error `status` berupa string, dan `source.pointer` mengarah ke field yang benar.
 - [ ] `include`, `sort`, dan `filter` menggunakan whitelist.
 - [ ] Tidak ada duplikat di `included`.
