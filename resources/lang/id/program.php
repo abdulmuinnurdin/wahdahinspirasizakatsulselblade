@@ -98,4 +98,31 @@ return [
     'disbursements_disbursed_toast' => 'SPP ditandai sudah dicairkan.',
     'disbursements_action_failed' => 'Aksi gagal diproses.',
 
+    'monitoring' => [
+        'entity' => 'Dasbor Program',
+        'subtitle' => 'Pantau dana diajukan, disetujui, dan tersalurkan per Program dan Kampanye',
+        'menu' => 'Dasbor Program',
+    ],
+
+    'monitoring_all' => 'Semua',
+    'monitoring_unit_hint' => 'Termasuk semua unit di bawahnya.',
+    'monitoring_per_program' => 'Rincian per Program',
+    'monitoring_program_campaign' => 'Program / Kampanye',
+    'monitoring_donation' => 'Total Donasi Diterima',
+    'monitoring_submitted' => 'Total Dana Diajukan',
+    'monitoring_approved' => 'Total Dana Disetujui',
+    'monitoring_disbursed' => 'Total Dana Tersalurkan',
+    'monitoring_distribution' => '% Penyaluran',
+    'monitoring_goal_achievement' => '% Capaian Target Tahunan',
+    'monitoring_program_count' => 'Dari :count Program',
+    'monitoring_goal_target' => 'Dari target :amount',
+    'monitoring_goal_not_selected' => 'Pilih tahun untuk melihat capaian.',
+    'monitoring_goal_no_target' => 'Target Tahunan ini tidak punya target dana.',
+    'monitoring_distribution_note' => 'Tersalurkan dibanding donasi diterima',
+    'monitoring_donation_pending' => 'Menunggu modul Transaksi Donasi',
+    'monitoring_donation_notice' => 'Modul Transaksi Donasi belum tersedia, jadi Total Donasi Diterima masih 0 dan % Penyaluran belum bisa dihitung.',
+    'monitoring_no_campaign' => 'Program ini belum punya kampanye.',
+    'monitoring_toggle_campaigns' => 'Tampilkan/sembunyikan kampanye',
+    'monitoring_definition' => 'Diajukan = semua SPP, termasuk yang ditolak. Disetujui = SPP disetujui dan dicairkan. Tersalurkan = SPP dicairkan. Capaian = Tersalurkan dibanding target dana Target Tahunan. Angka hanya mencakup Program dalam cakupan akses Anda.',
+
 ];

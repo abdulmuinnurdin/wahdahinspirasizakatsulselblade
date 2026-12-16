@@ -124,6 +124,7 @@
                     'program.programs',
                     'program.campaigns',
                     'program.disbursements',
+                    'program.monitoring',
                 ])
                     ? 'active'
                     : '' }}">
@@ -139,8 +140,8 @@
                     <li class="{{ request()->routeIs('program.disbursements') ? 'active' : '' }}"><a
                             href="{{ route('program.disbursements') }}">{{ __('program.disbursements.menu') }}</a>
                     </li>
-                    {{-- Dashboard: menyusul di sesi terpisah begitu
-                         route/controller-nya dibangun (.prd/feature/16-program-management.md). --}}
+                    <li class="{{ request()->routeIs('program.monitoring') ? 'active' : '' }}"><a
+                            href="{{ route('program.monitoring') }}">{{ __('program.monitoring.menu') }}</a></li>
                 </ul>
             </li>
             <li class="{{ request()->routeIs(['administration.audit-logs']) ? 'active' : '' }}">

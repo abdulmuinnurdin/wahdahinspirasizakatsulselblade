@@ -36,6 +36,7 @@ use App\Http\Controllers\Program\AnnualGoalController;
 use App\Http\Controllers\Program\ProgramCampaignController;
 use App\Http\Controllers\Program\ProgramController;
 use App\Http\Controllers\Program\ProgramDisbursementController;
+use App\Http\Controllers\Program\ProgramMonitoringController;
 use App\Http\Controllers\TutorialController;
 use Illuminate\Support\Facades\Route;
 
@@ -140,8 +141,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     });
 
     // Program (.prd/feature/16-program-management.md) — sidebar sendiri "Program",
-    // terpisah dari "Master Data". Goals Tahunan dulu; Daftar Program/Campaign/SPP &
-    // Approval/Dashboard menyusul bertahap.
+    // terpisah dari "Master Data".
     Route::prefix('program')->name('program.')->group(function () {
         Route::get('/annual-goals', [AnnualGoalController::class, 'index'])
             ->name('annual-goals');
@@ -151,6 +151,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
             ->name('campaigns');
         Route::get('/disbursements', [ProgramDisbursementController::class, 'index'])
             ->name('disbursements');
+        Route::get('/monitoring', [ProgramMonitoringController::class, 'index'])
+            ->name('monitoring');
     });
 
     // Donatur (.prd/feature/14-master-donatur.md) — sidebar sendiri "Donatur".

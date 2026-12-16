@@ -32,6 +32,7 @@ class MasterDataPagesSmokeTest extends TestCase
             'program.programs' => ['program.programs'],
             'program.campaigns' => ['program.campaigns'],
             'program.disbursements' => ['program.disbursements'],
+            'program.monitoring' => ['program.monitoring'],
         ];
     }
 
