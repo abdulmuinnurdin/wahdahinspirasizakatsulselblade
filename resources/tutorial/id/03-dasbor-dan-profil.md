@@ -54,7 +54,7 @@ Untuk menghapus foto, klik **Hapus Foto**, lalu konfirmasi.
 
 Cara cepat: klik ikon **bendera** di navbar, lalu pilih bahasa.
 
-> Isi tutorial ini hanya tersedia dalam Bahasa Indonesia.
+> Tutorial ini juga ikut berganti sesuai bahasa yang dipilih.
 
 ## 6. Verifikasi Dua Langkah (2FA)
 

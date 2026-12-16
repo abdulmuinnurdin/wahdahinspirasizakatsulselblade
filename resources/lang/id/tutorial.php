@@ -8,7 +8,7 @@ return [
     |--------------------------------------------------------------------------
     |
     | Label halaman tutorial (mode baca) dan ikon navbar. Isi bab sendiri ditulis
-    | di resources/tutorial/*.md (Bahasa Indonesia saja). Key wajib 1:1 sama dengan
+    | di resources/tutorial/{id,en}/*.md, satu folder per bahasa. Key wajib 1:1 sama dengan
     | resources/lang/en/tutorial.php.
     |
     */

@@ -15,11 +15,16 @@ class TutorialServiceTest extends TestCase
         parent::setUp();
 
         $this->directory = storage_path('framework/testing/tutorial-'.uniqid());
-        File::ensureDirectoryExists($this->directory);
-        File::put($this->directory.'/02-donatur.md', "# Data Donatur\n\nIsi donatur.");
-        File::put($this->directory.'/01-login.md', "# Login\n\nIsi **login**.\n\n<script>alert(1)</script>");
-        File::put($this->directory.'/03-tanpa-judul.md', 'Tidak ada heading.');
-        File::put($this->directory.'/catatan.txt', 'bukan bab');
+        File::ensureDirectoryExists($this->directory.'/id');
+        File::ensureDirectoryExists($this->directory.'/en');
+        File::put($this->directory.'/id/02-donatur.md', "# Data Donatur\n\nIsi donatur.");
+        File::put($this->directory.'/id/01-login.md', "# Login\n\nIsi **login**.\n\n<script>alert(1)</script>");
+        File::put($this->directory.'/id/03-tanpa-judul.md', 'Tidak ada heading.');
+        File::put($this->directory.'/id/catatan.txt', 'bukan bab');
+        File::put($this->directory.'/en/02-donatur.md', "# Donor Data\n\nDonor content.");
+        File::put($this->directory.'/en/99-only-english.md', "# Orphan\n\nNot in the default language.");
+
+        app()->setLocale('id');
     }
 
     protected function tearDown(): void
@@ -93,10 +98,65 @@ class TutorialServiceTest extends TestCase
             'Data Upload', 'Check-in', 'Check-out', 'Recovery Codes', 'Update Profile',
         ];
 
-        foreach (File::glob(resource_path('tutorial/*.md')) as $path) {
+        foreach (File::glob(resource_path('tutorial/id/*.md')) as $path) {
             $content = File::get($path);
 
             foreach ($outdated as $label) {
+                $this->assertStringNotContainsString($label, $content, basename($path)." still uses \"{$label}\"");
+            }
+        }
+    }
+
+    public function test_english_locale_uses_translated_chapter_with_the_same_slug(): void
+    {
+        app()->setLocale('en');
+        $service = new TutorialService($this->directory);
+
+        $this->assertSame(['login', 'donatur', 'tanpa-judul'], $service->chapters()->pluck('slug')->all());
+        $this->assertSame('Donor Data', $service->chapters()[1]['title']);
+        $this->assertStringContainsString('<h1>Donor Data</h1>', $service->find('donatur')['html']);
+    }
+
+    public function test_untranslated_chapter_falls_back_to_default_language(): void
+    {
+        app()->setLocale('en');
+
+        $this->assertSame('Login', (new TutorialService($this->directory))->chapters()[0]['title']);
+    }
+
+    public function test_chapters_are_cached_per_locale(): void
+    {
+        $service = new TutorialService($this->directory);
+
+        app()->setLocale('id');
+        $this->assertSame('Data Donatur', $service->chapters()[1]['title']);
+
+        app()->setLocale('en');
+        $this->assertSame('Donor Data', $service->chapters()[1]['title']);
+    }
+
+    /** Setiap bab Bahasa Indonesia wajib punya versi English dengan nama file sama (msd-laravel-i18n). */
+    public function test_every_shipped_chapter_has_english_translation(): void
+    {
+        $id = array_map('basename', File::glob(resource_path('tutorial/id/*.md')));
+        $en = array_map('basename', File::glob(resource_path('tutorial/en/*.md')));
+
+        $this->assertNotEmpty($id);
+        $this->assertSame($id, $en);
+    }
+
+    public function test_english_chapters_do_not_use_indonesian_ui_labels(): void
+    {
+        $indonesian = [
+            '**Simpan**', '**Ubah**', '**Perbarui**', '**Hapus**', '**Batal Ubah**', '**Cari**',
+            '**Aktifkan**', '**Nonaktifkan**', '**Lanjut**', '**Unggah**', '**Unduh**', 'Klik ',
+            'Cara membuka', 'Jika Muncul Pesan Error', 'Siapa yang bisa memakai', 'Wajib?',
+        ];
+
+        foreach (File::glob(resource_path('tutorial/en/*.md')) as $path) {
+            $content = File::get($path);
+
+            foreach ($indonesian as $label) {
                 $this->assertStringNotContainsString($label, $content, basename($path)." still uses \"{$label}\"");
             }
         }

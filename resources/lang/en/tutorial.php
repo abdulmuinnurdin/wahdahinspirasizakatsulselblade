@@ -8,7 +8,7 @@ return [
     |--------------------------------------------------------------------------
     |
     | Labels for the tutorial reading page and navbar icon. Chapter content lives
-    | in resources/tutorial/*.md (Indonesian only). Keys must match
+    | in resources/tutorial/{id,en}/*.md, one folder per language. Keys must match
     | resources/lang/id/tutorial.php 1:1.
     |
     */

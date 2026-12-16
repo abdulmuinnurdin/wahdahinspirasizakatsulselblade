@@ -20,9 +20,11 @@ class TutorialControllerTest extends TestCase
 
         // Bab tutorial palsu, supaya test tidak bergantung pada isi resources/tutorial/.
         $this->directory = storage_path('framework/testing/tutorial-'.uniqid());
-        File::ensureDirectoryExists($this->directory);
-        File::put($this->directory.'/01-login.md', "# Login ke Aplikasi\n\nKlik **Login**.");
-        File::put($this->directory.'/02-donatur.md', "# Data Donatur\n\nTambah donatur.");
+        File::ensureDirectoryExists($this->directory.'/id');
+        File::ensureDirectoryExists($this->directory.'/en');
+        File::put($this->directory.'/id/01-login.md', "# Login ke Aplikasi\n\nKlik **Login**.");
+        File::put($this->directory.'/id/02-donatur.md', "# Data Donatur\n\nTambah donatur.");
+        File::put($this->directory.'/en/01-login.md', "# Logging In\n\nClick **Login**.");
 
         $this->app->instance(TutorialService::class, new TutorialService($this->directory));
     }
@@ -105,5 +107,23 @@ class TutorialControllerTest extends TestCase
             ->get(route('dashboard'))
             ->assertOk()
             ->assertSee('href="'.route('tutorial.index').'" target="_blank"', false);
+    }
+
+    public function test_english_user_reads_english_chapter_under_the_same_slug(): void
+    {
+        $this->actingAs(User::factory()->create(['language' => 'en']))
+            ->get(route('tutorial.show', ['slug' => 'login']))
+            ->assertOk()
+            ->assertSee('Logging In')
+            ->assertDontSee('Login ke Aplikasi');
+    }
+
+    public function test_indonesian_user_reads_indonesian_chapter(): void
+    {
+        $this->actingAs(User::factory()->create(['language' => 'id']))
+            ->get(route('tutorial.show', ['slug' => 'login']))
+            ->assertOk()
+            ->assertSee('Login ke Aplikasi')
+            ->assertDontSee('Logging In');
     }
 }
