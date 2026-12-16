@@ -1,31 +1,31 @@
-# Administrasi: Audit Trail
+# Administrasi: Jejak Audit
 
-**Audit Trail** mencatat riwayat perubahan data penting: **siapa** mengubah, **apa** yang
+**Jejak Audit** mencatat riwayat perubahan data penting: **siapa** mengubah, **apa** yang
 diubah, dan **kapan**. Gunakan menu ini untuk menelusuri perubahan data yang mencurigakan atau
 tidak sengaja.
 
-> **Siapa yang bisa memakai:** pengguna dengan permission `audit-log.view`, umumnya
+> **Siapa yang bisa memakai:** pengguna dengan izin akses `audit-log.view`, umumnya
 > administrator dan pimpinan.
 
-**Cara membuka:** *Sidebar → Administrasi → Audit Trail*
+**Cara membuka:** *Sidebar → Administrasi → Jejak Audit*
 
-## 1. Membaca Tabel Audit Trail
+## 1. Membaca Tabel Jejak Audit
 
 | Kolom | Arti |
 |---|---|
 | **Waktu** | Kapan perubahan terjadi |
 | **Pelaku** | Pengguna yang melakukan perubahan |
-| **Event** | Jenis kejadian, misalnya `amil.created` (Amil ditambahkan) atau `donatur.updated` (Donatur diubah) |
+| **Peristiwa** | Jenis kejadian, misalnya `amil.created` (Amil ditambahkan) atau `donatur.updated` (Donatur diubah) |
 | **Modul** | Jenis data yang berubah |
 | **Subjek** | Data yang berubah, misalnya nama Amil atau Donatur |
 
-Catatan Audit Trail **tidak bisa diubah atau dihapus** dari aplikasi.
+Catatan Jejak Audit **tidak bisa diubah atau dihapus** dari aplikasi.
 
 ## 2. Mencari Riwayat Perubahan
 
 1. Isi filter yang dibutuhkan:
    - **Cari nama pelaku/subjek atau ID**: misalnya nama Donatur yang datanya berubah.
-   - **Filter event**: misalnya `donatur.updated`.
+   - **Saring peristiwa**: misalnya `donatur.updated`.
    - **Dari Tanggal** dan **Sampai Tanggal**: rentang waktu kejadian.
 2. Klik tombol cari (ikon kaca pembesar).
 

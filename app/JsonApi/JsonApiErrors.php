@@ -30,13 +30,13 @@ final class JsonApiErrors
 
         if ($e instanceof AuthenticationException) {
             return JsonApi::response(['errors' => [
-                JsonApi::error(401, 'Unauthenticated', 'Kredensial tidak valid atau token tidak ditemukan.'),
+                JsonApi::error(401, 'Unauthenticated', __('errors.json_api.unauthenticated')),
             ]], 401);
         }
 
         if ($e instanceof AuthorizationException) {
             return JsonApi::response(['errors' => [
-                JsonApi::error(403, 'Forbidden', $e->getMessage() ?: 'Anda tidak berhak mengakses resource ini.'),
+                JsonApi::error(403, 'Forbidden', $e->getMessage() ?: __('errors.json_api.forbidden')),
             ]], 403);
         }
 
@@ -49,7 +49,7 @@ final class JsonApiErrors
         $error = JsonApi::error(
             $status,
             SymfonyResponse::$statusTexts[$status] ?? 'Error',
-            $status === 500 && App::isProduction() ? 'Terjadi kesalahan pada server.' : $e->getMessage(),
+            $status === 500 && App::isProduction() ? __('errors.json_api.server_error') : $e->getMessage(),
         );
 
         if (! App::isProduction()) {

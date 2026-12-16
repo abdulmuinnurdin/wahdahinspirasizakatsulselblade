@@ -152,7 +152,7 @@ class AttendanceService
     {
         if ($assignment->status !== AmilAssignment::STATUS_ACTIVE) {
             throw new HttpResponseException(JsonApi::response(['errors' => [
-                JsonApi::error(409, 'Conflict', 'Assignment ini sudah berakhir, tidak dapat dipakai untuk absensi (AC-ATT-02).'),
+                JsonApi::error(409, 'Conflict', __('errors.assignment.ended_for_attendance')),
             ]], 409));
         }
     }

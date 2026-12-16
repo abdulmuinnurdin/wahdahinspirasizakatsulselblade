@@ -54,14 +54,14 @@ class AssignmentService
         $membership = $amil->membership;
 
         if (! $membership || $membership->status !== 'active') {
-            throw ValidationException::withMessages(['membership' => 'Amil belum punya membership aktif (BR-MEM-06).']);
+            throw ValidationException::withMessages(['membership' => __('errors.assignment.no_membership')]);
         }
 
         $organizationUnit = OrganizationUnit::query()->findOrFail($attributes['organization_unit_id']);
         $position = Position::query()->with('eligibleUnitTypes')->findOrFail($attributes['position_id']);
 
         if (! $position->isEligibleForUnitType($organizationUnit->unit_type)) {
-            throw ValidationException::withMessages(['position_id' => 'Position ini tidak eligible untuk level organisasi tujuan (BR-POS-04).']);
+            throw ValidationException::withMessages(['position_id' => __('errors.assignment.position_not_eligible')]);
         }
 
         $this->assertNoActiveAssignmentOnSameUnit($membership->id, $organizationUnit->id);
@@ -97,7 +97,7 @@ class AssignmentService
 
         // BR-ASG-09: ends_at tidak boleh lebih awal daripada starts_at.
         if ($assignment->starts_at && $resolvedEndsAt < $assignment->starts_at->toDateString()) {
-            throw ValidationException::withMessages(['ends_at' => 'ends_at tidak boleh lebih awal daripada starts_at (BR-ASG-09).']);
+            throw ValidationException::withMessages(['ends_at' => __('errors.assignment.ends_before_starts')]);
         }
 
         TransactionRetry::run(function () use ($assignment, $reason, $resolvedEndsAt) {
@@ -128,7 +128,7 @@ class AssignmentService
         $traceId = TraceId::current();
 
         if ($assignment->status !== AmilAssignment::STATUS_ACTIVE) {
-            throw ValidationException::withMessages(['status' => 'Assignment yang sudah berakhir tidak bisa dijadikan primary.']);
+            throw ValidationException::withMessages(['status' => __('errors.assignment.ended_cannot_be_primary')]);
         }
 
         $assignment = TransactionRetry::run(function () use ($assignment, $reason) {
@@ -180,7 +180,7 @@ class AssignmentService
             ->exists();
 
         if ($exists) {
-            throw ValidationException::withMessages(['organization_unit_id' => 'Amil sudah punya assignment aktif di unit ini (BR-ASG-03).']);
+            throw ValidationException::withMessages(['organization_unit_id' => __('errors.assignment.duplicate_active_in_unit')]);
         }
     }
 }

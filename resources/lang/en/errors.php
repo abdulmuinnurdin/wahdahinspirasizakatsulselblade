@@ -1,0 +1,123 @@
+<?php
+
+return [
+
+    /*
+    |--------------------------------------------------------------------------
+    | Business Error Messages
+    |--------------------------------------------------------------------------
+    |
+    | Pesan error bisnis/validasi dari Service, Controller, FormRequest, dan
+    | JsonApiErrors (field `detail` JSON:API). Key wajib 1:1 sama dengan
+    | resources/lang/id/errors.php sesuai msd-laravel-i18n §2. Kode BR-xxx
+    | di komentar = rujukan aturan bisnis di PRD.
+    |
+    */
+
+    'auth' => [
+        'invalid_credentials' => 'Incorrect email or password.',
+    ],
+
+    'json_api' => [
+        'type_mismatch' => 'The resource type does not match this endpoint.',
+        'unsupported_media_type' => 'Use application/vnd.api+json without parameters other than ext and profile.',
+        'unauthenticated' => 'Invalid credentials or token not found.',
+        'forbidden' => 'You are not allowed to access this data.',
+        'server_error' => 'A server error occurred.',
+    ],
+
+    'locale' => [
+        'unsupported' => 'Unsupported language.',
+    ],
+
+    'scope' => [
+        'donatur_create' => 'You are not allowed to create a Donor in that outlet.',
+        'donatur_move' => 'You are not allowed to move the Donor to that outlet.',
+        'mustahik_create' => 'You are not allowed to create a Mustahik in that outlet.',
+        'mustahik_move' => 'You are not allowed to move the Mustahik to that outlet.',
+        'campaign_create' => 'You are not allowed to create a Campaign in that Program.',
+        'program_create' => 'You are not allowed to create a Program in that Organization Unit.',
+        'program_move' => 'You are not allowed to move the Program to that Organization Unit.',
+        'disbursement_submit' => 'You are not allowed to submit a disbursement request for that activity.',
+    ],
+
+    'location' => [
+        'outlet_not_found' => 'Outlet not found.',
+        'city_mismatch' => 'The city must match the selected outlet.',
+        'province_mismatch' => 'The province must match the selected city.',
+        'country_mismatch' => 'The country must match the selected province.',
+    ],
+
+    'donatur' => [
+        'type_inactive' => 'Donor type not found or inactive.',  // BR-DNT-01
+        'business_field_required' => 'Business field is required for an entrepreneur occupation.',  // BR-DNT-09 / BR-MHK
+    ],
+
+    'assignment' => [
+        'no_membership' => 'The Amil does not have an active membership yet.',  // BR-MEM-06
+        'position_not_eligible' => 'This position is not allowed for the target organization unit level.',  // BR-POS-04
+        'ends_before_starts' => 'The end date cannot be earlier than the start date.',  // BR-ASG-09
+        'ended_cannot_be_primary' => 'An ended assignment cannot be set as primary.',
+        'duplicate_active_in_unit' => 'The Amil already has an active assignment in this unit.',  // BR-ASG-03
+        'ended_for_attendance' => 'This assignment has ended and cannot be used for attendance.',  // AC-ATT-02
+        'context_invalid' => 'Assignment not found, not yours, or inactive.',
+    ],
+
+    'employment' => [
+        'active_exists' => 'This Amil already has an active employment — end it before creating a new one.',  // BR-EMP-06
+    ],
+
+    'membership' => [
+        'already_exists' => 'This Amil already has a membership.',  // BR-MEM-01
+    ],
+
+    'leave' => [
+        'end_before_start' => 'The end date cannot be earlier than the start date.',
+        'processed_cannot_delete' => 'A processed leave request cannot be deleted.',  // BR-LEAVE-05
+        'already_processed' => 'This leave request has already been processed.',  // BR-LEAVE-05
+    ],
+
+    'upload' => [
+        'avatar_not_image' => 'The profile photo file cannot be processed as an image.',
+    ],
+
+    'organization_unit' => [
+        'parent_required' => 'A unit of type :type must have a parent.',  // BR-ORG-02/03/04
+        'parent_type_invalid' => 'A unit of type :type must have a parent of one of these types: :allowed.',  // BR-ORG-11/12
+        'no_parent_allowed' => 'none (this unit must be a root)',
+        'column_required' => ':column is required for a unit of type :type.',
+        'column_forbidden' => ':column must be empty for a unit of type :type.',
+        'name_taken' => 'Organization unit name ":name" is already used.',
+        'code_taken' => 'Organization unit code ":code" is already used.',
+        'self_parent' => 'A unit cannot be its own parent.',
+        'circular' => 'The new parent creates a circular hierarchy.',
+    ],
+
+    'disbursement' => [
+        'only_approved_can_disburse' => 'Only approved disbursement requests can be marked as disbursed.',
+        'not_in_approval' => 'This disbursement request is no longer in the approval process.',
+        'not_approver' => 'You are not the approver for the current stage of this disbursement request.',
+        'edit_locked' => 'A disbursement request can only be edited before any approver decision.',  // BR-PRG-14
+        'no_unit' => 'You do not have an active organization unit, so you cannot submit a disbursement request.',
+        'choose_unit' => 'Choose the submitting organization unit (you are registered in more than one unit).',
+        'unit_not_owned' => 'The submitting unit must be one of your own organization units.',
+    ],
+
+    'role' => [
+        'super_admin_update' => 'The super-admin role cannot be changed.',
+        'super_admin_delete' => 'The super-admin role cannot be deleted.',
+        'in_use' => 'The role is still used by other users; revoke all its assignments first.',
+    ],
+
+    'user' => [
+        'cannot_delete_self' => 'Users cannot delete their own account.',
+    ],
+
+    'user_access' => [
+        'outside_own_scope' => 'You cannot grant an access scope outside your own scope.',
+        'all_level_without_unit' => 'Access level ALL must not include an organization unit.',  // BR-ACC-04
+        'unit_required' => 'Organization unit is required for this access level.',
+        'unit_type_invalid' => 'The organization unit must be of type :types for access level :level.',
+    ],
+
+];

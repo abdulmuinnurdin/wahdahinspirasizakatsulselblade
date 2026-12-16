@@ -22,9 +22,10 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->statefulApi();
         $middleware->append(AssignTraceId::class);
 
-        // Multi-bahasa khusus halaman Blade (bukan API). Lihat
-        // ./.claude/skills/msd-laravel-i18n/SKILL.md bagian 5.
+        // Multi-bahasa halaman Blade + pesan error/validasi API (field `detail`) yang
+        // ditampilkan halaman admin. Lihat ./.claude/skills/msd-laravel-i18n/SKILL.md bagian 5.
         $middleware->web(append: [SetLocale::class]);
+        $middleware->api(append: [SetLocale::class]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

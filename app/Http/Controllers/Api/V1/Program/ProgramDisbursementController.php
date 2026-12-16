@@ -69,7 +69,7 @@ class ProgramDisbursementController extends Controller
         abort_unless(
             $policy->canSubmitForCampaign($request->user(), $campaign),
             403,
-            'Anda tidak berhak mengajukan SPP untuk Kegiatan tersebut.',
+            __('errors.scope.disbursement_submit'),
         );
 
         $disbursement = $service->create($request->user(), $attributes);

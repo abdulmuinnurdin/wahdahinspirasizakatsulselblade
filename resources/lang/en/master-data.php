@@ -36,6 +36,13 @@ return [
         'entity' => 'Organization Unit',
         'subtitle' => 'Organization structure: :global, :countries, :provinces, :cities, :outlets',
         'unit_type_global' => 'Headquarters (Global)',
+        'unit_types' => [
+            'global' => 'Headquarters (Global)',
+            'country' => 'Country',
+            'province' => 'Province',
+            'city' => 'City',
+            'outlet' => 'Outlet',
+        ],
         'logo_label' => 'Organization Logo',
         'logo_hint' => 'Optional. Save the unit first, then upload a logo.',
         'change_logo' => 'Change Logo',

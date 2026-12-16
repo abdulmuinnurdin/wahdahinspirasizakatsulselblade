@@ -67,7 +67,7 @@ class MustahikController extends Controller
         abort_unless(
             $policy->canCreateForOutlet($request->user(), (int) $attributes['outlet_id']),
             403,
-            'Anda tidak berhak membuat Mustahik di Gerai tersebut.',
+            __('errors.scope.mustahik_create'),
         );
 
         $mustahik = $service->create($attributes);
@@ -91,7 +91,7 @@ class MustahikController extends Controller
             abort_unless(
                 $policy->canCreateForOutlet($request->user(), (int) $attributes['outlet_id']),
                 403,
-                'Anda tidak berhak memindahkan Mustahik ke Gerai tersebut.',
+                __('errors.scope.mustahik_move'),
             );
         }
 

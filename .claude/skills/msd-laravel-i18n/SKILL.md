@@ -1,11 +1,11 @@
 ---
 name: msd-laravel-i18n
-description: Standar multi-bahasa (i18n) untuk tampilan Blade di proyek ini — resources/lang/id sebagai bahasa utama/default dan resources/lang/en sebagai bahasa kedua, preferensi bahasa disimpan di kolom users.language, dimuat otomatis lewat event Login saat login berhasil, dan language switcher yang menyimpan pilihan ke session + user. Gunakan SETIAP KALI membuat atau mengubah halaman Blade (view, layout, partial, component), menambah teks/label/pesan/placeholder baru yang tampil ke user, membuat FormRequest dengan custom message/attributes, atau saat user menyebut "multi bahasa", "i18n", "translasi", "language switcher", "bahasa indonesia", walaupun tidak menyebut nama skill ini secara eksplisit. TIDAK berlaku untuk response API (JSON:API) — itu tetap ikut msd-laravel-jsonapi, bahasa Inggris/kode statis seperti existing.
+description: Standar multi-bahasa (i18n) untuk tampilan Blade di proyek ini — resources/lang/id sebagai bahasa utama/default dan resources/lang/en sebagai bahasa kedua, preferensi bahasa disimpan di kolom users.language, dimuat otomatis lewat event Login saat login berhasil, dan language switcher yang menyimpan pilihan ke session + user. Gunakan SETIAP KALI membuat atau mengubah halaman Blade (view, layout, partial, component), menambah teks/label/pesan/placeholder baru yang tampil ke user, membuat FormRequest dengan custom message/attributes, atau saat user menyebut "multi bahasa", "i18n", "translasi", "language switcher", "bahasa indonesia", walaupun tidak menyebut nama skill ini secara eksplisit. Juga berlaku untuk field `detail` error/validasi response API (JSON:API) karena tampil ke user lewat toast — `title`/`code` JSON:API tetap kode English statis sesuai msd-laravel-jsonapi.
 ---
 
 # MSD Laravel I18n (Multi-Bahasa) Standard
 
-Skill ini mengatur multi-bahasa untuk **tampilan Blade** (admin panel & halaman publik) di proyek ini: struktur `resources/lang`, cara load locale per user, dan language switcher. Scope-nya **hanya web/Blade** — response API (JSON:API lewat `msd-laravel-jsonapi`) tidak disentuh skill ini dan tetap seperti sekarang.
+Skill ini mengatur multi-bahasa untuk **tampilan Blade** (admin panel & halaman publik) di proyek ini: struktur `resources/lang`, cara load locale per user, dan language switcher. Scope-nya web/Blade **plus** pesan yang tampil ke user dari API: field `detail` error JSON:API (pesan bisnis dari Service/Controller/FormRequest di `resources/lang/{locale}/errors.php`) dan nama field di pesan validasi (`validation.attributes`, dipetakan otomatis dari `data.attributes.*` oleh `JsonApiFormRequest::attributes()`). `title`/`code` JSON:API dan struktur response tetap mengikuti `msd-laravel-jsonapi`.
 
 Bahasa: ikuti bahasa user dalam komunikasi. Nama variable/method/kolom tetap bahasa Inggris sesuai konvensi existing di proyek.
 
@@ -119,7 +119,7 @@ Jangan pernah tulis `@json([...banyak key...])` langsung di template. Lihat cont
 ## 5. Middleware `SetLocale` — Resolve Locale Setiap Request
 
 - File: `app/Http/Middleware/SetLocale.php`.
-- Didaftarkan di `bootstrap/app.php` lewat `$middleware->web(append: [...])` — **bukan** `$middleware->append()` global, karena grup `api` tidak ikut skill ini (lihat `$middleware->statefulApi()` dan `AssignTraceId` yang sudah global di file itu sekarang).
+- Didaftarkan di `bootstrap/app.php` lewat `$middleware->web(append: [...])` **dan** `$middleware->api(append: [...])` — bukan `$middleware->append()` global. Di request API, user di-resolve dari session (halaman admin via `statefulApi()`) atau token Sanctum (`$request->user('sanctum')`), supaya `detail` error ikut `users.language`.
 - Urutan resolve locale per request:
   1. User login → `App::setLocale($user->language)`.
   2. Guest → `App::setLocale(session('locale', config('locale.default')))`.
@@ -169,4 +169,4 @@ Sesuai `msd-laravel-testing`, Feature test wajib cover:
 - [ ] Semua teks baru pakai `__()`/`@lang()`, tidak ada hardcode string di `.blade.php`.
 - [ ] Key translasi ditambahkan di `resources/lang/id/*.php` **dan** `resources/lang/en/*.php`, 1:1 sama.
 - [ ] Kalau ada validasi custom, pesan & attribute-nya di-override di `validation.php` kedua bahasa.
-- [ ] Tidak menyentuh response/error API — itu luar scope skill ini.
+- [ ] Pesan error/validasi baru yang tampil ke user dari API (`detail`) pakai `__('errors.…')` di kedua bahasa — tidak ada string literal di Service/Controller/FormRequest.

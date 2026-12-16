@@ -60,7 +60,7 @@ class ContextSwitchingService
         $assignment = $this->activeAssignmentsFor($user)->firstWhere('id', $assignmentId);
 
         if (! $assignment) {
-            throw ValidationException::withMessages(['assignment_id' => 'Assignment tidak ditemukan, bukan milik Anda, atau tidak aktif.']);
+            throw ValidationException::withMessages(['assignment_id' => __('errors.assignment.context_invalid')]);
         }
 
         $user->update(['last_active_assignment_id' => $assignment->id]);

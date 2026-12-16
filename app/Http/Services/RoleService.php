@@ -82,7 +82,7 @@ class RoleService
 
     public function update(Role $role, array $attributes): Role
     {
-        $this->guardProtectedRole($role, 'Role super-admin tidak dapat diubah.');
+        $this->guardProtectedRole($role, __('errors.role.super_admin_update'));
 
         $traceId = TraceId::current();
         $oldName = $role->name;
@@ -105,11 +105,11 @@ class RoleService
 
     public function delete(Role $role): void
     {
-        $this->guardProtectedRole($role, 'Role super-admin tidak dapat dihapus.');
+        $this->guardProtectedRole($role, __('errors.role.super_admin_delete'));
 
         if ($role->users()->count() > 0) {
             throw new HttpResponseException(JsonApi::response(['errors' => [
-                JsonApi::error(409, 'Conflict', 'Role masih dipakai oleh user lain, cabut semua assignment terlebih dahulu.'),
+                JsonApi::error(409, 'Conflict', __('errors.role.in_use')),
             ]], 409));
         }
 

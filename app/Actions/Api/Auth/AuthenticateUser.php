@@ -43,7 +43,7 @@ final class AuthenticateUser
             );
 
             throw ValidationException::withMessages([
-                'data.attributes.email' => ['Email atau password salah.'],
+                'data.attributes.email' => [__('errors.auth.invalid_credentials')],
             ]);
         }
 

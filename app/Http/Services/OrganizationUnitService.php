@@ -233,7 +233,7 @@ class OrganizationUnitService
         if ($parent === null) {
             if (! in_array($unitType, OrganizationUnit::ROOT_ALLOWED_TYPES, true)) {
                 throw ValidationException::withMessages([
-                    'data.attributes.parent_id' => ["Unit bertipe {$unitType} harus memiliki parent."],
+                    'data.attributes.parent_id' => [__('errors.organization_unit.parent_required', ['type' => OrganizationUnit::unitTypeLabel($unitType)])],
                 ]);
             }
 
@@ -241,10 +241,12 @@ class OrganizationUnitService
         }
 
         if (! in_array($parent->unit_type, $allowedParentTypes, true)) {
-            $allowedLabel = $allowedParentTypes !== [] ? implode(', ', $allowedParentTypes) : 'tidak ada (unit ini harus menjadi root)';
+            $allowedLabel = $allowedParentTypes !== []
+                ? implode(', ', array_map([OrganizationUnit::class, 'unitTypeLabel'], $allowedParentTypes))
+                : __('errors.organization_unit.no_parent_allowed');
 
             throw ValidationException::withMessages([
-                'data.attributes.parent_id' => ["Unit bertipe {$unitType} harus memiliki parent bertipe salah satu dari: {$allowedLabel}."],
+                'data.attributes.parent_id' => [__('errors.organization_unit.parent_type_invalid', ['type' => OrganizationUnit::unitTypeLabel($unitType), 'allowed' => $allowedLabel])],
             ]);
         }
     }
@@ -256,14 +258,14 @@ class OrganizationUnitService
 
         if ($requiredColumn !== null && empty($attributes[$requiredColumn])) {
             throw ValidationException::withMessages([
-                "data.attributes.{$requiredColumn}" => ["Kolom {$requiredColumn} wajib diisi untuk unit bertipe {$unitType}."],
+                "data.attributes.{$requiredColumn}" => [__('errors.organization_unit.column_required', ['column' => __("validation.attributes.{$requiredColumn}"), 'type' => OrganizationUnit::unitTypeLabel($unitType)])],
             ]);
         }
 
         foreach (self::GEOGRAPHY_COLUMN as $type => $column) {
             if ($type !== $unitType && ! empty($attributes[$column] ?? null)) {
                 throw ValidationException::withMessages([
-                    "data.attributes.{$column}" => ["Kolom {$column} tidak boleh diisi untuk unit bertipe {$unitType}."],
+                    "data.attributes.{$column}" => [__('errors.organization_unit.column_forbidden', ['column' => __("validation.attributes.{$column}"), 'type' => OrganizationUnit::unitTypeLabel($unitType)])],
                 ]);
             }
         }
@@ -280,7 +282,7 @@ class OrganizationUnitService
 
         if ($query->exists()) {
             throw ValidationException::withMessages([
-                'data.attributes.name' => ["Nama unit organisasi \"{$name}\" sudah digunakan."],
+                'data.attributes.name' => [__('errors.organization_unit.name_taken', ['name' => $name])],
             ]);
         }
     }
@@ -300,7 +302,7 @@ class OrganizationUnitService
 
         if ($query->exists()) {
             throw ValidationException::withMessages([
-                'data.attributes.code' => ["Kode unit organisasi \"{$code}\" sudah digunakan."],
+                'data.attributes.code' => [__('errors.organization_unit.code_taken', ['code' => $code])],
             ]);
         }
     }
@@ -314,7 +316,7 @@ class OrganizationUnitService
 
         if ($newParentId === $unit->id) {
             throw ValidationException::withMessages([
-                'data.attributes.parent_id' => ['Unit tidak boleh menjadi parent dari dirinya sendiri.'],
+                'data.attributes.parent_id' => [__('errors.organization_unit.self_parent')],
             ]);
         }
 
@@ -325,7 +327,7 @@ class OrganizationUnitService
 
         if ($isDescendant) {
             throw ValidationException::withMessages([
-                'data.attributes.parent_id' => ['Parent baru menyebabkan circular hierarchy.'],
+                'data.attributes.parent_id' => [__('errors.organization_unit.circular')],
             ]);
         }
     }

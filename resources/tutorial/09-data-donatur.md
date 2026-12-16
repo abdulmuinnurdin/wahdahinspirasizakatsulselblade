@@ -3,7 +3,7 @@
 Menu **Donatur** menyimpan data pemberi donasi, baik **Individu** maupun **Institusi**,
 lengkap dengan lokasi gerai, identitas, pekerjaan, dan foto dokumen.
 
-> **Siapa yang bisa memakai:** pengguna dengan permission `donatur.view` (melihat),
+> **Siapa yang bisa memakai:** pengguna dengan izin akses `donatur.view` (melihat),
 > `donatur.create` (menambah), `donatur.update` (mengubah), dan `donatur.manage` (mengubah
 > status). Anda hanya melihat donatur di **wilayah kerja** Anda.
 
@@ -13,14 +13,14 @@ lengkap dengan lokasi gerai, identitas, pekerjaan, dan foto dokumen.
 
 1. Pilih filter **Negara → Provinsi → Kota → Gerai** (berjenjang) jika perlu.
 2. Ketik kata kunci di kotak pencarian.
-3. Klik **Cari**. Klik **Reset Filter** untuk menghapus filter.
+3. Klik **Cari**. Klik **Atur Ulang Filter** untuk menghapus filter.
 
 Kolom tabel: **Kode Donatur**, **Nama**, **Jenis Donatur**, **Kota**, **Gerai**, dan
 **Status**.
 
 ## 2. Menambah Donatur
 
-Klik **Add Donatur** di pojok atas. Form terdiri dari lima langkah. Kolom bertanda **\*** wajib
+Klik **Tambah Donatur** di pojok atas. Form terdiri dari lima langkah. Kolom bertanda **\*** wajib
 diisi. Gunakan **Lanjut** dan **Sebelumnya** untuk berpindah langkah.
 
 ### Langkah 1: Data Utama
@@ -42,7 +42,7 @@ hanya yang berada di wilayah kerja Anda.
 
 | Isian | Penjelasan |
 |---|---|
-| Latitude, Longitude | Titik koordinat rumah/lokasi donatur |
+| Lintang, Bujur | Titik koordinat rumah/lokasi donatur |
 | Jenis Kelamin | Laki-laki atau Perempuan |
 | Tanggal Lahir, Tempat Lahir | Untuk identifikasi dan segmentasi |
 | NIK | Nomor Induk Kependudukan, jika diperlukan untuk verifikasi |
@@ -61,10 +61,10 @@ hanya yang berada di wilayah kerja Anda.
 | Penghasilan | Hanya untuk layanan yang relevan |
 | Pendidikan | Pendidikan terakhir |
 
-### Langkah 5: Data Upload, lalu Simpan
+### Langkah 5: Data Unggahan, lalu Simpan
 
 1. Klik **Simpan**. Muncul pesan bahwa data Donatur berhasil disimpan. **Kode Donatur** dibuat otomatis dan status awal langsung **Aktif**.
-2. Setelah tersimpan, tombol **Unggah** di bagian **Data Upload** bisa dipakai:
+2. Setelah tersimpan, tombol **Unggah** di bagian **Data Unggahan** bisa dipakai:
    - **Foto Rumah/Lokasi**
    - **Foto KTP**
    - **Foto KK**
@@ -83,11 +83,11 @@ hanya yang berada di wilayah kerja Anda.
 ## 3. Melihat Detail Donatur
 
 Klik **Detail** pada baris donatur untuk melihat seluruh data beserta foto yang sudah
-diunggah (**Lihat File** / **Unduh**).
+diunggah (**Lihat Berkas** / **Unduh**).
 
 ## 4. Mengubah Donatur
 
-1. Klik **Edit** pada baris donatur.
+1. Klik **Ubah** pada baris donatur.
 2. Ubah data di langkah yang diperlukan. Foto bisa diganti dengan mengunggah ulang.
 3. Klik **Simpan**.
 
