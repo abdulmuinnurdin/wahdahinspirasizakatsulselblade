@@ -2,7 +2,10 @@
 
 namespace Tests\Feature\Api\V1;
 
+use App\Http\Services\AuditService;
+use App\Models\Amil\Amil;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Carbon;
 use Tests\Concerns\GrantsFullAccess;
 use Tests\TestCase;
 
@@ -70,5 +73,25 @@ class ApiLocaleTest extends TestCase
 
         $this->assertStringContainsString('The name field is required.', $enDetails);
         $this->assertStringNotContainsString('data.attributes', $enDetails);
+    }
+
+    public function test_formatted_dates_follow_user_language(): void
+    {
+        Carbon::setTestNow('2026-12-15 07:12:00');
+        $user = $this->userWithPermissions(['audit-log.view']);
+        app(AuditService::class)->log('amil.created', Amil::factory()->create(), null, []);
+        Carbon::setTestNow();
+
+        $user->update(['language' => 'en']);
+        $this->actingAs($user, 'sanctum')
+            ->getJson('/api/v1/audit-logs', ['Accept' => self::MEDIA_TYPE])
+            ->assertOk()
+            ->assertJsonPath('data.0.attributes.created_at_formatted', '15 December 2026, 15:12');
+
+        $user->update(['language' => 'id']);
+        $this->actingAs($user->fresh(), 'sanctum')
+            ->getJson('/api/v1/audit-logs', ['Accept' => self::MEDIA_TYPE])
+            ->assertOk()
+            ->assertJsonPath('data.0.attributes.created_at_formatted', '15 Desember 2026, 15:12');
     }
 }

@@ -9,12 +9,21 @@ use Tests\TestCase;
 
 class ApiFormatTest extends TestCase
 {
-    public function test_date_uses_indonesian_month_name_even_when_app_locale_is_english(): void
+    public function test_date_uses_indonesian_month_name_for_indonesian_locale(): void
     {
-        app()->setLocale('en');
+        app()->setLocale('id');
 
         $this->assertSame('15 Desember 2026', ApiFormat::date('2026-12-15'));
         $this->assertSame('5 Agustus 2026', ApiFormat::date(Carbon::parse('2026-08-05')));
+    }
+
+    public function test_date_and_datetime_use_english_month_name_for_english_locale(): void
+    {
+        app()->setLocale('en');
+
+        $this->assertSame('15 December 2026', ApiFormat::date('2026-12-15'));
+        $this->assertSame('5 August 2026', ApiFormat::date(Carbon::parse('2026-08-05')));
+        $this->assertSame('15 December 2026, 15:12', ApiFormat::datetime('2026-12-15 07:12:00'));
     }
 
     public function test_date_without_time_never_shifts_day(): void

@@ -14,16 +14,4 @@ return [
 
     'timezone' => env('API_FORMAT_TIMEZONE', 'Asia/Makassar'),
 
-    /*
-    |--------------------------------------------------------------------------
-    | Month Name Locale
-    |--------------------------------------------------------------------------
-    |
-    | Bahasa nama bulan. Sengaja tidak mengikuti bahasa pilihan user supaya
-    | format output API selalu sama.
-    |
-    */
-
-    'locale' => env('API_FORMAT_LOCALE', 'id'),
-
 ];
