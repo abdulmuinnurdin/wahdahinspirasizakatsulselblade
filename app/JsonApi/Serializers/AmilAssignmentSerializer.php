@@ -3,6 +3,7 @@
 namespace App\JsonApi\Serializers;
 
 use App\Models\AmilAssignment\AmilAssignment;
+use App\Support\ApiFormat;
 
 final class AmilAssignmentSerializer
 {
@@ -20,7 +21,9 @@ final class AmilAssignmentSerializer
                 'is_primary' => $assignment->is_primary,
                 'status' => $assignment->status,
                 'starts_at' => $assignment->starts_at?->toDateString(),
+                'starts_at_formatted' => ApiFormat::date($assignment->starts_at),
                 'ends_at' => $assignment->ends_at?->toDateString(),
+                'ends_at_formatted' => ApiFormat::date($assignment->ends_at),
                 'reason' => $assignment->reason,
                 'notes' => $assignment->notes,
             ],

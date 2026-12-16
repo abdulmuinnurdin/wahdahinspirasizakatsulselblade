@@ -3,6 +3,7 @@
 namespace App\JsonApi\Serializers;
 
 use App\Models\Program\Program;
+use App\Support\ApiFormat;
 
 final class ProgramSerializer
 {
@@ -16,6 +17,7 @@ final class ProgramSerializer
                 'name' => $program->name,
                 'description' => $program->description,
                 'target_amount' => $program->target_amount,
+                'target_amount_formatted' => ApiFormat::rupiah($program->target_amount),
                 'status' => $program->status,
             ],
             'relationships' => [

@@ -71,6 +71,9 @@ class ProgramCampaignControllerTest extends TestCase
             ->assertJsonPath('data.type', 'program-campaigns')
             ->assertJsonPath('data.attributes.name', 'Distribusi Sembako Ramadhan')
             ->assertJsonPath('data.attributes.start_date', '2026-03-01')
+            ->assertJsonPath('data.attributes.start_date_formatted', '1 Maret 2026')
+            ->assertJsonPath('data.attributes.target_amount', '25000000.00')
+            ->assertJsonPath('data.attributes.target_amount_formatted', 'Rp. 25.000.000,-')
             ->assertJsonPath('data.attributes.status', ProgramCampaign::STATUS_PLANNED)
             ->assertJsonPath('data.relationships.program.data.id', (string) $program->id);
 

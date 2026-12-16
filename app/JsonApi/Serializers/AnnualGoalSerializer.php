@@ -3,6 +3,7 @@
 namespace App\JsonApi\Serializers;
 
 use App\Models\AnnualGoal\AnnualGoal;
+use App\Support\ApiFormat;
 
 final class AnnualGoalSerializer
 {
@@ -15,6 +16,7 @@ final class AnnualGoalSerializer
                 'year' => $annualGoal->year,
                 'name' => $annualGoal->name,
                 'target_amount' => $annualGoal->target_amount,
+                'target_amount_formatted' => ApiFormat::rupiah($annualGoal->target_amount),
                 'description' => $annualGoal->description,
                 'status' => $annualGoal->status,
             ],

@@ -3,6 +3,7 @@
 namespace App\JsonApi\Serializers;
 
 use App\Models\AmilAttendance\AmilAttendance;
+use App\Support\ApiFormat;
 
 final class AmilAttendanceSerializer
 {
@@ -14,6 +15,7 @@ final class AmilAttendanceSerializer
             'attributes' => [
                 'amil_assignment_id' => $attendance->amil_assignment_id,
                 'tanggal' => $attendance->tanggal?->toDateString(),
+                'tanggal_formatted' => ApiFormat::date($attendance->tanggal),
                 'jam_masuk' => $attendance->jam_masuk,
                 'jam_pulang' => $attendance->jam_pulang,
                 'status' => $attendance->status,

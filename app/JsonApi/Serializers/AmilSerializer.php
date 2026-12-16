@@ -3,6 +3,7 @@
 namespace App\JsonApi\Serializers;
 
 use App\Models\Amil\Amil;
+use App\Support\ApiFormat;
 
 final class AmilSerializer
 {
@@ -17,10 +18,12 @@ final class AmilSerializer
                 'full_name' => $amil->full_name,
                 'place_of_birth' => $amil->place_of_birth,
                 'date_of_birth' => $amil->date_of_birth?->toDateString(),
+                'date_of_birth_formatted' => ApiFormat::date($amil->date_of_birth),
                 'phone' => $amil->phone,
                 // Avatar hanya ada di sisi User (BR-AMIL-09) — null kalau relasi 'user' belum di-eager-load.
                 'avatar_url' => $amil->relationLoaded('user') ? $amil->user?->avatarUrl() : null,
                 'started_at' => $amil->started_at?->toDateString(),
+                'started_at_formatted' => ApiFormat::date($amil->started_at),
                 'status' => $amil->status,
                 'user' => $amil->relationLoaded('user') && $amil->user
                     ? [
@@ -45,7 +48,9 @@ final class AmilSerializer
                         'id' => $amil->membership->id,
                         'status' => $amil->membership->status,
                         'starts_at' => $amil->membership->starts_at?->toDateString(),
+                        'starts_at_formatted' => ApiFormat::date($amil->membership->starts_at),
                         'ends_at' => $amil->membership->ends_at?->toDateString(),
+                        'ends_at_formatted' => ApiFormat::date($amil->membership->ends_at),
                     ]
                     : null,
                 'addresses' => $amil->relationLoaded('addresses')
@@ -63,6 +68,7 @@ final class AmilSerializer
                         'relationship_type' => $member->relationship_type,
                         'name' => $member->name,
                         'date_of_birth' => $member->date_of_birth?->toDateString(),
+                        'date_of_birth_formatted' => ApiFormat::date($member->date_of_birth),
                         'notes' => $member->notes,
                     ])->values()->all()
                     : null,
@@ -82,7 +88,9 @@ final class AmilSerializer
                         'issuer' => $certification->issuer,
                         'certificate_number' => $certification->certificate_number,
                         'issued_at' => $certification->issued_at?->toDateString(),
+                        'issued_at_formatted' => ApiFormat::date($certification->issued_at),
                         'expires_at' => $certification->expires_at?->toDateTimeString(),
+                        'expires_at_formatted' => ApiFormat::date($certification->expires_at),
                         'document_id' => $certification->document_id,
                     ])->values()->all()
                     : null,
@@ -92,8 +100,11 @@ final class AmilSerializer
                         'name' => $training->name,
                         'organizer' => $training->organizer,
                         'start_date' => $training->start_date?->toDateString(),
+                        'start_date_formatted' => ApiFormat::date($training->start_date),
                         'end_date' => $training->end_date?->toDateString(),
+                        'end_date_formatted' => ApiFormat::date($training->end_date),
                         'expires_at' => $training->expires_at?->toDateTimeString(),
+                        'expires_at_formatted' => ApiFormat::date($training->expires_at),
                         'certificate_number' => $training->certificate_number,
                         'document_id' => $training->document_id,
                     ])->values()->all()
@@ -114,7 +125,9 @@ final class AmilSerializer
                             'is_primary' => $assignment->is_primary,
                             'status' => $assignment->status,
                             'starts_at' => $assignment->starts_at?->toDateString(),
+                            'starts_at_formatted' => ApiFormat::date($assignment->starts_at),
                             'ends_at' => $assignment->ends_at?->toDateString(),
+                            'ends_at_formatted' => ApiFormat::date($assignment->ends_at),
                         ])->all()
                     : null,
                 'employments' => $amil->relationLoaded('employments')
@@ -124,7 +137,9 @@ final class AmilSerializer
                         'employment_type_name' => $employment->employmentType?->name,
                         'status' => $employment->status,
                         'starts_at' => $employment->starts_at?->toDateString(),
+                        'starts_at_formatted' => ApiFormat::date($employment->starts_at),
                         'ends_at' => $employment->ends_at?->toDateString(),
+                        'ends_at_formatted' => ApiFormat::date($employment->ends_at),
                         'contract_number' => $employment->contract_number,
                     ])->values()->all()
                     : null,
@@ -135,6 +150,7 @@ final class AmilSerializer
                         'document_type_name' => $document->documentType?->name,
                         'original_name' => $document->original_name,
                         'expires_at' => $document->expires_at?->toDateTimeString(),
+                        'expires_at_formatted' => ApiFormat::date($document->expires_at),
                     ])->values()->all()
                     : null,
             ],

@@ -4,6 +4,7 @@ namespace App\JsonApi\Serializers;
 
 use App\Http\Services\FileUploadService;
 use App\Models\Donatur\Donatur;
+use App\Support\ApiFormat;
 
 final class DonaturSerializer
 {
@@ -26,6 +27,7 @@ final class DonaturSerializer
                 'gender' => $donatur->gender,
                 'birth_place' => $donatur->birth_place,
                 'birth_date' => $donatur->birth_date?->toDateString(),
+                'birth_date_formatted' => ApiFormat::date($donatur->birth_date),
                 'nik' => $donatur->nik,
                 'npwp' => $donatur->npwp,
                 'npwz' => $donatur->npwz,
@@ -33,6 +35,7 @@ final class DonaturSerializer
                 'company_name' => $donatur->company_name,
                 'job_title' => $donatur->job_title,
                 'income' => $donatur->income,
+                'income_formatted' => ApiFormat::rupiah($donatur->income),
                 // File privat (KTP/KK) TIDAK pernah expose path/disk mentah — hanya flag +
                 // link download yang dicek authorization (skill msd-laravel-upload §6).
                 'home_photo_url' => $donatur->home_photo_path
