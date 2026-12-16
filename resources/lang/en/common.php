@@ -77,6 +77,7 @@ return [
     'loading' => 'Loading data...',
     'processing' => 'Processing...',
     'no_data' => 'No data yet.',
+    'date_range_separator' => 'to',
     'load_failed' => 'Failed to load data.',
     'load_entity_failed' => 'Failed to load :entity data.',
     'save_failed' => 'Failed to save data.',

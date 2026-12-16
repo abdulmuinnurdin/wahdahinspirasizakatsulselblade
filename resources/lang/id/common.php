@@ -78,6 +78,7 @@ return [
     'loading' => 'Memuat data...',
     'processing' => 'Memproses...',
     'no_data' => 'Belum ada data.',
+    'date_range_separator' => 's/d',
     'load_failed' => 'Gagal memuat data.',
     'load_entity_failed' => 'Gagal memuat data :entity.',
     'save_failed' => 'Gagal menyimpan data.',

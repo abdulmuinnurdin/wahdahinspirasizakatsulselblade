@@ -63,7 +63,9 @@ class AmilControllerTest extends TestCase
             ->assertOk()
             ->assertSeeText('Assignment/Position')
             ->assertDontSeeText('Amanah/Jabatan')
-            ->assertDontSeeText('This is standard panel footer');
+            ->assertDontSeeText('This is standard panel footer')
+            ->assertSee('"dateRangeSeparator":"to"', false)
+            ->assertDontSee("' s/d '", false);
 
         $this->actingAs($user)
             ->get(route('amil.edit', $amil))
