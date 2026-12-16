@@ -33,7 +33,7 @@
         <div class="col-sm-12 text-left">
             <a href="{{ route('donatur.index') }}" class="btn btn-default"><i
                     class="fa fa-arrow-left m-r-5"></i>{{ __('common.back_to_list') }}</a>
-            <a href="{{ route('donatur.edit', $donatur) }}" class="btn btn-info"><i
+            <a href="{{ route('donatur.edit', ['donatur' => $donatur->encryptedRouteKey()]) }}" class="btn btn-info"><i
                     class="fa fa-edit m-r-5"></i>{{ __('common.edit_label') }}</a>
         </div>
     </div>
