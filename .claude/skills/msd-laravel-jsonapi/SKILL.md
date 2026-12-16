@@ -197,7 +197,7 @@ Setiap attribute tanggal, datetime, dan uang dikirim berpasangan: nilai mentah d
 ```
 
 - Kolom `datetime` yang diinput user tanpa jam (mis. `expires_at`, `disbursed_at`) memakai `date()`, supaya tidak menampilkan jam palsu.
-- `null` tetap `null`. Zona waktu dan bahasa bulan diatur di `config/api-format.php`.
+- `null` tetap `null`. Zona waktu diatur di `config/api-format.php`. Nama bulan mengikuti bahasa user (locale request dari `SetLocale`): `15 Desember 2026` / `15 December 2026`.
 - `tests/Unit/JsonApi/SerializerFormattedFieldsTest.php` gagal kalau pasangannya lupa ditambahkan. Deteksi uang berdasarkan nama `*income`, `*expense`, `*amount`; kalau memakai nama lain, perluas pola di test itu.
 
 ## 4. Compound document (`included`)

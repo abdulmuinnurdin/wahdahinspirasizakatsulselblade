@@ -7,11 +7,12 @@ use DateTimeInterface;
 
 /**
  * Standar teks siap tampil untuk field `*_formatted` di response API.
- * Nilai mentah tetap dikirim di field aslinya.
+ * Nilai mentah tetap dikirim di field aslinya. Nama bulan mengikuti locale
+ * request (bahasa pilihan user, diset middleware SetLocale).
  */
 final class ApiFormat
 {
-    /** Contoh: "15 Desember 2026". */
+    /** Contoh: "15 Desember 2026" (id) / "15 December 2026" (en). */
     public static function date(DateTimeInterface|string|null $value): ?string
     {
         if (blank($value)) {
@@ -25,10 +26,10 @@ final class ApiFormat
             $date = $date->setTimezone(config('api-format.timezone'));
         }
 
-        return $date->locale(config('api-format.locale'))->translatedFormat('j F Y');
+        return $date->locale(app()->getLocale())->translatedFormat('j F Y');
     }
 
-    /** Contoh: "15 Desember 2026, 15:12". */
+    /** Contoh: "15 Desember 2026, 15:12" (id) / "15 December 2026, 15:12" (en). */
     public static function datetime(DateTimeInterface|string|null $value): ?string
     {
         if (blank($value)) {
@@ -37,7 +38,7 @@ final class ApiFormat
 
         return CarbonImmutable::parse($value)
             ->setTimezone(config('api-format.timezone'))
-            ->locale(config('api-format.locale'))
+            ->locale(app()->getLocale())
             ->translatedFormat('j F Y, H:i');
     }
 
