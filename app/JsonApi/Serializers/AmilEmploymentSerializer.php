@@ -3,6 +3,7 @@
 namespace App\JsonApi\Serializers;
 
 use App\Models\AmilEmployment\AmilEmployment;
+use App\Support\ApiFormat;
 
 final class AmilEmploymentSerializer
 {
@@ -17,7 +18,9 @@ final class AmilEmploymentSerializer
                 'employment_type_name' => $employment->employmentType?->name,
                 'status' => $employment->status,
                 'starts_at' => $employment->starts_at?->toDateString(),
+                'starts_at_formatted' => ApiFormat::date($employment->starts_at),
                 'ends_at' => $employment->ends_at?->toDateString(),
+                'ends_at_formatted' => ApiFormat::date($employment->ends_at),
                 'contract_number' => $employment->contract_number,
                 'notes' => $employment->notes,
             ],

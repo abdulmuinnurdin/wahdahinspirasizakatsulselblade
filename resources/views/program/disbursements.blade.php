@@ -279,7 +279,6 @@
 
             var state = { page: 1, totalPages: 1, editingId: null, search: '', tab: 'awaiting_me', actionId: null, decision: null };
             var searchDebounce = null;
-            var money = new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 });
 
             function apiRequest(method, url, body) {
                 var deferred = $.Deferred();
@@ -496,7 +495,7 @@
                         $('<td>').text(attrs.disbursement_code),
                         $('<td>').text(meta.labels.campaign || '-'),
                         $('<td>').text(meta.labels.organization_unit || '-'),
-                        $('<td class="text-right">').text(money.format(attrs.requested_amount)),
+                        $('<td class="text-right">').text(attrs.requested_amount_formatted),
                         $('<td>').text(statusText(resource)),
                         $actions
                     ));
@@ -578,18 +577,18 @@
                         detailRow(L.code, attrs.disbursement_code),
                         detailRow(L.campaign, labels.campaign),
                         detailRow(L.unit, labels.organization_unit),
-                        detailRow(L.activityDate, attrs.activity_date),
+                        detailRow(L.activityDate, attrs.activity_date_formatted),
                         detailRow(L.asnaf, labels.asnaf_category),
                         detailRow(L.mustahikCount, attrs.mustahik_count),
                         detailRow(L.pmCount, attrs.pm_count),
-                        detailRow(L.amount, money.format(attrs.requested_amount)),
+                        detailRow(L.amount, attrs.requested_amount_formatted),
                         detailRow(L.fundSource, labels.fund_source),
                         detailRow(L.distributionType, labels.distribution_type),
                         detailRow(L.notes, attrs.notes),
                         detailRow(L.status, I18N.statuses[attrs.status] || attrs.status),
                         detailRow(L.currentTier, labels.current_tier_organization_unit),
                         detailRow(L.submittedBy, labels.submitted_by),
-                        detailRow(L.disbursedAt, attrs.disbursed_at ? new Date(attrs.disbursed_at).toLocaleDateString() : null)
+                        detailRow(L.disbursedAt, attrs.disbursed_at_formatted)
                     );
 
                     var $history = $('#md-history-body').empty();
@@ -601,7 +600,7 @@
                             $('<td>').text(approval.meta.labels.approver || '-'),
                             $('<td>').text(I18N.decisions[a.decision] || a.decision),
                             $('<td>').text(a.decision_note || '-'),
-                            $('<td>').text(a.decided_at ? new Date(a.decided_at).toLocaleString() : '-')
+                            $('<td>').text(a.decided_at_formatted || '-')
                         ));
                     });
                     if (!$history.children().length) {

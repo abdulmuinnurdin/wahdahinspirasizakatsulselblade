@@ -531,6 +531,7 @@ class ProgramDisbursementApprovalTest extends TestCase
 
         $response->assertStatus(200)
             ->assertJsonPath('data.attributes.status', ProgramDisbursement::STATUS_DISBURSED)
+            ->assertJsonPath('data.attributes.disbursed_at_formatted', '10 Desember 2026')
             ->assertJsonPath('data.relationships.disbursed-by.data.id', (string) $finance->id);
 
         $this->recordApiExample('v1', 'Program Disbursements', 'Disburse SPP', 'POST', '/api/v1/program-disbursements/{id}/disburse', $response, $payload);

@@ -309,7 +309,7 @@
             function period(attrs) {
                 if (!attrs.start_date && !attrs.end_date) { return '-'; }
 
-                return (attrs.start_date || '…') + ' – ' + (attrs.end_date || '…');
+                return (attrs.start_date_formatted || '…') + ' – ' + (attrs.end_date_formatted || '…');
             }
 
             function renderRows(items) {

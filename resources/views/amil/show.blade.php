@@ -229,7 +229,7 @@
                 $('#dt-code').text(attrs.code || I18N.none);
                 $('#dt-phone').text(attrs.phone || I18N.none);
                 $('#dt-place-of-birth').text(attrs.place_of_birth || I18N.none);
-                $('#dt-date-of-birth').text(attrs.date_of_birth || I18N.none);
+                $('#dt-date-of-birth').text(attrs.date_of_birth_formatted || I18N.none);
 
                 var assignments = attrs.assignments || [];
                 var activeAssignment = assignments.find(function(a) {
@@ -264,11 +264,11 @@
                 } else if (membership.status === 'active') {
                     $('#dt-membership-status').html('<span class="label label-success">' + I18N
                         .membershipActive + '</span>');
-                    $('#dt-started-at-label').text(membership.starts_at);
+                    $('#dt-started-at-label').text(membership.starts_at_formatted);
                 } else {
                     $('#dt-membership-status').html('<span class="label label-default">' + I18N
                         .membershipEnded + '</span>');
-                    $('#dt-started-at-label').text(membership.ends_at);
+                    $('#dt-started-at-label').text(membership.ends_at_formatted);
                 }
 
                 fillList('#dt-address-list', '#dt-address-count', attrs.addresses || [], function(item) {
@@ -284,7 +284,7 @@
                 fillList('#dt-family-list', '#dt-family-count', attrs.family_members || [], function(item) {
                     return $('<span>').text(
                         relationshipLabel(item.relationship_type) + ': ' + item.name +
-                        (item.date_of_birth ? ' (' + item.date_of_birth + ')' : '')
+                        (item.date_of_birth ? ' (' + item.date_of_birth_formatted + ')' : '')
                     );
                 });
 
@@ -297,15 +297,15 @@
 
                 fillList('#dt-certification-list', null, attrs.certifications || [], function(item) {
                     return $('<span>').text(
-                        item.name + ' — ' + item.issuer + ' (' + (item.issued_at || '-') +
-                        (item.expires_at ? ' s/d ' + item.expires_at : '') + ')'
+                        item.name + ' — ' + item.issuer + ' (' + (item.issued_at_formatted || '-') +
+                        (item.expires_at ? ' s/d ' + item.expires_at_formatted : '') + ')'
                     );
                 });
 
                 fillList('#dt-training-list', null, attrs.trainings || [], function(item) {
                     return $('<span>').text(
-                        item.name + ' — ' + item.organizer + ' (' + (item.start_date || '-') +
-                        (item.end_date ? ' s/d ' + item.end_date : '') + ')'
+                        item.name + ' — ' + item.organizer + ' (' + (item.start_date_formatted || '-') +
+                        (item.end_date ? ' s/d ' + item.end_date_formatted : '') + ')'
                     );
                 });
 
@@ -317,8 +317,8 @@
                         (item.organization_unit_name || '-') + ' — ' + (item.position_name || '-') +
                         ' ' +
                         assignmentStatusBadge(item.status) + primary +
-                        '<br><small class="text-muted">' + (item.starts_at || '-') + ' s/d ' + (item
-                            .ends_at || '-') + '</small>'
+                        '<br><small class="text-muted">' + (item.starts_at_formatted || '-') + ' s/d ' + (item
+                            .ends_at_formatted || '-') + '</small>'
                     );
                 });
 

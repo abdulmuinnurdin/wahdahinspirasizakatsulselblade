@@ -209,7 +209,9 @@ class MustahikControllerTest extends TestCase
                 ])],
             ], ['Content-Type' => self::MEDIA_TYPE, 'Accept' => self::MEDIA_TYPE]);
 
-        $response->assertStatus(201)->assertJsonPath('data.attributes.total_family_income', '1550000.00');
+        $response->assertStatus(201)
+            ->assertJsonPath('data.attributes.total_family_income', '1550000.00')
+            ->assertJsonPath('data.attributes.total_family_income_formatted', 'Rp. 1.550.000,-');
 
         $mustahikId = $response->json('data.id');
         $updatePayload = ['data' => ['type' => 'mustahiks', 'attributes' => ['spouse_income' => 0]]];

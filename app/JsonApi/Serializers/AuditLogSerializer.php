@@ -3,6 +3,7 @@
 namespace App\JsonApi\Serializers;
 
 use App\Models\AuditLog\AuditLog;
+use App\Support\ApiFormat;
 
 final class AuditLogSerializer
 {
@@ -27,6 +28,7 @@ final class AuditLogSerializer
                 'ip_address' => $log->ip_address,
                 'trace_id' => $log->trace_id,
                 'created_at' => $log->created_at?->toDateTimeString(),
+                'created_at_formatted' => ApiFormat::datetime($log->created_at),
             ],
         ];
     }

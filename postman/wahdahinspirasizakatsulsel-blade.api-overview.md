@@ -2,6 +2,9 @@
 
 Penjelasan singkat tiap grup endpoint di `wahdahinspirasizakatsulsel-blade.postman_collection.json` terhadap penggunaannya di web (Blade admin portal). Source of truth tetap `routes/api.php` — dokumen ini hanya ringkasan kontekstual, bukan pengganti kode.
 
+## Format Tanggal & Uang
+Setiap field tanggal/uang punya pasangan `{field}_formatted` untuk ditampilkan (`15 Desember 2026`, `15 Desember 2026, 15:12` WITA, `Rp. 5.000,-`). Untuk mengirim data, mengurutkan, atau menghitung, pakai field aslinya.
+
 ## Auth
 `POST /auth/login`, `GET /auth/me`, `DELETE /auth/logout` — login/logout session user web, ambil data user yang sedang aktif untuk header/sidebar.
 

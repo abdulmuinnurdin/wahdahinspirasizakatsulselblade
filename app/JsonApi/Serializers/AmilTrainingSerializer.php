@@ -3,6 +3,7 @@
 namespace App\JsonApi\Serializers;
 
 use App\Models\AmilTraining\AmilTraining;
+use App\Support\ApiFormat;
 
 final class AmilTrainingSerializer
 {
@@ -16,8 +17,11 @@ final class AmilTrainingSerializer
                 'name' => $training->name,
                 'organizer' => $training->organizer,
                 'start_date' => $training->start_date?->toDateString(),
+                'start_date_formatted' => ApiFormat::date($training->start_date),
                 'end_date' => $training->end_date?->toDateString(),
+                'end_date_formatted' => ApiFormat::date($training->end_date),
                 'expires_at' => $training->expires_at?->toDateTimeString(),
+                'expires_at_formatted' => ApiFormat::date($training->expires_at),
                 'certificate_number' => $training->certificate_number,
                 'document_id' => $training->document_id,
             ],

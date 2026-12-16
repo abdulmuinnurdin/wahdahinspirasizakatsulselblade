@@ -3,6 +3,7 @@
 namespace App\JsonApi\Serializers;
 
 use App\Models\AmilCertification\AmilCertification;
+use App\Support\ApiFormat;
 
 final class AmilCertificationSerializer
 {
@@ -17,7 +18,9 @@ final class AmilCertificationSerializer
                 'issuer' => $certification->issuer,
                 'certificate_number' => $certification->certificate_number,
                 'issued_at' => $certification->issued_at?->toDateString(),
+                'issued_at_formatted' => ApiFormat::date($certification->issued_at),
                 'expires_at' => $certification->expires_at?->toDateTimeString(),
+                'expires_at_formatted' => ApiFormat::date($certification->expires_at),
                 'document_id' => $certification->document_id,
             ],
         ];

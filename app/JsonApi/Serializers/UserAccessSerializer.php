@@ -3,6 +3,7 @@
 namespace App\JsonApi\Serializers;
 
 use App\Models\UserAccess\UserAccess;
+use App\Support\ApiFormat;
 
 final class UserAccessSerializer
 {
@@ -18,7 +19,9 @@ final class UserAccessSerializer
                 'organization_unit_id' => $userAccess->organization_unit_id,
                 'organization_unit_name' => $userAccess->relationLoaded('organizationUnit') ? $userAccess->organizationUnit?->name : null,
                 'starts_at' => $userAccess->starts_at?->toIso8601String(),
+                'starts_at_formatted' => ApiFormat::date($userAccess->starts_at),
                 'ends_at' => $userAccess->ends_at?->toIso8601String(),
+                'ends_at_formatted' => ApiFormat::date($userAccess->ends_at),
                 'is_active' => $userAccess->is_active,
             ],
         ];

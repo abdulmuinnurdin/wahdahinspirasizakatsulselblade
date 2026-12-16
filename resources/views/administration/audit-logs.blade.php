@@ -134,7 +134,7 @@ $i18n = [
                 var attrs = resource.attributes;
 
                 var $row = $('<tr>');
-                $row.append($('<td>').text(attrs.created_at));
+                $row.append($('<td>').text(attrs.created_at_formatted));
                 $row.append($('<td>').text(attrs.actor_name || '-'));
                 $row.append($('<td>').html('<span class="label label-info">' + attrs.event + '</span>'));
                 $row.append($('<td>').text((attrs.auditable_type || '').split('\\').pop()));

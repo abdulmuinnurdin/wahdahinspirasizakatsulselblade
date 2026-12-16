@@ -440,8 +440,8 @@ $i18n = [
                 var $row = $('<tr>');
                 $row.append($('<td>').text(attrs.access_level_code));
                 $row.append($('<td>').text(attrs.organization_unit_name || '-'));
-                $row.append($('<td>').text(attrs.starts_at ? attrs.starts_at.substring(0, 10) : '-'));
-                $row.append($('<td>').text(attrs.ends_at ? attrs.ends_at.substring(0, 10) : '-'));
+                $row.append($('<td>').text(attrs.starts_at_formatted || '-'));
+                $row.append($('<td>').text(attrs.ends_at_formatted || '-'));
                 $row.append($('<td>').html(statusBadge(attrs.is_active)));
 
                 var $actions = $('<td>');

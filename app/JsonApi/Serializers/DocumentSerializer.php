@@ -3,6 +3,7 @@
 namespace App\JsonApi\Serializers;
 
 use App\Models\Document\Document;
+use App\Support\ApiFormat;
 
 final class DocumentSerializer
 {
@@ -18,6 +19,7 @@ final class DocumentSerializer
                 'mime_type' => $document->mime_type,
                 'size' => $document->size,
                 'expires_at' => $document->expires_at?->toDateTimeString(),
+                'expires_at_formatted' => ApiFormat::date($document->expires_at),
             ],
         ];
     }

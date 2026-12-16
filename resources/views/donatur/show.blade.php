@@ -326,7 +326,7 @@ konsisten dengan amil/show.blade.php. --}}
                     $('#dt-longitude').text(attrs.longitude || I18N.none);
                     $('#dt-gender').text(genderLabel(attrs.gender));
                     $('#dt-birth-place').text(attrs.birth_place || I18N.none);
-                    $('#dt-birth-date').text(attrs.birth_date || I18N.none);
+                    $('#dt-birth-date').text(attrs.birth_date_formatted || I18N.none);
                     $('#dt-nik').text(attrs.nik || I18N.none);
                     $('#dt-npwp').text(attrs.npwp || I18N.none);
                     $('#dt-npwz').text(attrs.npwz || I18N.none);
@@ -335,7 +335,7 @@ konsisten dengan amil/show.blade.php. --}}
                     $('#dt-company-name').text(attrs.company_name || I18N.none);
                     $('#dt-job-title').text(attrs.job_title || I18N.none);
                     $('#dt-business-field').text(businessFieldName);
-                    $('#dt-income').text(attrs.income || I18N.none);
+                    $('#dt-income').text(attrs.income_formatted || I18N.none);
                     $('#dt-education-level').text(educationLevelName);
 
                     if (attrs.home_photo_url) {

@@ -272,7 +272,7 @@ $i18n = [
                 $row.append($('<td>').text(resource.id));
                 $row.append($('<td>').text(attrs.year));
                 $row.append($('<td>').text(attrs.name));
-                $row.append($('<td>').text(attrs.target_amount !== null ? attrs.target_amount : '-'));
+                $row.append($('<td>').text(attrs.target_amount_formatted || '-'));
                 $row.append($('<td>').text(statusLabel(attrs.status)));
                 $row.append(
                     $('<td>').append(
