@@ -1,6 +1,6 @@
 {
     "version": "v1",
-    "generated_at": "2026-12-16T10:14:09+00:00",
+    "generated_at": "2026-12-16T10:24:39+00:00",
     "examples": {
         "Amils > Create Amil": {
             "group": "Amils",
@@ -5006,6 +5006,207 @@
             },
             "captured_by": "Tests\\Feature\\Api\\V1\\Program\\ProgramDisbursementApprovalTest::test_financial_fields_editable_only_before_first_decision",
             "captured_at": "2026-12-16T01:33:40+00:00"
+        },
+        "Program Monitoring > List Program Campaign Monitoring": {
+            "group": "Program Monitoring",
+            "name": "List Program Campaign Monitoring",
+            "method": "GET",
+            "uri": "/api/v1/program-monitoring/{id}/campaigns",
+            "status": 200,
+            "request": null,
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": [
+                        {
+                            "type": "program-campaign-monitorings",
+                            "id": "2",
+                            "attributes": {
+                                "name": "Et molestias iure nam iste quo.",
+                                "status": "ongoing",
+                                "target_amount": "446795688.84",
+                                "target_amount_formatted": "Rp. 446.795.688,84",
+                                "donation_amount": "0.00",
+                                "donation_amount_formatted": "Rp. 0,-",
+                                "submitted_amount": "0.00",
+                                "submitted_amount_formatted": "Rp. 0,-",
+                                "approved_amount": "0.00",
+                                "approved_amount_formatted": "Rp. 0,-",
+                                "disbursed_amount": "0.00",
+                                "disbursed_amount_formatted": "Rp. 0,-",
+                                "distribution_percentage": null,
+                                "goal_achievement_percentage": 0
+                            },
+                            "relationships": {
+                                "program-campaign": {
+                                    "data": {
+                                        "type": "program-campaigns",
+                                        "id": "2"
+                                    }
+                                },
+                                "program": {
+                                    "data": {
+                                        "type": "programs",
+                                        "id": "1"
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "type": "program-campaign-monitorings",
+                            "id": "1",
+                            "attributes": {
+                                "name": "Explicabo illum vero et qui.",
+                                "status": "ongoing",
+                                "target_amount": "199837617.70",
+                                "target_amount_formatted": "Rp. 199.837.617,70",
+                                "donation_amount": "0.00",
+                                "donation_amount_formatted": "Rp. 0,-",
+                                "submitted_amount": "100.00",
+                                "submitted_amount_formatted": "Rp. 100,-",
+                                "approved_amount": "100.00",
+                                "approved_amount_formatted": "Rp. 100,-",
+                                "disbursed_amount": "70.00",
+                                "disbursed_amount_formatted": "Rp. 70,-",
+                                "distribution_percentage": null,
+                                "goal_achievement_percentage": 7
+                            },
+                            "relationships": {
+                                "program-campaign": {
+                                    "data": {
+                                        "type": "program-campaigns",
+                                        "id": "1"
+                                    }
+                                },
+                                "program": {
+                                    "data": {
+                                        "type": "programs",
+                                        "id": "1"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "meta": {
+                        "total": 2,
+                        "donation_available": false
+                    }
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\Program\\ProgramMonitoringControllerTest::test_campaign_rollup_returns_totals_per_campaign",
+            "captured_at": "2026-12-16T10:24:39+00:00"
+        },
+        "Program Monitoring > List Program Monitoring": {
+            "group": "Program Monitoring",
+            "name": "List Program Monitoring",
+            "method": "GET",
+            "uri": "/api/v1/program-monitoring?filter[year]=2026",
+            "status": 200,
+            "request": null,
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": [
+                        {
+                            "type": "program-monitorings",
+                            "id": "1",
+                            "attributes": {
+                                "program_code": "PRG-576065",
+                                "name": "Est eum voluptate fugiat.",
+                                "status": "active",
+                                "target_amount": "401436931.57",
+                                "target_amount_formatted": "Rp. 401.436.931,57",
+                                "donation_amount": "0.00",
+                                "donation_amount_formatted": "Rp. 0,-",
+                                "submitted_amount": "310.00",
+                                "submitted_amount_formatted": "Rp. 310,-",
+                                "approved_amount": "240.00",
+                                "approved_amount_formatted": "Rp. 240,-",
+                                "disbursed_amount": "160.00",
+                                "disbursed_amount_formatted": "Rp. 160,-",
+                                "distribution_percentage": null,
+                                "goal_achievement_percentage": 16
+                            },
+                            "relationships": {
+                                "program": {
+                                    "data": {
+                                        "type": "programs",
+                                        "id": "1"
+                                    }
+                                },
+                                "annual-goal": {
+                                    "data": {
+                                        "type": "annual-goals",
+                                        "id": "1"
+                                    }
+                                },
+                                "program-cluster": {
+                                    "data": {
+                                        "type": "program-clusters",
+                                        "id": "1"
+                                    }
+                                },
+                                "program-field": {
+                                    "data": {
+                                        "type": "program-fields",
+                                        "id": "1"
+                                    }
+                                },
+                                "organization-unit": {
+                                    "data": {
+                                        "type": "organization-units",
+                                        "id": "2"
+                                    }
+                                }
+                            },
+                            "meta": {
+                                "labels": {
+                                    "annual_goal": "Goals Tahunan 2015",
+                                    "program_cluster": "velit voluptatibus",
+                                    "program_field": "modi ab",
+                                    "organization_unit": "Provinsi 1"
+                                }
+                            }
+                        }
+                    ],
+                    "meta": {
+                        "total": 1,
+                        "donation_available": false,
+                        "summary": {
+                            "program_count": 1,
+                            "annual_goal": {
+                                "id": "1",
+                                "year": 2026,
+                                "name": "Goals Tahunan 2015",
+                                "target_amount": "1000.00",
+                                "target_amount_formatted": "Rp. 1.000,-"
+                            },
+                            "donation_amount": "0.00",
+                            "donation_amount_formatted": "Rp. 0,-",
+                            "submitted_amount": "310.00",
+                            "submitted_amount_formatted": "Rp. 310,-",
+                            "approved_amount": "240.00",
+                            "approved_amount_formatted": "Rp. 240,-",
+                            "disbursed_amount": "160.00",
+                            "disbursed_amount_formatted": "Rp. 160,-",
+                            "distribution_percentage": null,
+                            "goal_achievement_percentage": 16
+                        }
+                    }
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\Program\\ProgramMonitoringControllerTest::test_totals_are_aggregated_by_status_per_program",
+            "captured_at": "2026-12-16T10:24:36+00:00"
         },
         "Programs > Create Program": {
             "group": "Programs",
