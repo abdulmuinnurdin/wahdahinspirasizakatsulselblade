@@ -32,7 +32,7 @@ tabel biasa.
    | Isian | Wajib? | Penjelasan |
    |---|---|---|
    | ID Amil | Ya | ID Amil yang mengajukan cuti |
-   | Jenis Cuti ID | Ya | ID jenis cuti (lihat tabel **Jenis Cuti**) |
+   | ID Jenis Cuti | Ya | ID jenis cuti (lihat tabel **Jenis Cuti**) |
    | Mulai | Ya | Tanggal mulai cuti |
    | Selesai | Ya | Tanggal selesai cuti |
    | Alasan | Ya | Alasan mengajukan cuti |
@@ -83,6 +83,6 @@ menunjukkan riwayat kehadiran.
 | Pesan | Penyebab | Yang harus dilakukan |
 |---|---|---|
 | ... tidak valid / tidak ditemukan | ID Amil, jenis cuti, atau amanah salah | Cek kembali ID di tabel menu terkait |
-| end_date tidak boleh lebih awal dari start_date | Tanggal **Selesai** lebih awal dari **Mulai** | Perbaiki urutan tanggal cuti |
-| Leave request ini sudah diproses sebelumnya | Pengajuan sudah disetujui/ditolak oleh pengguna lain | Muat ulang halaman untuk melihat status terbaru |
+| Tanggal selesai tidak boleh lebih awal dari tanggal mulai | Tanggal **Selesai** lebih awal dari **Mulai** | Perbaiki urutan tanggal cuti |
+| Pengajuan cuti ini sudah diproses sebelumnya | Pengajuan sudah disetujui/ditolak oleh pengguna lain | Muat ulang halaman untuk melihat status terbaru |
 | Amanah ini sudah berakhir, tidak dapat dipakai untuk absensi | Amanah Amil sudah diakhiri | Gunakan ID amanah yang masih aktif |
