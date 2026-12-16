@@ -39,6 +39,7 @@ return [
         'programs' => env('MASTERDATA_PROGRAM_PAGE_SIZE', 10),
         'program_campaigns' => env('MASTERDATA_PROGRAM_CAMPAIGN_PAGE_SIZE', 10),
         'program_disbursements' => env('MASTERDATA_PROGRAM_DISBURSEMENT_PAGE_SIZE', 10),
+        'program_monitoring' => env('MASTERDATA_PROGRAM_MONITORING_PAGE_SIZE', 10),
         'annual_goals' => env('MASTERDATA_ANNUAL_GOAL_PAGE_SIZE', 10),
     ],
 

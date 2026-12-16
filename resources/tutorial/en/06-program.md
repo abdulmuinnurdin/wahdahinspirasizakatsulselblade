@@ -171,6 +171,34 @@ just like Master Data:
 | **Fund Source** | Where distributed funds come from | Disbursement Request form |
 | **Distribution Type** | Forms of distribution | Disbursement Request form |
 
+## 7. Program Dashboard
+
+**How to open:** *Sidebar → Program → Program Dashboard*
+
+This page summarises how funds are used per Program and Campaign. It is read-only.
+
+> **Who can use it:** users with both the `program.view` **and** `program-disbursement.view`
+> permissions. Figures only cover Programs within your access scope.
+
+1. Choose a **Year**, **Program Cluster**, **Program Field** or **Organization Unit**. The figures
+   update immediately. Choosing a unit includes all units below it.
+2. Read the summary at the top:
+
+   | Figure | Meaning |
+   |---|---|
+   | **Total Donations Received** | Donations received for campaigns under the Program |
+   | **Total Funds Submitted** | Sum of all disbursement requests, including rejected ones |
+   | **Total Funds Approved** | Sum of requests with status Approved or Disbursed |
+   | **Total Funds Disbursed** | Sum of requests with status Disbursed |
+   | **% Distributed** | Funds disbursed compared to donations received |
+   | **% of Annual Goal** | Funds disbursed compared to the Annual Goal target amount for the selected year |
+
+3. In the **Breakdown per Program** table, click the **+** in front of a Program name to see the
+   breakdown per campaign.
+
+> The Donation Transaction module is not available yet. Until then, **Total Donations Received** is 0
+> and **% Distributed** is shown as "–".
+
 ## If an Error Message Appears
 
 | Message | Cause | What to do |

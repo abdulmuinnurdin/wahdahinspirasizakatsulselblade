@@ -171,6 +171,34 @@ Data Master:
 | **Sumber Dana** | Asal dana penyaluran | Form SPP |
 | **Jenis Penyaluran** | Bentuk penyaluran | Form SPP |
 
+## 7. Dasbor Program
+
+**Cara membuka:** *Sidebar → Program → Dasbor Program*
+
+Halaman ini merangkum penggunaan dana per Program dan Kampanye. Isinya hanya untuk dibaca.
+
+> **Siapa yang bisa memakai:** pengguna yang memiliki izin akses `program.view` **dan**
+> `program-disbursement.view`. Angka hanya mencakup Program dalam cakupan akses Anda.
+
+1. Pilih **Tahun**, **Klaster Program**, **Bidang Program**, atau **Unit Organisasi**. Angka
+   langsung diperbarui. Memilih sebuah unit berarti termasuk semua unit di bawahnya.
+2. Lihat ringkasan di bagian atas:
+
+   | Angka | Arti |
+   |---|---|
+   | **Total Donasi Diterima** | Donasi yang masuk untuk kampanye di bawah Program |
+   | **Total Dana Diajukan** | Jumlah semua SPP, termasuk yang ditolak |
+   | **Total Dana Disetujui** | Jumlah SPP berstatus Disetujui dan Dicairkan |
+   | **Total Dana Tersalurkan** | Jumlah SPP berstatus Dicairkan |
+   | **% Penyaluran** | Dana tersalurkan dibanding donasi diterima |
+   | **% Capaian Target Tahunan** | Dana tersalurkan dibanding target dana Target Tahunan pada tahun yang dipilih |
+
+3. Di tabel **Rincian per Program**, klik tanda **+** di depan nama Program untuk melihat rincian
+   per kampanye.
+
+> Modul Transaksi Donasi belum tersedia. Selama itu **Total Donasi Diterima** bernilai 0 dan
+> **% Penyaluran** tampil sebagai tanda "–".
+
 ## Jika Muncul Pesan Error
 
 | Pesan | Penyebab | Yang harus dilakukan |

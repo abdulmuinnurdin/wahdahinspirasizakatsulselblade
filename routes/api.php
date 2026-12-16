@@ -47,6 +47,7 @@ use App\Http\Controllers\Api\V1\Program\AnnualGoalController;
 use App\Http\Controllers\Api\V1\Program\ProgramCampaignController;
 use App\Http\Controllers\Api\V1\Program\ProgramController;
 use App\Http\Controllers\Api\V1\Program\ProgramDisbursementController;
+use App\Http\Controllers\Api\V1\Program\ProgramMonitoringController;
 use App\Http\Controllers\Api\V1\TwoFactorController;
 use App\Http\Middleware\EnforceJsonApi;
 use Illuminate\Support\Facades\Route;
@@ -262,6 +263,10 @@ Route::middleware(EnforceJsonApi::class)
             Route::post('/program-disbursements/{programDisbursement}/approve', [ProgramDisbursementController::class, 'approve']);
             Route::post('/program-disbursements/{programDisbursement}/reject', [ProgramDisbursementController::class, 'reject']);
             Route::post('/program-disbursements/{programDisbursement}/disburse', [ProgramDisbursementController::class, 'disburse']);
+
+            // Dashboard Monitoring Program (.prd/feature/16-program-management.md FR-PRG-10). Hanya baca.
+            Route::get('/program-monitoring', [ProgramMonitoringController::class, 'index']);
+            Route::get('/program-monitoring/{program}/campaigns', [ProgramMonitoringController::class, 'campaigns']);
 
             // Donatur (.prd/feature/14-master-donatur.md): tanpa delete, hanya transisi status
             // (BR-DNT-14). List di-scope per wilayah lewat OrganizationUnitAccessService (BR-DNT-13).

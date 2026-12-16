@@ -168,6 +168,19 @@ Tanggal Pencairan = hari ini.
 | `test@example.com` (scope All Organization, tanpa unit) | Tambah SPP | *Anda belum terdaftar di unit organisasi mana pun...* |
 | `operator.sulbar@example.com` | Buka SPP & Approval | SPP Sulsel tidak terlihat |
 
+## 6b. Dasbor Program
+
+**Login sebagai:** `staf.program@example.com`, setelah SPP A dicairkan dan SPP B ditolak.
+**Menu:** *Program → Dasbor Program*, **Tahun** `2027`.
+
+| Yang dicek | Hasil yang diharapkan |
+|---|---|
+| Total Dana Diajukan | Jumlah SPP A + SPP B (SPP ditolak tetap dihitung) |
+| Total Dana Disetujui dan Total Dana Tersalurkan | Hanya SPP A |
+| % Capaian Target Tahunan | Nominal SPP A ÷ 5.000.000.000 × 100 |
+| Total Donasi Diterima dan % Penyaluran | `Rp. 0,-` dan `–` (modul Transaksi Donasi belum ada) |
+| Klik **+** pada Program Demo Modal Usaha Mikro | Muncul rincian per kampanye |
+
 ## 7. Uji Pengganti Approver (opsional, untuk developer/QA)
 
 1. Ajukan SPP C (isi bebas seperti SPP A).
