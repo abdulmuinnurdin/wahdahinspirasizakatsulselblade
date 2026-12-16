@@ -34,7 +34,7 @@
         <div class="col-sm-12 text-left">
             <a href="{{ route('amil.index') }}" class="btn btn-default"><i
                     class="fa fa-arrow-left m-r-5"></i>{{ __('common.back_to_list') }}</a>
-            <a href="{{ route('amil.edit', $amil) }}" class="btn btn-warning"><i
+            <a href="{{ route('amil.edit', ['amil' => $amil->encryptedRouteKey()]) }}" class="btn btn-warning"><i
                     class="fa fa-edit m-r-5"></i>{{ __('common.edit_label') }}</a>
         </div>
     </div>

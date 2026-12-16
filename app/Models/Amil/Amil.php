@@ -13,6 +13,7 @@ use App\Models\AmilTraining\AmilTraining;
 use App\Models\Document\Document;
 use App\Models\OrganizationMember\OrganizationMember;
 use App\Models\User;
+use App\Traits\HasEncryptedRouteBinding;
 use Database\Factories\Amil\AmilFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -27,7 +28,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 class Amil extends Model
 {
     /** @use HasFactory<AmilFactory> */
-    use HasFactory;
+    use HasEncryptedRouteBinding, HasFactory;
 
     public const STATUS_ACTIVE = 'active';
 

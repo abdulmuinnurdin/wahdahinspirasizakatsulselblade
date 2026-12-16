@@ -137,8 +137,9 @@ $i18n = [
         var API_BASE = '/api/v1';
         var MEDIA_TYPE = 'application/vnd.api+json';
         var PAGE_SIZE = {{ (int) $pageSize }};
-        var EDIT_URL_TEMPLATE = '{{ route('donatur.edit', ['donatur' => '__ID__']) }}';
-        var SHOW_URL_TEMPLATE = '{{ route('donatur.show', ['donatur' => '__ID__']) }}';
+        // msd-laravel-url §2.6: link halaman dibangun dari attributes.url_key, bukan resource.id.
+        var EDIT_URL_TEMPLATE = '{{ route('donatur.edit', ['donatur' => '__KEY__']) }}';
+        var SHOW_URL_TEMPLATE = '{{ route('donatur.show', ['donatur' => '__KEY__']) }}';
         var csrfToken = $('meta[name="csrf-token"]').attr('content');
 
         var I18N = @json($i18n);
@@ -373,14 +374,15 @@ $i18n = [
                 $row.append($('<td>').html(statusBadge(attrs.status)));
 
                 var $actions = $('<td>');
+                var urlKey = encodeURIComponent(attrs.url_key);
                 $actions.append(
                     $('<a>').addClass('btn btn-xs btn-default m-r-5')
-                        .attr('href', SHOW_URL_TEMPLATE.replace('__ID__', resource.id))
+                        .attr('href', SHOW_URL_TEMPLATE.replace('__KEY__', urlKey))
                         .html('<i class="fa fa-eye m-r-5"></i>' + I18N.detailLabel)
                 );
                 $actions.append(
                     $('<a>').addClass('btn btn-xs btn-info m-r-5')
-                        .attr('href', EDIT_URL_TEMPLATE.replace('__ID__', resource.id))
+                        .attr('href', EDIT_URL_TEMPLATE.replace('__KEY__', urlKey))
                         .html('<i class="fa fa-edit m-r-5"></i>' + I18N.editLabel)
                 );
 
