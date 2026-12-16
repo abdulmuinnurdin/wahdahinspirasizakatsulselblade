@@ -89,6 +89,28 @@
                     <li class="{{ request()->routeIs('master-data.business-fields') ? 'active' : '' }}"><a
                             href="{{ route('master-data.business-fields') }}">{{ __('master-data.business_fields.entity') }}</a>
                     </li>
+                    <li>
+                        <a href="#">Program <span class="fa arrow"></span></a>
+                        <ul class="nav nav-third-level">
+                            
+                            <li class="{{ request()->routeIs('master-data.program-clusters') ? 'active' : '' }}"><a
+                                    href="{{ route('master-data.program-clusters') }}">{{ __('master-data.program_clusters.entity') }}</a>
+                            </li>
+                            <li class="{{ request()->routeIs('master-data.program-fields') ? 'active' : '' }}"><a
+                                    href="{{ route('master-data.program-fields') }}">{{ __('master-data.program_fields.entity') }}</a>
+                            </li>
+                            <li class="{{ request()->routeIs('master-data.asnaf-categories') ? 'active' : '' }}"><a
+                                    href="{{ route('master-data.asnaf-categories') }}">{{ __('master-data.asnaf_categories.entity') }}</a>
+                            </li>
+                            <li class="{{ request()->routeIs('master-data.fund-sources') ? 'active' : '' }}"><a
+                                    href="{{ route('master-data.fund-sources') }}">{{ __('master-data.fund_sources.entity') }}</a>
+                            </li>
+                            <li class="{{ request()->routeIs('master-data.distribution-types') ? 'active' : '' }}"><a
+                                    href="{{ route('master-data.distribution-types') }}">{{ __('master-data.distribution_types.entity') }}</a>
+                            </li>
+
+                        </ul>
+                    </li>
                 </ul>
             </li>
             <li
@@ -107,7 +129,7 @@
                     : '' }}">
                 <a href="#" class="material-ripple"><i class="material-icons">receipt</i>
                     {{ __('program.menu_group') }}<span class="fa arrow"></span></a>
-                <ul class="nav nav-second-level">
+                <ul class="nav nav-second-level">                    
                     <li class="{{ request()->routeIs('program.annual-goals') ? 'active' : '' }}"><a
                             href="{{ route('program.annual-goals') }}">{{ __('program.annual_goals.menu') }}</a></li>
                     <li class="{{ request()->routeIs('program.programs') ? 'active' : '' }}"><a
@@ -115,21 +137,7 @@
                     <li class="{{ request()->routeIs('program.campaigns') ? 'active' : '' }}"><a
                             href="{{ route('program.campaigns') }}">{{ __('program.campaigns.menu') }}</a></li>
                     <li class="{{ request()->routeIs('program.disbursements') ? 'active' : '' }}"><a
-                            href="{{ route('program.disbursements') }}">{{ __('program.disbursements.menu') }}</a></li>
-                    <li class="{{ request()->routeIs('master-data.program-clusters') ? 'active' : '' }}"><a
-                            href="{{ route('master-data.program-clusters') }}">{{ __('master-data.program_clusters.entity') }}</a>
-                    </li>
-                    <li class="{{ request()->routeIs('master-data.program-fields') ? 'active' : '' }}"><a
-                            href="{{ route('master-data.program-fields') }}">{{ __('master-data.program_fields.entity') }}</a>
-                    </li>
-                    <li class="{{ request()->routeIs('master-data.asnaf-categories') ? 'active' : '' }}"><a
-                            href="{{ route('master-data.asnaf-categories') }}">{{ __('master-data.asnaf_categories.entity') }}</a>
-                    </li>
-                    <li class="{{ request()->routeIs('master-data.fund-sources') ? 'active' : '' }}"><a
-                            href="{{ route('master-data.fund-sources') }}">{{ __('master-data.fund_sources.entity') }}</a>
-                    </li>
-                    <li class="{{ request()->routeIs('master-data.distribution-types') ? 'active' : '' }}"><a
-                            href="{{ route('master-data.distribution-types') }}">{{ __('master-data.distribution_types.entity') }}</a>
+                            href="{{ route('program.disbursements') }}">{{ __('program.disbursements.menu') }}</a>
                     </li>
                     {{-- Dashboard: menyusul di sesi terpisah begitu
                          route/controller-nya dibangun (.prd/feature/16-program-management.md). --}}
