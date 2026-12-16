@@ -159,7 +159,7 @@ $i18n = [
                 var $row = $('<tr>');
                 $row.append($('<td>').text(resource.id));
                 $row.append($('<td>').text(attrs.amil_assignment_id));
-                $row.append($('<td>').text(attrs.tanggal));
+                $row.append($('<td>').text(attrs.tanggal_formatted));
                 $row.append($('<td>').text(attrs.jam_masuk || '-'));
                 $row.append($('<td>').text(attrs.jam_pulang || '-'));
                 $row.append($('<td>').text(statusLabel(attrs.status)));

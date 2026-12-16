@@ -39,7 +39,7 @@
     // [id elemen, attribute] — diisi apa adanya (teks/angka) oleh JS.
     $plainFields = [
         'phone', 'ktp_address', 'domicile_address', 'district_name', 'village_name', 'hamlet',
-        'rt', 'rw', 'postal_code', 'birth_place', 'birth_date', 'religion', 'nik', 'no_kk',
+        'rt', 'rw', 'postal_code', 'birth_place', 'religion', 'nik', 'no_kk',
         'head_of_family_name', 'family_member_count', 'dependent_count', 'children_count',
         'schooling_children_count', 'dropout_children_count', 'elderly_count',
         'disabled_member_count', 'unemployed_member_count', 'secondary_occupation',
@@ -276,14 +276,6 @@
                 return (I18N.enums[field] && I18N.enums[field][value]) || value;
             }
 
-            function formatMoney(value) {
-                if (!present(value)) {
-                    return I18N.none;
-                }
-
-                return 'Rp ' + Number(value).toLocaleString('id-ID', { maximumFractionDigits: 2 });
-            }
-
             function genderLabel(gender) {
                 if (gender === 'L') {
                     return I18N.genderMale;
@@ -391,8 +383,9 @@
                     $.each(PLAIN_FIELDS, function(_, attr) {
                         $(fieldId(attr)).text(text(attrs[attr]));
                     });
+                    $('#dt-birth-date').text(text(attrs.birth_date_formatted));
                     $.each(MONEY_FIELDS, function(_, attr) {
-                        $(fieldId(attr)).text(formatMoney(attrs[attr]));
+                        $(fieldId(attr)).text(text(attrs[attr + '_formatted']));
                     });
 
                     $('#dt-country').text(countryName);

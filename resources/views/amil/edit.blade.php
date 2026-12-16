@@ -716,7 +716,7 @@
                         var $row = $('<tr>');
                         $row.append($('<td>').text(relationshipLabel(item.relationship_type)));
                         $row.append($('<td>').text(item.name));
-                        $row.append($('<td>').text(item.date_of_birth || '-'));
+                        $row.append($('<td>').text(item.date_of_birth_formatted || '-'));
                         $row.append($('<td>').append(actionButtons(function() {
                             deleteFamilyMember(item.id);
                         })));
@@ -823,8 +823,8 @@
                         var $row = $('<tr>');
                         $row.append($('<td>').text(item.name));
                         $row.append($('<td>').text(item.issuer));
-                        $row.append($('<td>').text(item.issued_at || '-'));
-                        $row.append($('<td>').text(item.expires_at || '-'));
+                        $row.append($('<td>').text(item.issued_at_formatted || '-'));
+                        $row.append($('<td>').text(item.expires_at_formatted || '-'));
                         $row.append($('<td>').append(actionButtons(function() {
                             deleteCertification(item.id);
                         })));
@@ -879,8 +879,8 @@
                         var $row = $('<tr>');
                         $row.append($('<td>').text(item.name));
                         $row.append($('<td>').text(item.organizer));
-                        $row.append($('<td>').text(item.start_date || '-'));
-                        $row.append($('<td>').text(item.end_date || '-'));
+                        $row.append($('<td>').text(item.start_date_formatted || '-'));
+                        $row.append($('<td>').text(item.end_date_formatted || '-'));
                         $row.append($('<td>').append(actionButtons(function() {
                             deleteTraining(item.id);
                         })));
@@ -935,7 +935,7 @@
                         var $row = $('<tr>');
                         $row.append($('<td>').text(item.document_type_name));
                         $row.append($('<td>').text(item.original_name));
-                        $row.append($('<td>').text(item.expires_at || '-'));
+                        $row.append($('<td>').text(item.expires_at_formatted || '-'));
 
                         var $avatarBtn = null;
                         if (item.document_type_name === 'Foto') {
@@ -1070,12 +1070,12 @@
 
                     if (membership.status === 'active') {
                         $status.html('<span class="label label-success">' + I18N.membershipActive + ' ' + membership
-                            .starts_at + '</span>');
+                            .starts_at_formatted + '</span>');
                         $('#membership-create-btn').hide();
                         $('#membership-end-btn').show();
                     } else {
                         $status.html('<span class="label label-default">' + I18N.membershipEnded + ' (' + membership
-                            .ends_at + ')</span>');
+                            .ends_at_formatted + ')</span>');
                         $('#membership-create-btn').hide();
                         $('#membership-end-btn').hide();
                     }
@@ -1112,7 +1112,7 @@
                     $('#amil-scope-access').text(scopes.length ? scopes.join(', ') : I18N.none);
 
                     var isMembershipActive = attrs.membership && attrs.membership.status === 'active';
-                    $('#amil-active-since').text(isMembershipActive ? attrs.membership.starts_at : I18N.none);
+                    $('#amil-active-since').text(isMembershipActive ? attrs.membership.starts_at_formatted : I18N.none);
                 }
 
                 // ===== AMANAH DI WIZ (ASSIGNMENT) =====
@@ -1142,8 +1142,8 @@
                         $row.append($('<td>').text(item.position_name || '-'));
                         $row.append($('<td>').html(assignmentStatusBadge(item.status)));
                         $row.append($('<td>').text(item.is_primary ? '✓' : '-'));
-                        $row.append($('<td>').text(item.starts_at || '-'));
-                        $row.append($('<td>').text(item.ends_at || '-'));
+                        $row.append($('<td>').text(item.starts_at_formatted || '-'));
+                        $row.append($('<td>').text(item.ends_at_formatted || '-'));
 
                         var $actions = $('<td>');
                         if (item.status === 'active') {

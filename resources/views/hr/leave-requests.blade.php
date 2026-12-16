@@ -209,8 +209,8 @@ $i18n = [
                 $row.append($('<td>').text(resource.id));
                 $row.append($('<td>').text(attrs.amil_name || attrs.amil_id));
                 $row.append($('<td>').text(attrs.leave_type_name || attrs.leave_type_id));
-                $row.append($('<td>').text(attrs.start_date));
-                $row.append($('<td>').text(attrs.end_date));
+                $row.append($('<td>').text(attrs.start_date_formatted));
+                $row.append($('<td>').text(attrs.end_date_formatted));
                 $row.append($('<td>').html(statusBadge(attrs.status)));
 
                 var $actions = $('<td>');
