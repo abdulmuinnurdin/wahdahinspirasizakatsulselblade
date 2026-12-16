@@ -3,28 +3,28 @@
 Menu **Program** dipakai untuk merencanakan kegiatan dan mengajukan pencairan dana. Hubungan
 datanya bertingkat:
 
-**Goals Tahunan → Program → Campaign (Kegiatan) → SPP (permintaan pencairan dana)**
+**Target Tahunan → Program → Kampanye (Kegiatan) → SPP (permintaan pencairan dana)**
 
-> **Siapa yang bisa memakai:** pengguna dengan permission program, misalnya `annual-goal.*`,
+> **Siapa yang bisa memakai:** pengguna dengan izin akses program, misalnya `annual-goal.*`,
 > `program.*`, `program-campaign.*`, dan `program-disbursement.*` (`.create` untuk
 > mengajukan, `.approve` untuk menyetujui, `.disburse` untuk menandai pencairan).
 
 Urutan kerja yang disarankan:
 
 1. Lengkapi data acuan program (bagian 6).
-2. Buat **Goals Tahunan**.
-3. Buat **Program** di bawah Goals Tahunan.
-4. Buat **Campaign** di bawah Program.
-5. Ajukan **SPP** untuk Campaign, lalu ikuti proses approval.
+2. Buat **Target Tahunan**.
+3. Buat **Program** di bawah Target Tahunan.
+4. Buat **Kampanye** di bawah Program.
+5. Ajukan **SPP** untuk Kampanye, lalu ikuti proses persetujuan.
 
-## 1. Goals Tahunan
+## 1. Target Tahunan
 
-**Cara membuka:** *Sidebar → Program → Goals Tahunan*
+**Cara membuka:** *Sidebar → Program → Target Tahunan*
 
-Goals Tahunan adalah target lembaga dalam satu tahun dan menjadi induk semua Program.
+Target Tahunan adalah target lembaga dalam satu tahun dan menjadi induk semua Program.
 
-1. Di bagian atas, pilih **Tahun** untuk menampilkan Goals tahun tersebut.
-2. Di form **Tambah Goals Tahunan**, isi:
+1. Di bagian atas, pilih **Tahun** untuk menampilkan Target Tahunan pada tahun tersebut.
+2. Di form **Tambah Target Tahunan**, isi:
 
    | Isian | Wajib? | Penjelasan |
    |---|---|---|
@@ -32,11 +32,11 @@ Goals Tahunan adalah target lembaga dalam satu tahun dan menjadi induk semua Pro
    | Nama | Ya | Nama target |
    | Target Dana | Tidak | Nominal target dalam rupiah |
    | Deskripsi | Tidak | Penjelasan singkat |
-   | Status | Ya | **Draft** (masih disusun), **Aktif** (berjalan), **Ditutup** (selesai) |
+   | Status | Ya | **Draf** (masih disusun), **Aktif** (berjalan), **Ditutup** (selesai) |
 
 3. Klik **Simpan**.
 
-Untuk mengubah, klik **Edit** di tabel, ubah isinya, lalu **Update**.
+Untuk mengubah, klik **Ubah** di tabel, ubah isinya, lalu **Perbarui**.
 
 ## 2. Daftar Program
 
@@ -46,50 +46,50 @@ Untuk mengubah, klik **Edit** di tabel, ubah isinya, lalu **Update**.
 
    | Isian | Wajib? | Penjelasan |
    |---|---|---|
-   | Goals Tahunan | Ya | Goals induk program ini |
+   | Target Tahunan | Ya | Target tahunan induk program ini |
    | Klaster Program | Ya | Kelompok besar program |
    | Bidang Program | Ya | Bidang program |
    | Unit Organisasi | Ya | Unit pelaksana program |
    | Nama | Ya | Nama program |
    | Target Dana | Tidak | Nominal target |
    | Deskripsi | Tidak | Penjelasan singkat |
-   | Status | Ya | Draft, Aktif, atau Ditutup |
+   | Status | Ya | Draf, Aktif, atau Ditutup |
 
 2. Klik **Simpan**. **Kode** program dibuat otomatis oleh aplikasi.
 
 Gunakan kotak pencarian untuk mencari berdasarkan nama atau kode.
 
-## 3. Campaign
+## 3. Kampanye
 
-**Cara membuka:** *Sidebar → Program → Campaign*
+**Cara membuka:** *Sidebar → Program → Kampanye*
 
-Campaign adalah kegiatan nyata di bawah sebuah Program, misalnya "Tebar Sembako Ramadhan".
+Kampanye adalah kegiatan nyata di bawah sebuah Program, misalnya "Tebar Sembako Ramadhan".
 
-1. Di form **Tambah Campaign**, pilih **Program**, lalu isi **Nama**.
+1. Di form **Tambah Kampanye**, pilih **Program**, lalu isi **Nama**.
 2. Isi **Tanggal Mulai**, **Tanggal Selesai**, **Target Dana**, dan **Deskripsi** jika ada.
 3. Pilih **Status**: **Direncanakan**, **Berjalan**, **Selesai**, atau **Dibatalkan**.
 4. Klik **Simpan**.
 
-Di atas tabel, pilih **Filter Program** untuk menampilkan campaign dari satu program saja, atau
-ketik nama campaign di kotak pencarian.
+Di atas tabel, pilih **Filter Program** untuk menampilkan kampanye dari satu program saja, atau
+ketik nama kampanye di kotak pencarian.
 
-## 4. SPP & Approval
+## 4. SPP & Persetujuan
 
-**Cara membuka:** *Sidebar → Program → SPP & Approval*
+**Cara membuka:** *Sidebar → Program → SPP & Persetujuan*
 
 **SPP (Surat Permintaan Pencairan)** adalah pengajuan dana untuk sebuah kegiatan. SPP disetujui
 secara **berjenjang**, dari unit pengaju naik ke unit di atasnya sampai unit paling atas.
 
 ### Mengajukan SPP
 
-> Anda harus terdaftar di sebuah unit organisasi (lewat scope akses) untuk bisa mengajukan SPP.
+> Anda harus terdaftar di sebuah unit organisasi (lewat cakupan akses) untuk bisa mengajukan SPP.
 > Jika belum, muncul pesan *"Anda belum terdaftar di unit organisasi mana pun..."*.
 
 1. Di form **Tambah SPP**, isi:
 
    | Isian | Wajib? | Penjelasan |
    |---|---|---|
-   | Kegiatan | Ya | Campaign yang dibiayai |
+   | Kegiatan | Ya | Kampanye yang dibiayai |
    | Unit Pengaju | Ya | Terisi otomatis dari unit Anda. Jika Anda terdaftar di lebih dari satu unit, pilih salah satu |
    | Tanggal Kegiatan | Ya | Tanggal pelaksanaan |
    | Kategori Asnaf | Ya | Golongan penerima |
@@ -102,7 +102,7 @@ secara **berjenjang**, dari unit pengaju naik ke unit di atasnya sampai unit pal
 
 2. Klik **Simpan**. Kode SPP dibuat otomatis dan status menjadi **Diajukan**.
 
-SPP **hanya bisa diubah selama masih berstatus Diajukan**, yaitu sebelum ada approver yang
+SPP **hanya bisa diubah selama masih berstatus Diajukan**, yaitu sebelum ada pemberi persetujuan yang
 memberi keputusan.
 
 ### Melihat SPP
@@ -111,26 +111,26 @@ Tabel SPP punya beberapa tab:
 
 | Tab | Isi |
 |---|---|
-| **Menunggu Saya** | SPP yang menunggu keputusan Anda sebagai approver |
-| **Diajukan** | SPP yang sedang dalam proses approval |
+| **Menunggu Saya** | SPP yang menunggu keputusan Anda sebagai pemberi persetujuan |
+| **Diajukan** | SPP yang sedang dalam proses persetujuan |
 | **Disetujui** | SPP yang sudah disetujui semua tahap, menunggu dicairkan |
 | **Ditolak** | SPP yang ditolak |
 | **Dicairkan** | SPP yang dananya sudah dicairkan |
 | **Semua** | Seluruh SPP |
 
-Klik **Detail** untuk melihat isi SPP dan **Riwayat Approval** (tahap, unit, approver,
+Klik **Detail** untuk melihat isi SPP dan **Riwayat Persetujuan** (tahap, unit, pemberi persetujuan,
 keputusan, catatan, dan waktu).
 
-### Cara kerja approval berjenjang
+### Cara kerja persetujuan berjenjang
 
 - Tahap 1 adalah unit pengaju, tahap berikutnya unit induknya, dan seterusnya sampai unit paling atas.
-- Approver di setiap tahap adalah pengguna ber-permission `program-disbursement.approve` yang terdaftar **tepat di unit tahap itu**.
-- **Semua** approver di satu tahap harus menyetujui sebelum SPP naik ke tahap berikutnya.
+- Pemberi persetujuan di setiap tahap adalah pengguna yang memiliki izin akses `program-disbursement.approve` yang terdaftar **tepat di unit tahap itu**.
+- **Semua** pemberi persetujuan di satu tahap harus menyetujui sebelum SPP naik ke tahap berikutnya.
 - **Satu penolakan saja langsung membuat SPP ditolak** (final).
 - Pengaju tidak ikut menyetujui SPP-nya sendiri.
-- Tahap yang tidak punya approver dilewati otomatis.
+- Tahap yang tidak punya pemberi persetujuan dilewati otomatis.
 
-### Menyetujui atau menolak SPP (approver)
+### Menyetujui atau menolak SPP (pemberi persetujuan)
 
 1. Buka tab **Menunggu Saya**.
 2. Klik **Detail** untuk memeriksa isi SPP.
@@ -140,7 +140,7 @@ keputusan, catatan, dan waktu).
 
 ### Menandai SPP sudah dicairkan
 
-Dilakukan pengguna ber-permission `program-disbursement.disburse` (misalnya bagian keuangan)
+Dilakukan pengguna yang memiliki izin akses `program-disbursement.disburse` (misalnya bagian keuangan)
 setelah dana benar-benar diserahkan.
 
 1. Buka tab **Disetujui**.
@@ -153,9 +153,9 @@ setelah dana benar-benar diserahkan.
 | Status | Arti |
 |---|---|
 | **Diajukan** | Baru diajukan, belum ada keputusan. Masih bisa diedit |
-| **Dalam Review** | Sudah ada approver yang memutuskan, proses masih berjalan |
+| **Dalam Peninjauan** | Sudah ada pemberi persetujuan yang memutuskan, proses masih berjalan |
 | **Disetujui** | Semua tahap menyetujui |
-| **Ditolak** | Ada approver yang menolak |
+| **Ditolak** | Ada pemberi persetujuan yang menolak |
 | **Dicairkan** | Dana sudah dicairkan |
 
 ## 6. Data Acuan Program
@@ -175,7 +175,7 @@ Data Master:
 
 | Pesan | Penyebab | Yang harus dilakukan |
 |---|---|---|
-| Anda belum terdaftar di unit organisasi mana pun | Belum punya scope akses di unit organisasi | Minta administrator menambahkan scope di **Hak Akses Pengguna** |
+| Anda belum terdaftar di unit organisasi mana pun | Belum punya cakupan akses di unit organisasi | Minta administrator menambahkan cakupan di **Hak Akses Pengguna** |
 | Alasan penolakan wajib diisi | Menolak SPP tanpa catatan | Isi **Catatan Keputusan** |
-| Tombol Setujui/Tolak tidak muncul | Bukan giliran tahap Anda, atau Anda tidak terdaftar di unit tahap tersebut | Cek **Riwayat Approval** untuk melihat tahap yang sedang aktif |
+| Tombol Setujui/Tolak tidak muncul | Bukan giliran tahap Anda, atau Anda tidak terdaftar di unit tahap tersebut | Cek **Riwayat Persetujuan** untuk melihat tahap yang sedang aktif |
 | Aksi gagal diproses | SPP sudah diputuskan pengguna lain atau statusnya berubah | Muat ulang halaman, lalu periksa status terbaru |

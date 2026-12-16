@@ -12,7 +12,7 @@ ini lebih dulu supaya bab-bab berikutnya lebih mudah diikuti.
 | Bagian | Letak | Fungsi |
 |---|---|---|
 | **Sidebar** (menu samping) | Kiri | Daftar menu aplikasi. Klik nama grup (mis. **Data Master**) untuk membuka submenunya |
-| **Foto & nama Anda** | Atas sidebar | Klik untuk membuka halaman **Profile** |
+| **Foto & nama Anda** | Atas sidebar | Klik untuk membuka halaman **Profil** |
 | **Navbar** (bilah atas) | Atas | Tombol layar penuh, tutorial, bahasa, menu akun, dan logout |
 | **Judul halaman** | Di bawah navbar | Nama menu yang sedang dibuka beserta penjelasan singkat |
 | **Area kerja** | Tengah | Form dan tabel data |
@@ -22,20 +22,20 @@ Ikon di navbar, dari kiri ke kanan:
 - **Layar penuh**: membesarkan aplikasi memenuhi layar. Klik lagi untuk kembali.
 - **Tutorial** (ikon buku): membuka panduan ini di tab baru.
 - **Bendera**: mengganti bahasa tampilan (Bahasa Indonesia / English).
-- **Ikon orang**: membuka menu **Profile** dan **Logout**.
+- **Ikon orang**: membuka menu **Profil** dan **Keluar**.
 - **Ikon power**: keluar dari aplikasi (logout).
 
 ## 2. Urutan Menu di Sidebar
 
 | Menu | Isi | Bab |
 |---|---|---|
-| **Dasbor** | Halaman awal setelah login | Dasbor dan Profil |
-| **Access** | User, Role, Hak Akses Pengguna | Access: User, Role, dan Hak Akses |
+| **Dasbor** | Halaman awal setelah masuk | Dasbor dan Profil |
+| **Akses** | Pengguna, Peran, Hak Akses Pengguna | Akses: Pengguna, Peran, dan Hak Akses |
 | **Data Master** | Data acuan: wilayah, gerai, unit organisasi, jabatan, dll | Data Master |
-| **Program** | Goals Tahunan, Program, Campaign, SPP & Approval, data acuan program | Program |
-| **Administrasi** | Audit Trail (riwayat perubahan data) | Administrasi: Audit Trail |
+| **Program** | Target Tahunan, Program, Kampanye, SPP & Persetujuan, data acuan program | Program |
+| **Administrasi** | Jejak Audit (riwayat perubahan data) | Administrasi: Jejak Audit |
 | **Data** | Amil, Donatur, Mustahik | Data Amil, Data Donatur, Data Mustahik |
-| **HR** | Pengajuan Cuti, Jenis Cuti, Absensi | HR: Cuti dan Absensi |
+| **SDM** | Pengajuan Cuti, Jenis Cuti, Absensi | SDM: Cuti dan Absensi |
 
 > **Menu tampil tetapi data tidak muncul atau tombol gagal?** Semua pengguna melihat menu yang
 > sama, tetapi isi dan aksinya dibatasi oleh **hak akses** Anda. Jika muncul pesan gagal
@@ -43,7 +43,7 @@ Ikon di navbar, dari kiri ke kanan:
 
 ## 3. Pola Halaman: Form + Tabel
 
-Sebagian besar menu (Data Master, Access, Program, HR) memakai pola yang sama:
+Sebagian besar menu (Data Master, Akses, Program, SDM) memakai pola yang sama:
 
 - **Kiri: form "Tambah ..."** untuk mengisi data baru.
 - **Kanan: tabel "Daftar ..."** berisi data yang sudah tersimpan, lengkap dengan kotak pencarian.
@@ -56,10 +56,10 @@ Sebagian besar menu (Data Master, Access, Program, HR) memakai pola yang sama:
 
 ### Mengubah data
 
-1. Di tabel, klik tombol **Edit** pada baris yang ingin diubah.
-2. Data masuk ke form di sebelah kiri dan judul form berubah menjadi **Edit ...**.
-3. Ubah isinya, lalu klik **Update**.
-4. Jika batal mengubah, klik **Batal Edit**. Form kembali ke mode tambah.
+1. Di tabel, klik tombol **Ubah** pada baris yang ingin diubah.
+2. Data masuk ke form di sebelah kiri dan judul form berubah menjadi **Ubah ...**.
+3. Ubah isinya, lalu klik **Perbarui**.
+4. Jika batal mengubah, klik **Batal Ubah**. Form kembali ke mode tambah.
 
 ### Mengaktifkan dan menonaktifkan data
 
@@ -82,15 +82,15 @@ berjenjang:
 1. Pilih **Negara** lebih dulu. Pilihan **Provinsi** baru bisa diklik setelah negara dipilih.
 2. Pilih **Provinsi**, lalu **Kota**, lalu **Gerai** (boleh berhenti di tingkat mana saja).
 3. Isi kata kunci jika perlu, lalu klik **Cari**.
-4. Klik **Reset Filter** untuk menghapus semua filter.
+4. Klik **Atur Ulang Filter** untuk menghapus semua filter.
 
 Pola berjenjang yang sama juga dipakai di form isian alamat (misalnya *"-- pilih negara
 dahulu --"*).
 
-## 5. Wilayah Kerja (Scope Akses)
+## 5. Wilayah Kerja (Cakupan Akses)
 
 Setiap pengguna punya **wilayah kerja** sesuai tugasnya, misalnya satu gerai, satu kota, atau
-satu provinsi. Wilayah ini diatur administrator di menu **Access → Hak Akses Pengguna**.
+satu provinsi. Wilayah ini diatur administrator di menu **Akses → Hak Akses Pengguna**.
 
 - Anda hanya melihat Donatur, Mustahik, dan data lain yang berada **di wilayah kerja Anda**.
 - Anda **tidak bisa** memindahkan data ke gerai di luar wilayah kerja Anda.
@@ -110,11 +110,11 @@ satu provinsi. Wilayah ini diatur administrator di menu **Access → Hak Akses P
 | **Donatur** | Pemberi donasi (muzakki/munfiq), bisa **Individu** atau **Institusi** |
 | **Mustahik** | Penerima manfaat zakat |
 | **Asnaf** | 8 golongan yang berhak menerima zakat |
-| **Gerai / Outlet** | Kantor layanan terkecil, berada di bawah sebuah kota |
+| **Gerai** | Kantor layanan terkecil, berada di bawah sebuah kota |
 | **Unit Organisasi** | Struktur lembaga: Pusat → Negara → Provinsi → Kota → Gerai |
 | **Amanah** | Penugasan/jabatan seorang Amil di sebuah unit organisasi |
-| **Membership** | Status keanggotaan aktif seorang Amil di lembaga |
+| **Keanggotaan** | Status keanggotaan aktif seorang Amil di lembaga |
 | **SPP** | Surat Permintaan Pencairan dana kegiatan |
 | **NPWZ** | Nomor Pokok Wajib Zakat |
-| **Role** | Kumpulan hak akses (permission), misalnya "Admin Gerai" |
-| **Scope Akses** | Wilayah kerja yang boleh diakses seorang pengguna |
+| **Peran** | Kumpulan hak akses (izin akses), misalnya "Admin Gerai" |
+| **Cakupan Akses** | Wilayah kerja yang boleh diakses seorang pengguna |

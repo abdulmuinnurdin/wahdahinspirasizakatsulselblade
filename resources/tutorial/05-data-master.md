@@ -4,11 +4,11 @@
 provinsi di form Donatur atau daftar jabatan di form Amil. Isi Data Master **sebelum** mulai
 menginput data operasional.
 
-> **Siapa yang bisa memakai:** administrator, atau pengguna dengan permission sesuai data,
+> **Siapa yang bisa memakai:** administrator, atau pengguna dengan izin akses sesuai data,
 > misalnya `country.create` untuk menambah Negara.
 
 Semua submenu memakai pola **form di kiri, tabel di kanan** yang dijelaskan di bab
-**Pengenalan Aplikasi**: isi form lalu **Simpan**; klik **Edit** lalu **Update** untuk
+**Pengenalan Aplikasi**: isi form lalu **Simpan**; klik **Ubah** lalu **Perbarui** untuk
 mengubah; **Aktifkan/Nonaktifkan** untuk mengatur status. Data Master tidak dihapus,
 cukup dinonaktifkan.
 
@@ -20,10 +20,10 @@ cukup dinonaktifkan.
 |---|---|---|
 | **Negara** | Kode, Nama, Aktif | Provinsi, alamat Donatur/Mustahik |
 | **Provinsi** | Negara, Kode, Nama, Aktif | Kota, alamat |
-| **Kota** | Negara → Provinsi, Kode, Nama, Aktif | Outlet, alamat |
-| **Outlet** | Negara → Provinsi → Kota, Kode, Nama, Aktif | Gerai Donatur/Mustahik |
-| **Unit Organisasi** | Tipe Unit, Nama, Kode, Induk, Aktif, Logo | Struktur lembaga, scope akses, Program, SPP |
-| **Jabatan** | Kode, Nama, Aktif, Eligibility Level Unit | Amanah Amil |
+| **Kota** | Negara → Provinsi, Kode, Nama, Aktif | Gerai, alamat |
+| **Gerai** | Negara → Provinsi → Kota, Kode, Nama, Aktif | Gerai Donatur/Mustahik |
+| **Unit Organisasi** | Tipe Unit, Nama, Kode, Induk, Aktif, Logo | Struktur lembaga, cakupan akses, Program, SPP |
+| **Jabatan** | Kode, Nama, Aktif, Level Unit yang Diizinkan | Amanah Amil |
 | **Jenis Hubungan Kerja** | Kode, Nama, Aktif | Kepegawaian Amil |
 | **Tingkat Pendidikan** | Kode, Nama, Urutan, Aktif | Pendidikan Amil, Donatur |
 | **Jenis Dokumen** | Kode, Nama, Aktif | Dokumen Amil |
@@ -41,7 +41,7 @@ Wilayah saling bergantung, jadi isi berurutan:
 1. **Negara**, misalnya Indonesia.
 2. **Provinsi**: pilih Negara, lalu isi provinsi, misalnya Sulawesi Selatan.
 3. **Kota**: pilih Negara, lalu Provinsi, lalu isi kota/kabupaten.
-4. **Outlet**: pilih Negara, Provinsi, lalu Kota, kemudian isi nama gerai.
+4. **Gerai**: pilih Negara, Provinsi, lalu Kota, kemudian isi nama gerai.
 
 Kolom berikutnya baru bisa dipilih setelah kolom sebelumnya terisi (*"-- pilih negara dahulu
 --"*).
@@ -49,17 +49,17 @@ Kolom berikutnya baru bisa dipilih setelah kolom sebelumnya terisi (*"-- pilih n
 ## 3. Unit Organisasi
 
 Unit Organisasi menggambarkan struktur lembaga: **Pusat (Global) → Negara → Provinsi → Kota →
-Outlet**. Struktur inilah yang menentukan wilayah kerja pengguna dan jalur approval SPP.
+Gerai**. Struktur inilah yang menentukan wilayah kerja pengguna dan jalur persetujuan SPP.
 
 ### Menambah unit organisasi
 
-1. Pilih **Tipe Unit**: Pusat (Global), Negara, Provinsi, Kota, atau Outlet.
+1. Pilih **Tipe Unit**: Pusat (Global), Negara, Provinsi, Kota, atau Gerai.
 2. Isi **Nama** dan **Kode**.
 3. Untuk tipe selain Pusat, pilih **data wilayah** yang diwakili unit ini. Label isian berubah
-   sesuai tipe: **Negara**, **Provinsi**, **Kota**, atau **Outlet**. Contohnya, unit tipe
-   Outlet "Gerai Panakkukang" dihubungkan ke Outlet *Panakkukang*. Isian ini **wajib**, karena
+   sesuai tipe: **Negara**, **Provinsi**, **Kota**, atau **Gerai**. Contohnya, unit tipe
+   Gerai "Gerai Panakkukang" dihubungkan ke Gerai *Panakkukang*. Isian ini **wajib**, karena
    data Donatur dan Mustahik hanya terlihat oleh pengguna yang wilayah kerjanya mencakup
-   Outlet tersebut.
+   Gerai tersebut.
 4. Pilih **Induk**, yaitu unit satu tingkat di atasnya. Untuk unit paling atas, pilih **-- tanpa induk (root) --**.
 5. Klik **Simpan**.
 
@@ -67,16 +67,16 @@ Outlet**. Struktur inilah yang menentukan wilayah kerja pengguna dan jalur appro
 
 Logo baru bisa diunggah **setelah** unit organisasi tersimpan.
 
-1. Klik **Edit** pada unit organisasi di tabel.
+1. Klik **Ubah** pada unit organisasi di tabel.
 2. Di bagian **Logo Organisasi**, klik **Ganti Logo**, lalu pilih file gambar.
 3. Untuk menghapus, klik **Hapus Logo**, lalu konfirmasi.
 
-## 4. Jabatan dan Eligibility Level Unit
+## 4. Jabatan dan Level Unit yang Diizinkan
 
-Saat menambah **Jabatan**, bagian **Eligibility Level Unit** menentukan di level unit mana
-jabatan itu boleh dipakai (Negara, Provinsi, Kota, Outlet).
+Saat menambah **Jabatan**, bagian **Level Unit yang Diizinkan** menentukan di level unit mana
+jabatan itu boleh dipakai (Negara, Provinsi, Kota, Gerai).
 
-- Centang level yang sesuai, misalnya jabatan "Kepala Gerai" hanya untuk level **Outlet**.
+- Centang level yang sesuai, misalnya jabatan "Kepala Gerai" hanya untuk level **Gerai**.
 - **Kosongkan semua** agar jabatan bisa dipakai di semua level.
 
 ## 5. Pekerjaan dan Kolom "Pengusaha?"

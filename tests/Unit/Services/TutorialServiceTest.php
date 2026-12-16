@@ -79,4 +79,26 @@ class TutorialServiceTest extends TestCase
     {
         $this->assertNull((new TutorialService($this->directory))->find('tidak-ada'));
     }
+
+    /**
+     * Tutorial (Bahasa Indonesia) wajib memakai label UI yang sama dengan
+     * resources/lang/id — bukan label English lama (msd-laravel-i18n).
+     */
+    public function test_real_chapters_do_not_use_outdated_english_ui_labels(): void
+    {
+        $outdated = [
+            '**Edit**', '**Update**', '**Login**', '**Logout**', '**Profile**', 'Reset Filter',
+            'Sidebar → Access', 'Edit Permission', '**Assign**', 'Access Scope', 'Access Level',
+            'Goals Tahunan', 'Campaign', 'Membership', 'Audit Trail', 'Add Donatur', 'Add Mustahik',
+            'Data Upload', 'Check-in', 'Check-out', 'Recovery Codes', 'Update Profile',
+        ];
+
+        foreach (File::glob(resource_path('tutorial/*.md')) as $path) {
+            $content = File::get($path);
+
+            foreach ($outdated as $label) {
+                $this->assertStringNotContainsString($label, $content, basename($path)." still uses \"{$label}\"");
+            }
+        }
+    }
 }
