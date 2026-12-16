@@ -13,6 +13,8 @@ final class AmilSerializer
             'type' => 'amils',
             'id' => (string) $amil->getKey(),
             'attributes' => [
+                // msd-laravel-url §2.5: token untuk href halaman Blade show/edit; `id` tetap plain.
+                'url_key' => $amil->encryptedRouteKey(),
                 'user_id' => $amil->user_id,
                 'code' => $amil->code,
                 'full_name' => $amil->full_name,

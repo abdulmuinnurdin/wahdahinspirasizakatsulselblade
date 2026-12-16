@@ -178,10 +178,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
     // grup sidebar "Data" (terpisah dari grup "Master Data"), sesuai permintaan user.
     Route::prefix('amil')->name('amil.')->group(function () {
         Route::get('/', [AmilController::class, 'index'])->name('index');
-        // /create didaftar SEBELUM /{amil} supaya tidak tertangkap wildcard-nya.
+        // /create didaftar SEBELUM /{amil:encrypted} supaya tidak tertangkap wildcard-nya.
         Route::get('/create', [AmilController::class, 'create'])->name('create');
-        Route::get('/{amil}', [AmilController::class, 'show'])->name('show');
-        Route::get('/{amil}/edit', [AmilController::class, 'edit'])->name('edit');
+        // msd-laravel-url: ID di URL berupa token terenkripsi ({amil:encrypted}).
+        Route::get('/{amil:encrypted}', [AmilController::class, 'show'])->name('show');
+        Route::get('/{amil:encrypted}/edit', [AmilController::class, 'edit'])->name('edit');
     });
 
     // Administration (.prd/feature/09-audit-trail.md FR-AUD-03): menu "Administration -> Audit Trail".

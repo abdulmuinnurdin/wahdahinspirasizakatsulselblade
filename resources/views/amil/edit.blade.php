@@ -96,7 +96,7 @@
         <div class="col-sm-12 text-left">
             <a href="{{ route('amil.index') }}" class="btn btn-default"><i
                     class="fa fa-arrow-left m-r-5"></i>{{ __('common.back_to_list') }}</a>
-            <a href="{{ route('amil.show', $amil) }}" class="btn btn-info"><i
+            <a href="{{ route('amil.show', ['amil' => $amil->encryptedRouteKey()]) }}" class="btn btn-info"><i
                     class="fa fa-eye m-r-5"></i>{{ __('common.detail_label') }}</a>
         </div>
     </div>
