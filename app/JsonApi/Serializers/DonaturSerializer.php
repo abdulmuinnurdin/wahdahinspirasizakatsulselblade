@@ -16,6 +16,8 @@ final class DonaturSerializer
             'type' => 'donaturs',
             'id' => (string) $donatur->getKey(),
             'attributes' => [
+                // msd-laravel-url §2.5: token untuk href halaman Blade show/edit; `id` tetap plain.
+                'url_key' => $donatur->encryptedRouteKey(),
                 'donatur_code' => $donatur->donatur_code,
                 'name' => $donatur->name,
                 'address' => $donatur->address,
