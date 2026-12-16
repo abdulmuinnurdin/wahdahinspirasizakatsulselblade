@@ -170,3 +170,15 @@ Sesuai `msd-laravel-testing`, Feature test wajib cover:
 - [ ] Key translasi ditambahkan di `resources/lang/id/*.php` **dan** `resources/lang/en/*.php`, 1:1 sama.
 - [ ] Kalau ada validasi custom, pesan & attribute-nya di-override di `validation.php` kedua bahasa.
 - [ ] Pesan error/validasi baru yang tampil ke user dari API (`detail`) pakai `__('errors.…')` di kedua bahasa — tidak ada string literal di Service/Controller/FormRequest.
+- [ ] Tanggal yang tampil ke user lewat API memakai field `*_formatted` (`App\Support\ApiFormat`), yang nama bulannya mengikuti locale request — jangan format nama bulan sendiri di JS.
+- [ ] Kalau fitur mengubah langkah/label yang dijelaskan di tutorial, perbarui bab di `resources/tutorial/id/` **dan** `resources/tutorial/en/` (nama file sama).
+
+## 10. Tutorial Dua Bahasa
+
+- Bab tutorial ada di `resources/tutorial/{locale}/{nn}-{slug}.md`. Nama file **wajib sama** di `id/` dan `en/`, karena slug di URL diambil dari folder bahasa default; jadi URL bab tidak berubah saat user ganti bahasa.
+- `TutorialService` memilih folder sesuai `app()->getLocale()`. Bab yang belum diterjemahkan memakai versi bahasa default (fallback), tapi `TutorialServiceTest` gagal kalau ada bab `id/` tanpa pasangan `en/`.
+- Label UI yang disebut di bab (teks tebal, nama tombol, pesan error) harus sama persis dengan nilai di `resources/lang/{locale}`.
+
+## 11. Catatan: Celah yang Belum Ditangani
+
+- **Nama tingkat akses** (`access_levels.name`) berasal dari database (`AccessLevelSeeder`: "All Organization", "Country", "Province", "Local (City/Outlet)") dan tampil apa adanya, jadi tetap English di UI Bahasa Indonesia. Diputuskan user 2026-12-16: **dibiarkan dulu**. Kalau nanti diperbaiki, terjemahkan berdasarkan `access_levels.code` lewat `__()` (mis. `access.access_levels.{code}`), bukan mengubah isi kolom `name`.
