@@ -20,7 +20,7 @@ class AssignmentController extends Controller
     /** FR-ASG-05: list seluruh assignment (aktif + histori) milik satu Amil. */
     public function index(Request $request, Amil $amil, AssignmentService $service)
     {
-        $this->authorize('view', AmilAssignment::class);
+        $this->authorize('view', [AmilAssignment::class, $amil]);
 
         $assignments = $service->listForAmil($amil, $request->string('filter.status')->toString() ?: null);
 
@@ -32,7 +32,7 @@ class AssignmentController extends Controller
 
     public function store(StoreAssignmentRequest $request, Amil $amil, AssignmentService $service)
     {
-        $this->authorize('create', AmilAssignment::class);
+        $this->authorize('create', [AmilAssignment::class, $amil, (int) $request->validated('data.attributes.organization_unit_id')]);
 
         $assignment = $service->create($amil, $request->validated('data.attributes'));
 
@@ -45,8 +45,8 @@ class AssignmentController extends Controller
 
     public function end(EndAssignmentRequest $request, Amil $amil, AmilAssignment $assignment, AssignmentService $service)
     {
-        $this->authorize('manage', AmilAssignment::class);
         $this->assertOwnership($amil, $assignment);
+        $this->authorize('manage', $assignment);
 
         $assignment = $service->end($assignment, $request->validated('data.attributes.reason'), $request->validated('data.attributes.ends_at'));
 
@@ -55,8 +55,8 @@ class AssignmentController extends Controller
 
     public function setPrimary(SetPrimaryAssignmentRequest $request, Amil $amil, AmilAssignment $assignment, AssignmentService $service)
     {
-        $this->authorize('manage', AmilAssignment::class);
         $this->assertOwnership($amil, $assignment);
+        $this->authorize('manage', $assignment);
 
         $assignment = $service->setPrimary($assignment, $request->validated('data.attributes.reason'));
 
@@ -65,8 +65,8 @@ class AssignmentController extends Controller
 
     public function change(ChangeAssignmentRequest $request, Amil $amil, AmilAssignment $assignment, AssignmentService $service)
     {
-        $this->authorize('manage', AmilAssignment::class);
         $this->assertOwnership($amil, $assignment);
+        $this->authorize('assignToUnit', [$assignment, (int) $request->validated('data.attributes.organization_unit_id')]);
 
         $newAssignment = $service->change($amil, $assignment, $request->validated('data.attributes'), $request->validated('data.attributes.reason'));
 

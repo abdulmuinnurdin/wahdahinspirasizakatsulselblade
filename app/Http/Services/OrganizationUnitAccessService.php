@@ -3,11 +3,14 @@
 namespace App\Http\Services;
 
 use App\Models\AccessLevel\AccessLevel;
+use App\Models\Amil\Amil;
+use App\Models\AmilAssignment\AmilAssignment;
 use App\Models\OrganizationUnit\OrganizationUnit;
 use App\Models\OrganizationUnitClosure\OrganizationUnitClosure;
 use App\Models\User;
 use App\Models\UserAccess\UserAccess;
 use Carbon\CarbonInterface;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
@@ -75,6 +78,68 @@ class OrganizationUnitAccessService
         }
 
         return $this->accessibleUnitIds($grantor)->contains($organizationUnitId);
+    }
+
+    /**
+     * Filter listing Amil (.prd/feature/19 BR-SCP-01/03): viewer ALL melihat semua; selain
+     * itu Amil tampil kalau minimal SATU assignment aktifnya berada di unit dalam scope
+     * viewer, ATAU User terhubungnya punya UserAccess valid di unit dalam scope (supaya Amil
+     * yang baru dibuat dengan access scope tapi belum punya assignment tidak "hilang" dari
+     * admin pembuatnya).
+     *
+     * @param  Builder<Amil>  $query
+     * @return Builder<Amil>
+     */
+    public function scopeAmilQuery(Builder $query, User $viewer): Builder
+    {
+        $scope = $this->resolveScope($viewer);
+
+        if ($scope['all']) {
+            return $query;
+        }
+
+        $unitIds = $scope['unit_ids'];
+
+        return $query->where(function (Builder $query) use ($unitIds) {
+            $query->whereHas('assignments', fn (Builder $q) => $this->whereActiveAssignmentIn($q, $unitIds))
+                ->orWhereHas('user.userAccesses', fn (Builder $q) => $this->whereValidAccessIn($q, $unitIds));
+        });
+    }
+
+    public function canAccessAmil(User $viewer, Amil $amil): bool
+    {
+        if ($this->hasAllScope($viewer)) {
+            return true;
+        }
+
+        return $this->scopeAmilQuery(Amil::query()->whereKey($amil->getKey()), $viewer)->exists();
+    }
+
+    /**
+     * Kolom dikualifikasi nama tabel: Amil::assignments() adalah hasManyThrough
+     * (lewat organization_members) — tanpa prefix, kolom `status` ambigu.
+     *
+     * @param  list<int>  $unitIds
+     */
+    private function whereActiveAssignmentIn(Builder $query, array $unitIds): Builder
+    {
+        return $query->where('amil_assignments.status', AmilAssignment::STATUS_ACTIVE)
+            ->whereIn('amil_assignments.organization_unit_id', $unitIds);
+    }
+
+    /**
+     * Padanan SQL UserAccess::isCurrentlyValid() (BR-ACC-08/09).
+     *
+     * @param  list<int>  $unitIds
+     */
+    private function whereValidAccessIn(Builder $query, array $unitIds): Builder
+    {
+        $now = now();
+
+        return $query->where('user_accesses.is_active', true)
+            ->where(fn (Builder $q) => $q->whereNull('user_accesses.starts_at')->orWhere('user_accesses.starts_at', '<=', $now))
+            ->where(fn (Builder $q) => $q->whereNull('user_accesses.ends_at')->orWhere('user_accesses.ends_at', '>=', $now))
+            ->whereIn('user_accesses.organization_unit_id', $unitIds);
     }
 
     public static function scopeCacheKey(int $userId): string

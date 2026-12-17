@@ -31,14 +31,18 @@ class AmilService
         private readonly UserService $userService,
         private readonly RoleService $roleService,
         private readonly UserAccessService $userAccessService,
+        private readonly OrganizationUnitAccessService $accessService,
     ) {}
 
     /**
+     * Listing di-scope ke Organization Unit milik $viewer (.prd/feature/19 BR-SCP-01/03/04)
+     * lewat OrganizationUnitAccessService — berlaku untuk API maupun halaman Blade.
+     *
      * @param  array{search?: string|null, country_id?: int|string|null, province_id?: int|string|null, city_id?: int|string|null, outlet_id?: int|string|null}  $filters
      */
-    public function list(array $filters, int $size, int $page): LengthAwarePaginator
+    public function list(User $viewer, array $filters, int $size, int $page): LengthAwarePaginator
     {
-        $query = Amil::query();
+        $query = $this->accessService->scopeAmilQuery(Amil::query(), $viewer);
 
         if (array_key_exists('search', $filters) && filled($filters['search'])) {
             $search = $filters['search'];

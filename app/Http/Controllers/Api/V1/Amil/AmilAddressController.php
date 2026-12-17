@@ -16,7 +16,7 @@ class AmilAddressController extends Controller
 {
     public function store(StoreAmilAddressRequest $request, Amil $amil, AmilAddressService $service)
     {
-        $this->authorize('update', Amil::class);
+        $this->authorize('update', $amil);
 
         $address = $service->create($amil, $request->validated('data.attributes'));
 
@@ -29,7 +29,7 @@ class AmilAddressController extends Controller
 
     public function update(UpdateAmilAddressRequest $request, Amil $amil, AmilAddress $address, AmilAddressService $service)
     {
-        $this->authorize('update', Amil::class);
+        $this->authorize('update', $amil);
         abort_unless($address->amil_id === $amil->id, 404);
 
         $address = $service->update($address, $request->validated('data.attributes', []));
@@ -41,7 +41,7 @@ class AmilAddressController extends Controller
 
     public function destroy(Amil $amil, AmilAddress $address, AmilAddressService $service)
     {
-        $this->authorize('update', Amil::class);
+        $this->authorize('update', $amil);
         abort_unless($address->amil_id === $amil->id, 404);
 
         $service->delete($address);

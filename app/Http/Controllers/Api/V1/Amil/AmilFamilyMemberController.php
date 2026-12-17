@@ -16,7 +16,7 @@ class AmilFamilyMemberController extends Controller
 {
     public function store(StoreAmilFamilyMemberRequest $request, Amil $amil, AmilFamilyMemberService $service)
     {
-        $this->authorize('update', Amil::class);
+        $this->authorize('update', $amil);
 
         $member = $service->create($amil, $request->validated('data.attributes'));
 
@@ -29,7 +29,7 @@ class AmilFamilyMemberController extends Controller
 
     public function update(UpdateAmilFamilyMemberRequest $request, Amil $amil, AmilFamilyMember $familyMember, AmilFamilyMemberService $service)
     {
-        $this->authorize('update', Amil::class);
+        $this->authorize('update', $amil);
         abort_unless($familyMember->amil_id === $amil->id, 404);
 
         $familyMember = $service->update($familyMember, $request->validated('data.attributes', []));
@@ -41,7 +41,7 @@ class AmilFamilyMemberController extends Controller
 
     public function destroy(Amil $amil, AmilFamilyMember $familyMember, AmilFamilyMemberService $service)
     {
-        $this->authorize('update', Amil::class);
+        $this->authorize('update', $amil);
         abort_unless($familyMember->amil_id === $amil->id, 404);
 
         $service->delete($familyMember);
