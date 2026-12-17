@@ -86,7 +86,8 @@ class AmilWhatsappNumberTest extends TestCase
 
     public function test_create_and_edit_pages_render_whatsapp_number_field(): void
     {
-        $user = User::factory()->create();
+        // Halaman edit kini di-authorize lewat AmilPolicy (PRD 19) — butuh permission + scope ALL.
+        $user = $this->userWithPermissions(self::PERMISSIONS);
         $amil = Amil::factory()->withWhatsappNumber('6281234567890')->create();
 
         $this->actingAs($user)->get(route('amil.create'))
