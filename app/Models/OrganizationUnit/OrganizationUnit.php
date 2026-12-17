@@ -4,6 +4,7 @@ namespace App\Models\OrganizationUnit;
 
 use App\Http\Services\FileUploadService;
 use App\Models\City\City;
+use App\Models\Concerns\InvalidatesAccessScopeCache;
 use App\Models\Country\Country;
 use App\Models\OrganizationUnitClosure\OrganizationUnitClosure;
 use App\Models\Outlet\Outlet;
@@ -20,7 +21,7 @@ use Illuminate\Support\Facades\App;
 class OrganizationUnit extends Model
 {
     /** @use HasFactory<OrganizationUnitFactory> */
-    use HasFactory;
+    use HasFactory, InvalidatesAccessScopeCache;
 
     /**
      * Hapus file logo fisik saat unit dihapus, supaya tidak jadi orphan di disk
