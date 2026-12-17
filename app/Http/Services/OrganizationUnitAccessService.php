@@ -116,6 +116,40 @@ class OrganizationUnitAccessService
     }
 
     /**
+     * Filter listing User (.prd/feature/19 BR-SCP-02/03): viewer ALL melihat semua; selain
+     * itu target tampil kalau punya UserAccess valid di unit dalam scope viewer, ATAU
+     * profil Amil-nya punya assignment aktif di unit dalam scope. User tanpa UserAccess
+     * (dan bukan Amil ber-assignment) hanya terlihat oleh viewer ALL.
+     *
+     * @param  Builder<User>  $query
+     * @return Builder<User>
+     */
+    public function scopeUserQuery(Builder $query, User $viewer): Builder
+    {
+        $scope = $this->resolveScope($viewer);
+
+        if ($scope['all']) {
+            return $query;
+        }
+
+        $unitIds = $scope['unit_ids'];
+
+        return $query->where(function (Builder $query) use ($unitIds) {
+            $query->whereHas('userAccesses', fn (Builder $q) => $this->whereValidAccessIn($q, $unitIds))
+                ->orWhereHas('amil.assignments', fn (Builder $q) => $this->whereActiveAssignmentIn($q, $unitIds));
+        });
+    }
+
+    public function canAccessUser(User $viewer, User $target): bool
+    {
+        if ($this->hasAllScope($viewer)) {
+            return true;
+        }
+
+        return $this->scopeUserQuery(User::query()->whereKey($target->getKey()), $viewer)->exists();
+    }
+
+    /**
      * Kolom dikualifikasi nama tabel: Amil::assignments() adalah hasManyThrough
      * (lewat organization_members) — tanpa prefix, kolom `status` ambigu.
      *

@@ -26,10 +26,16 @@ class UserService
      */
     protected $channelLog = 'frontend';
 
-    /** @param array{search?: string|null} $filters */
-    public function list(array $filters, int $size, int $page): LengthAwarePaginator
+    public function __construct(private readonly OrganizationUnitAccessService $accessService) {}
+
+    /**
+     * Listing di-scope ke Organization Unit milik $viewer (.prd/feature/19 BR-SCP-02/03/04).
+     *
+     * @param  array{search?: string|null}  $filters
+     */
+    public function list(User $viewer, array $filters, int $size, int $page): LengthAwarePaginator
     {
-        $query = User::query()->with('roles');
+        $query = $this->accessService->scopeUserQuery(User::query(), $viewer)->with('roles');
 
         if (array_key_exists('search', $filters) && filled($filters['search'])) {
             $query->where(function ($query) use ($filters) {
