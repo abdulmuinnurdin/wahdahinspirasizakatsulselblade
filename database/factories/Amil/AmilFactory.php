@@ -26,4 +26,10 @@ class AmilFactory extends Factory
             'status' => Amil::STATUS_ACTIVE,
         ];
     }
+
+    /** Nomor WA kanonik 62xxx (OQ-WA-04) — target WhatsappChannel. */
+    public function withWhatsappNumber(string $number = '6281234567890'): static
+    {
+        return $this->state(fn () => ['whatsapp_number' => $number]);
+    }
 }

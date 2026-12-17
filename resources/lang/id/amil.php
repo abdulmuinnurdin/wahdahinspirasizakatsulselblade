@@ -39,6 +39,8 @@ return [
 
     'full_name_column' => 'Nama Lengkap',
     'phone_column' => 'Telepon',
+    'whatsapp_number_column' => 'Nomor WhatsApp',
+    'whatsapp_number_hint' => 'Untuk notifikasi sistem. Format 08xxx, 62xxx, atau +62xxx — disimpan sebagai 62xxx.',
     'status_column' => 'Status',
     'detail_label' => 'Detail',
 

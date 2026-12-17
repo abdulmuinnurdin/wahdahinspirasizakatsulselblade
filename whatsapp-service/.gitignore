@@ -1,0 +1,6 @@
+# BR-WA-09: session login whatsapp-web.js (credential aktif) — JANGAN di-commit, backup manual.
+.wwebjs_auth/
+.wwebjs_cache/
+node_modules/
+.env
+*.log

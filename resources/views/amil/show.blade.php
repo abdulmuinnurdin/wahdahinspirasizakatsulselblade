@@ -74,6 +74,8 @@
                         <ul>
                             <li><span>{{ __('amil.phone_column') }}: <strong id="dt-phone">-</strong></span>
                             </li>
+                            <li><span>{{ __('amil.whatsapp_number_column') }}: <strong id="dt-whatsapp-number">-</strong></span>
+                            </li>
                             <li><span>{{ __('amil.place_of_birth_column') }}: <strong
                                         id="dt-place-of-birth">-</strong></span>
                             </li>
@@ -229,6 +231,7 @@
                 $('#dt-email').text((attrs.user && attrs.user.email) || I18N.none);
                 $('#dt-code').text(attrs.code || I18N.none);
                 $('#dt-phone').text(attrs.phone || I18N.none);
+                $('#dt-whatsapp-number').text(attrs.whatsapp_number || I18N.none);
                 $('#dt-place-of-birth').text(attrs.place_of_birth || I18N.none);
                 $('#dt-date-of-birth').text(attrs.date_of_birth_formatted || I18N.none);
 

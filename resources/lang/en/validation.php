@@ -168,6 +168,7 @@ return [
     'url' => 'The :attribute field must be a valid URL.',
     'ulid' => 'The :attribute field must be a valid ULID.',
     'uuid' => 'The :attribute field must be a valid UUID.',
+    'whatsapp_number' => 'The :attribute format is invalid. Use an Indonesian mobile number starting with 08, 62, or +62 (e.g. 081234567890).',
 
     /*
     |--------------------------------------------------------------------------
@@ -338,6 +339,7 @@ return [
         'user.password' => 'user password',
         'user_id' => 'user',
         'village_name' => 'village',
+        'whatsapp_number' => 'WhatsApp number',
         'wiz_information_source' => 'WIZ information source',
         'workplace_name' => 'workplace name',
         'year' => 'year',

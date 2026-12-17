@@ -22,6 +22,8 @@ final class AmilSerializer
                 'date_of_birth' => $amil->date_of_birth?->toDateString(),
                 'date_of_birth_formatted' => ApiFormat::date($amil->date_of_birth),
                 'phone' => $amil->phone,
+                // Plaintext hasil cast encrypted — akses sudah dibatasi AmilPolicy di controller.
+                'whatsapp_number' => $amil->whatsapp_number,
                 // Avatar hanya ada di sisi User (BR-AMIL-09) — null kalau relasi 'user' belum di-eager-load.
                 'avatar_url' => $amil->relationLoaded('user') ? $amil->user?->avatarUrl() : null,
                 'started_at' => $amil->started_at?->toDateString(),

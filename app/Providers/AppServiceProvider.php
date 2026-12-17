@@ -3,6 +3,8 @@
 namespace App\Providers;
 
 use App\Contracts\CampaignDonationSource;
+use App\Contracts\WhatsappGatewayContract;
+use App\Http\Services\WhatsappWebJsGatewayService;
 use App\Models\Amil\Amil;
 use App\Models\AmilAssignment\AmilAssignment;
 use App\Models\AmilAttendance\AmilAttendance;
@@ -89,6 +91,9 @@ class AppServiceProvider extends ServiceProvider
     {
         // Ganti ke implementasi nyata saat modul Transaksi Donasi ada (PRD 16 §2.3).
         $this->app->bind(CampaignDonationSource::class, UnavailableCampaignDonationSource::class);
+
+        // PRD 13 FR-WA-01: provider WA (whatsapp-web.js self-hosted) di belakang Contract.
+        $this->app->bind(WhatsappGatewayContract::class, WhatsappWebJsGatewayService::class);
     }
 
     /**

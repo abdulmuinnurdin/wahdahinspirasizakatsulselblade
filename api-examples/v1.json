@@ -1,6 +1,6 @@
 {
     "version": "v1",
-    "generated_at": "2026-12-16T10:24:39+00:00",
+    "generated_at": "2026-12-17T01:28:08+00:00",
     "examples": {
         "Amils > Create Amil": {
             "group": "Amils",
@@ -14,7 +14,8 @@
                     "attributes": {
                         "user_id": 2,
                         "code": "AMIL-0001",
-                        "full_name": "Budi Santoso"
+                        "full_name": "Budi Santoso",
+                        "whatsapp_number": "081234567890"
                     }
                 }
             },
@@ -30,7 +31,7 @@
                         "type": "amils",
                         "id": "1",
                         "attributes": {
-                            "url_key": "eyJpdiI6IlpyNFB3KzJMYWovcVZpZUJPY0pGWlE9PSIsInZhbHVlIjoiNnlwQzNIaTNISFNZT0twSzIwYXowUT09IiwibWFjIjoiYjZhMDNjYjczODVlMjJkZTI2OGUzNjNjMDk0YTJhYmJhNjljZDE4Nzc0MmM3NDMzZjg2MWMzNmRhNmE2ZDhlYyIsInRhZyI6IiJ9",
+                            "url_key": "eyJpdiI6Ii9FSCtIM3VOMW11UmdVek4rcjhSNEE9PSIsInZhbHVlIjoiTmVEN243eE5GbkVIaXZqMHFzd1Fvdz09IiwibWFjIjoiNTE0NTZhMGY0ZjAyNGFjMjM5YTRiY2Y0N2QzNzZkMDcyMDZjNGI5OWZiYTRjNjlkYzNkOWZlZGU2MzA5NThjYSIsInRhZyI6IiJ9",
                             "user_id": 2,
                             "code": "AMIL-0001",
                             "full_name": "Budi Santoso",
@@ -38,6 +39,7 @@
                             "date_of_birth": null,
                             "date_of_birth_formatted": null,
                             "phone": null,
+                            "whatsapp_number": "6281234567890",
                             "avatar_url": null,
                             "started_at": null,
                             "started_at_formatted": null,
@@ -57,7 +59,7 @@
                 }
             },
             "captured_by": "Tests\\Feature\\Api\\V1\\Amil\\AmilControllerTest::test_authenticated_user_can_create_amil",
-            "captured_at": "2026-12-16T10:13:54+00:00"
+            "captured_at": "2026-12-17T01:28:07+00:00"
         },
         "Amils > Create Amil Address": {
             "group": "Amils",
@@ -418,22 +420,23 @@
                             "type": "amils",
                             "id": "1",
                             "attributes": {
-                                "url_key": "eyJpdiI6InpaWE01MVF6SFdnNnVtMVM5REVLMFE9PSIsInZhbHVlIjoiNmdqNXhKSEN1Zkpwa0YzNXZ3TjluZz09IiwibWFjIjoiYjNhZmMzMTRiNDYzMjY1NTVlMWRkYWEzNDgwMmFlZmQxMGNiZDg5ODJiM2NhMTRmNDE2NzllY2NjOTFhOWQ0YSIsInRhZyI6IiJ9",
+                                "url_key": "eyJpdiI6Iks5Vk1FekZua1FHanRkMGdCdEptUmc9PSIsInZhbHVlIjoia0F0b1R6eVE3M2kxUVNpRGtlSHB6dz09IiwibWFjIjoiOWFmMzg4ZjMxNDI3ZTcwMThiY2ZiZTY2MmI4ZGQ5NDZmNTQ2MGY1NDkwNjNhZDg2OTQ3NDkzNTJlZDA0ZmFmZCIsInRhZyI6IiJ9",
                                 "user_id": 2,
-                                "code": "AMIL-kiyp",
+                                "code": "AMIL-jasp",
                                 "full_name": "Budi Santoso",
-                                "place_of_birth": "New Barry",
-                                "date_of_birth": "1995-04-09",
-                                "date_of_birth_formatted": "9 April 1995",
-                                "phone": "970-949-3442",
+                                "place_of_birth": "Lefflershire",
+                                "date_of_birth": "1985-06-25",
+                                "date_of_birth_formatted": "25 Juni 1985",
+                                "phone": "805.502.5208",
+                                "whatsapp_number": null,
                                 "avatar_url": null,
-                                "started_at": "2013-05-23",
-                                "started_at_formatted": "23 Mei 2013",
+                                "started_at": "1986-09-22",
+                                "started_at_formatted": "22 September 1986",
                                 "status": "active",
                                 "user": {
                                     "id": 2,
-                                    "name": "Ericka McGlynn PhD",
-                                    "email": "ugrady@example.net",
+                                    "name": "Hannah Breitenberg",
+                                    "email": "effie.gaylord@example.net",
                                     "roles": null,
                                     "access_scope_codes": null
                                 },
@@ -455,7 +458,7 @@
                 }
             },
             "captured_by": "Tests\\Feature\\Api\\V1\\Amil\\AmilControllerTest::test_authenticated_user_can_list_amils",
-            "captured_at": "2026-12-16T10:13:55+00:00"
+            "captured_at": "2026-12-17T01:28:07+00:00"
         },
         "Amils > Show Amil": {
             "group": "Amils",
@@ -476,22 +479,23 @@
                         "type": "amils",
                         "id": "1",
                         "attributes": {
-                            "url_key": "eyJpdiI6Ik51TkRSTFV0VW43M2srRmlUKzhyNnc9PSIsInZhbHVlIjoiSjJMNjVjL21JS1NrUnBSQnNNalJCUT09IiwibWFjIjoiY2JkYjJlMzQ0NDNkODkxZDRlZGNiYzlmMDA2YzQ4Zjk3Mjk4OGYyYzdkNzg2MmE5NWU3MTMzY2ViNDIzMjVhNCIsInRhZyI6IiJ9",
+                            "url_key": "eyJpdiI6ImRRZlNOajNZMkZRVHU5Y3pid1hDSVE9PSIsInZhbHVlIjoibHlmUitvMGk1Z1ZTOXFLRnZ3VU1NQT09IiwibWFjIjoiYWFkOWUwY2JhMjJmMmYyNzBjODY2OGQ2OGI1OWJiZWQ3MjJkY2I3NTVlYTZlY2E3NDExNWUxZTM0NzVkYTlmNCIsInRhZyI6IiJ9",
                             "user_id": 2,
-                            "code": "AMIL-jngq",
-                            "full_name": "Prof. Destany Windler",
-                            "place_of_birth": "Steviefurt",
-                            "date_of_birth": "1992-01-05",
-                            "date_of_birth_formatted": "5 Januari 1992",
-                            "phone": "+12036434233",
+                            "code": "AMIL-nope",
+                            "full_name": "Miss Chasity Glover",
+                            "place_of_birth": "Port Frederickview",
+                            "date_of_birth": "1988-12-29",
+                            "date_of_birth_formatted": "29 Desember 1988",
+                            "phone": "283.663.3383",
+                            "whatsapp_number": null,
                             "avatar_url": null,
-                            "started_at": "2024-04-27",
-                            "started_at_formatted": "27 April 2024",
+                            "started_at": "2019-03-04",
+                            "started_at_formatted": "4 Maret 2019",
                             "status": "active",
                             "user": {
                                 "id": 2,
-                                "name": "Claud Muller Sr.",
-                                "email": "carmelo89@example.org",
+                                "name": "Tristin Schamberger",
+                                "email": "schmitt.alisa@example.com",
                                 "roles": [],
                                 "access_scope_codes": []
                             },
@@ -509,7 +513,7 @@
                 }
             },
             "captured_by": "Tests\\Feature\\Api\\V1\\Amil\\AmilControllerTest::test_authenticated_user_can_show_amil_with_nested_relations",
-            "captured_at": "2026-12-16T10:13:55+00:00"
+            "captured_at": "2026-12-17T01:28:08+00:00"
         },
         "Amils > Update Amil": {
             "group": "Amils",
@@ -537,17 +541,18 @@
                         "type": "amils",
                         "id": "1",
                         "attributes": {
-                            "url_key": "eyJpdiI6InkzNm8xa0xrdUM5TWlPVmJEbDBWSWc9PSIsInZhbHVlIjoiUVBCQWZGYXlGcjUyVmJLRG9OZUhnUT09IiwibWFjIjoiY2FiNzJjNzQxOTA5YWI2ZGFmMDM2YjE1MWE0ZDIzNmNkZDE5NGQ2NjA0MzgyMTQ2OTE5Y2UwMDU1ZmY2YjU4MiIsInRhZyI6IiJ9",
+                            "url_key": "eyJpdiI6ImpGZGhTMWp5Wm1yOGk2aUtZLzJqZEE9PSIsInZhbHVlIjoiaHFBbVM3b0RneG1tUXBySGZNb2pYUT09IiwibWFjIjoiY2JkOTcxZDUxNGI3MTZhMjg4NTYyMDdlZjkxN2I4MDc0YTJmMDlhODRlMTk5NjAxNGM0NzVmMGY4NGE2YWU2MCIsInRhZyI6IiJ9",
                             "user_id": 2,
-                            "code": "AMIL-zzyn",
+                            "code": "AMIL-ttsh",
                             "full_name": "Budi Santoso Updated",
-                            "place_of_birth": "New Frances",
-                            "date_of_birth": "2017-08-31",
-                            "date_of_birth_formatted": "31 Agustus 2017",
-                            "phone": "+15392693320",
+                            "place_of_birth": "Hackettville",
+                            "date_of_birth": "2009-08-17",
+                            "date_of_birth_formatted": "17 Agustus 2009",
+                            "phone": "+1-828-409-0445",
+                            "whatsapp_number": null,
                             "avatar_url": null,
-                            "started_at": "1971-12-01",
-                            "started_at_formatted": "1 Desember 1971",
+                            "started_at": "1975-12-28",
+                            "started_at_formatted": "28 Desember 1975",
                             "status": "active",
                             "user": null,
                             "membership": null,
@@ -564,7 +569,7 @@
                 }
             },
             "captured_by": "Tests\\Feature\\Api\\V1\\Amil\\AmilControllerTest::test_authenticated_user_can_update_amil",
-            "captured_at": "2026-12-16T10:13:56+00:00"
+            "captured_at": "2026-12-17T01:28:08+00:00"
         },
         "Annual Goals > Create Annual Goal": {
             "group": "Annual Goals",

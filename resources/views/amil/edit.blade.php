@@ -244,6 +244,12 @@
                                             value="{{ $amil->phone }}"></div>
                                 </div>
                                 <div class="form-group row">
+                                    <label class="col-sm-3 col-form-label">{{ __('amil.whatsapp_number_column') }}</label>
+                                    <div class="col-sm-9"><input type="text" class="form-control" id="profile-whatsapp-number"
+                                            inputmode="tel" placeholder="08xxxxxxxxxx" value="{{ $amil->whatsapp_number }}">
+                                        <small class="text-muted">{{ __('amil.whatsapp_number_hint') }}</small></div>
+                                </div>
+                                <div class="form-group row">
                                     <label class="col-sm-3 col-form-label">{{ __('amil.place_of_birth_column') }}</label>
                                     <div class="col-sm-9"><input type="text" class="form-control"
                                             id="profile-place-of-birth" value="{{ $amil->place_of_birth }}"></div>
@@ -1338,6 +1344,7 @@
                                 full_name: $('#profile-full-name').val(),
                                 code: $('#profile-code').val(),
                                 phone: $('#profile-phone').val(),
+                                whatsapp_number: $('#profile-whatsapp-number').val() || null,
                                 place_of_birth: $('#profile-place-of-birth').val(),
                                 date_of_birth: $('#profile-date-of-birth').val() || null,
                                 started_at: $('#profile-started-at').val() || null,

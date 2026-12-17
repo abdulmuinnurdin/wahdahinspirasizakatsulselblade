@@ -46,6 +46,7 @@ class AmilControllerTest extends TestCase
                     'user_id' => $targetUser->id,
                     'code' => 'AMIL-0001',
                     'full_name' => 'Budi Santoso',
+                    'whatsapp_number' => '081234567890',
                 ],
             ],
         ];
@@ -56,7 +57,8 @@ class AmilControllerTest extends TestCase
         $response->assertStatus(201)
             ->assertHeader('Location')
             ->assertJsonPath('data.attributes.code', 'AMIL-0001')
-            ->assertJsonPath('data.attributes.full_name', 'Budi Santoso');
+            ->assertJsonPath('data.attributes.full_name', 'Budi Santoso')
+            ->assertJsonPath('data.attributes.whatsapp_number', '6281234567890');
 
         $this->assertDatabaseHas('amils', ['user_id' => $targetUser->id, 'code' => 'AMIL-0001']);
 
