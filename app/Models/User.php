@@ -123,6 +123,17 @@ class User extends Authenticatable implements MustVerifyEmail
         $this->notify(new VerifyEmailNotification);
     }
 
+    /**
+     * Tujuan WhatsappChannel (PRD 13): nomor WA di profil Amil (62xxx, plaintext hasil cast
+     * encrypted). Null kalau user bukan Amil atau nomornya belum diisi → channel melewati.
+     */
+    public function routeNotificationForWhatsapp(): ?string
+    {
+        $amil = $this->relationLoaded('amil') ? $this->amil : $this->amil()->first();
+
+        return $amil?->whatsapp_number;
+    }
+
     public function userAccesses(): HasMany
     {
         return $this->hasMany(UserAccess::class);
