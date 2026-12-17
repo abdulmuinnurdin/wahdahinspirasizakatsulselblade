@@ -168,6 +168,7 @@ return [
     'url' => ':attribute bukan URL yang valid.',
     'ulid' => ':attribute harus berupa ULID yang valid.',
     'uuid' => ':attribute harus berupa UUID yang valid.',
+    'whatsapp_number' => 'Format :attribute tidak valid. Gunakan nomor HP Indonesia diawali 08, 62, atau +62 (contoh 081234567890).',
 
     /*
     |--------------------------------------------------------------------------
@@ -328,6 +329,7 @@ return [
         'user.password' => 'kata sandi pengguna',
         'user_id' => 'pengguna',
         'village_name' => 'kelurahan/desa',
+        'whatsapp_number' => 'nomor WhatsApp',
         'wiz_information_source' => 'sumber informasi WIZ',
         'workplace_name' => 'nama tempat kerja',
         'year' => 'tahun',
