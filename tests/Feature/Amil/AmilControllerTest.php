@@ -6,6 +6,8 @@ use App\Models\Amil\Amil;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Log;
+use Spatie\Permission\Models\Permission;
+use Tests\Concerns\BuildsRegionalScope;
 use Tests\Concerns\GrantsFullAccess;
 use Tests\TestCase;
 
@@ -16,7 +18,7 @@ use Tests\TestCase;
  */
 class AmilControllerTest extends TestCase
 {
-    use GrantsFullAccess, RefreshDatabase;
+    use BuildsRegionalScope, GrantsFullAccess, RefreshDatabase;
 
     public function test_index_page_renders_search_form_and_table_in_one_card(): void
     {
@@ -31,7 +33,7 @@ class AmilControllerTest extends TestCase
 
     public function test_show_page_renders_for_existing_amil(): void
     {
-        $user = User::factory()->create();
+        $user = $this->amilPageUser();
         $amil = Amil::factory()->create();
 
         $this->actingAs($user)
@@ -41,7 +43,7 @@ class AmilControllerTest extends TestCase
 
     public function test_edit_page_renders_for_existing_amil(): void
     {
-        $user = User::factory()->create();
+        $user = $this->amilPageUser();
         $amil = Amil::factory()->create();
 
         $this->actingAs($user)
@@ -51,7 +53,8 @@ class AmilControllerTest extends TestCase
 
     public function test_create_show_and_edit_pages_render_without_hardcoded_indonesian_for_english_user(): void
     {
-        $user = User::factory()->create(['language' => 'en']);
+        $user = $this->amilPageUser();
+        $user->update(['language' => 'en']);
         $amil = Amil::factory()->create();
 
         $this->actingAs($user)
@@ -78,7 +81,7 @@ class AmilControllerTest extends TestCase
 
     public function test_show_page_resolves_amil_from_encrypted_token(): void
     {
-        $user = User::factory()->create();
+        $user = $this->amilPageUser();
         $amil = Amil::factory()->create();
 
         $this->actingAs($user)
@@ -91,7 +94,7 @@ class AmilControllerTest extends TestCase
 
     public function test_edit_page_resolves_amil_from_encrypted_token(): void
     {
-        $user = User::factory()->create();
+        $user = $this->amilPageUser();
         $amil = Amil::factory()->create();
 
         $this->actingAs($user)
@@ -165,5 +168,32 @@ class AmilControllerTest extends TestCase
     {
         $this->get(route('amil.index'))
             ->assertRedirect(route('login'));
+    }
+
+    public function test_show_and_edit_pages_are_forbidden_without_permission(): void
+    {
+        $user = User::factory()->create();
+        Permission::firstOrCreate(['name' => 'amil.view', 'guard_name' => 'web']);
+        Permission::firstOrCreate(['name' => 'amil.update', 'guard_name' => 'web']);
+        $amil = Amil::factory()->create();
+
+        $this->actingAs($user)->get(route('amil.show', ['amil' => $amil->encryptedRouteKey()]))->assertForbidden();
+        $this->actingAs($user)->get(route('amil.edit', ['amil' => $amil->encryptedRouteKey()]))->assertForbidden();
+    }
+
+    public function test_show_and_edit_pages_are_forbidden_for_amil_outside_viewer_scope(): void
+    {
+        $region = $this->createProvinceWithOutlets(1);
+        $user = $this->userWithProvinceScope($region['unit'], ['amil.view', 'amil.update']);
+        $amil = Amil::factory()->create();
+
+        $this->actingAs($user)->get(route('amil.show', ['amil' => $amil->encryptedRouteKey()]))->assertForbidden();
+        $this->actingAs($user)->get(route('amil.edit', ['amil' => $amil->encryptedRouteKey()]))->assertForbidden();
+    }
+
+    /** User dengan permission Amil + scope ALL (halaman show/edit di-Policy, FR-SCP-03). */
+    private function amilPageUser(): User
+    {
+        return $this->userWithPermissions(['amil.view', 'amil.update']);
     }
 }
