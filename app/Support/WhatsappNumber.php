@@ -42,4 +42,16 @@ final class WhatsappNumber
     {
         return self::normalize($value) !== null;
     }
+
+    /** Untuk log (msd-laravel-logging: jangan tulis PII mentah) — `6281234567890` → `62812****7890`. */
+    public static function mask(string $value): string
+    {
+        $digits = (string) preg_replace('/\D/', '', $value);
+
+        if (strlen($digits) <= 9) {
+            return str_repeat('*', strlen($digits));
+        }
+
+        return substr($digits, 0, 5).str_repeat('*', strlen($digits) - 9).substr($digits, -4);
+    }
 }

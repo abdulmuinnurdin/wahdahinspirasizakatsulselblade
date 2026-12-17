@@ -47,6 +47,12 @@ class WhatsappNumberTest extends TestCase
         $this->assertFalse(WhatsappNumber::isValid($input));
     }
 
+    public function test_mask_hides_middle_digits_for_logging(): void
+    {
+        $this->assertSame('62812****7890', WhatsappNumber::mask('6281234567890'));
+        $this->assertSame('*****', WhatsappNumber::mask('12345'));
+    }
+
     public function test_null_stays_null(): void
     {
         $this->assertNull(WhatsappNumber::normalize(null));
