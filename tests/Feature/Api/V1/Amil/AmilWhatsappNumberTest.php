@@ -84,6 +84,22 @@ class AmilWhatsappNumberTest extends TestCase
             ->assertJsonPath('errors.0.source.pointer', '/data/attributes/whatsapp_number');
     }
 
+    public function test_create_and_edit_pages_render_whatsapp_number_field(): void
+    {
+        $user = User::factory()->create();
+        $amil = Amil::factory()->withWhatsappNumber('6281234567890')->create();
+
+        $this->actingAs($user)->get(route('amil.create'))
+            ->assertOk()
+            ->assertSee('id="md-whatsapp-number"', false)
+            ->assertSeeText(__('amil.whatsapp_number_column'));
+
+        $this->actingAs($user)->get(route('amil.edit', ['amil' => $amil->encryptedRouteKey()]))
+            ->assertOk()
+            ->assertSee('id="profile-whatsapp-number"', false)
+            ->assertSee('value="6281234567890"', false);
+    }
+
     public function test_audit_log_keeps_whatsapp_number_as_ciphertext(): void
     {
         $user = $this->userWithPermissions(self::PERMISSIONS);

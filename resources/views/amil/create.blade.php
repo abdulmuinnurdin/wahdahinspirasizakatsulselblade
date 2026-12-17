@@ -115,6 +115,11 @@ $i18n = [
                                         <label for="md-phone">{{ __('amil.phone_column') }}</label>
                                         <input type="text" class="form-control" id="md-phone">
                                     </div>
+                                    <div class="col-sm-6 form-group">
+                                        <label for="md-whatsapp-number">{{ __('amil.whatsapp_number_column') }}</label>
+                                        <input type="text" class="form-control" id="md-whatsapp-number" inputmode="tel" placeholder="08xxxxxxxxxx">
+                                        <small class="text-muted">{{ __('amil.whatsapp_number_hint') }}</small>
+                                    </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-sm-6 form-group">
@@ -247,6 +252,7 @@ $i18n = [
                 code: '#md-code',
                 full_name: '#md-full-name',
                 phone: '#md-phone',
+                whatsapp_number: '#md-whatsapp-number',
                 place_of_birth: '#md-place-of-birth',
                 date_of_birth: '#md-date-of-birth',
                 started_at: '#md-started-at',
@@ -476,6 +482,7 @@ $i18n = [
                 code: $('#md-code').val(),
                 full_name: $('#md-full-name').val(),
                 phone: $('#md-phone').val() || null,
+                whatsapp_number: $('#md-whatsapp-number').val() || null,
                 place_of_birth: $('#md-place-of-birth').val() || null,
                 date_of_birth: $('#md-date-of-birth').val() || null,
                 started_at: $('#md-started-at').val() || null,

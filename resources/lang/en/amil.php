@@ -29,6 +29,8 @@ return [
 
     'full_name_column' => 'Full Name',
     'phone_column' => 'Phone',
+    'whatsapp_number_column' => 'WhatsApp Number',
+    'whatsapp_number_hint' => 'Used for system notifications. Format 08xxx, 62xxx, or +62xxx — stored as 62xxx.',
     'status_column' => 'Status',
     'detail_label' => 'Detail',
 
