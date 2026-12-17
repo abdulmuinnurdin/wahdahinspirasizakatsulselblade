@@ -13,6 +13,7 @@ use App\Models\Province\Province;
 use App\Models\User;
 use App\Models\UserAccess\UserAccess;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Cache;
 use Tests\TestCase;
 
 class OrganizationUnitAccessServiceTest extends TestCase
@@ -26,6 +27,8 @@ class OrganizationUnitAccessServiceTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+
+        Cache::flush();
 
         $this->service = new OrganizationUnitAccessService;
         $this->organizationUnitService = app(OrganizationUnitService::class);
@@ -152,6 +155,140 @@ class OrganizationUnitAccessServiceTest extends TestCase
 
         $this->assertTrue($this->service->canAccessUnit($user, $outletUnit->id));
         $this->assertFalse($this->service->canAccessUnit($user, $countryUnit->id));
+    }
+
+    public function test_scope_is_cached_per_user(): void
+    {
+        [, $provinceUnit] = $this->createFullChain();
+        $user = $this->userWithAccess(AccessLevel::PROVINCE, $provinceUnit->id);
+
+        $this->service->accessibleUnitIds($user);
+
+        $this->assertTrue(Cache::has(OrganizationUnitAccessService::scopeCacheKey($user->id)));
+    }
+
+    public function test_cache_is_forgotten_when_user_access_is_updated(): void
+    {
+        [, $provinceUnit] = $this->createFullChain();
+        $user = $this->userWithAccess(AccessLevel::PROVINCE, $provinceUnit->id);
+
+        $this->assertTrue($this->service->canAccessUnit($user, $provinceUnit->id));
+
+        $user->userAccesses()->first()->update(['is_active' => false]);
+
+        $this->assertFalse($this->service->canAccessUnit($user, $provinceUnit->id));
+    }
+
+    public function test_cache_is_forgotten_when_user_access_is_created_or_deleted(): void
+    {
+        [$countryUnit, $provinceUnit] = $this->createFullChain();
+        $user = $this->userWithAccess(AccessLevel::PROVINCE, $provinceUnit->id);
+
+        $this->assertFalse($this->service->canAccessUnit($user, $countryUnit->id));
+
+        $countryAccess = UserAccess::factory()->create([
+            'user_id' => $user->id,
+            'access_level_id' => $this->accessLevel(AccessLevel::COUNTRY)->id,
+            'organization_unit_id' => $countryUnit->id,
+        ]);
+
+        $this->assertTrue($this->service->canAccessUnit($user, $countryUnit->id));
+
+        $countryAccess->delete();
+
+        $this->assertFalse($this->service->canAccessUnit($user, $countryUnit->id));
+    }
+
+    public function test_cache_does_not_leak_between_users(): void
+    {
+        [, $provinceUnit, , $outletUnit] = $this->createFullChain();
+        $provinceUser = $this->userWithAccess(AccessLevel::PROVINCE, $provinceUnit->id);
+        $outletUser = $this->userWithAccess(AccessLevel::LOCAL, $outletUnit->id);
+
+        $this->service->accessibleUnitIds($provinceUser);
+
+        $this->assertFalse($this->service->canAccessUnit($outletUser, $provinceUnit->id));
+        $this->assertTrue($this->service->canAccessUnit($provinceUser, $provinceUnit->id));
+    }
+
+    public function test_cache_reflects_new_descendant_unit_after_hierarchy_change(): void
+    {
+        [, $provinceUnit, $cityUnit] = $this->createFullChain();
+        $user = $this->userWithAccess(AccessLevel::PROVINCE, $provinceUnit->id);
+
+        $this->service->accessibleUnitIds($user);
+
+        $newOutlet = Outlet::factory()->create(['city_id' => $cityUnit->city_id]);
+        $newOutletUnit = $this->organizationUnitService->create([
+            'unit_type' => OrganizationUnit::TYPE_OUTLET,
+            'name' => 'Outlet Baru',
+            'parent_id' => $cityUnit->id,
+            'outlet_id' => $newOutlet->id,
+        ]);
+
+        $this->assertTrue($this->service->canAccessUnit($user, $newOutletUnit->id));
+    }
+
+    public function test_cache_reflects_reparented_subtree(): void
+    {
+        [$countryUnit, $provinceUnit, $cityUnit] = $this->createFullChain();
+        $otherProvince = Province::factory()->create(['country_id' => $countryUnit->country_id]);
+        $otherProvinceUnit = $this->organizationUnitService->create([
+            'unit_type' => OrganizationUnit::TYPE_PROVINCE,
+            'name' => 'Provinsi Lain',
+            'parent_id' => $countryUnit->id,
+            'province_id' => $otherProvince->id,
+        ]);
+        $user = $this->userWithAccess(AccessLevel::PROVINCE, $provinceUnit->id);
+
+        $this->assertTrue($this->service->canAccessUnit($user, $cityUnit->id));
+
+        $this->organizationUnitService->update($cityUnit, ['parent_id' => $otherProvinceUnit->id]);
+
+        $this->assertFalse($this->service->canAccessUnit($user, $cityUnit->id));
+    }
+
+    public function test_cache_expires_when_access_ends_over_time(): void
+    {
+        [, $provinceUnit] = $this->createFullChain();
+        $user = User::factory()->create();
+
+        UserAccess::factory()->create([
+            'user_id' => $user->id,
+            'access_level_id' => $this->accessLevel(AccessLevel::PROVINCE)->id,
+            'organization_unit_id' => $provinceUnit->id,
+            'ends_at' => now()->addMinutes(5),
+        ]);
+
+        $this->assertTrue($this->service->canAccessUnit($user, $provinceUnit->id));
+
+        $this->travel(6)->minutes();
+
+        $this->assertFalse($this->service->canAccessUnit($user, $provinceUnit->id));
+    }
+
+    public function test_has_all_scope_uses_cached_scope(): void
+    {
+        $user = $this->userWithAccess(AccessLevel::ALL, null);
+
+        $this->assertTrue($this->service->hasAllScope($user));
+
+        $user->userAccesses()->first()->delete();
+
+        $this->assertFalse($this->service->hasAllScope($user));
+    }
+
+    private function userWithAccess(string $levelCode, ?int $organizationUnitId): User
+    {
+        $user = User::factory()->create();
+
+        UserAccess::factory()->create([
+            'user_id' => $user->id,
+            'access_level_id' => $this->accessLevel($levelCode)->id,
+            'organization_unit_id' => $organizationUnitId,
+        ]);
+
+        return $user;
     }
 
     private function accessLevel(string $code): AccessLevel

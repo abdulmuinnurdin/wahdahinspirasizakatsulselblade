@@ -18,7 +18,7 @@ class AmilDocumentController extends Controller
 {
     public function store(StoreAmilDocumentRequest $request, Amil $amil, AmilDocumentService $service)
     {
-        $this->authorize('update', Amil::class);
+        $this->authorize('update', $amil);
 
         $document = $service->uploadAndAttach(
             $amil,
@@ -44,7 +44,7 @@ class AmilDocumentController extends Controller
      */
     public function download(Amil $amil, Document $document)
     {
-        $this->authorize('view', Amil::class);
+        $this->authorize('view', $amil);
         abort_unless($amil->amilDocuments()->where('document_id', $document->id)->exists(), 403);
 
         return Storage::disk(config('upload.categories.document.disk'))
@@ -53,7 +53,7 @@ class AmilDocumentController extends Controller
 
     public function destroy(Amil $amil, Document $document, AmilDocumentService $service)
     {
-        $this->authorize('update', Amil::class);
+        $this->authorize('update', $amil);
         abort_unless($amil->amilDocuments()->where('document_id', $document->id)->exists(), 404);
 
         $service->detach($amil, $document);
@@ -63,7 +63,7 @@ class AmilDocumentController extends Controller
 
     public function setAsAvatar(Amil $amil, Document $document, AmilDocumentService $service)
     {
-        $this->authorize('update', Amil::class);
+        $this->authorize('update', $amil);
         abort_unless($amil->amilDocuments()->where('document_id', $document->id)->exists(), 404);
 
         $amil = $service->setAsAvatar($amil, $document);

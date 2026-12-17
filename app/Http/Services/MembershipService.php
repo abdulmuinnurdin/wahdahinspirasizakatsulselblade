@@ -141,6 +141,8 @@ class MembershipService
 
         $activeAccessCount = $user->userAccesses()->where('is_active', true)->count();
         $user->userAccesses()->update(['is_active' => false]);
+        // Update massal tidak memicu event UserAccess -> forget cache scope manual (BR-SCP-06).
+        OrganizationUnitAccessService::forgetScopeCache($user->id);
 
         $this->auditService->log(
             'user.access.revoked', $user, ['active_count' => $activeAccessCount], ['active_count' => 0],

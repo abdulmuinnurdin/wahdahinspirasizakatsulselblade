@@ -2,26 +2,35 @@
 
 namespace App\Policies\Amil;
 
+use App\Http\Services\OrganizationUnitAccessService;
+use App\Models\Amil\Amil;
 use App\Models\User;
 
 /**
- * NOTE: belum ada scoping Organization Unit di sini — Amil belum terhubung ke organization
- * unit langsung (itu lewat Assignment, fitur 07, belum dibangun). Begitu fitur 07 ada,
- * Policy ini WAJIB direvisi untuk tambah lapis scope (konsisten OrganizationUnitPolicy),
- * supaya tidak jadi IDOR permanen. Guard dipaksa 'web' (skill msd-laravel-authorization §1).
+ * Dua lapis (msd-laravel-authorization §4): permission umum DAN scoping Organization Unit
+ * (.prd/feature/19-scope-cascade-filtering-amil-user-backlog.md BR-SCP-01/05) — Amil
+ * dalam scope kalau minimal satu assignment aktifnya (atau UserAccess valid User-nya)
+ * berada di unit yang bisa diakses viewer, lewat OrganizationUnitAccessService (closure
+ * table). Guard dipaksa 'web' (msd-laravel-authorization §1).
+ *
+ * viewAny/create tetap permission-only: listing di-scope di AmilService::list(), dan scope
+ * unit saat create dijaga UserAccessService (privilege-escalation guard).
  */
 class AmilPolicy
 {
     private const GUARD = 'web';
+
+    public function __construct(private OrganizationUnitAccessService $accessService) {}
 
     public function viewAny(User $user): bool
     {
         return $user->hasPermissionTo('amil.view', self::GUARD);
     }
 
-    public function view(User $user): bool
+    public function view(User $user, Amil $amil): bool
     {
-        return $user->hasPermissionTo('amil.view', self::GUARD);
+        return $user->hasPermissionTo('amil.view', self::GUARD)
+            && $this->accessService->canAccessAmil($user, $amil);
     }
 
     public function create(User $user): bool
@@ -29,13 +38,15 @@ class AmilPolicy
         return $user->hasPermissionTo('amil.create', self::GUARD);
     }
 
-    public function update(User $user): bool
+    public function update(User $user, Amil $amil): bool
     {
-        return $user->hasPermissionTo('amil.update', self::GUARD);
+        return $user->hasPermissionTo('amil.update', self::GUARD)
+            && $this->accessService->canAccessAmil($user, $amil);
     }
 
-    public function manage(User $user): bool
+    public function manage(User $user, Amil $amil): bool
     {
-        return $user->hasPermissionTo('amil.manage', self::GUARD);
+        return $user->hasPermissionTo('amil.manage', self::GUARD)
+            && $this->accessService->canAccessAmil($user, $amil);
     }
 }

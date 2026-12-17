@@ -2,6 +2,7 @@
 
 namespace App\Models\OrganizationUnitClosure;
 
+use App\Models\Concerns\InvalidatesAccessScopeCache;
 use App\Models\OrganizationUnit\OrganizationUnit;
 use Database\Factories\OrganizationUnitClosure\OrganizationUnitClosureFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -13,7 +14,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class OrganizationUnitClosure extends Model
 {
     /** @use HasFactory<OrganizationUnitClosureFactory> */
-    use HasFactory;
+    use HasFactory, InvalidatesAccessScopeCache;
 
     public function ancestor(): BelongsTo
     {
