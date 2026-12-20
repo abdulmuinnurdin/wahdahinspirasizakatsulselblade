@@ -22,9 +22,9 @@ class DistributionTypeService
      */
     protected $channelLog = 'frontend';
 
-    protected function masterDataCacheModule(): string
+    protected function masterDataCacheModel(): string
     {
-        return 'distribution_types';
+        return DistributionType::class;
     }
 
     /** @param array{is_active?: bool|null, search?: string|null} $filters */

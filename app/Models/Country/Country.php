@@ -23,6 +23,12 @@ class Country extends Model
         return 'countries';
     }
 
+    /** List Provinsi memuat negara induknya (`include=country`). */
+    public function masterDataCacheDependents(): array
+    {
+        return ['provinces'];
+    }
+
     protected function casts(): array
     {
         return [

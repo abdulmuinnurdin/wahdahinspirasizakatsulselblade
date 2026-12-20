@@ -22,9 +22,9 @@ class ProgramClusterService
      */
     protected $channelLog = 'frontend';
 
-    protected function masterDataCacheModule(): string
+    protected function masterDataCacheModel(): string
     {
-        return 'program_clusters';
+        return ProgramCluster::class;
     }
 
     /** @param array{is_active?: bool|null, search?: string|null} $filters */

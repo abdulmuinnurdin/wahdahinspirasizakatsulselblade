@@ -2,55 +2,93 @@
 
 namespace App\Http\Services\Concerns;
 
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Cache;
 
 /**
- * Cache hasil list() master data geografi (Country/Province/City/Outlet) yang
- * dipanggil berulang oleh dropdown cascading (Negara -> Provinsi -> Kota -> Outlet)
- * di form Amil/Donatur, supaya tidak hit DB tiap kali search/filter yang sama diulang.
+ * Cache hasil list() master data yang dipanggil berulang (dropdown cascading Negara ->
+ * Provinsi -> Kota -> Outlet, pilihan form SPP, dll), supaya tidak hit DB tiap kali
+ * search/filter yang sama diulang.
  *
- * Key versioned per module (lihat masterDataCacheModule()) karena kombinasi
- * filter+page+size terlalu banyak untuk di-forget satu-satu — Cache::tags()
- * tidak didukung store default 'database', jadi dipakai pola versioned key
- * (naik lewat App\Models\Concerns\InvalidatesMasterDataCache saat data berubah).
+ * Key versioned per module karena kombinasi filter+page+size terlalu banyak untuk
+ * di-forget satu-satu — Cache::tags() tidak didukung store default 'database'. Versi naik
+ * lewat App\Models\Concerns\InvalidatesMasterDataCache saat data berubah, sehingga load
+ * berikutnya membuat cache baru.
+ *
+ * Yang disimpan array polos, bukan object: config cache.serializable_classes = false
+ * menolak semua class saat unserialize.
  */
 trait CachesMasterDataList
 {
-    abstract protected function masterDataCacheModule(): string;
+    /** @return class-string<Model> Model yang memakai InvalidatesMasterDataCache. */
+    abstract protected function masterDataCacheModel(): string;
 
-    /**
-     * @param  array<string, mixed>  $filters
-     *
-     * Tidak pakai Cache::remember() langsung: store default 'database' menyimpan
-     * object ter-serialize, dan entry lama bisa gagal di-unserialize (jadi
-     * __PHP_Incomplete_Class) kalau class model master data pernah di-rename/
-     * dipindah namespace. Validasi tipe di sini supaya cache basi/korup seperti
-     * itu otomatis dihitung ulang, bukan bikin TypeError 500 ke client.
-     */
+    /** @param  array<string, mixed>  $filters */
     protected function rememberMasterDataList(array $filters, int $size, int $page, \Closure $query): LengthAwarePaginator
     {
         $key = $this->masterDataListCacheKey($filters, $size, $page);
 
         $cached = Cache::get($key);
 
-        if ($cached instanceof LengthAwarePaginator) {
-            return $cached;
-        }
+        // Entry format lama/korup dihitung ulang, bukan bikin error 500 ke client.
+        if (is_array($cached) && isset($cached['total'], $cached['items'])) {
+            $model = new ($this->masterDataCacheModel());
 
-        Cache::forget($key);
+            return new LengthAwarePaginator(
+                array_map(fn (array $item) => $this->unpackModel($model, $item), $cached['items']),
+                $cached['total'],
+                $size,
+                $page,
+            );
+        }
 
         $result = $query();
 
-        Cache::put($key, $result, config('cache-ttl.masterdata'));
+        Cache::put($key, [
+            'total' => $result->total(),
+            'items' => array_map(fn (Model $model) => $this->packModel($model), $result->items()),
+        ], config('cache-ttl.masterdata'));
 
         return $result;
+    }
+
+    /**
+     * Relasi yang di-eager-load ikut disimpan (hanya relasi tunggal seperti belongsTo).
+     * Model relasinya WAJIB mendaftarkan module list ini di masterDataCacheDependents().
+     *
+     * @return array{attributes: array<string, mixed>, relations: array<string, array<string, mixed>|null>}
+     */
+    private function packModel(Model $model): array
+    {
+        return [
+            'attributes' => $model->getAttributes(),
+            'relations' => array_map(
+                fn (?Model $related) => $related === null ? null : $this->packModel($related),
+                $model->getRelations(),
+            ),
+        ];
+    }
+
+    /** @param array{attributes: array<string, mixed>, relations: array<string, array<string, mixed>|null>} $item */
+    private function unpackModel(Model $prototype, array $item): Model
+    {
+        $model = $prototype->newFromBuilder($item['attributes']);
+
+        foreach ($item['relations'] as $name => $related) {
+            $model->setRelation(
+                $name,
+                $related === null ? null : $this->unpackModel($model->{$name}()->getRelated(), $related),
+            );
+        }
+
+        return $model;
     }
 
     /** @param array<string, mixed> $filters */
     private function masterDataListCacheKey(array $filters, int $size, int $page): string
     {
-        $module = $this->masterDataCacheModule();
+        $module = (new ($this->masterDataCacheModel()))->masterDataCacheModule();
         $version = Cache::get("masterdata:{$module}:list:version", 0);
         $hash = md5(json_encode(['filters' => $filters, 'size' => $size, 'page' => $page]));
 

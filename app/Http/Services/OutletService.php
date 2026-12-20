@@ -23,9 +23,9 @@ class OutletService
      */
     protected $channelLog = 'frontend';
 
-    protected function masterDataCacheModule(): string
+    protected function masterDataCacheModel(): string
     {
-        return 'outlets';
+        return Outlet::class;
     }
 
     /** @param array{city_id?: int|string|null, is_active?: bool|null, search?: string|null} $filters */

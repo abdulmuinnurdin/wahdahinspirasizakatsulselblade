@@ -18,5 +18,8 @@ class AsnafCategorySeeder extends Seeder
         foreach ($names as $name) {
             AsnafCategory::firstOrCreate(['name' => $name], ['is_active' => true]);
         }
+
+        // DatabaseSeeder memakai WithoutModelEvents, jadi cache list tidak ter-forget otomatis.
+        (new AsnafCategory)->forgetMasterDataListCache();
     }
 }
