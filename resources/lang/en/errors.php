@@ -26,6 +26,12 @@ return [
         'server_error' => 'A server error occurred.',
     ],
 
+    'idempotency' => [
+        'key_required' => 'The Idempotency-Key header is required (255 characters at most).',
+        'key_reused' => 'This Idempotency-Key was already used for a different request.',
+        'still_processing' => 'The same request is still being processed. Please try again shortly.',
+    ],
+
     'locale' => [
         'unsupported' => 'Unsupported language.',
     ],

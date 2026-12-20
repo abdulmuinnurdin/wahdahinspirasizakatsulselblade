@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Middleware\AssignTraceId;
+use App\Http\Middleware\EnsureIdempotent;
 use App\Http\Middleware\SetLocale;
 use App\JsonApi\JsonApiErrors;
 use Illuminate\Foundation\Application;
@@ -21,6 +22,7 @@ return Application::configure(basePath: dirname(__DIR__))
         // bukan hanya Bearer token. Lihat 00PRD/features/01-master-organization.md.
         $middleware->statefulApi();
         $middleware->append(AssignTraceId::class);
+        $middleware->alias(['idempotent' => EnsureIdempotent::class]);
 
         // Multi-bahasa halaman Blade + pesan error/validasi API (field `detail`) yang
         // ditampilkan halaman admin. Lihat ./.claude/skills/msd-laravel-i18n/SKILL.md bagian 5.

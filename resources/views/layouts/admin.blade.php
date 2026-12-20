@@ -58,6 +58,7 @@
         </div>
     </div>
     <script src="{{ asset('assets/plugins/jQuery/jquery-1.12.4.min.js') }}"></script>
+    <script src="{{ asset('assets/dist/js/idempotency-key.js') }}"></script>
     <script src="{{ asset('assets/plugins/jquery-ui-1.12.1/jquery-ui.min.js') }}"></script>
     <script src="{{ asset('assets/bootstrap/js/bootstrap.min.js') }}"></script>
     <script src="{{ asset('assets/plugins/metisMenu/metisMenu.min.js') }}"></script>

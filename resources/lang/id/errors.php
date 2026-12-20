@@ -26,6 +26,12 @@ return [
         'server_error' => 'Terjadi kesalahan pada server.',
     ],
 
+    'idempotency' => [
+        'key_required' => 'Header Idempotency-Key wajib diisi (maksimal 255 karakter).',
+        'key_reused' => 'Idempotency-Key sudah dipakai untuk request lain.',
+        'still_processing' => 'Permintaan yang sama masih diproses. Coba lagi sebentar lagi.',
+    ],
+
     'locale' => [
         'unsupported' => 'Bahasa tidak didukung.',
     ],
