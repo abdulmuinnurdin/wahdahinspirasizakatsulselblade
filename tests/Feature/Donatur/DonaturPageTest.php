@@ -11,6 +11,7 @@ use App\Models\Province\Province;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Log;
+use Tests\Concerns\BuildsRegionalScope;
 use Tests\Concerns\GrantsFullAccess;
 use Tests\TestCase;
 
@@ -20,7 +21,7 @@ use Tests\TestCase;
  */
 class DonaturPageTest extends TestCase
 {
-    use GrantsFullAccess, RefreshDatabase;
+    use BuildsRegionalScope, GrantsFullAccess, RefreshDatabase;
 
     /** Outlet + Organization Unit outlet-nya, supaya user scope ALL bisa melihat donatur (BR-DNT-13). */
     private function createOutletWithOrganizationUnit(): Outlet
@@ -41,8 +42,8 @@ class DonaturPageTest extends TestCase
 
     public function test_show_page_resolves_donatur_from_encrypted_token(): void
     {
-        $user = User::factory()->create();
-        $donatur = Donatur::factory()->create();
+        $user = $this->userWithPermissions(['donatur.view']);
+        $donatur = Donatur::factory()->forOutlet($this->createOutletWithOrganizationUnit())->create();
 
         $this->actingAs($user)
             ->get('/donatur/'.$donatur->encryptedRouteKey())
@@ -53,8 +54,8 @@ class DonaturPageTest extends TestCase
 
     public function test_edit_page_resolves_donatur_from_encrypted_token(): void
     {
-        $user = User::factory()->create();
-        $donatur = Donatur::factory()->create();
+        $user = $this->userWithPermissions(['donatur.update']);
+        $donatur = Donatur::factory()->forOutlet($this->createOutletWithOrganizationUnit())->create();
 
         $this->actingAs($user)
             ->get('/donatur/'.$donatur->encryptedRouteKey().'/edit')
@@ -65,8 +66,8 @@ class DonaturPageTest extends TestCase
 
     public function test_show_page_edit_button_never_exposes_plain_id(): void
     {
-        $user = User::factory()->create();
-        $donatur = Donatur::factory()->create();
+        $user = $this->userWithPermissions(['donatur.view']);
+        $donatur = Donatur::factory()->forOutlet($this->createOutletWithOrganizationUnit())->create();
 
         $this->actingAs($user)
             ->get('/donatur/'.$donatur->encryptedRouteKey())
@@ -131,5 +132,43 @@ class DonaturPageTest extends TestCase
 
         $this->assertNotEmpty($urlKey);
         $this->actingAs($user)->get('/donatur/'.rawurlencode($urlKey))->assertOk();
+    }
+
+    public function test_create_page_requires_create_permission(): void
+    {
+        $allowed = $this->userWithPermissions(['donatur.create']);
+        $denied = $this->userWithPermissions(['donatur.view']);
+
+        $this->actingAs($allowed)->get(route('donatur.create'))->assertOk();
+        $this->actingAs($denied)->get(route('donatur.create'))->assertForbidden();
+    }
+
+    public function test_show_and_edit_pages_require_matching_permission(): void
+    {
+        $viewer = $this->userWithPermissions(['donatur.view']);
+        $editor = $this->userWithPermissions(['donatur.update']);
+        $url = '/donatur/'.Donatur::factory()
+            ->forOutlet($this->createOutletWithOrganizationUnit())
+            ->create()
+            ->encryptedRouteKey();
+
+        $this->actingAs($viewer)->get($url)->assertOk();
+        $this->actingAs($viewer)->get($url.'/edit')->assertForbidden();
+        $this->actingAs($editor)->get($url.'/edit')->assertOk();
+        $this->actingAs($editor)->get($url)->assertForbidden();
+    }
+
+    public function test_show_and_edit_pages_forbid_donatur_outside_scope(): void
+    {
+        $provinceA = $this->createProvinceWithOutlets(1);
+        $provinceB = $this->createProvinceWithOutlets(1);
+        $user = $this->userWithProvinceScope($provinceA['unit'], ['donatur.view', 'donatur.update']);
+        $inside = '/donatur/'.Donatur::factory()->forOutlet($provinceA['outlets'][0])->create()->encryptedRouteKey();
+        $outside = '/donatur/'.Donatur::factory()->forOutlet($provinceB['outlets'][0])->create()->encryptedRouteKey();
+
+        $this->actingAs($user)->get($inside)->assertOk();
+        $this->actingAs($user)->get($inside.'/edit')->assertOk();
+        $this->actingAs($user)->get($outside)->assertForbidden();
+        $this->actingAs($user)->get($outside.'/edit')->assertForbidden();
     }
 }
