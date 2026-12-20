@@ -82,6 +82,10 @@ $i18n = [
                         <div class="col-sm-6"><strong>{{ __('administration.audit_logs.old_values_column') }}</strong><pre id="md-detail-old"></pre></div>
                         <div class="col-sm-6"><strong>{{ __('administration.audit_logs.new_values_column') }}</strong><pre id="md-detail-new"></pre></div>
                     </div>
+                    <div id="md-detail-sensitive" style="display:none;">
+                        <strong><i class="fa fa-lock m-r-5"></i>{{ __('administration.audit_logs.sensitive_changes_column') }}</strong>
+                        <ul id="md-detail-sensitive-list"></ul>
+                    </div>
                     <p><strong>{{ __('administration.audit_logs.reason_column') }}:</strong> <span id="md-detail-reason"></span></p>
                 </div>
             </div>
@@ -154,8 +158,15 @@ $i18n = [
         }
 
         function showDetail(attrs) {
-            $('#md-detail-old').text(JSON.stringify(attrs.old_values, null, 2) || '-');
-            $('#md-detail-new').text(JSON.stringify(attrs.new_values, null, 2) || '-');
+            $('#md-detail-old').text(attrs.old_values ? JSON.stringify(attrs.old_values, null, 2) : '-');
+            $('#md-detail-new').text(attrs.new_values ? JSON.stringify(attrs.new_values, null, 2) : '-');
+
+            var $sensitive = $('#md-detail-sensitive-list').empty();
+            attrs.sensitive_changes.forEach(function(note) {
+                $sensitive.append($('<li>').text(note));
+            });
+            $('#md-detail-sensitive').toggle(attrs.sensitive_changes.length > 0);
+
             $('#md-detail-reason').text(attrs.reason || '-');
             $('#md-detail-panel').show();
         }

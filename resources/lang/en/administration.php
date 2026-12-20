@@ -21,6 +21,18 @@ return [
         'filter_date_from' => 'From Date',
         'filter_date_to' => 'To Date',
         'detail_label' => 'Detail',
+        'sensitive_changes_column' => 'Sensitive Data (values hidden)',
+        'sensitive_filled' => ':field on ID :id was filled in by :actor',
+        'sensitive_changed' => ':field on ID :id was changed by :actor',
+        'system_actor' => 'System',
+        'sensitive_fields' => [
+            'nik' => 'NIK',
+            'npwp' => 'NPWP',
+            'no_kk' => 'Family Card No.',
+            'phone' => 'Phone',
+            'whatsapp_number' => 'WhatsApp Number',
+            'email' => 'Email',
+        ],
     ],
 
 ];

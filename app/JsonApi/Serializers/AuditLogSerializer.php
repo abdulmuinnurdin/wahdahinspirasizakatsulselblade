@@ -4,6 +4,7 @@ namespace App\JsonApi\Serializers;
 
 use App\Models\AuditLog\AuditLog;
 use App\Support\ApiFormat;
+use App\Support\AuditSensitiveData;
 
 final class AuditLogSerializer
 {
@@ -22,8 +23,11 @@ final class AuditLogSerializer
                 'event' => $log->event,
                 'auditable_type' => $log->auditable_type,
                 'auditable_id' => $log->auditable_id,
-                'old_values' => $log->old_values,
-                'new_values' => $log->new_values,
+                'old_values' => AuditSensitiveData::strip($log->old_values),
+                'new_values' => AuditSensitiveData::strip($log->new_values),
+                'sensitive_changes' => AuditSensitiveData::notes(
+                    $log->old_values, $log->new_values, (int) $log->auditable_id, $log->actor_name,
+                ),
                 'reason' => $log->reason,
                 'ip_address' => $log->ip_address,
                 'trace_id' => $log->trace_id,

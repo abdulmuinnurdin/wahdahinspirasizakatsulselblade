@@ -4,6 +4,8 @@ namespace Tests\Feature\Api\V1\Administration;
 
 use App\Http\Services\AuditService;
 use App\Models\Amil\Amil;
+use App\Models\AuditLog\AuditLog;
+use App\Models\Mustahik\Mustahik;
 use App\Models\User;
 use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -58,6 +60,49 @@ class AuditLogControllerTest extends TestCase
             ->getJson('/api/v1/audit-logs?filter[event]=amil.created', ['Accept' => self::MEDIA_TYPE]);
 
         $response->assertStatus(200)->assertJsonCount(1, 'data');
+    }
+
+    public function test_sensitive_values_are_replaced_by_change_notes(): void
+    {
+        $user = $this->userWithPermissions(['audit-log.view']);
+        $user->update(['name' => 'Admin Satu', 'language' => 'id']);
+        $mustahik = Mustahik::factory()->create();
+        $this->actingAs($user);
+        app(AuditService::class)->log(
+            'mustahik.updated', $mustahik,
+            ['name' => 'Lama', 'nik' => '7371000000000001'],
+            ['name' => 'Baru', 'nik' => '7371000000000002'],
+        );
+
+        $response = $this->actingAs($user, 'sanctum')
+            ->getJson('/api/v1/audit-logs', ['Accept' => self::MEDIA_TYPE]);
+
+        $response->assertStatus(200)
+            ->assertJsonPath('data.0.attributes.old_values', ['name' => 'Lama'])
+            ->assertJsonPath('data.0.attributes.new_values', ['name' => 'Baru'])
+            ->assertJsonPath('data.0.attributes.sensitive_changes', ["NIK pada ID {$mustahik->id} telah diubah oleh Admin Satu"]);
+    }
+
+    /** Baris lama tersimpan sebelum masking ada: isi tabel tetap, tapi nilainya tidak boleh tampil. */
+    public function test_sensitive_values_stored_by_older_versions_are_not_exposed(): void
+    {
+        $user = $this->userWithPermissions(['audit-log.view']);
+        AuditLog::factory()->create([
+            'event' => 'mustahik.updated',
+            'old_values' => ['nik' => '7371000000000001', 'phone' => '081111111111'],
+            'new_values' => ['nik' => '7371000000000002', 'phone' => '082222222222'],
+        ]);
+
+        $response = $this->actingAs($user, 'sanctum')
+            ->getJson('/api/v1/audit-logs', ['Accept' => self::MEDIA_TYPE]);
+
+        $response->assertStatus(200)
+            ->assertJsonPath('data.0.attributes.old_values', null)
+            ->assertJsonCount(2, 'data.0.attributes.sensitive_changes');
+
+        foreach (['7371000000000001', '7371000000000002', '081111111111', '082222222222'] as $secret) {
+            $this->assertStringNotContainsString($secret, $response->getContent());
+        }
     }
 
     public function test_no_store_route_is_registered(): void

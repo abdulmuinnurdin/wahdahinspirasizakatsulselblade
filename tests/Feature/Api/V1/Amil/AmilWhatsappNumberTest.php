@@ -5,6 +5,7 @@ namespace Tests\Feature\Api\V1\Amil;
 use App\Models\Amil\Amil;
 use App\Models\AuditLog\AuditLog;
 use App\Models\User;
+use App\Support\AuditSensitiveData;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\DB;
@@ -101,7 +102,7 @@ class AmilWhatsappNumberTest extends TestCase
             ->assertSee('value="6281234567890"', false);
     }
 
-    public function test_audit_log_keeps_whatsapp_number_as_ciphertext(): void
+    public function test_audit_log_never_stores_whatsapp_number(): void
     {
         $user = $this->userWithPermissions(self::PERMISSIONS);
         $amil = Amil::factory()->withWhatsappNumber('6281111111111')->create();
@@ -115,6 +116,7 @@ class AmilWhatsappNumberTest extends TestCase
 
         $this->assertStringNotContainsString('6281111111111', $encoded);
         $this->assertStringNotContainsString('6282222222222', $encoded);
-        $this->assertSame('6282222222222', Crypt::decryptString($log->new_values['whatsapp_number']));
+        // Ciphertext pun tidak disimpan: hanya penanda bahwa nomor berubah (BR-ACT-09).
+        $this->assertSame(AuditSensitiveData::MASK, $log->new_values['whatsapp_number']);
     }
 }
