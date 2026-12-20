@@ -19,8 +19,15 @@ trait InvalidatesMasterDataCache
         static::deleted(fn ($model) => $model->forgetMasterDataListCache());
     }
 
+    /**
+     * Cache::add() dulu karena DatabaseStore::increment() mengembalikan false (tidak
+     * membuat key) kalau key versi belum pernah ada.
+     */
     public function forgetMasterDataListCache(): void
     {
-        Cache::increment("masterdata:{$this->masterDataCacheModule()}:list:version");
+        $key = "masterdata:{$this->masterDataCacheModule()}:list:version";
+
+        Cache::add($key, 0);
+        Cache::increment($key);
     }
 }
