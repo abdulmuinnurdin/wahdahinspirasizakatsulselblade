@@ -5,6 +5,11 @@ Penjelasan singkat tiap grup endpoint di `wahdahinspirasizakatsulsel-blade.postm
 ## Format Tanggal & Uang
 Setiap field tanggal/uang punya pasangan `{field}_formatted` untuk ditampilkan (`15 Desember 2026`, `15 Desember 2026, 15:12` WITA, `Rp. 5.000,-`). Untuk mengirim data, mengurutkan, atau menghitung, pakai field aslinya.
 
+## Idempotency & Rate Limit
+Semua `POST` yang membuat data wajib mengirim header `Idempotency-Key` (satu key unik per aksi, dikirim ulang dengan key yang sama saat retry). Tanpa header → `400`; key sama dengan body berbeda atau request pertama masih diproses → `409`; retry yang sah mengembalikan response pertama dengan header `Idempotency-Replayed: true`. Key berlaku 12 jam (`IDEMPOTENCY_TTL_HOURS`). Response `4xx` melepas key, jadi key yang sama boleh dipakai lagi setelah input diperbaiki.
+
+Request tulis (`POST`/`PATCH`/`DELETE`) dibatasi 30 per menit per user (`RATE_LIMIT_API_WRITE_MAX`), lebih dari itu → `429` dengan header `Retry-After`. `GET` tidak dibatasi.
+
 ## Auth
 `POST /auth/login`, `GET /auth/me`, `DELETE /auth/logout` — login/logout session user web, ambil data user yang sedang aktif untuk header/sidebar.
 
