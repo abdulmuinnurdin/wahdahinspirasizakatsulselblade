@@ -13,3 +13,6 @@ Schedule::command('simpeg:expiry-reminder')->daily();
 
 // .prd/feature/16-program-management.md BR-PRG-10c: ganti approver SPP yang kehilangan hak.
 Schedule::command('program:sync-disbursement-approvals')->everyFifteenMinutes()->withoutOverlapping();
+
+// msd-laravel-idempotency §6: bersihkan Idempotency-Key yang lewat TTL.
+Schedule::command('idempotency:prune')->hourly();
