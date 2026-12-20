@@ -169,6 +169,19 @@ class AppServiceProvider extends ServiceProvider
             )->by($key !== '' ? $key : $request->ip());
         });
 
+        // Dipasang di seluruh grup API bisnis (routes/api.php); hanya request tulis yang
+        // dihitung, supaya halaman dengan banyak dropdown/list (GET) tidak ikut terblokir.
+        RateLimiter::for('api-write', function (Request $request) {
+            if ($request->isMethodSafe()) {
+                return Limit::none();
+            }
+
+            return Limit::perMinutes(
+                config('rate-limit.api_write.decay_minutes'),
+                config('rate-limit.api_write.max_attempts'),
+            )->by($request->user()?->id ?: $request->ip());
+        });
+
         RateLimiter::for('password-reset', function (Request $request) {
             return Limit::perMinutes(
                 config('rate-limit.password_reset.decay_minutes'),
