@@ -140,7 +140,7 @@ class ProgramDisbursementService
             unset($changes['updated_at']);
 
             if (! empty($changes)) {
-                $old = array_intersect_key($locked->getOriginal(), $changes);
+                $old = array_intersect_key($locked->getPrevious(), $changes);
                 $this->auditService->log(
                     'program_disbursement.updated', $locked, $old, $changes,
                     organizationUnitId: $locked->organization_unit_id,

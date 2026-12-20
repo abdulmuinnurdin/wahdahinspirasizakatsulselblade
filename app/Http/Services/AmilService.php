@@ -224,10 +224,9 @@ class AmilService
             unset($changes['updated_at']);
 
             if (! empty($changes)) {
-                // Raw original (bukan getOriginal() yang men-decrypt cast) supaya kolom
-                // terenkripsi seperti whatsapp_number tetap ciphertext di audit_logs
-                // (msd-laravel-encrypt §7 / msd-laravel-audit-trail).
-                $old = array_intersect_key($amil->getRawOriginal(), $changes);
+                // getPrevious(): nilai mentah SEBELUM update. getOriginal()/getRawOriginal() sudah
+                // disamakan Eloquent dengan nilai baru begitu update() selesai.
+                $old = array_intersect_key($amil->getPrevious(), $changes);
                 $this->auditService->log('amil.updated', $amil, $old, $changes);
             }
 
