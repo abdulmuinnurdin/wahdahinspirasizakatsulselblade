@@ -15,6 +15,7 @@ return [
     'home' => 'Home',
     'dashboard' => 'Dashboard',
     'master_data_menu' => 'Master Data',
+    'region_menu' => 'Region',
     'nav_heading_main' => 'Main Navigation',
     'nav_heading_operation' => 'Operation Navigation',
 

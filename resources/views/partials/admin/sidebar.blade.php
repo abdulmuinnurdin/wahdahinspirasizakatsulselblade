@@ -56,7 +56,7 @@
                     {{ __('common.master_data_menu') }}<span class="fa arrow"></span></a>
                 <ul class="nav nav-second-level">
                     <li>
-                        <a href="#">Region <span class="fa arrow"></span></a>
+                        <a href="#">{{ __('common.region_menu') }} <span class="fa arrow"></span></a>
                         <ul class="nav nav-third-level">
 
                             <li class="{{ request()->routeIs('master-data.countries') ? 'active' : '' }}"><a
@@ -75,7 +75,7 @@
                             href="{{ route('master-data.organization-units') }}">{{ __('master-data.organization_units.entity') }}</a>
                     </li>
                     <li>
-                        <a href="#">Amil <span class="fa arrow"></span></a>
+                        <a href="#">{{ __('amil.menu') }} <span class="fa arrow"></span></a>
                         <ul class="nav nav-third-level">
                             <li class="{{ request()->routeIs('master-data.positions') ? 'active' : '' }}"><a
                                     href="{{ route('master-data.positions') }}">{{ __('master-data.positions.entity') }}</a>
@@ -92,7 +92,7 @@
                         </ul>
                     </li>
                     <li>
-                        <a href="#">Donatur <span class="fa arrow"></span></a>
+                        <a href="#">{{ __('donatur.menu') }} <span class="fa arrow"></span></a>
                         <ul class="nav nav-third-level">
                             <li class="{{ request()->routeIs('master-data.donatur-types') ? 'active' : '' }}"><a
                                     href="{{ route('master-data.donatur-types') }}">{{ __('master-data.donatur_types.entity') }}</a>
@@ -106,7 +106,7 @@
                         </ul>
                     </li>
                     <li>
-                        <a href="#">Program <span class="fa arrow"></span></a>
+                        <a href="#">{{ __('program.menu_group') }} <span class="fa arrow"></span></a>
                         <ul class="nav nav-third-level">
 
                             <li class="{{ request()->routeIs('master-data.program-clusters') ? 'active' : '' }}"><a

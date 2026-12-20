@@ -16,6 +16,7 @@ return [
     'home' => 'Beranda',
     'dashboard' => 'Dasbor',
     'master_data_menu' => 'Data Master',
+    'region_menu' => 'Wilayah',
     'nav_heading_main' => 'Navigasi Utama',
     'nav_heading_operation' => 'Navigasi Operasional',
 
