@@ -16,3 +16,6 @@ Schedule::command('program:sync-disbursement-approvals')->everyFifteenMinutes()-
 
 // msd-laravel-idempotency §6: bersihkan Idempotency-Key yang lewat TTL.
 Schedule::command('idempotency:prune')->hourly();
+
+// Store cache `database` tidak menghapus sendiri baris kedaluwarsa yang tidak dibaca lagi.
+Schedule::command('cache:prune-expired')->hourly();

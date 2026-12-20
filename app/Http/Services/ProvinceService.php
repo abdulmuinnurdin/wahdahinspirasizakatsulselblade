@@ -23,9 +23,9 @@ class ProvinceService
      */
     protected $channelLog = 'frontend';
 
-    protected function masterDataCacheModule(): string
+    protected function masterDataCacheModel(): string
     {
-        return 'provinces';
+        return Province::class;
     }
 
     /**

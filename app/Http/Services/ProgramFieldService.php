@@ -22,9 +22,9 @@ class ProgramFieldService
      */
     protected $channelLog = 'frontend';
 
-    protected function masterDataCacheModule(): string
+    protected function masterDataCacheModel(): string
     {
-        return 'program_fields';
+        return ProgramField::class;
     }
 
     /**

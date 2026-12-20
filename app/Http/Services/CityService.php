@@ -23,9 +23,9 @@ class CityService
      */
     protected $channelLog = 'frontend';
 
-    protected function masterDataCacheModule(): string
+    protected function masterDataCacheModel(): string
     {
-        return 'cities';
+        return City::class;
     }
 
     /** @param array{province_id?: int|string|null, is_active?: bool|null, search?: string|null} $filters */

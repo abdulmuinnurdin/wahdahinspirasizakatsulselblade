@@ -22,9 +22,9 @@ class FundSourceService
      */
     protected $channelLog = 'frontend';
 
-    protected function masterDataCacheModule(): string
+    protected function masterDataCacheModel(): string
     {
-        return 'fund_sources';
+        return FundSource::class;
     }
 
     /** @param array{is_active?: bool|null, search?: string|null} $filters */

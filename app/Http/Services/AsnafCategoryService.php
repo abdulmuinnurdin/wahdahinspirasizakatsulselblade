@@ -22,9 +22,9 @@ class AsnafCategoryService
      */
     protected $channelLog = 'frontend';
 
-    protected function masterDataCacheModule(): string
+    protected function masterDataCacheModel(): string
     {
-        return 'asnaf_categories';
+        return AsnafCategory::class;
     }
 
     /** @param array{is_active?: bool|null, search?: string|null} $filters */
