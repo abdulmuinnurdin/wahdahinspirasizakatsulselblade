@@ -55,44 +55,60 @@
                 <a href="#" class="material-ripple"><i class="material-icons">list</i>
                     {{ __('common.master_data_menu') }}<span class="fa arrow"></span></a>
                 <ul class="nav nav-second-level">
-                    <li class="{{ request()->routeIs('master-data.countries') ? 'active' : '' }}"><a
-                            href="{{ route('master-data.countries') }}">{{ __('master-data.countries.entity') }}</a>
+                    <li>
+                        <a href="#">Region <span class="fa arrow"></span></a>
+                        <ul class="nav nav-third-level">
+
+                            <li class="{{ request()->routeIs('master-data.countries') ? 'active' : '' }}"><a
+                                    href="{{ route('master-data.countries') }}">{{ __('master-data.countries.entity') }}</a>
+                            </li>
+                            <li class="{{ request()->routeIs('master-data.provinces') ? 'active' : '' }}"><a
+                                    href="{{ route('master-data.provinces') }}">{{ __('master-data.provinces.entity') }}</a>
+                            </li>
+                            <li class="{{ request()->routeIs('master-data.cities') ? 'active' : '' }}"><a
+                                    href="{{ route('master-data.cities') }}">{{ __('master-data.cities.entity') }}</a></li>
+                            <li class="{{ request()->routeIs('master-data.outlets') ? 'active' : '' }}"><a
+                                    href="{{ route('master-data.outlets') }}">{{ __('master-data.outlets.entity') }}</a></li>
+                        </ul>
                     </li>
-                    <li class="{{ request()->routeIs('master-data.provinces') ? 'active' : '' }}"><a
-                            href="{{ route('master-data.provinces') }}">{{ __('master-data.provinces.entity') }}</a>
-                    </li>
-                    <li class="{{ request()->routeIs('master-data.cities') ? 'active' : '' }}"><a
-                            href="{{ route('master-data.cities') }}">{{ __('master-data.cities.entity') }}</a></li>
-                    <li class="{{ request()->routeIs('master-data.outlets') ? 'active' : '' }}"><a
-                            href="{{ route('master-data.outlets') }}">{{ __('master-data.outlets.entity') }}</a></li>
                     <li class="{{ request()->routeIs('master-data.organization-units') ? 'active' : '' }}"><a
                             href="{{ route('master-data.organization-units') }}">{{ __('master-data.organization_units.entity') }}</a>
                     </li>
-                    <li class="{{ request()->routeIs('master-data.positions') ? 'active' : '' }}"><a
-                            href="{{ route('master-data.positions') }}">{{ __('master-data.positions.entity') }}</a>
+                    <li>
+                        <a href="#">Amil <span class="fa arrow"></span></a>
+                        <ul class="nav nav-third-level">
+                            <li class="{{ request()->routeIs('master-data.positions') ? 'active' : '' }}"><a
+                                    href="{{ route('master-data.positions') }}">{{ __('master-data.positions.entity') }}</a>
+                            </li>
+                            <li class="{{ request()->routeIs('master-data.employment-types') ? 'active' : '' }}"><a
+                                    href="{{ route('master-data.employment-types') }}">{{ __('master-data.employment_types.entity') }}</a>
+                            </li>
+                            <li class="{{ request()->routeIs('master-data.education-levels') ? 'active' : '' }}"><a
+                                    href="{{ route('master-data.education-levels') }}">{{ __('master-data.education_levels.entity') }}</a>
+                            </li>
+                            <li class="{{ request()->routeIs('master-data.document-types') ? 'active' : '' }}"><a
+                                    href="{{ route('master-data.document-types') }}">{{ __('master-data.document_types.entity') }}</a>
+                            </li>
+                        </ul>
                     </li>
-                    <li class="{{ request()->routeIs('master-data.employment-types') ? 'active' : '' }}"><a
-                            href="{{ route('master-data.employment-types') }}">{{ __('master-data.employment_types.entity') }}</a>
-                    </li>
-                    <li class="{{ request()->routeIs('master-data.education-levels') ? 'active' : '' }}"><a
-                            href="{{ route('master-data.education-levels') }}">{{ __('master-data.education_levels.entity') }}</a>
-                    </li>
-                    <li class="{{ request()->routeIs('master-data.document-types') ? 'active' : '' }}"><a
-                            href="{{ route('master-data.document-types') }}">{{ __('master-data.document_types.entity') }}</a>
-                    </li>
-                    <li class="{{ request()->routeIs('master-data.donatur-types') ? 'active' : '' }}"><a
-                            href="{{ route('master-data.donatur-types') }}">{{ __('master-data.donatur_types.entity') }}</a>
-                    </li>
-                    <li class="{{ request()->routeIs('master-data.occupations') ? 'active' : '' }}"><a
-                            href="{{ route('master-data.occupations') }}">{{ __('master-data.occupations.entity') }}</a>
-                    </li>
-                    <li class="{{ request()->routeIs('master-data.business-fields') ? 'active' : '' }}"><a
-                            href="{{ route('master-data.business-fields') }}">{{ __('master-data.business_fields.entity') }}</a>
+                    <li>
+                        <a href="#">Donatur <span class="fa arrow"></span></a>
+                        <ul class="nav nav-third-level">
+                            <li class="{{ request()->routeIs('master-data.donatur-types') ? 'active' : '' }}"><a
+                                    href="{{ route('master-data.donatur-types') }}">{{ __('master-data.donatur_types.entity') }}</a>
+                            </li>
+                            <li class="{{ request()->routeIs('master-data.occupations') ? 'active' : '' }}"><a
+                                    href="{{ route('master-data.occupations') }}">{{ __('master-data.occupations.entity') }}</a>
+                            </li>
+                            <li class="{{ request()->routeIs('master-data.business-fields') ? 'active' : '' }}"><a
+                                    href="{{ route('master-data.business-fields') }}">{{ __('master-data.business_fields.entity') }}</a>
+                            </li>
+                        </ul>
                     </li>
                     <li>
                         <a href="#">Program <span class="fa arrow"></span></a>
                         <ul class="nav nav-third-level">
-                            
+
                             <li class="{{ request()->routeIs('master-data.program-clusters') ? 'active' : '' }}"><a
                                     href="{{ route('master-data.program-clusters') }}">{{ __('master-data.program_clusters.entity') }}</a>
                             </li>
@@ -130,7 +146,7 @@
                     : '' }}">
                 <a href="#" class="material-ripple"><i class="material-icons">receipt</i>
                     {{ __('program.menu_group') }}<span class="fa arrow"></span></a>
-                <ul class="nav nav-second-level">                    
+                <ul class="nav nav-second-level">
                     <li class="{{ request()->routeIs('program.annual-goals') ? 'active' : '' }}"><a
                             href="{{ route('program.annual-goals') }}">{{ __('program.annual_goals.menu') }}</a></li>
                     <li class="{{ request()->routeIs('program.programs') ? 'active' : '' }}"><a
