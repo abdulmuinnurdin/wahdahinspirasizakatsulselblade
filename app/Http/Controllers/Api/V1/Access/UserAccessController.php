@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\AssignUserRoleRequest;
 use App\Http\Requests\Api\StoreUserAccessRequest;
 use App\Http\Requests\Api\UpdateUserAccessRequest;
+use App\Http\Services\OrganizationUnitAccessService;
 use App\Http\Services\RoleService;
 use App\Http\Services\UserAccessService;
 use App\JsonApi\JsonApi;
@@ -22,13 +23,13 @@ use Illuminate\Http\Request;
  */
 class UserAccessController extends Controller
 {
-    public function lookupUsers(Request $request)
+    public function lookupUsers(Request $request, OrganizationUnitAccessService $accessService)
     {
         $this->authorize('viewAny', UserAccess::class);
 
         $search = $request->string('filter.search')->toString();
 
-        $query = User::query()->with([
+        $query = $accessService->scopeAccessManageableUserQuery(User::query(), $request->user())->with([
             'roles',
             'userAccesses' => fn ($query) => $query->where('is_active', true)->with('accessLevel'),
         ]);
@@ -49,7 +50,7 @@ class UserAccessController extends Controller
 
     public function showUserAccess(User $user, UserAccessService $service)
     {
-        $this->authorize('view', UserAccess::class);
+        $this->authorize('view', [UserAccess::class, $user]);
 
         $user->load('roles');
         $userAccesses = $service->listForUser($user);
@@ -67,7 +68,7 @@ class UserAccessController extends Controller
 
     public function assignRole(AssignUserRoleRequest $request, User $user, RoleService $service)
     {
-        $this->authorize('manage', UserAccess::class);
+        $this->authorize('manage', [UserAccess::class, $user]);
 
         $service->assignToUser($user, $request->validated('data.attributes.role'));
 
@@ -80,7 +81,7 @@ class UserAccessController extends Controller
 
     public function revokeRole(User $user, string $role, RoleService $service)
     {
-        $this->authorize('manage', UserAccess::class);
+        $this->authorize('manage', [UserAccess::class, $user]);
 
         $service->revokeFromUser($user, $role);
 
@@ -89,7 +90,7 @@ class UserAccessController extends Controller
 
     public function storeAccess(StoreUserAccessRequest $request, User $user, UserAccessService $service)
     {
-        $this->authorize('create', UserAccess::class);
+        $this->authorize('create', [UserAccess::class, $user]);
 
         $userAccess = $service->create($user, $request->validated('data.attributes'), $request->user());
 
@@ -102,7 +103,7 @@ class UserAccessController extends Controller
 
     public function updateAccess(UpdateUserAccessRequest $request, UserAccess $userAccess, UserAccessService $service)
     {
-        $this->authorize('update', UserAccess::class);
+        $this->authorize('update', $userAccess);
 
         $userAccess = $service->update($userAccess, $request->validated('data.attributes', []));
 
@@ -113,7 +114,7 @@ class UserAccessController extends Controller
 
     public function destroyAccess(UserAccess $userAccess, UserAccessService $service)
     {
-        $this->authorize('manage', UserAccess::class);
+        $this->authorize('manage', $userAccess);
 
         $service->delete($userAccess);
 
