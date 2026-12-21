@@ -33,3 +33,17 @@
 ## Gaya jawaban
 - Bahasa Indonesia, istilah teknis tetap English. Balas English jika saya menulis English.
 - Langsung ke inti, tanpa basa-basi.
+
+## Agent skills
+
+### Issue tracker
+
+Spec dan ticket berupa file markdown lokal di `.prd/` (privat, di-gitignore), bukan GitHub Issues. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Lima label default, ditulis sebagai baris `Status:` di file ticket. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: `GLOSSARY.md` + `docs/adr/` di root repo. See `docs/agents/domain.md`.
