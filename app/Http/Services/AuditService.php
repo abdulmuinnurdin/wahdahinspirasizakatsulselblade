@@ -25,6 +25,8 @@ class AuditService
         'two_factor_secret', 'two_factor_recovery_codes',
     ];
 
+    private const USER_AGENT_MAX_LENGTH = 255;
+
     public function log(
         string $event,
         Model $auditable,
@@ -50,9 +52,17 @@ class AuditService
             'new_values' => $newValues !== null ? $this->redact($newValues) : null,
             'reason' => $reason,
             'ip_address' => request()?->ip(),
-            'user_agent' => request()?->userAgent(),
+            'user_agent' => $this->userAgent(),
             'trace_id' => TraceId::current(),
         ]);
+    }
+
+    /** Dipotong sesuai panjang kolom supaya header client tidak bisa menggagalkan mutasi. */
+    private function userAgent(): ?string
+    {
+        $userAgent = request()?->userAgent();
+
+        return $userAgent === null ? null : mb_substr(mb_scrub($userAgent), 0, self::USER_AGENT_MAX_LENGTH);
     }
 
     private function redact(array $values): array

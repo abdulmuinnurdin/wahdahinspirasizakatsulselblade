@@ -54,6 +54,16 @@ class AuditServiceTest extends TestCase
         $this->assertSame('Baru', $log->new_values['full_name']);
     }
 
+    /** BR-ACT-12: user agent lebih panjang dari kolomnya tidak boleh menggagalkan mutasi. */
+    public function test_long_user_agent_is_truncated_to_column_length(): void
+    {
+        request()->headers->set('User-Agent', str_repeat('x', 1000));
+
+        $log = $this->service->log('amil.updated', Amil::factory()->create());
+
+        $this->assertSame(255, mb_strlen($log->user_agent));
+    }
+
     public function test_log_records_subject_user_snapshot(): void
     {
         $subject = User::factory()->create(['name' => 'Subjek User']);

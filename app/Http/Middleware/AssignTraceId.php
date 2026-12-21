@@ -5,12 +5,16 @@ namespace App\Http\Middleware;
 use App\Support\TraceId;
 use Closure;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 
 class AssignTraceId
 {
     public function handle(Request $request, Closure $next)
     {
-        $traceId = $request->header('X-Trace-Id') ?: TraceId::generate();
+        // Header dikendalikan client: hanya UUID valid yang diterima, karena nilainya masuk ke
+        // kolom uuid audit_logs.trace_id di dalam transaction mutasi (BR-ACT-12).
+        $clientTraceId = $request->header('X-Trace-Id');
+        $traceId = Str::isUuid($clientTraceId) ? $clientTraceId : TraceId::generate();
         TraceId::set($traceId);
 
         $response = $next($request);
