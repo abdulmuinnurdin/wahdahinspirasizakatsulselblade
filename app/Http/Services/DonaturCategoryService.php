@@ -3,9 +3,14 @@
 namespace App\Http\Services;
 
 use App\Http\Services\Concerns\CachesMasterDataList;
+use App\Models\Donatur\Donatur;
 use App\Models\DonaturCategory\DonaturCategory;
+use App\Models\Program\Program;
+use App\Models\ProgramCampaign\ProgramCampaign;
 use App\Support\TraceId;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
 class DonaturCategoryService
@@ -21,6 +26,8 @@ class DonaturCategoryService
      * @var string
      */
     protected $channelLog = 'frontend';
+
+    public function __construct(private AuditService $auditService) {}
 
     protected function masterDataCacheModel(): string
     {
@@ -100,5 +107,81 @@ class DonaturCategoryService
         );
 
         return $donaturCategory;
+    }
+
+    /**
+     * FR-DNT-14 — dipanggil modul Transaksi Donasi saat transaksi BERHASIL, untuk
+     * transaksi yang terikat Campaign. Dana tidak terikat (`campaign_id = null`) tidak
+     * menambah kategori (BR-DNT-19).
+     *
+     * @return bool true kalau kategori baru ditambahkan ke Donatur.
+     */
+    public function attachFromCampaign(Donatur $donatur, ?ProgramCampaign $campaign, ?Model $sourceTransaction = null): bool
+    {
+        if ($campaign === null) {
+            return false;
+        }
+
+        return $this->attachFromProgram($donatur, $campaign->program, $sourceTransaction);
+    }
+
+    /**
+     * Tambahkan kategori Program ke Donatur kalau belum dimiliki (BR-DNT-18..21).
+     *
+     * - Hanya menambah, tidak pernah menghapus/mengganti kategori lain.
+     * - Idempotent & aman dipanggil bersamaan: insertOrIgnore di atas primary key
+     *   (donatur_id, donatur_category_id), bukan cek-lalu-insert (BR-DNT-20).
+     * - WAJIB dipanggil di dalam DB transaction pencatatan transaksi donasi, supaya
+     *   kategori ikut batal kalau transaksi gagal. DB::transaction() di sini hanya
+     *   menjadi savepoint saat sudah di dalam transaction pemanggil.
+     * - Kategori nonaktif tetap ditambahkan: Program tetap memakainya, dan riwayat
+     *   transaksi harus tercermin (BR-DNT-16 hanya membatasi pilihan di form).
+     */
+    public function attachFromProgram(Donatur $donatur, ?Program $program, ?Model $sourceTransaction = null): bool
+    {
+        $categoryId = $program?->donatur_category_id;
+
+        if (! $categoryId) {
+            return false;
+        }
+
+        $traceId = TraceId::current();
+
+        $added = DB::transaction(function () use ($donatur, $program, $categoryId, $sourceTransaction) {
+            $inserted = DB::table('donatur_donatur_category')->insertOrIgnore([
+                'donatur_id' => $donatur->getKey(),
+                'donatur_category_id' => $categoryId,
+                'source' => Donatur::CATEGORY_SOURCE_TRANSACTION,
+                'added_at' => now(),
+            ]);
+
+            if ($inserted === 0) {
+                return false;
+            }
+
+            $this->auditService->log('donatur.category_added', $donatur, null, [
+                'donatur_category_id' => $categoryId,
+                'source' => Donatur::CATEGORY_SOURCE_TRANSACTION,
+                'program_id' => $program->getKey(),
+                'transaction_type' => $sourceTransaction ? $sourceTransaction::class : null,
+                'transaction_id' => $sourceTransaction?->getKey(),
+            ]);
+
+            return true;
+        });
+
+        $donatur->unsetRelation('categories');
+
+        Log::channel($this->channelLog)->info(
+            $this->headerLog.'ATTACH_FROM_PROGRAM => '.$traceId.' => attachFromProgram : '.($added ? 'ADDED' : 'SKIPPED_ALREADY_OWNED'),
+            [
+                'trace_id' => $traceId,
+                'donatur_id' => $donatur->getKey(),
+                'program_id' => $program->getKey(),
+                'donatur_category_id' => $categoryId,
+            ]
+        );
+
+        return $added;
     }
 }
