@@ -23,7 +23,8 @@ use Illuminate\Validation\ValidationException;
  * kalau pemohon sendiri satu-satunya pemegang primary assignment di unit itu (tidak ada
  * atasan di unit yang sama), fallback naik ke ancestor organization_unit terdekat yang
  * punya pemegang primary assignment aktif lain; kalau sampai root tidak ketemu, fallback
- * terakhir adalah siapapun yang punya permission `leave.manage` (dianggap admin HR pusat).
+ * terakhir adalah siapapun yang punya permission `leave.manage` (admin HR) DAN Amil pemohon
+ * berada dalam scope Organization Unit-nya.
  */
 class LeaveRequestService
 {
@@ -31,10 +32,13 @@ class LeaveRequestService
 
     protected $channelLog = 'frontend';
 
+    public function __construct(private readonly OrganizationUnitAccessService $accessService) {}
+
     /** @param array{amil_id?: int|null, status?: string|null} $filters */
-    public function list(array $filters, int $size, int $page): LengthAwarePaginator
+    public function list(User $viewer, array $filters, int $size, int $page): LengthAwarePaginator
     {
-        $query = LeaveRequest::query()->with('leaveType', 'amil', 'approver');
+        $query = $this->accessService->scopeLeaveRequestQuery(LeaveRequest::query(), $viewer)
+            ->with('leaveType', 'amil', 'approver');
 
         if (! empty($filters['amil_id'])) {
             $query->where('amil_id', $filters['amil_id']);
@@ -141,7 +145,8 @@ class LeaveRequestService
             return true;
         }
 
-        return $user->hasPermissionTo('leave.manage', 'web');
+        return $user->hasPermissionTo('leave.manage', 'web')
+            && $this->accessService->canAccessAmil($user, $leaveRequest->amil);
     }
 
     public function resolveApprover(Amil $requesterAmil): ?User
