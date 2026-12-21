@@ -2,6 +2,7 @@
 
 namespace Tests\Unit\Models;
 
+use App\Models\DeviceToken\DeviceToken;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -48,5 +49,15 @@ class UserTest extends TestCase
         $user = User::factory()->make(['language' => 'fr']);
 
         $this->assertSame(config('locale.default'), $user->preferredLocale());
+    }
+
+    public function test_deleting_user_removes_registered_devices(): void
+    {
+        $user = User::factory()->create();
+        $device = DeviceToken::factory()->create(['user_id' => $user->id]);
+
+        $user->delete();
+
+        $this->assertModelMissing($device);
     }
 }

@@ -20,6 +20,7 @@ use App\Http\Controllers\Api\V1\Amil\EmploymentController;
 use App\Http\Controllers\Api\V1\Amil\MembershipController;
 use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\ContextController;
+use App\Http\Controllers\Api\V1\DeviceTokenController;
 use App\Http\Controllers\Api\V1\Donatur\DonaturController;
 use App\Http\Controllers\Api\V1\Hr\AttendanceController;
 use App\Http\Controllers\Api\V1\Hr\LeaveRequestController;
@@ -412,6 +413,9 @@ Route::middleware(EnforceJsonApi::class)
             Route::get('/notifications', [NotificationController::class, 'index']);
             Route::post('/notifications/read-all', [NotificationController::class, 'readAll']);
             Route::post('/notifications/{notification}/read', [NotificationController::class, 'read']);
+            // Perangkat Terdaftar untuk Push FCM (PRD 21 Q8). Token FCM bisa berisi ':'.
+            Route::post('/device-tokens', [DeviceTokenController::class, 'store'])->middleware('idempotent');
+            Route::delete('/device-tokens/{token}', [DeviceTokenController::class, 'destroy'])->where('token', '.+');
 
             Route::get('/leave-requests', [LeaveRequestController::class, 'index']);
             Route::get('/leave-requests/{leaveRequest}', [LeaveRequestController::class, 'show']);

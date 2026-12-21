@@ -121,10 +121,12 @@ class AuthController extends Controller
         $user = $request->user();
 
         $revokedCount = $user->tokens()->delete();
+        // HP yang hilang/dicuri juga tidak boleh menerima Push lagi (PRD 21 Q8).
+        $removedDevices = $user->deviceTokens()->delete();
 
         Log::channel($this->channelLog)->info(
             $this->headerLog.'LOGOUT_ALL => '.$traceId.' => logoutAll : SUCCESS',
-            ['trace_id' => $traceId, 'user_id' => $user->id, 'revoked_tokens' => $revokedCount]
+            ['trace_id' => $traceId, 'user_id' => $user->id, 'revoked_tokens' => $revokedCount, 'removed_devices' => $removedDevices]
         );
 
         return response()->noContent();

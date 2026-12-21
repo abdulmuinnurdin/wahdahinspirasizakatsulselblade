@@ -3,6 +3,7 @@
 namespace App\Notifications;
 
 use App\Http\Services\NotificationService;
+use App\Notifications\Channels\PushChannel;
 use App\Support\TraceId;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -17,7 +18,8 @@ use Throwable;
  * - Disimpan ke tabel `notifications` sebagai translation key + params, bukan teks jadi
  *   (ADR-0002); teks dirender saat dibaca lewat NotificationService::present().
  * - Dikirim real-time ke `private-App.Models.User.{id}` (broadcast) dengan teks yang sudah
- *   dirender dalam bahasa penerima (User::preferredLocale()).
+ *   dirender dalam bahasa penerima (User::preferredLocale()), dan sebagai Push ke Perangkat
+ *   Terdaftar kalau user punya device token.
  * - Pelaku tidak menerima Notifikasi dari aksinya sendiri, dan Akun Terhapus tidak menerima
  *   Notifikasi (Q6, Q7) — keduanya dicek di via(), jadi berlaku untuk semua turunan.
  * - Di-dispatch setelah transaction commit, supaya tidak terkirim kalau transaction rollback.
@@ -82,7 +84,13 @@ abstract class InAppNotification extends Notification implements ShouldQueue
             return [];
         }
 
-        return [...$this->extraChannels($notifiable), 'database', 'broadcast'];
+        $channels = [...$this->extraChannels($notifiable), 'database', 'broadcast'];
+
+        if (method_exists($notifiable, 'deviceTokens') && $notifiable->deviceTokens()->exists()) {
+            $channels[] = PushChannel::class;
+        }
+
+        return $channels;
     }
 
     /** @return array<int, int> */
@@ -112,6 +120,27 @@ abstract class InAppNotification extends Notification implements ShouldQueue
         TraceId::set($this->traceId);
 
         return new BroadcastMessage(app(NotificationService::class)->present($this->payload()));
+    }
+
+    /**
+     * Push FCM (PRD 21 Q12): teks dirender dengan bahasa penerima saat dikirim; `data` dipakai
+     * aplikasi Android untuk membuka layar yang tepat. Semua nilai `data` string (syarat FCM).
+     *
+     * @return array{notification: array{title: string, body: string}, data: array<string, string>}
+     */
+    public function toPush(object $notifiable): array
+    {
+        $presented = app(NotificationService::class)->present($this->payload());
+
+        return [
+            'notification' => ['title' => $presented['title'], 'body' => $presented['body']],
+            'data' => [
+                'notification_id' => (string) $this->id,
+                'type' => $this->notificationType(),
+                'resource_type' => (string) $presented['resource_type'],
+                'resource_id' => (string) $presented['resource_id'],
+            ],
+        ];
     }
 
     /** @return array<string, mixed> */

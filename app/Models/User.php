@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Http\Services\FileUploadService;
 use App\Models\Amil\Amil;
 use App\Models\AmilAssignment\AmilAssignment;
+use App\Models\DeviceToken\DeviceToken;
 use App\Models\UserAccess\UserAccess;
 use App\Notifications\ResetPasswordNotification;
 use App\Notifications\VerifyEmailNotification;
@@ -59,6 +60,9 @@ class User extends Authenticatable implements HasLocalePreference, MustVerifyEma
         });
 
         static::deleting(function (User $user) {
+            // Akun Terhapus tidak menerima Push lagi (PRD 21 Q6); berlaku juga untuk soft delete.
+            $user->deviceTokens()->delete();
+
             if ($user->avatar_path) {
                 App::make(FileUploadService::class)
                     ->delete(config('upload.categories.image.disk'), $user->avatar_path);
@@ -145,6 +149,12 @@ class User extends Authenticatable implements HasLocalePreference, MustVerifyEma
         $amil = $this->relationLoaded('amil') ? $this->amil : $this->amil()->first();
 
         return $amil?->whatsapp_number;
+    }
+
+    /** Perangkat Terdaftar untuk Push (PRD 21). */
+    public function deviceTokens(): HasMany
+    {
+        return $this->hasMany(DeviceToken::class);
     }
 
     public function userAccesses(): HasMany

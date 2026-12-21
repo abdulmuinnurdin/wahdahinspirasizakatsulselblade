@@ -2,7 +2,9 @@
 
 namespace Tests\Unit\Notifications;
 
+use App\Models\DeviceToken\DeviceToken;
 use App\Models\User;
+use App\Notifications\Channels\PushChannel;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Notifications\Events\BroadcastNotificationCreated;
 use Illuminate\Support\Facades\Event;
@@ -18,6 +20,14 @@ class InAppNotificationTest extends TestCase
         $user = User::factory()->create();
 
         $this->assertSame(['database', 'broadcast'], (new FakeInAppNotification)->via($user));
+    }
+
+    public function test_user_with_registered_device_also_gets_push_channel(): void
+    {
+        $user = User::factory()->create();
+        DeviceToken::factory()->create(['user_id' => $user->id]);
+
+        $this->assertSame(['database', 'broadcast', PushChannel::class], (new FakeInAppNotification)->via($user));
     }
 
     public function test_actor_does_not_receive_own_notification(): void

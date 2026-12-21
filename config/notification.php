@@ -17,6 +17,8 @@ return [
     |   Host/port/scheme adalah alamat yang dicapai BROWSER (bisa beda dari
     |   REVERB_HOST yang dipakai server untuk publish, mis. di balik reverse proxy).
     |   `key` adalah app key publik Reverb, bukan secret.
+    | - push.driver: `fcm` (Firebase Cloud Messaging, kredensial di
+    |   FIREBASE_CREDENTIALS) atau `null` (Push hanya dicatat ke log `api`).
     |
     */
 
@@ -34,6 +36,10 @@ return [
         'host' => env('VITE_REVERB_HOST', env('REVERB_HOST', 'localhost')),
         'port' => (int) env('VITE_REVERB_PORT', env('REVERB_PORT', 8080)),
         'scheme' => env('VITE_REVERB_SCHEME', env('REVERB_SCHEME', 'https')),
+    ],
+
+    'push' => [
+        'driver' => env('NOTIFICATION_PUSH_DRIVER', 'null'),
     ],
 
 ];
