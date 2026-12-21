@@ -5,6 +5,7 @@ namespace App\Http\Services;
 use App\JsonApi\JsonApi;
 use App\Models\AmilAssignment\AmilAssignment;
 use App\Models\AmilAttendance\AmilAttendance;
+use App\Models\User;
 use App\Support\TraceId;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\Exceptions\HttpResponseException;
@@ -77,10 +78,12 @@ class AttendanceService
         return $attendance;
     }
 
+    public function __construct(private readonly OrganizationUnitAccessService $accessService) {}
+
     /** @param array{amil_assignment_id?: int|null} $filters */
-    public function list(array $filters, int $size, int $page): LengthAwarePaginator
+    public function list(User $viewer, array $filters, int $size, int $page): LengthAwarePaginator
     {
-        $query = AmilAttendance::query()->with('amilAssignment');
+        $query = $this->accessService->scopeAttendanceQuery(AmilAttendance::query(), $viewer)->with('amilAssignment');
 
         if (! empty($filters['amil_assignment_id'])) {
             $query->where('amil_assignment_id', $filters['amil_assignment_id']);

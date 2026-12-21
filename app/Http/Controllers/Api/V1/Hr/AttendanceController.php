@@ -26,7 +26,7 @@ class AttendanceController extends Controller
         );
         $page = max($request->integer('page.number', 1), 1);
 
-        $paginator = $service->list([
+        $paginator = $service->list($request->user(), [
             'amil_assignment_id' => $request->integer('filter.amil_assignment_id') ?: null,
         ], $size, $page);
 
@@ -38,7 +38,7 @@ class AttendanceController extends Controller
 
     public function show(AmilAttendance $amilAttendance, AttendanceService $service)
     {
-        $this->authorize('view', AmilAttendance::class);
+        $this->authorize('view', $amilAttendance);
 
         return JsonApi::response(JsonApi::document(
             AmilAttendanceSerializer::resource($service->show($amilAttendance)),

@@ -5,6 +5,8 @@ namespace App\Http\Services;
 use App\Models\AccessLevel\AccessLevel;
 use App\Models\Amil\Amil;
 use App\Models\AmilAssignment\AmilAssignment;
+use App\Models\AmilAttendance\AmilAttendance;
+use App\Models\LeaveRequest\LeaveRequest;
 use App\Models\OrganizationUnit\OrganizationUnit;
 use App\Models\OrganizationUnitClosure\OrganizationUnitClosure;
 use App\Models\User;
@@ -147,6 +149,96 @@ class OrganizationUnitAccessService
         }
 
         return $this->scopeUserQuery(User::query()->whereKey($target->getKey()), $viewer)->exists();
+    }
+
+    /**
+     * Filter listing Absensi (audit HR scope): viewer ALL melihat semua; selain itu absensi
+     * tampil kalau assignment-nya berada di unit dalam scope viewer, ATAU milik Amil viewer
+     * sendiri (Amil self-service tetap melihat absensinya walau tanpa UserAccess).
+     *
+     * @param  Builder<AmilAttendance>  $query
+     * @return Builder<AmilAttendance>
+     */
+    public function scopeAttendanceQuery(Builder $query, User $viewer): Builder
+    {
+        $scope = $this->resolveScope($viewer);
+
+        if ($scope['all']) {
+            return $query;
+        }
+
+        $unitIds = $scope['unit_ids'];
+
+        return $query->whereHas('amilAssignment', fn (Builder $q) => $q->where(function (Builder $q) use ($unitIds, $viewer) {
+            $q->whereIn('amil_assignments.organization_unit_id', $unitIds)
+                ->orWhereHas('organizationMember.amil', fn (Builder $q) => $q->where('amils.user_id', $viewer->id));
+        }));
+    }
+
+    /** Assignment dalam scope viewer, atau milik Amil viewer sendiri. */
+    public function canAccessAssignment(User $viewer, AmilAssignment $assignment): bool
+    {
+        if ($assignment->organizationMember?->amil?->user_id === $viewer->id) {
+            return true;
+        }
+
+        return $this->hasAllScope($viewer)
+            || $this->canAccessUnit($viewer, (int) $assignment->organization_unit_id);
+    }
+
+    /**
+     * Filter listing Cuti (audit HR scope): mengikuti scope Amil pemohon (scopeAmilQuery),
+     * ditambah pengajuan milik Amil viewer sendiri.
+     *
+     * @param  Builder<LeaveRequest>  $query
+     * @return Builder<LeaveRequest>
+     */
+    public function scopeLeaveRequestQuery(Builder $query, User $viewer): Builder
+    {
+        if ($this->hasAllScope($viewer)) {
+            return $query;
+        }
+
+        return $query->whereHas('amil', fn (Builder $q) => $q->where(function (Builder $q) use ($viewer) {
+            $this->scopeAmilQuery($q, $viewer)->orWhere('amils.user_id', $viewer->id);
+        }));
+    }
+
+    /** Amil dalam scope viewer, atau Amil milik viewer sendiri. */
+    public function canAccessAmilRecord(User $viewer, Amil $amil): bool
+    {
+        return $amil->user_id === $viewer->id || $this->canAccessAmil($viewer, $amil);
+    }
+
+    /**
+     * Target pengelolaan Access (assign role, kelola scope): user dalam scope viewer,
+     * ATAU user yang belum punya scope sama sekali (tanpa UserAccess dan tanpa assignment
+     * aktif) supaya admin unit bisa memberi akses pertama — scope yang diberikan tetap
+     * dibatasi canGrantAccessLevel().
+     *
+     * @param  Builder<User>  $query
+     * @return Builder<User>
+     */
+    public function scopeAccessManageableUserQuery(Builder $query, User $viewer): Builder
+    {
+        if ($this->hasAllScope($viewer)) {
+            return $query;
+        }
+
+        return $query->where(function (Builder $query) use ($viewer) {
+            $this->scopeUserQuery($query, $viewer)
+                ->orWhere(fn (Builder $q) => $q->doesntHave('userAccesses')
+                    ->whereDoesntHave('amil.assignments', fn (Builder $q) => $q->where('amil_assignments.status', AmilAssignment::STATUS_ACTIVE)));
+        });
+    }
+
+    public function canManageAccessOf(User $viewer, User $target): bool
+    {
+        if ($this->hasAllScope($viewer)) {
+            return true;
+        }
+
+        return $this->scopeAccessManageableUserQuery(User::query()->whereKey($target->getKey()), $viewer)->exists();
     }
 
     /**
