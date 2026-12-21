@@ -111,7 +111,7 @@
                                         {{ __('common.select_placeholder', ['entity' => __('master-data.donatur_categories.entity')]) }}
                                     </option>
                                 </select>
-                                <span class="help-block">{{ __('program.donatur_category_hint') }}</span>
+                                <small class="text-muted">{{ __('program.donatur_category_hint') }}</small>
                             </div>
                         </div>
 
