@@ -125,4 +125,7 @@ return [
     'monitoring_toggle_campaigns' => 'Show/hide campaigns',
     'monitoring_definition' => 'Submitted = all disbursement requests, including rejected ones. Approved = requests approved or disbursed. Disbursed = requests marked as disbursed. Goal progress = Disbursed compared to the Annual Goal target amount. Figures only cover Programs within your access scope.',
 
+
+    // FR-PRG-11 (.prd/feature/16-program-management.md §14)
+    'donatur_category_hint' => 'Donors who transact in this Program automatically get this category.',
 ];

@@ -36,6 +36,10 @@
         'selectFieldPlaceholder' => __('common.select_placeholder', [
             'entity' => __('master-data.program_fields.entity'),
         ]),
+        'selectDonaturCategoryPlaceholder' => __('common.select_placeholder', [
+            'entity' => __('master-data.donatur_categories.entity'),
+        ]),
+        'inactiveSuffix' => __('donatur.category_inactive_suffix'),
         'selectUnitPlaceholder' => __('common.select_placeholder', [
             'entity' => __('master-data.organization_units.entity'),
         ]),
@@ -95,6 +99,19 @@
                                         {{ __('common.select_placeholder', ['entity' => __('master-data.program_fields.entity')]) }}
                                     </option>
                                 </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group row">
+                            <label for="md-donatur-category"
+                                class="col-sm-4 col-form-label">{{ __('master-data.donatur_categories.entity') }}</label>
+                            <div class="col-sm-8">
+                                <select class="form-control" id="md-donatur-category" required>
+                                    <option value="">
+                                        {{ __('common.select_placeholder', ['entity' => __('master-data.donatur_categories.entity')]) }}
+                                    </option>
+                                </select>
+                                <span class="help-block">{{ __('program.donatur_category_hint') }}</span>
                             </div>
                         </div>
 
@@ -179,18 +196,19 @@
                                     <th><i class="fa fa-folder-open"></i> {{ __('common.name_column') }}</th>
                                     <th><i class="fa fa-sitemap"></i> {{ __('master-data.organization_units.entity') }}
                                     </th>
+                                    <th data-hide="phone,tablet"><i class="fa fa-tags"></i> {{ __('master-data.donatur_categories.entity') }}</th>
                                     <th><i class="fa fa-toggle-on"></i> {{ __('common.status_column') }}</th>
                                     <th data-hide="all"><i class="fa fa-cogs"></i> {{ __('common.actions_column') }}</th>
                                 </tr>
                             </thead>
                             <tbody id="md-table-body">
                                 <tr>
-                                    <td colspan="5">{{ __('common.loading') }}</td>
+                                    <td colspan="6">{{ __('common.loading') }}</td>
                                 </tr>
                             </tbody>
                             <tfoot>
                                 <tr>
-                                    <td colspan="5">
+                                    <td colspan="6">
                                         <ul class="pagination pull-right" id="md-pagination"></ul>
                                     </td>
                                 </tr>
@@ -236,6 +254,7 @@
                 annualGoal: {},
                 cluster: {},
                 field: {},
+                donaturCategory: {},
                 unit: {}
             };
 
@@ -292,6 +311,7 @@
                     annual_goal_id: '#md-annual-goal',
                     cluster_id: '#md-cluster',
                     field_id: '#md-field',
+                    donatur_category_id: '#md-donatur-category',
                     organization_unit_id: '#md-unit',
                     name: '#md-name',
                     target_amount: '#md-target-amount',
@@ -345,6 +365,30 @@
                 });
             }
 
+            // Semua kategori dimuat (termasuk nonaktif, diberi label) supaya Program lama yang
+            // kategorinya sudah dinonaktifkan tetap tampil benar. Memilih kategori nonaktif
+            // yang BARU ditolak server (UpdateProgramRequest).
+            function loadDonaturCategorySelect() {
+                var $select = $('#md-donatur-category');
+                $select.empty().append('<option value="">' + I18N.selectLoading + '</option>');
+
+                return apiRequest('GET', '/donatur-categories?page[size]=100').then(function(result) {
+                    $select.empty().append($('<option value="">').text(I18N.selectDonaturCategoryPlaceholder));
+
+                    if (!result.ok) {
+                        return;
+                    }
+
+                    result.data.data.forEach(function(resource) {
+                        var name = resource.attributes.name;
+                        nameCache.donaturCategory[resource.id] = name;
+                        $select.append($('<option>').val(resource.id).text(
+                            resource.attributes.is_active ? name : name + ' (' + I18N.inactiveSuffix + ')'
+                        ));
+                    });
+                });
+            }
+
             function loadDropdowns() {
                 return $.when(
                     loadSelect($('#md-annual-goal'), '/annual-goals?page[size]=100', I18N
@@ -353,6 +397,7 @@
                         .selectClusterPlaceholder, nameCache.cluster, 'name'),
                     loadSelect($('#md-field'), '/program-fields?filter[is_active]=1&page[size]=100', I18N
                         .selectFieldPlaceholder, nameCache.field, 'name'),
+                    loadDonaturCategorySelect(),
                     loadSelect($('#md-unit'), '/organization-units?filter[is_active]=1&page[size]=100', I18N
                         .selectUnitPlaceholder, nameCache.unit, 'name')
                 );
@@ -392,7 +437,7 @@
                 var $body = $('#md-table-body').empty();
 
                 if (items.length === 0) {
-                    $body.append('<tr><td colspan="5">' + I18N.noData + '</td></tr>');
+                    $body.append('<tr><td colspan="6">' + I18N.noData + '</td></tr>');
 
                     return;
                 }
@@ -404,6 +449,7 @@
                     $row.append($('<td>').text(attrs.program_code));
                     $row.append($('<td>').text(attrs.name));
                     $row.append($('<td>').text(unitName(resource)));
+                    $row.append($('<td>').text(nameCache.donaturCategory[relId(resource, 'donatur-category')] || '-'));
                     $row.append($('<td>').text(statusLabel(attrs.status)));
                     $row.append(
                         $('<td>').append(
@@ -471,12 +517,12 @@
                     url += '&filter[search]=' + encodeURIComponent(state.search);
                 }
 
-                $('#md-table-body').html('<tr><td colspan="5"><i class="fa fa-spinner fa-spin m-r-5"></i>' + I18N
+                $('#md-table-body').html('<tr><td colspan="6"><i class="fa fa-spinner fa-spin m-r-5"></i>' + I18N
                     .loading + '</td></tr>');
 
                 apiRequest('GET', url).then(function(result) {
                     if (!result.ok) {
-                        $('#md-table-body').html('<tr><td colspan="5">' + I18N.loadFailed + '</td></tr>');
+                        $('#md-table-body').html('<tr><td colspan="6">' + I18N.loadFailed + '</td></tr>');
                         toastr.error(I18N.loadEntityFailed);
 
                         return;
@@ -508,6 +554,7 @@
                         $('#md-annual-goal').val(relId(resource, 'annual-goal'));
                         $('#md-cluster').val(relId(resource, 'program-cluster'));
                         $('#md-field').val(relId(resource, 'program-field'));
+                        $('#md-donatur-category').val(relId(resource, 'donatur-category'));
                         $('#md-unit').val(relId(resource, 'organization-unit'));
                     });
 
@@ -545,6 +592,7 @@
                     annual_goal_id: $('#md-annual-goal').val() || null,
                     cluster_id: $('#md-cluster').val() || null,
                     field_id: $('#md-field').val() || null,
+                    donatur_category_id: $('#md-donatur-category').val() || null,
                     organization_unit_id: $('#md-unit').val() || null,
                     name: $('#md-name').val(),
                     target_amount: $('#md-target-amount').val() !== '' ? $('#md-target-amount').val() :
