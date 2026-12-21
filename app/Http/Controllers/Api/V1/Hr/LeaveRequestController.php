@@ -25,7 +25,7 @@ class LeaveRequestController extends Controller
         );
         $page = max($request->integer('page.number', 1), 1);
 
-        $paginator = $service->list([
+        $paginator = $service->list($request->user(), [
             'amil_id' => $request->integer('filter.amil_id') ?: null,
             'status' => $request->string('filter.status')->toString() ?: null,
         ], $size, $page);
@@ -38,7 +38,7 @@ class LeaveRequestController extends Controller
 
     public function show(LeaveRequest $leaveRequest, LeaveRequestService $service)
     {
-        $this->authorize('view', LeaveRequest::class);
+        $this->authorize('view', $leaveRequest);
 
         return JsonApi::response(JsonApi::document(
             LeaveRequestSerializer::resource($service->show($leaveRequest)),
@@ -47,7 +47,7 @@ class LeaveRequestController extends Controller
 
     public function store(StoreLeaveRequestRequest $request, Amil $amil, LeaveRequestService $service)
     {
-        $this->authorize('create', LeaveRequest::class);
+        $this->authorize('create', [LeaveRequest::class, $amil]);
 
         $leaveRequest = $service->create($amil, $request->validated('data.attributes'));
 
@@ -60,7 +60,7 @@ class LeaveRequestController extends Controller
 
     public function destroy(LeaveRequest $leaveRequest, LeaveRequestService $service)
     {
-        $this->authorize('create', LeaveRequest::class);
+        $this->authorize('delete', $leaveRequest);
 
         $service->delete($leaveRequest);
 

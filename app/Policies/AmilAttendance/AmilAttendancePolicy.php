@@ -2,25 +2,33 @@
 
 namespace App\Policies\AmilAttendance;
 
+use App\Http\Services\OrganizationUnitAccessService;
 use App\Models\AmilAssignment\AmilAssignment;
+use App\Models\AmilAttendance\AmilAttendance;
 use App\Models\User;
 
 /**
  * BR-ATT-01: kepemilikan assignment dicek (pemilik sendiri ATAU admin dengan
- * `attendance.manage`), bukan hanya permission generik. Guard dipaksa 'web'.
+ * `attendance.manage`), bukan hanya permission generik. Dua lapis
+ * (msd-laravel-authorization §4): admin hanya boleh untuk assignment di unit dalam
+ * scope-nya. Guard dipaksa 'web'.
  */
 class AmilAttendancePolicy
 {
     private const GUARD = 'web';
+
+    public function __construct(private readonly OrganizationUnitAccessService $accessService) {}
 
     public function viewAny(User $user): bool
     {
         return $user->hasPermissionTo('attendance.view', self::GUARD);
     }
 
-    public function view(User $user): bool
+    public function view(User $user, AmilAttendance $attendance): bool
     {
-        return $user->hasPermissionTo('attendance.view', self::GUARD);
+        return $user->hasPermissionTo('attendance.view', self::GUARD)
+            && $attendance->amilAssignment !== null
+            && $this->accessService->canAccessAssignment($user, $attendance->amilAssignment);
     }
 
     public function checkIn(User $user, AmilAssignment $assignment): bool
@@ -40,7 +48,8 @@ class AmilAttendancePolicy
 
     private function canActOnAssignment(User $user, AmilAssignment $assignment): bool
     {
-        if ($user->hasPermissionTo('attendance.manage', self::GUARD)) {
+        if ($user->hasPermissionTo('attendance.manage', self::GUARD)
+            && $this->accessService->canAccessAssignment($user, $assignment)) {
             return true;
         }
 
