@@ -111,7 +111,8 @@ Anda tidak bisa memindahkan donatur ke gerai di luar wilayah kerja Anda.
 
 **Kategori otomatis dari transaksi:** setiap Program punya satu Kategori Donatur. Saat donatur
 bertransaksi di kampanye Program tersebut dan belum punya kategorinya, kategori itu ditambahkan
-otomatis. Kategori lain tidak berubah. Fitur ini berjalan setelah modul Transaksi Donasi
+otomatis. Kategori lain tidak berubah. Jika kategori Program tersebut sudah dinonaktifkan, tidak
+ada kategori yang ditambahkan. Fitur ini berjalan setelah modul Transaksi Donasi
 tersedia.
 
 ## 5. Mengubah Status Donatur

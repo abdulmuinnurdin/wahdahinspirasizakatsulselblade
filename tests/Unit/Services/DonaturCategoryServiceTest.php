@@ -144,14 +144,17 @@ class DonaturCategoryServiceTest extends TestCase
         $this->assertSame(0, AuditLog::query()->where('event', 'donatur.category_added')->count());
     }
 
-    /** Kategori nonaktif tetap ditambahkan: Program masih memakainya. */
-    public function test_inactive_program_category_is_still_added(): void
+    /** BR-DNT-19: kategori Program yang sudah nonaktif dilewati. */
+    public function test_inactive_program_category_is_skipped(): void
     {
+        $zakat = DonaturCategory::factory()->create();
         $old = DonaturCategory::factory()->create(['is_active' => false]);
-        $donatur = $this->donaturWith();
+        $donatur = $this->donaturWith($zakat);
         $program = Program::factory()->create(['donatur_category_id' => $old->id]);
 
-        $this->assertTrue($this->service->attachFromProgram($donatur, $program));
-        $this->assertSame([$old->id], $this->categoryIds($donatur));
+        $this->assertFalse($this->service->attachFromProgram($donatur, $program));
+
+        $this->assertSame([$zakat->id], $this->categoryIds($donatur));
+        $this->assertSame(0, AuditLog::query()->where('event', 'donatur.category_added')->count());
     }
 }

@@ -112,7 +112,8 @@ You cannot move a donor to an outlet outside your work area.
 
 **Automatic category from transactions:** each Program has one Donor Category. When a donor makes a
 transaction in a campaign of that Program and does not have its category yet, the category is
-added automatically. Other categories are not changed. This works once the Donation Transaction
+added automatically. Other categories are not changed. If that Program category has been
+deactivated, no category is added. This works once the Donation Transaction
 module is available.
 
 ## 5. Changing a Donor's Status

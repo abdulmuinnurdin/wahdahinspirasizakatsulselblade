@@ -134,8 +134,8 @@ class DonaturCategoryService
      * - WAJIB dipanggil di dalam DB transaction pencatatan transaksi donasi, supaya
      *   kategori ikut batal kalau transaksi gagal. DB::transaction() di sini hanya
      *   menjadi savepoint saat sudah di dalam transaction pemanggil.
-     * - Kategori nonaktif tetap ditambahkan: Program tetap memakainya, dan riwayat
-     *   transaksi harus tercermin (BR-DNT-16 hanya membatasi pilihan di form).
+     * - Kategori Program yang sudah NONAKTIF dilewati, tidak ditambahkan (BR-DNT-19,
+     *   dikonfirmasi user 2026-12-21).
      */
     public function attachFromProgram(Donatur $donatur, ?Program $program, ?Model $sourceTransaction = null): bool
     {
@@ -146,6 +146,20 @@ class DonaturCategoryService
         }
 
         $traceId = TraceId::current();
+
+        if (! DonaturCategory::query()->whereKey($categoryId)->where('is_active', true)->exists()) {
+            Log::channel($this->channelLog)->info(
+                $this->headerLog.'ATTACH_FROM_PROGRAM => '.$traceId.' => attachFromProgram : SKIPPED_INACTIVE_CATEGORY',
+                [
+                    'trace_id' => $traceId,
+                    'donatur_id' => $donatur->getKey(),
+                    'program_id' => $program->getKey(),
+                    'donatur_category_id' => $categoryId,
+                ]
+            );
+
+            return false;
+        }
 
         $added = DB::transaction(function () use ($donatur, $program, $categoryId, $sourceTransaction) {
             $inserted = DB::table('donatur_donatur_category')->insertOrIgnore([
