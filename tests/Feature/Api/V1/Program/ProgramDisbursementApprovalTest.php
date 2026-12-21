@@ -657,4 +657,93 @@ class ProgramDisbursementApprovalTest extends TestCase
             ->assertSee('<option value="'.$this->siblingOutletUnit->id.'">', false)
             ->assertDontSee('<option value="'.$this->cityUnit->id.'">', false);
     }
+
+    // ------------------------------------------------------------------ notifications (PRD 21 Q4)
+
+    /** @return array<int, string> */
+    private function notificationTypesOf(User $user): array
+    {
+        return $user->notifications()->pluck('type')->all();
+    }
+
+    public function test_active_tier_approvers_are_notified_and_next_tier_only_when_reached(): void
+    {
+        $outletApprover = $this->approverAt($this->outletUnit);
+        $cityApprover = $this->approverAt($this->cityUnit);
+        $disbursement = $this->submitted();
+
+        $this->assertSame(['disbursement.approval_requested'], $this->notificationTypesOf($outletApprover));
+        $this->assertSame([], $this->notificationTypesOf($cityApprover));
+        $this->assertSame([], $this->notificationTypesOf($this->submitter));
+
+        $this->approve($disbursement, $outletApprover)->assertStatus(200);
+
+        $this->assertSame(['disbursement.approval_requested'], $this->notificationTypesOf($cityApprover));
+        $this->assertSame(1, $outletApprover->notifications()->count());
+    }
+
+    public function test_replacement_approver_is_notified(): void
+    {
+        $a = $this->approverAt($this->outletUnit);
+        $this->approverAt($this->outletUnit);
+        $this->submitted();
+
+        $a->revokePermissionTo(Permission::findByName('program-disbursement.approve', 'web'));
+        $replacement = $this->approverAt($this->outletUnit);
+
+        $this->artisan('program:sync-disbursement-approvals')->assertSuccessful();
+
+        $this->assertSame(['disbursement.approval_requested'], $this->notificationTypesOf($replacement));
+    }
+
+    public function test_submitter_is_notified_of_rejection_with_note(): void
+    {
+        $approver = $this->approverAt($this->outletUnit);
+        $disbursement = $this->submitted();
+
+        $this->reject($disbursement, $approver, 'Dokumen kurang')->assertStatus(200);
+
+        $notification = $this->submitter->notifications()->sole();
+        $this->assertSame('disbursement.rejected', $notification->type);
+        $this->assertSame('Dokumen kurang', $notification->data['body']['params']['note']);
+    }
+
+    public function test_submitter_is_notified_when_request_is_approved_and_disbursed(): void
+    {
+        $approver = $this->approverAt($this->outletUnit);
+        $disbursement = $this->submitted();
+        $this->approve($disbursement, $approver)->assertStatus(200);
+        $finance = $this->userAt($this->countryUnit, ['program-disbursement.view', 'program-disbursement.disburse']);
+
+        $this->actingAs($finance, 'sanctum')->postJson("/api/v1/program-disbursements/{$disbursement->id}/disburse", [
+            'data' => ['type' => 'program-disbursements', 'attributes' => ['disbursed_at' => '2026-12-10']],
+        ], $this->headers())->assertStatus(200);
+
+        $this->assertEqualsCanonicalizing(
+            ['disbursement.approved', 'disbursement.disbursed'],
+            $this->notificationTypesOf($this->submitter),
+        );
+    }
+
+    public function test_submitter_who_disburses_own_request_is_not_notified_of_it(): void
+    {
+        Permission::firstOrCreate(['name' => 'program-disbursement.disburse', 'guard_name' => 'web']);
+        $this->submitter->givePermissionTo(Permission::findByName('program-disbursement.disburse', 'web'));
+        $disbursement = $this->submitted();
+
+        $this->actingAs($this->submitter, 'sanctum')->postJson("/api/v1/program-disbursements/{$disbursement->id}/disburse", [
+            'data' => ['type' => 'program-disbursements', 'attributes' => ['disbursed_at' => '2026-12-10']],
+        ], $this->headers())->assertStatus(200);
+
+        $this->assertSame(['disbursement.approved'], $this->notificationTypesOf($this->submitter));
+    }
+
+    public function test_notifications_are_not_sent_when_submit_fails(): void
+    {
+        $approver = $this->approverAt($this->outletUnit);
+
+        $this->submit(['campaign_id' => null])->assertStatus(422);
+
+        $this->assertSame([], $this->notificationTypesOf($approver));
+    }
 }

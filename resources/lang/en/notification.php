@@ -32,4 +32,15 @@ return [
         'rejected_body' => 'Your :type request from :start to :end was rejected by :approver. Reason: :reason',
     ],
 
+    'disbursement' => [
+        'approval_requested_title' => 'Disbursement request awaiting approval',
+        'approval_requested_body' => 'Disbursement request :code for :amount is awaiting your approval.',
+        'rejected_title' => 'Disbursement request rejected',
+        'rejected_body' => 'Disbursement request :code for :amount was rejected. Note: :note',
+        'approved_title' => 'Disbursement request approved',
+        'approved_body' => 'Disbursement request :code for :amount was approved at every level and is ready to disburse.',
+        'disbursed_title' => 'Disbursement request paid out',
+        'disbursed_body' => 'Disbursement request :code for :amount was paid out on :date.',
+    ],
+
 ];

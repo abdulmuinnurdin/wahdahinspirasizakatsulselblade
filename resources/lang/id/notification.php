@@ -32,4 +32,15 @@ return [
         'rejected_body' => 'Pengajuan :type Anda pada :start s.d. :end ditolak oleh :approver. Alasan: :reason',
     ],
 
+    'disbursement' => [
+        'approval_requested_title' => 'SPP menunggu persetujuan',
+        'approval_requested_body' => 'SPP :code sebesar :amount menunggu persetujuan Anda.',
+        'rejected_title' => 'SPP ditolak',
+        'rejected_body' => 'SPP :code sebesar :amount ditolak. Catatan: :note',
+        'approved_title' => 'SPP disetujui',
+        'approved_body' => 'SPP :code sebesar :amount sudah disetujui di semua tahap dan siap dicairkan.',
+        'disbursed_title' => 'SPP dicairkan',
+        'disbursed_body' => 'SPP :code sebesar :amount sudah dicairkan pada :date.',
+    ],
+
 ];
