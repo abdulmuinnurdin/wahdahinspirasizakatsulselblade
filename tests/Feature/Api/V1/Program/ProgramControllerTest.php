@@ -3,6 +3,7 @@
 namespace Tests\Feature\Api\V1\Program;
 
 use App\Models\AnnualGoal\AnnualGoal;
+use App\Models\DonaturCategory\DonaturCategory;
 use App\Models\OrganizationUnit\OrganizationUnit;
 use App\Models\Program\Program;
 use App\Models\ProgramCluster\ProgramCluster;
@@ -30,6 +31,7 @@ class ProgramControllerTest extends TestCase
             'annual_goal_id' => AnnualGoal::factory()->create()->id,
             'cluster_id' => ProgramCluster::factory()->create()->id,
             'field_id' => ProgramField::factory()->create()->id,
+            'donatur_category_id' => DonaturCategory::factory()->create()->id,
             'organization_unit_id' => OrganizationUnit::factory()->create()->id,
             'name' => 'Bantuan Banjir Maros',
             'target_amount' => 50000000,
@@ -124,5 +126,82 @@ class ProgramControllerTest extends TestCase
             $first->json('data.attributes.program_code'),
             $second->json('data.attributes.program_code'),
         );
+    }
+
+    private function postProgram(array $attributes)
+    {
+        return $this->postJson('/api/v1/programs', [
+            'data' => ['type' => 'programs', 'attributes' => $attributes],
+        ], ['Content-Type' => self::MEDIA_TYPE, 'Accept' => self::MEDIA_TYPE]);
+    }
+
+    private function patchProgram(Program $program, array $attributes)
+    {
+        return $this->patchJson("/api/v1/programs/{$program->id}", [
+            'data' => ['type' => 'programs', 'id' => (string) $program->id, 'attributes' => $attributes],
+        ], ['Content-Type' => self::MEDIA_TYPE, 'Accept' => self::MEDIA_TYPE]);
+    }
+
+    /** AC-PRG-18: Program disimpan dengan satu Kategori Donatur aktif. */
+    public function test_program_is_created_with_donatur_category(): void
+    {
+        $this->actingAs($this->userWithPermissions(self::PERMISSIONS), 'sanctum');
+        $payload = $this->basePayload();
+
+        $this->postProgram($payload)
+            ->assertStatus(201)
+            ->assertJsonPath('data.relationships.donatur-category.data.type', 'donatur-categories')
+            ->assertJsonPath('data.relationships.donatur-category.data.id', (string) $payload['donatur_category_id']);
+
+        $this->assertDatabaseHas('programs', ['donatur_category_id' => $payload['donatur_category_id']]);
+    }
+
+    public function test_program_without_or_with_inactive_donatur_category_is_rejected(): void
+    {
+        $this->actingAs($this->userWithPermissions(self::PERMISSIONS), 'sanctum');
+
+        $withoutCategory = $this->basePayload();
+        unset($withoutCategory['donatur_category_id']);
+
+        $inactive = DonaturCategory::factory()->create(['is_active' => false]);
+
+        foreach ([$withoutCategory, ['donatur_category_id' => $inactive->id] + $this->basePayload()] as $payload) {
+            $this->postProgram($payload)
+                ->assertStatus(422)
+                ->assertJsonPath('errors.0.source.pointer', '/data/attributes/donatur_category_id');
+        }
+    }
+
+    /** Kategori yang sudah dinonaktifkan boleh dipertahankan, tapi tidak boleh dipilih sebagai kategori baru. */
+    public function test_update_keeps_inactive_category_but_rejects_new_inactive_one(): void
+    {
+        $this->actingAs($this->userWithPermissions(self::PERMISSIONS), 'sanctum');
+        $current = DonaturCategory::factory()->create();
+        $otherInactive = DonaturCategory::factory()->create(['is_active' => false]);
+        $program = Program::factory()->create(['donatur_category_id' => $current->id]);
+
+        $current->update(['is_active' => false]);
+
+        $this->patchProgram($program, ['donatur_category_id' => $current->id, 'name' => 'Nama Baru'])
+            ->assertStatus(200);
+
+        $this->patchProgram($program, ['donatur_category_id' => $otherInactive->id])
+            ->assertStatus(422)
+            ->assertJsonPath('errors.0.source.pointer', '/data/attributes/donatur_category_id');
+    }
+
+    /** AC-PRG-19: Program lama tanpa kategori tetap bisa dibaca dan diedit sebagian. */
+    public function test_legacy_program_without_category_can_be_shown_and_partially_updated(): void
+    {
+        $this->actingAs($this->userWithPermissions(self::PERMISSIONS), 'sanctum');
+        $program = Program::factory()->create(['donatur_category_id' => null]);
+
+        $this->getJson("/api/v1/programs/{$program->id}", ['Accept' => self::MEDIA_TYPE])
+            ->assertStatus(200)
+            ->assertJsonPath('data.relationships.donatur-category.data', null);
+
+        $this->patchProgram($program, ['name' => 'Program Lama'])->assertStatus(200);
+
+        $this->patchProgram($program, ['donatur_category_id' => null])->assertStatus(422);
     }
 }

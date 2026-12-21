@@ -28,6 +28,7 @@ cukup dinonaktifkan.
 | **Tingkat Pendidikan** | Kode, Nama, Urutan, Aktif | Pendidikan Amil, Donatur |
 | **Jenis Dokumen** | Kode, Nama, Aktif | Dokumen Amil |
 | **Jenis Donatur** | Nama, Aktif | Form Donatur (Individu/Institusi) |
+| **Kategori Donatur** | Nama, Aktif | Form Donatur (boleh lebih dari satu) dan Form Program. Isi awal: Zakat, Infaq Tidak Terikat, Infaq Terikat |
 | **Pekerjaan** | Nama, Pengusaha?, Aktif | Form Donatur dan Mustahik |
 | **Bidang Usaha** | Nama, Aktif | Form Donatur dan Mustahik |
 

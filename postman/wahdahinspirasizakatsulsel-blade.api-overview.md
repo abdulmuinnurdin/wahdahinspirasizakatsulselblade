@@ -31,6 +31,15 @@ Master jenis hubungan kerja (tetap/kontrak/relawan) — dropdown di form employm
 ## Education Levels / Document Types
 Master data pendidikan & jenis dokumen — dropdown di form riwayat pendidikan dan upload dokumen amil.
 
+## Donatur Categories
+CRUD + activate/deactivate (tanpa delete) master Kategori Donatur (Zakat, Infaq Tidak Terikat, Infaq Terikat) — checkbox di form Donatur dan dropdown di form Program.
+
+## Donaturs — kategori
+`POST /donaturs` wajib `donatur_category_ids` (minimal satu, kategori aktif). `PATCH` boleh mengirim ulang kategori nonaktif yang sudah melekat, tapi tidak boleh mengosongkan. Response memuat relationship `categories` (`meta.source`: `manual` atau `transaction`) dengan nama kategori di `included`. List bisa difilter `filter[donatur_category_id]`.
+
+## Programs — kategori
+`POST /programs` wajib `donatur_category_id` (satu kategori aktif); relationship `donatur-category` bernilai `null` untuk Program lama yang belum punya kategori.
+
 ## Program Monitoring
 `GET /program-monitoring`, `GET /program-monitoring/{program}/campaigns` — isi halaman Dasbor Program: total dana diajukan/disetujui/tersalurkan per Program dan per Campaign, plus `meta.summary` untuk seluruh hasil filter. Hanya baca. Selama `meta.donation_available` bernilai `false`, donasi 0 berarti modul Transaksi Donasi belum ada.
 

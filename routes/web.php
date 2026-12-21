@@ -19,6 +19,7 @@ use App\Http\Controllers\MasterData\CityController;
 use App\Http\Controllers\MasterData\CountryController;
 use App\Http\Controllers\MasterData\DistributionTypeController;
 use App\Http\Controllers\MasterData\DocumentTypeController;
+use App\Http\Controllers\MasterData\DonaturCategoryController;
 use App\Http\Controllers\MasterData\DonaturTypeController;
 use App\Http\Controllers\MasterData\EducationLevelController;
 use App\Http\Controllers\MasterData\EmploymentTypeController;
@@ -121,6 +122,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
             ->name('document-types');
         Route::get('/donatur-types', [DonaturTypeController::class, 'index'])
             ->name('donatur-types');
+        Route::get('/donatur-categories', [DonaturCategoryController::class, 'index'])
+            ->name('donatur-categories');
         Route::get('/occupations', [OccupationController::class, 'index'])
             ->name('occupations');
         Route::get('/business-fields', [BusinessFieldController::class, 'index'])

@@ -6,6 +6,7 @@ use App\Models\AuditLog\AuditLog;
 use App\Models\City\City;
 use App\Models\Country\Country;
 use App\Models\Donatur\Donatur;
+use App\Models\DonaturCategory\DonaturCategory;
 use App\Models\DonaturType\DonaturType;
 use App\Models\Occupation\Occupation;
 use App\Models\OrganizationUnit\OrganizationUnit;
@@ -56,6 +57,7 @@ class DonaturControllerTest extends TestCase
 
         return array_merge([
             'donatur_type_id' => $donaturType->id,
+            'donatur_category_ids' => [DonaturCategory::factory()->create()->id],
             'name' => 'Budi Santoso',
             'address' => 'Jl. Merdeka No. 1',
             'phone' => '081234567890',

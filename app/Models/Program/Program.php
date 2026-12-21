@@ -3,6 +3,7 @@
 namespace App\Models\Program;
 
 use App\Models\AnnualGoal\AnnualGoal;
+use App\Models\DonaturCategory\DonaturCategory;
 use App\Models\OrganizationUnit\OrganizationUnit;
 use App\Models\ProgramCampaign\ProgramCampaign;
 use App\Models\ProgramCluster\ProgramCluster;
@@ -28,7 +29,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  *   App\Http\Services\AuditService::log() (pola existing proyek ini).
  */
 #[Fillable([
-    'program_code', 'annual_goal_id', 'cluster_id', 'field_id', 'organization_unit_id',
+    'program_code', 'annual_goal_id', 'cluster_id', 'field_id', 'donatur_category_id', 'organization_unit_id',
     'name', 'description', 'target_amount', 'status',
 ])]
 class Program extends Model
@@ -62,6 +63,12 @@ class Program extends Model
     public function field(): BelongsTo
     {
         return $this->belongsTo(ProgramField::class, 'field_id');
+    }
+
+    /** Kategori Donatur Program (FR-PRG-11) — sumber auto-add kategori Donatur saat transaksi. */
+    public function donaturCategory(): BelongsTo
+    {
+        return $this->belongsTo(DonaturCategory::class);
     }
 
     public function organizationUnit(): BelongsTo

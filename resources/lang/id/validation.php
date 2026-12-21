@@ -231,6 +231,8 @@ return [
         'domicile_status' => 'status domisili',
         'donatur_code' => 'kode donatur',
         'donatur_type_id' => 'jenis donatur',
+        'donatur_category_id' => 'kategori donatur',
+        'donatur_category_ids' => 'kategori donatur',
         'dropout_children_count' => 'jumlah anak putus sekolah',
         'education_expense' => 'pengeluaran pendidikan',
         'education_level_id' => 'tingkat pendidikan',

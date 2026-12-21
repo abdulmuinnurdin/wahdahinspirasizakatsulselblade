@@ -83,6 +83,11 @@ return [
         'subtitle' => 'Donor type master data (Individual/Institution)',
     ],
 
+    'donatur_categories' => [
+        'entity' => 'Donor Category',
+        'subtitle' => 'Donor category master data (Zakat, Unrestricted Infaq, Restricted Infaq)',
+    ],
+
     'occupations' => [
         'entity' => 'Occupation',
         'subtitle' => 'Donor occupation master data',

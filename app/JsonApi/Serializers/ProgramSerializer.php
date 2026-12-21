@@ -24,6 +24,7 @@ final class ProgramSerializer
                 'annual-goal' => self::toOne('annual-goals', $program->annual_goal_id),
                 'program-cluster' => self::toOne('program-clusters', $program->cluster_id),
                 'program-field' => self::toOne('program-fields', $program->field_id),
+                'donatur-category' => self::toOne('donatur-categories', $program->donatur_category_id),
                 'organization-unit' => self::toOne('organization-units', $program->organization_unit_id),
             ],
         ];

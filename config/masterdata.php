@@ -27,6 +27,7 @@ return [
         'education_levels' => env('MASTERDATA_EDUCATION_LEVEL_PAGE_SIZE', 10),
         'document_types' => env('MASTERDATA_DOCUMENT_TYPE_PAGE_SIZE', 10),
         'donatur_types' => env('MASTERDATA_DONATUR_TYPE_PAGE_SIZE', 10),
+        'donatur_categories' => env('MASTERDATA_DONATUR_CATEGORY_PAGE_SIZE', 10),
         'occupations' => env('MASTERDATA_OCCUPATION_PAGE_SIZE', 10),
         'business_fields' => env('MASTERDATA_BUSINESS_FIELD_PAGE_SIZE', 10),
         'donaturs' => env('MASTERDATA_DONATUR_PAGE_SIZE', 10),

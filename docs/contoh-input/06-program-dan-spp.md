@@ -42,6 +42,7 @@ flowchart LR
 | Goals Tahunan | Goals Demo 2027: Penyaluran Zakat Sulsel | Goals Demo 2027: Penyaluran Zakat Sulsel |
 | Klaster Program | Ekonomi | Pendidikan |
 | Bidang Program | Pemberdayaan | Bantuan Langsung |
+| Kategori Donatur | Zakat | Infaq Terikat |
 | Unit Organisasi | Gerai Demo Panakkukang | Gerai Demo Panakkukang |
 | Nama | Program Demo Modal Usaha Mikro | Program Demo Beasiswa Anak |
 | Target Dana | 150000000 | 75000000 |

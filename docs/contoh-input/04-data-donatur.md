@@ -13,6 +13,7 @@ Alur yang diuji: tambah donatur (5 langkah) → upload foto → edit → ubah st
 | Isian | Nilai |
 |---|---|
 | Jenis Donatur | Individu |
+| Kategori Donatur | ✔ Zakat, ✔ Infaq Tidak Terikat |
 | Nama | Budi Demo |
 | Alamat | Jl. Contoh Demo No. 10, Panakkukang, Makassar |
 | No. HP | 081200000201 |
@@ -69,6 +70,7 @@ Alur yang diuji: tambah donatur (5 langkah) → upload foto → edit → ubah st
 | Langkah | Isian | Nilai |
 |---|---|---|
 | 1 | Jenis Donatur | Institusi |
+| 1 | Kategori Donatur | ✔ Infaq Terikat |
 | 1 | Nama | PT Contoh Demo Abadi |
 | 1 | Alamat | Jl. Contoh Demo No. 20, Makassar |
 | 1 | No. HP | 081200000202 |
