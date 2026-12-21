@@ -32,6 +32,7 @@ use App\Http\Controllers\MasterData\ProgramClusterController;
 use App\Http\Controllers\MasterData\ProgramFieldController;
 use App\Http\Controllers\MasterData\ProvinceController;
 use App\Http\Controllers\Mustahik\MustahikController;
+use App\Http\Controllers\Notification\NotificationController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Program\AnnualGoalController;
 use App\Http\Controllers\Program\ProgramCampaignController;
@@ -82,6 +83,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
             ->where('slug', '[a-z0-9-]+')
             ->name('pdf');
     });
+    // Daftar Notifikasi milik user (.prd/feature/21-notification-locale-web-android.md Q11).
+    Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::post('/profile/avatar', [ProfileController::class, 'updateAvatar'])->name('profile.avatar.update');

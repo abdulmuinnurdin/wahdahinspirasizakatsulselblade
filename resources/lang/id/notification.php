@@ -6,4 +6,21 @@ return [
         'test_message' => 'Tes notifikasi WhatsApp dari :app. Jika pesan ini diterima, koneksi WhatsApp sistem berjalan normal.',
     ],
 
+    'inbox' => [
+        'entity' => 'Notifikasi',
+        'subtitle' => 'Pemberitahuan untuk Anda',
+        'bell_title' => 'Notifikasi',
+        'mark_all_read' => 'Tandai semua dibaca',
+        'view_all' => 'Lihat semua',
+        'empty' => 'Belum ada notifikasi.',
+        'unread_only' => 'Hanya yang belum dibaca',
+        'all_marked_read' => 'Semua notifikasi ditandai dibaca.',
+        'mark_read_failed' => 'Gagal menandai notifikasi dibaca.',
+        'time_column' => 'Waktu',
+        'message_column' => 'Pesan',
+        'status_column' => 'Status',
+        'status_unread' => 'Belum dibaca',
+        'status_read' => 'Dibaca',
+    ],
+
 ];
