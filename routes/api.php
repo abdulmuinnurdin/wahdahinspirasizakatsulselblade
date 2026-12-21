@@ -44,6 +44,7 @@ use App\Http\Controllers\Api\V1\MasterData\ProgramClusterController;
 use App\Http\Controllers\Api\V1\MasterData\ProgramFieldController;
 use App\Http\Controllers\Api\V1\MasterData\ProvinceController;
 use App\Http\Controllers\Api\V1\Mustahik\MustahikController;
+use App\Http\Controllers\Api\V1\NotificationController;
 use App\Http\Controllers\Api\V1\Program\AnnualGoalController;
 use App\Http\Controllers\Api\V1\Program\ProgramCampaignController;
 use App\Http\Controllers\Api\V1\Program\ProgramController;
@@ -406,6 +407,11 @@ Route::middleware(EnforceJsonApi::class)
             Route::patch('/leave-types/{leaveType}', [LeaveTypeController::class, 'update']);
             Route::post('/leave-types/{leaveType}/activate', [LeaveTypeController::class, 'activate']);
             Route::post('/leave-types/{leaveType}/deactivate', [LeaveTypeController::class, 'deactivate']);
+
+            // Notifikasi milik user sendiri (.prd/feature/21-notification-locale-web-android.md Q13).
+            Route::get('/notifications', [NotificationController::class, 'index']);
+            Route::post('/notifications/read-all', [NotificationController::class, 'readAll']);
+            Route::post('/notifications/{notification}/read', [NotificationController::class, 'read']);
 
             Route::get('/leave-requests', [LeaveRequestController::class, 'index']);
             Route::get('/leave-requests/{leaveRequest}', [LeaveRequestController::class, 'show']);
