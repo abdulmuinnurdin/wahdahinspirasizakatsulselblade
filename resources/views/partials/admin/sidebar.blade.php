@@ -47,6 +47,7 @@
                     'master-data.education-levels',
                     'master-data.document-types',
                     'master-data.donatur-types',
+                    'master-data.donatur-categories',
                     'master-data.occupations',
                     'master-data.business-fields',
                 ])
@@ -96,6 +97,9 @@
                         <ul class="nav nav-third-level">
                             <li class="{{ request()->routeIs('master-data.donatur-types') ? 'active' : '' }}"><a
                                     href="{{ route('master-data.donatur-types') }}">{{ __('master-data.donatur_types.entity') }}</a>
+                            </li>
+                            <li class="{{ request()->routeIs('master-data.donatur-categories') ? 'active' : '' }}"><a
+                                    href="{{ route('master-data.donatur-categories') }}">{{ __('master-data.donatur_categories.entity') }}</a>
                             </li>
                             <li class="{{ request()->routeIs('master-data.occupations') ? 'active' : '' }}"><a
                                     href="{{ route('master-data.occupations') }}">{{ __('master-data.occupations.entity') }}</a>

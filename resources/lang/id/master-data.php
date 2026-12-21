@@ -85,6 +85,11 @@ return [
         'subtitle' => 'Data master jenis donatur (Individu/Institusi)',
     ],
 
+    'donatur_categories' => [
+        'entity' => 'Kategori Donatur',
+        'subtitle' => 'Data master kategori donatur (Zakat, Infaq Tidak Terikat, Infaq Terikat)',
+    ],
+
     'occupations' => [
         'entity' => 'Pekerjaan',
         'subtitle' => 'Data master pekerjaan donatur',

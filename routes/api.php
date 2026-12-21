@@ -30,6 +30,7 @@ use App\Http\Controllers\Api\V1\MasterData\CityController;
 use App\Http\Controllers\Api\V1\MasterData\CountryController;
 use App\Http\Controllers\Api\V1\MasterData\DistributionTypeController;
 use App\Http\Controllers\Api\V1\MasterData\DocumentTypeController;
+use App\Http\Controllers\Api\V1\MasterData\DonaturCategoryController;
 use App\Http\Controllers\Api\V1\MasterData\DonaturTypeController;
 use App\Http\Controllers\Api\V1\MasterData\EducationLevelController;
 use App\Http\Controllers\Api\V1\MasterData\EmploymentTypeController;
@@ -172,6 +173,14 @@ Route::middleware(EnforceJsonApi::class)
             Route::patch('/donatur-types/{donaturType}', [DonaturTypeController::class, 'update']);
             Route::post('/donatur-types/{donaturType}/activate', [DonaturTypeController::class, 'activate']);
             Route::post('/donatur-types/{donaturType}/deactivate', [DonaturTypeController::class, 'deactivate']);
+
+            // Kategori Donatur (.prd/feature/14-master-donatur.md §16, FR-DNT-12): tanpa delete.
+            Route::get('/donatur-categories', [DonaturCategoryController::class, 'index']);
+            Route::post('/donatur-categories', [DonaturCategoryController::class, 'store'])->middleware('idempotent');
+            Route::get('/donatur-categories/{donaturCategory}', [DonaturCategoryController::class, 'show']);
+            Route::patch('/donatur-categories/{donaturCategory}', [DonaturCategoryController::class, 'update']);
+            Route::post('/donatur-categories/{donaturCategory}/activate', [DonaturCategoryController::class, 'activate']);
+            Route::post('/donatur-categories/{donaturCategory}/deactivate', [DonaturCategoryController::class, 'deactivate']);
 
             // FR-DNT-10: store() juga dipakai inline-add dari form Donatur (autocomplete Pekerjaan).
             Route::get('/occupations', [OccupationController::class, 'index']);
