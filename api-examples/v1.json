@@ -1,6 +1,6 @@
 {
     "version": "v1",
-    "generated_at": "2026-12-17T01:28:08+00:00",
+    "generated_at": "2026-12-21T14:01:11+00:00",
     "examples": {
         "Amils > Create Amil": {
             "group": "Amils",
@@ -1209,6 +1209,470 @@
             },
             "captured_by": "Tests\\Feature\\Api\\V1\\MasterData\\CountryControllerTest::test_authenticated_user_can_update_country",
             "captured_at": "2026-11-28T15:17:35+00:00"
+        },
+        "Donatur Categories > Activate Donatur Category": {
+            "group": "Donatur Categories",
+            "name": "Activate Donatur Category",
+            "method": "POST",
+            "uri": "/api/v1/donatur-categories/{id}/activate",
+            "status": 200,
+            "request": null,
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": {
+                        "type": "donatur-categories",
+                        "id": "1",
+                        "attributes": {
+                            "name": "enim",
+                            "is_active": true
+                        }
+                    }
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\MasterData\\DonaturCategoryControllerTest::test_deactivate_and_activate_toggle_status",
+            "captured_at": "2026-12-21T14:01:09+00:00"
+        },
+        "Donatur Categories > Create Donatur Category": {
+            "group": "Donatur Categories",
+            "name": "Create Donatur Category",
+            "method": "POST",
+            "uri": "/api/v1/donatur-categories",
+            "status": 201,
+            "request": {
+                "data": {
+                    "type": "donatur-categories",
+                    "attributes": {
+                        "name": "Infaq Terikat"
+                    }
+                }
+            },
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": {
+                        "type": "donatur-categories",
+                        "id": "1",
+                        "attributes": {
+                            "name": "Infaq Terikat",
+                            "is_active": null
+                        }
+                    }
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\MasterData\\DonaturCategoryControllerTest::test_authenticated_user_can_create_donatur_category",
+            "captured_at": "2026-12-21T14:01:08+00:00"
+        },
+        "Donatur Categories > Deactivate Donatur Category": {
+            "group": "Donatur Categories",
+            "name": "Deactivate Donatur Category",
+            "method": "POST",
+            "uri": "/api/v1/donatur-categories/{id}/deactivate",
+            "status": 200,
+            "request": null,
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": {
+                        "type": "donatur-categories",
+                        "id": "1",
+                        "attributes": {
+                            "name": "enim",
+                            "is_active": false
+                        }
+                    }
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\MasterData\\DonaturCategoryControllerTest::test_deactivate_and_activate_toggle_status",
+            "captured_at": "2026-12-21T14:01:09+00:00"
+        },
+        "Donatur Categories > List Donatur Categories": {
+            "group": "Donatur Categories",
+            "name": "List Donatur Categories",
+            "method": "GET",
+            "uri": "/api/v1/donatur-categories",
+            "status": 200,
+            "request": null,
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": [
+                        {
+                            "type": "donatur-categories",
+                            "id": "1",
+                            "attributes": {
+                                "name": "Infaq Terikat",
+                                "is_active": true
+                            }
+                        }
+                    ],
+                    "meta": {
+                        "total": 1
+                    }
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\MasterData\\DonaturCategoryControllerTest::test_authenticated_user_can_list_donatur_categories",
+            "captured_at": "2026-12-21T14:01:08+00:00"
+        },
+        "Donatur Categories > Show Donatur Category": {
+            "group": "Donatur Categories",
+            "name": "Show Donatur Category",
+            "method": "GET",
+            "uri": "/api/v1/donatur-categories/{id}",
+            "status": 200,
+            "request": null,
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": {
+                        "type": "donatur-categories",
+                        "id": "1",
+                        "attributes": {
+                            "name": "Infaq Terikat",
+                            "is_active": true
+                        }
+                    }
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\MasterData\\DonaturCategoryControllerTest::test_authenticated_user_can_show_donatur_category",
+            "captured_at": "2026-12-21T14:01:09+00:00"
+        },
+        "Donatur Categories > Update Donatur Category": {
+            "group": "Donatur Categories",
+            "name": "Update Donatur Category",
+            "method": "PATCH",
+            "uri": "/api/v1/donatur-categories/{id}",
+            "status": 200,
+            "request": {
+                "data": {
+                    "type": "donatur-categories",
+                    "attributes": {
+                        "name": "Wakaf"
+                    }
+                }
+            },
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": {
+                        "type": "donatur-categories",
+                        "id": "1",
+                        "attributes": {
+                            "name": "Wakaf",
+                            "is_active": true
+                        }
+                    }
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\MasterData\\DonaturCategoryControllerTest::test_authenticated_user_can_update_donatur_category",
+            "captured_at": "2026-12-21T14:01:09+00:00"
+        },
+        "Donaturs > Create Donatur with Categories": {
+            "group": "Donaturs",
+            "name": "Create Donatur with Categories",
+            "method": "POST",
+            "uri": "/api/v1/donaturs",
+            "status": 201,
+            "request": {
+                "data": {
+                    "type": "donaturs",
+                    "attributes": {
+                        "donatur_type_id": 1,
+                        "name": "Budi Santoso",
+                        "address": "Jl. Merdeka No. 1",
+                        "phone": "081234567890",
+                        "country_id": 1,
+                        "province_id": 1,
+                        "city_id": 1,
+                        "outlet_id": 1,
+                        "donatur_category_ids": [
+                            1,
+                            2
+                        ]
+                    }
+                }
+            },
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": {
+                        "type": "donaturs",
+                        "id": "1",
+                        "attributes": {
+                            "url_key": "eyJpdiI6IlZtMFN0K2w0QWhiOWJZckFxUzNNdWc9PSIsInZhbHVlIjoiS0JtY1F5UjFzYXg0UjJVVDZONGpNdz09IiwibWFjIjoiYzVmNjQwMjI1NTViN2U0ZjUxNWI1MDdjNDk4ODdhMGNiN2VhMDI3YjJkZmQ3OTM5ODk5NWQ5NTU1NGJlMDU4OSIsInRhZyI6IiJ9",
+                            "donatur_code": "DNR-403026",
+                            "name": "Budi Santoso",
+                            "address": "Jl. Merdeka No. 1",
+                            "phone": "081234567890",
+                            "email": null,
+                            "status": "active",
+                            "latitude": null,
+                            "longitude": null,
+                            "gender": null,
+                            "birth_place": null,
+                            "birth_date": null,
+                            "birth_date_formatted": null,
+                            "nik": null,
+                            "npwp": null,
+                            "npwz": null,
+                            "wiz_information_source": null,
+                            "company_name": null,
+                            "job_title": null,
+                            "income": null,
+                            "income_formatted": null,
+                            "home_photo_url": null,
+                            "ktp_photo": {
+                                "has_file": false,
+                                "original_name": null
+                            },
+                            "kk_photo": {
+                                "has_file": false,
+                                "original_name": null
+                            }
+                        },
+                        "relationships": {
+                            "donatur-type": {
+                                "data": {
+                                    "type": "donatur-types",
+                                    "id": "1"
+                                }
+                            },
+                            "country": {
+                                "data": {
+                                    "type": "countries",
+                                    "id": "1"
+                                }
+                            },
+                            "province": {
+                                "data": {
+                                    "type": "provinces",
+                                    "id": "1"
+                                }
+                            },
+                            "city": {
+                                "data": {
+                                    "type": "cities",
+                                    "id": "1"
+                                }
+                            },
+                            "outlet": {
+                                "data": {
+                                    "type": "outlets",
+                                    "id": "1"
+                                }
+                            },
+                            "occupation": {
+                                "data": null
+                            },
+                            "business-field": {
+                                "data": null
+                            },
+                            "education-level": {
+                                "data": null
+                            },
+                            "categories": {
+                                "data": [
+                                    {
+                                        "type": "donatur-categories",
+                                        "id": "2",
+                                        "meta": {
+                                            "source": "manual",
+                                            "added_at": "2026-12-21T14:01:00+00:00"
+                                        }
+                                    },
+                                    {
+                                        "type": "donatur-categories",
+                                        "id": "1",
+                                        "meta": {
+                                            "source": "manual",
+                                            "added_at": "2026-12-21T14:01:00+00:00"
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    "included": [
+                        {
+                            "type": "donatur-categories",
+                            "id": "2",
+                            "attributes": {
+                                "name": "Infaq Terikat",
+                                "is_active": true
+                            }
+                        },
+                        {
+                            "type": "donatur-categories",
+                            "id": "1",
+                            "attributes": {
+                                "name": "Zakat",
+                                "is_active": true
+                            }
+                        }
+                    ]
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\Donatur\\DonaturCategoryAssignmentTest::test_create_with_two_categories_stores_manual_pivot_and_returns_included",
+            "captured_at": "2026-12-21T14:01:00+00:00"
+        },
+        "Donaturs > List Donaturs by Category": {
+            "group": "Donaturs",
+            "name": "List Donaturs by Category",
+            "method": "GET",
+            "uri": "/api/v1/donaturs?filter[donatur_category_id]={id}",
+            "status": 200,
+            "request": null,
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": [
+                        {
+                            "type": "donaturs",
+                            "id": "1",
+                            "attributes": {
+                                "url_key": "eyJpdiI6IkRxZ3h2d0wyQ1lORllhZmpvVHpBa0E9PSIsInZhbHVlIjoiaWhUVG9jUzdUbHZZdkh4UEZMUlNRUT09IiwibWFjIjoiNDljZTk0MmFjOGM0MjIyYjQ0YmEyMzdkYjc3ZmVhY2YyMGQ5ZThiNjY5MjM4MzhlOTY0OWVhN2ZjNzQxZjAyMiIsInRhZyI6IiJ9",
+                                "donatur_code": "DNR-458903",
+                                "name": "Budi Santoso",
+                                "address": "Jl. Merdeka No. 1",
+                                "phone": "081234567890",
+                                "email": null,
+                                "status": "active",
+                                "latitude": null,
+                                "longitude": null,
+                                "gender": null,
+                                "birth_place": null,
+                                "birth_date": null,
+                                "birth_date_formatted": null,
+                                "nik": null,
+                                "npwp": null,
+                                "npwz": null,
+                                "wiz_information_source": null,
+                                "company_name": null,
+                                "job_title": null,
+                                "income": null,
+                                "income_formatted": null,
+                                "home_photo_url": null,
+                                "ktp_photo": {
+                                    "has_file": false,
+                                    "original_name": null
+                                },
+                                "kk_photo": {
+                                    "has_file": false,
+                                    "original_name": null
+                                }
+                            },
+                            "relationships": {
+                                "donatur-type": {
+                                    "data": {
+                                        "type": "donatur-types",
+                                        "id": "1"
+                                    }
+                                },
+                                "country": {
+                                    "data": {
+                                        "type": "countries",
+                                        "id": "1"
+                                    }
+                                },
+                                "province": {
+                                    "data": {
+                                        "type": "provinces",
+                                        "id": "1"
+                                    }
+                                },
+                                "city": {
+                                    "data": {
+                                        "type": "cities",
+                                        "id": "1"
+                                    }
+                                },
+                                "outlet": {
+                                    "data": {
+                                        "type": "outlets",
+                                        "id": "1"
+                                    }
+                                },
+                                "occupation": {
+                                    "data": null
+                                },
+                                "business-field": {
+                                    "data": null
+                                },
+                                "education-level": {
+                                    "data": null
+                                },
+                                "categories": {
+                                    "data": [
+                                        {
+                                            "type": "donatur-categories",
+                                            "id": "1",
+                                            "meta": {
+                                                "source": "manual",
+                                                "added_at": "2026-12-21T14:01:02+00:00"
+                                            }
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    ],
+                    "meta": {
+                        "total": 1
+                    },
+                    "included": [
+                        {
+                            "type": "donatur-categories",
+                            "id": "1",
+                            "attributes": {
+                                "name": "a",
+                                "is_active": true
+                            }
+                        }
+                    ]
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\Donatur\\DonaturCategoryAssignmentTest::test_list_can_be_filtered_by_category",
+            "captured_at": "2026-12-21T14:01:02+00:00"
         },
         "Mustahiks > Activate Mustahik": {
             "group": "Mustahiks",
@@ -5226,6 +5690,7 @@
                         "annual_goal_id": 1,
                         "cluster_id": 1,
                         "field_id": 1,
+                        "donatur_category_id": 1,
                         "organization_unit_id": 1,
                         "name": "Bantuan Banjir Maros",
                         "target_amount": 50000000
@@ -5244,7 +5709,7 @@
                         "type": "programs",
                         "id": "1",
                         "attributes": {
-                            "program_code": "PRG-693701",
+                            "program_code": "PRG-580746",
                             "name": "Bantuan Banjir Maros",
                             "description": null,
                             "target_amount": "50000000.00",
@@ -5270,6 +5735,12 @@
                                     "id": "1"
                                 }
                             },
+                            "donatur-category": {
+                                "data": {
+                                    "type": "donatur-categories",
+                                    "id": "1"
+                                }
+                            },
                             "organization-unit": {
                                 "data": {
                                     "type": "organization-units",
@@ -5281,7 +5752,7 @@
                 }
             },
             "captured_by": "Tests\\Feature\\Api\\V1\\Program\\ProgramControllerTest::test_authenticated_user_can_create_program",
-            "captured_at": "2026-12-16T01:33:33+00:00"
+            "captured_at": "2026-12-21T14:01:11+00:00"
         },
         "Programs > List Programs": {
             "group": "Programs",
@@ -5303,11 +5774,11 @@
                             "type": "programs",
                             "id": "1",
                             "attributes": {
-                                "program_code": "PRG-660011",
+                                "program_code": "PRG-885696",
                                 "name": "Bantuan Banjir Maros",
-                                "description": "Id soluta voluptate ut voluptatem accusamus. Dolorum commodi odio voluptatem assumenda aut. Totam quia sapiente placeat. Optio quia odit adipisci earum et fuga.",
-                                "target_amount": "153405835.63",
-                                "target_amount_formatted": "Rp. 153.405.835,63",
+                                "description": "Et aspernatur ea aut illo. Quo cum harum quasi vel itaque ut dolores. Consequatur ut iste quos nam et in.",
+                                "target_amount": "205469366.75",
+                                "target_amount_formatted": "Rp. 205.469.366,75",
                                 "status": "active"
                             },
                             "relationships": {
@@ -5329,6 +5800,9 @@
                                         "id": "1"
                                     }
                                 },
+                                "donatur-category": {
+                                    "data": null
+                                },
                                 "organization-unit": {
                                     "data": {
                                         "type": "organization-units",
@@ -5344,7 +5818,7 @@
                 }
             },
             "captured_by": "Tests\\Feature\\Api\\V1\\Program\\ProgramControllerTest::test_authenticated_user_can_list_programs",
-            "captured_at": "2026-12-16T01:33:33+00:00"
+            "captured_at": "2026-12-21T14:01:11+00:00"
         },
         "Programs > Update Program": {
             "group": "Programs",
@@ -5372,11 +5846,11 @@
                         "type": "programs",
                         "id": "1",
                         "attributes": {
-                            "program_code": "PRG-418555",
+                            "program_code": "PRG-005608",
                             "name": "Bantuan Banjir Maros Tahap 2",
                             "description": null,
-                            "target_amount": "166427847.58",
-                            "target_amount_formatted": "Rp. 166.427.847,58",
+                            "target_amount": "659820941.33",
+                            "target_amount_formatted": "Rp. 659.820.941,33",
                             "status": "active"
                         },
                         "relationships": {
@@ -5398,6 +5872,9 @@
                                     "id": "1"
                                 }
                             },
+                            "donatur-category": {
+                                "data": null
+                            },
                             "organization-unit": {
                                 "data": {
                                     "type": "organization-units",
@@ -5409,7 +5886,7 @@
                 }
             },
             "captured_by": "Tests\\Feature\\Api\\V1\\Program\\ProgramControllerTest::test_authenticated_user_can_update_program",
-            "captured_at": "2026-12-16T01:33:34+00:00"
+            "captured_at": "2026-12-21T14:01:11+00:00"
         },
         "Provinces > Activate Province": {
             "group": "Provinces",

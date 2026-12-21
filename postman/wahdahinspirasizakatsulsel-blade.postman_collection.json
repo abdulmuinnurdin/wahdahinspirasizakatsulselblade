@@ -3929,6 +3929,205 @@
             ]
         },
         {
+            "name": "Donatur Categories",
+            "item": [
+                {
+                    "name": "List Donatur Categories",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/vnd.api+json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/donatur-categories",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "donatur-categories"
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Create Donatur Category",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/vnd.api+json"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/vnd.api+json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Idempotency-Key",
+                                "value": "{{$guid}}"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"data\": {\n    \"type\": \"donatur-categories\",\n    \"attributes\": {\n      \"name\": \"Contoh Name\",\n      \"is_active\": true\n    }\n  }\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/donatur-categories",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "donatur-categories"
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Show Donatur Category",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/vnd.api+json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/donatur-categories/{{donatur_category_id}}",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "donatur-categories",
+                                "{{donatur_category_id}}"
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Update Donatur Category",
+                    "request": {
+                        "method": "PATCH",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/vnd.api+json"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/vnd.api+json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"data\": {\n    \"type\": \"donatur-categories\",\n    \"id\": \"{{donatur_category_id}}\",\n    \"attributes\": {\n      \"name\": \"Contoh Name\",\n      \"is_active\": true\n    }\n  }\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/donatur-categories/{{donatur_category_id}}",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "donatur-categories",
+                                "{{donatur_category_id}}"
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Activate Donatur Category",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/vnd.api+json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/donatur-categories/{{donatur_category_id}}/activate",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "donatur-categories",
+                                "{{donatur_category_id}}",
+                                "activate"
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Deactivate Donatur Category",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/vnd.api+json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/donatur-categories/{{donatur_category_id}}/deactivate",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "donatur-categories",
+                                "{{donatur_category_id}}",
+                                "deactivate"
+                            ]
+                        }
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
             "name": "Occupations",
             "item": [
                 {
@@ -5627,7 +5826,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\n  \"data\": {\n    \"type\": \"programs\",\n    \"attributes\": {\n      \"annual_goal_id\": 1,\n      \"cluster_id\": 1,\n      \"field_id\": 1,\n      \"organization_unit_id\": 1,\n      \"name\": \"Contoh Name\",\n      \"description\": \"Contoh Description\",\n      \"target_amount\": 100000,\n      \"status\": \"draft\"\n    }\n  }\n}"
+                            "raw": "{\n  \"data\": {\n    \"type\": \"programs\",\n    \"attributes\": {\n      \"annual_goal_id\": 1,\n      \"cluster_id\": 1,\n      \"field_id\": 1,\n      \"donatur_category_id\": 1,\n      \"organization_unit_id\": 1,\n      \"name\": \"Contoh Name\",\n      \"description\": \"Contoh Description\",\n      \"target_amount\": 100000,\n      \"status\": \"draft\"\n    }\n  }\n}"
                         },
                         "url": {
                             "raw": "{{base_url}}/api/v1/programs",
@@ -5722,7 +5921,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\n  \"data\": {\n    \"type\": \"programs\",\n    \"id\": \"{{program_id}}\",\n    \"attributes\": {\n      \"annual_goal_id\": 1,\n      \"cluster_id\": 1,\n      \"field_id\": 1,\n      \"organization_unit_id\": 1,\n      \"name\": \"Contoh Name\",\n      \"description\": \"Contoh Description\",\n      \"target_amount\": 100000,\n      \"status\": \"draft\"\n    }\n  }\n}"
+                            "raw": "{\n  \"data\": {\n    \"type\": \"programs\",\n    \"id\": \"{{program_id}}\",\n    \"attributes\": {\n      \"annual_goal_id\": 1,\n      \"cluster_id\": 1,\n      \"field_id\": 1,\n      \"donatur_category_id\": 1,\n      \"organization_unit_id\": 1,\n      \"name\": \"Contoh Name\",\n      \"description\": \"Contoh Description\",\n      \"target_amount\": 100000,\n      \"status\": \"draft\"\n    }\n  }\n}"
                         },
                         "url": {
                             "raw": "{{base_url}}/api/v1/programs/{{program_id}}",
@@ -6645,6 +6844,14 @@
                                 "api",
                                 "v1",
                                 "donaturs"
+                            ],
+                            "query": [
+                                {
+                                    "key": "filter[donatur_category_id]",
+                                    "value": "{{donatur_category_id}}",
+                                    "disabled": true,
+                                    "description": "Filter Donatur per Kategori Donatur (FR-DNT-13)"
+                                }
                             ]
                         }
                     },
@@ -6674,7 +6881,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\n  \"data\": {\n    \"type\": \"donaturs\",\n    \"attributes\": {\n      \"donatur_type_id\": 1,\n      \"name\": \"Contoh Name\",\n      \"address\": \"Jl. Contoh No. 1, Makassar\",\n      \"phone\": \"081234567890\",\n      \"email\": \"user@example.test\",\n      \"country_id\": 1,\n      \"province_id\": 1,\n      \"city_id\": 1,\n      \"outlet_id\": 1,\n      \"latitude\": -5.147665,\n      \"longitude\": 119.432732,\n      \"gender\": \"L\",\n      \"birth_place\": \"Contoh Birth Place\",\n      \"birth_date\": \"2026-01-01\",\n      \"nik\": \"7371000000000001\",\n      \"npwp\": \"Contoh Npwp\",\n      \"npwz\": \"Contoh Npwz\",\n      \"wiz_information_source\": \"Contoh Wiz Information Source\",\n      \"occupation_id\": 1,\n      \"company_name\": \"Contoh Company Name\",\n      \"job_title\": \"Contoh Job Title\",\n      \"business_field_id\": 1,\n      \"income\": 100000,\n      \"education_level_id\": 1\n    }\n  }\n}"
+                            "raw": "{\n  \"data\": {\n    \"type\": \"donaturs\",\n    \"attributes\": {\n      \"donatur_type_id\": 1,\n      \"donatur_category_ids\": [\n        1\n      ],\n      \"name\": \"Contoh Name\",\n      \"address\": \"Jl. Contoh No. 1, Makassar\",\n      \"phone\": \"081234567890\",\n      \"email\": \"user@example.test\",\n      \"country_id\": 1,\n      \"province_id\": 1,\n      \"city_id\": 1,\n      \"outlet_id\": 1,\n      \"latitude\": -5.147665,\n      \"longitude\": 119.432732,\n      \"gender\": \"L\",\n      \"birth_place\": \"Contoh Birth Place\",\n      \"birth_date\": \"2026-01-01\",\n      \"nik\": \"7371000000000001\",\n      \"npwp\": \"Contoh Npwp\",\n      \"npwz\": \"Contoh Npwz\",\n      \"wiz_information_source\": \"Contoh Wiz Information Source\",\n      \"occupation_id\": 1,\n      \"company_name\": \"Contoh Company Name\",\n      \"job_title\": \"Contoh Job Title\",\n      \"business_field_id\": 1,\n      \"income\": 100000,\n      \"education_level_id\": 1\n    }\n  }\n}"
                         },
                         "url": {
                             "raw": "{{base_url}}/api/v1/donaturs",
@@ -6739,7 +6946,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\n  \"data\": {\n    \"type\": \"donaturs\",\n    \"id\": \"{{donatur_id}}\",\n    \"attributes\": {\n      \"donatur_type_id\": 1,\n      \"name\": \"Contoh Name\",\n      \"address\": \"Jl. Contoh No. 1, Makassar\",\n      \"phone\": \"081234567890\",\n      \"email\": \"user@example.test\",\n      \"country_id\": 1,\n      \"province_id\": 1,\n      \"city_id\": 1,\n      \"outlet_id\": 1,\n      \"latitude\": -5.147665,\n      \"longitude\": 119.432732,\n      \"gender\": \"L\",\n      \"birth_place\": \"Contoh Birth Place\",\n      \"birth_date\": \"2026-01-01\",\n      \"nik\": \"7371000000000001\",\n      \"npwp\": \"Contoh Npwp\",\n      \"npwz\": \"Contoh Npwz\",\n      \"wiz_information_source\": \"Contoh Wiz Information Source\",\n      \"occupation_id\": 1,\n      \"company_name\": \"Contoh Company Name\",\n      \"job_title\": \"Contoh Job Title\",\n      \"business_field_id\": 1,\n      \"income\": 100000,\n      \"education_level_id\": 1\n    }\n  }\n}"
+                            "raw": "{\n  \"data\": {\n    \"type\": \"donaturs\",\n    \"id\": \"{{donatur_id}}\",\n    \"attributes\": {\n      \"donatur_type_id\": 1,\n      \"donatur_category_ids\": [\n        1\n      ],\n      \"name\": \"Contoh Name\",\n      \"address\": \"Jl. Contoh No. 1, Makassar\",\n      \"phone\": \"081234567890\",\n      \"email\": \"user@example.test\",\n      \"country_id\": 1,\n      \"province_id\": 1,\n      \"city_id\": 1,\n      \"outlet_id\": 1,\n      \"latitude\": -5.147665,\n      \"longitude\": 119.432732,\n      \"gender\": \"L\",\n      \"birth_place\": \"Contoh Birth Place\",\n      \"birth_date\": \"2026-01-01\",\n      \"nik\": \"7371000000000001\",\n      \"npwp\": \"Contoh Npwp\",\n      \"npwz\": \"Contoh Npwz\",\n      \"wiz_information_source\": \"Contoh Wiz Information Source\",\n      \"occupation_id\": 1,\n      \"company_name\": \"Contoh Company Name\",\n      \"job_title\": \"Contoh Job Title\",\n      \"business_field_id\": 1,\n      \"income\": 100000,\n      \"education_level_id\": 1\n    }\n  }\n}"
                         },
                         "url": {
                             "raw": "{{base_url}}/api/v1/donaturs/{{donatur_id}}",
