@@ -51,6 +51,7 @@ return [
     'expiry_reminder' => [
         'subject' => 'Reminder: your data is about to expire',
         'digest_subject' => 'Digest of data about to expire',
+        'digest_body' => ':count items will expire on :date. See the email for details.',
         'body' => ':item (:source) will expire on :date.',
         'source_employment' => 'Employment Contract',
         'source_certification' => 'Certification',

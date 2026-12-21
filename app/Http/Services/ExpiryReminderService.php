@@ -58,6 +58,7 @@ class ExpiryReminderService
                 $candidate['source_key'],
                 $candidate['item_name'],
                 $targetDate,
+                $candidate['amil']->id,
             ));
 
             $digestItems[] = [

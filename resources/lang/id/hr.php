@@ -51,6 +51,7 @@ return [
     'expiry_reminder' => [
         'subject' => 'Pengingat: data Anda akan kadaluarsa',
         'digest_subject' => 'Rekap data yang akan kadaluarsa',
+        'digest_body' => ':count data akan kadaluarsa pada :date. Lihat email untuk rinciannya.',
         'body' => ':item (:source) akan kadaluarsa pada :date.',
         'source_employment' => 'Kontrak Kerja',
         'source_certification' => 'Sertifikasi',

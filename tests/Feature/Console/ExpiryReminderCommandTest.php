@@ -127,6 +127,36 @@ class ExpiryReminderCommandTest extends TestCase
         }
     }
 
+    public function test_reminder_is_also_stored_in_app_with_link_to_amil(): void
+    {
+        $amil = Amil::factory()->create();
+        AmilEmployment::factory()->create(['amil_id' => $amil->id, 'ends_at' => now()->addDays(30)->toDateString()]);
+
+        $this->artisan('simpeg:expiry-reminder')->assertSuccessful();
+
+        $notification = $amil->user->notifications()->sole();
+        $this->assertSame('expiry.reminder', $notification->type);
+        $this->assertSame(['type' => 'amils', 'id' => $amil->id], $notification->data['resource']);
+        $this->assertSame('amil.show', $notification->data['link']['route']);
+        $this->assertSame(['key' => 'hr.expiry_reminder.source_employment'], $notification->data['body']['params']['source']);
+    }
+
+    public function test_digest_is_also_stored_in_app_with_item_count(): void
+    {
+        Permission::firstOrCreate(['name' => 'amil.manage', 'guard_name' => 'web']);
+        $hrAdmin = User::factory()->create();
+        $hrAdmin->givePermissionTo('amil.manage');
+        foreach (Amil::factory()->count(2)->create() as $amil) {
+            AmilEmployment::factory()->create(['amil_id' => $amil->id, 'ends_at' => now()->addDays(30)->toDateString()]);
+        }
+
+        $this->artisan('simpeg:expiry-reminder')->assertSuccessful();
+
+        $notification = $hrAdmin->notifications()->sole();
+        $this->assertSame('expiry.digest', $notification->type);
+        $this->assertSame(2, $notification->data['body']['params']['count']);
+    }
+
     private function sentMailTo(string $email, string $subject): ?Email
     {
         foreach (app('mailer')->getSymfonyTransport()->messages() as $sent) {
