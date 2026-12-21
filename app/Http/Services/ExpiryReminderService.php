@@ -88,7 +88,7 @@ class ExpiryReminderService
     {
         $candidates = [];
 
-        foreach (AmilEmployment::query()->whereDate('ends_at', $targetDate)->with('amil', 'employmentType')->get() as $employment) {
+        foreach (AmilEmployment::query()->whereDate('ends_at', $targetDate)->with('amil.user', 'employmentType')->get() as $employment) {
             $candidates[] = [
                 'source_type' => 'amil_employment',
                 'source_id' => $employment->id,
@@ -98,7 +98,7 @@ class ExpiryReminderService
             ];
         }
 
-        foreach (AmilCertification::query()->whereDate('expires_at', $targetDate)->with('amil')->get() as $certification) {
+        foreach (AmilCertification::query()->whereDate('expires_at', $targetDate)->with('amil.user')->get() as $certification) {
             $candidates[] = [
                 'source_type' => 'amil_certification',
                 'source_id' => $certification->id,
@@ -108,7 +108,7 @@ class ExpiryReminderService
             ];
         }
 
-        foreach (AmilTraining::query()->whereDate('expires_at', $targetDate)->with('amil')->get() as $training) {
+        foreach (AmilTraining::query()->whereDate('expires_at', $targetDate)->with('amil.user')->get() as $training) {
             $candidates[] = [
                 'source_type' => 'amil_training',
                 'source_id' => $training->id,
@@ -119,7 +119,7 @@ class ExpiryReminderService
         }
 
         foreach (Document::query()->whereDate('expires_at', $targetDate)->get() as $document) {
-            $amilDocument = AmilDocument::query()->where('document_id', $document->id)->with('amil')->first();
+            $amilDocument = AmilDocument::query()->where('document_id', $document->id)->with('amil.user')->first();
 
             $candidates[] = [
                 'source_type' => 'document',

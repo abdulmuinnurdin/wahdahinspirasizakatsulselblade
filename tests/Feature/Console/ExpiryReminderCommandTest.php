@@ -112,6 +112,21 @@ class ExpiryReminderCommandTest extends TestCase
         $this->assertStringContainsString('(Sertifikasi)', $digest->getTextBody() ?? $digest->getHtmlBody());
     }
 
+    public function test_several_records_expiring_the_same_day_each_trigger_a_reminder(): void
+    {
+        Notification::fake();
+        $amils = Amil::factory()->count(2)->create();
+        foreach ($amils as $amil) {
+            AmilEmployment::factory()->create(['amil_id' => $amil->id, 'ends_at' => now()->addDays(30)->toDateString()]);
+        }
+
+        $this->artisan('simpeg:expiry-reminder')->assertSuccessful();
+
+        foreach ($amils as $amil) {
+            Notification::assertSentTo($amil->user, ExpiryReminderNotification::class);
+        }
+    }
+
     private function sentMailTo(string $email, string $subject): ?Email
     {
         foreach (app('mailer')->getSymfonyTransport()->messages() as $sent) {
