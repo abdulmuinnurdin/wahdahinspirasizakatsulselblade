@@ -37,3 +37,17 @@ _Avoid_: Unit sekarang, unit pelaku (sebagai aturan umum)
 **Akun Terhapus**:
 User yang sudah dihapus tetapi datanya tetap disimpan, supaya **Audit Trail** tetap bisa menyebut siapa **Pelaku** dan **Subjek**-nya. Akun ini tidak bisa login atau dipulihkan, dan emailnya tidak bisa dipakai lagi.
 _Avoid_: User nonaktif, user dihapus permanen
+
+## Notifikasi
+
+**Notifikasi**:
+Pemberitahuan untuk satu user tentang kejadian yang perlu ia ketahui atau tindak lanjuti, tersimpan dan bisa dibaca ulang di web maupun Android selama masa retensinya. Tampil dalam bahasa user saat dibaca. **Pelaku** tidak menerima Notifikasi dari aksinya sendiri, dan **Akun Terhapus** tidak menerima Notifikasi.
+_Avoid_: Alert, pesan, inbox
+
+**Push**:
+Salinan **Notifikasi** yang dikirim ke **Perangkat Terdaftar** lewat FCM, dengan teks dalam bahasa penerima saat dikirim.
+_Avoid_: Notifikasi Android, FCM (sebagai nama konsep)
+
+**Perangkat Terdaftar**:
+HP yang token FCM-nya tercatat untuk seorang user. Satu user boleh punya banyak, dan satu token hanya milik satu user.
+_Avoid_: Device, token (sendirian)
