@@ -14,8 +14,9 @@ class ExpiryReminderNotification extends Notification implements ShouldQueue
 
     protected $channelLog = 'queue';
 
+    /** @param  string  $sourceKey  translation key, diterjemahkan saat render dengan bahasa penerima (ADR-0002). */
     public function __construct(
-        public string $sourceLabel,
+        public string $sourceKey,
         public string $itemName,
         public string $expiresAt,
     ) {}
@@ -31,7 +32,7 @@ class ExpiryReminderNotification extends Notification implements ShouldQueue
             ->subject(__('hr.expiry_reminder.subject'))
             ->line(__('hr.expiry_reminder.body', [
                 'item' => $this->itemName,
-                'source' => $this->sourceLabel,
+                'source' => __($this->sourceKey),
                 'date' => $this->expiresAt,
             ]));
     }

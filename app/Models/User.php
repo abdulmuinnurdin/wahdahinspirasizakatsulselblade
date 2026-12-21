@@ -10,6 +10,7 @@ use App\Notifications\ResetPasswordNotification;
 use App\Notifications\VerifyEmailNotification;
 use Database\Factories\UserFactory;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
+use Illuminate\Contracts\Translation\HasLocalePreference;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -24,7 +25,7 @@ use Spatie\Permission\Traits\HasRoles;
 
 #[Fillable(['name', 'email', 'password', 'language', 'avatar_path', 'last_active_assignment_id'])]
 #[Hidden(['password', 'remember_token', 'two_factor_secret', 'two_factor_recovery_codes'])]
-class User extends Authenticatable implements MustVerifyEmail
+class User extends Authenticatable implements HasLocalePreference, MustVerifyEmail
 {
     /** @use HasFactory<UserFactory> */
     use HasApiTokens, HasFactory, HasRoles, Notifiable;
@@ -111,6 +112,18 @@ class User extends Authenticatable implements MustVerifyEmail
     public function hasTwoFactorEnabled(): bool
     {
         return $this->two_factor_method !== null && $this->two_factor_confirmed_at !== null;
+    }
+
+    /**
+     * Bahasa semua notifikasi ke user ini (mail, WA, Notifikasi, Push), termasuk yang dikirim
+     * dari queue/cron (.prd/feature/21-notification-locale-web-android.md Q2). Nilai di luar
+     * config('locale.available') jatuh ke bahasa default.
+     */
+    public function preferredLocale(): string
+    {
+        return array_key_exists((string) $this->language, config('locale.available'))
+            ? $this->language
+            : config('locale.default');
     }
 
     public function sendPasswordResetNotification($token): void

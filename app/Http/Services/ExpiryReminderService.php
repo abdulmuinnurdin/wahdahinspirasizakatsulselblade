@@ -55,13 +55,13 @@ class ExpiryReminderService
             });
 
             $candidate['amil']->user?->notify(new ExpiryReminderNotification(
-                $candidate['source_label'],
+                $candidate['source_key'],
                 $candidate['item_name'],
                 $targetDate,
             ));
 
             $digestItems[] = [
-                'source_label' => $candidate['source_label'],
+                'source_key' => $candidate['source_key'],
                 'item_name' => $candidate['item_name'],
                 'expires_at' => $targetDate,
             ];
@@ -83,7 +83,7 @@ class ExpiryReminderService
         return count($digestItems);
     }
 
-    /** @return list<array{source_type: string, source_id: int, source_label: string, item_name: string, amil: Amil|null}> */
+    /** @return list<array{source_type: string, source_id: int, source_key: string, item_name: string, amil: Amil|null}> */
     private function collectCandidates(string $targetDate): array
     {
         $candidates = [];
@@ -92,7 +92,7 @@ class ExpiryReminderService
             $candidates[] = [
                 'source_type' => 'amil_employment',
                 'source_id' => $employment->id,
-                'source_label' => __('hr.expiry_reminder.source_employment'),
+                'source_key' => 'hr.expiry_reminder.source_employment',
                 'item_name' => $employment->employmentType?->name ?? ('Employment #'.$employment->id),
                 'amil' => $employment->amil,
             ];
@@ -102,7 +102,7 @@ class ExpiryReminderService
             $candidates[] = [
                 'source_type' => 'amil_certification',
                 'source_id' => $certification->id,
-                'source_label' => __('hr.expiry_reminder.source_certification'),
+                'source_key' => 'hr.expiry_reminder.source_certification',
                 'item_name' => $certification->name,
                 'amil' => $certification->amil,
             ];
@@ -112,7 +112,7 @@ class ExpiryReminderService
             $candidates[] = [
                 'source_type' => 'amil_training',
                 'source_id' => $training->id,
-                'source_label' => __('hr.expiry_reminder.source_training'),
+                'source_key' => 'hr.expiry_reminder.source_training',
                 'item_name' => $training->name,
                 'amil' => $training->amil,
             ];
@@ -124,7 +124,7 @@ class ExpiryReminderService
             $candidates[] = [
                 'source_type' => 'document',
                 'source_id' => $document->id,
-                'source_label' => __('hr.expiry_reminder.source_document'),
+                'source_key' => 'hr.expiry_reminder.source_document',
                 'item_name' => $document->original_name,
                 'amil' => $amilDocument?->amil,
             ];

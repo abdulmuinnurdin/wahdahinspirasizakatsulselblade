@@ -17,7 +17,7 @@ class ExpiryReminderDigestNotification extends Notification implements ShouldQue
 
     protected $channelLog = 'queue';
 
-    /** @param array<int, array{source_label: string, item_name: string, expires_at: string}> $items */
+    /** @param array<int, array{source_key: string, item_name: string, expires_at: string}> $items  source_key diterjemahkan saat render (ADR-0002) */
     public function __construct(public array $items) {}
 
     public function via($notifiable): array
@@ -32,7 +32,7 @@ class ExpiryReminderDigestNotification extends Notification implements ShouldQue
         foreach ($this->items as $item) {
             $message->line(__('hr.expiry_reminder.body', [
                 'item' => $item['item_name'],
-                'source' => $item['source_label'],
+                'source' => __($item['source_key']),
                 'date' => $item['expires_at'],
             ]));
         }

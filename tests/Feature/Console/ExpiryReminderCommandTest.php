@@ -11,8 +11,10 @@ use App\Models\User;
 use App\Notifications\ExpiryReminderDigestNotification;
 use App\Notifications\ExpiryReminderNotification;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Notification;
 use Spatie\Permission\Models\Permission;
+use Symfony\Component\Mime\Email;
 use Tests\TestCase;
 
 class ExpiryReminderCommandTest extends TestCase
@@ -78,5 +80,49 @@ class ExpiryReminderCommandTest extends TestCase
         $this->artisan('simpeg:expiry-reminder')->assertSuccessful();
 
         Notification::assertSentTo($hrAdmin, ExpiryReminderDigestNotification::class);
+    }
+
+    public function test_reminder_is_rendered_in_recipient_language_not_cron_locale(): void
+    {
+        App::setLocale('id');
+        $amil = Amil::factory()->create();
+        $amil->user->update(['language' => 'en']);
+        AmilEmployment::factory()->create(['amil_id' => $amil->id, 'ends_at' => now()->addDays(30)->toDateString()]);
+
+        $this->artisan('simpeg:expiry-reminder')->assertSuccessful();
+
+        $reminder = $this->sentMailTo($amil->user->email, 'Reminder: your data is about to expire');
+        $this->assertNotNull($reminder, 'English reminder was not sent');
+        $this->assertStringContainsString('(Employment Contract)', $reminder->getTextBody() ?? $reminder->getHtmlBody());
+    }
+
+    public function test_digest_is_rendered_in_each_admin_language(): void
+    {
+        App::setLocale('en');
+        Permission::firstOrCreate(['name' => 'amil.manage', 'guard_name' => 'web']);
+        $hrAdmin = User::factory()->create(['language' => 'id']);
+        $hrAdmin->givePermissionTo('amil.manage');
+        $amil = Amil::factory()->create();
+        AmilCertification::factory()->create(['amil_id' => $amil->id, 'expires_at' => now()->addDays(30)->toDateString()]);
+
+        $this->artisan('simpeg:expiry-reminder')->assertSuccessful();
+
+        $digest = $this->sentMailTo($hrAdmin->email, 'Rekap data yang akan kadaluarsa');
+        $this->assertNotNull($digest, 'Indonesian digest was not sent');
+        $this->assertStringContainsString('(Sertifikasi)', $digest->getTextBody() ?? $digest->getHtmlBody());
+    }
+
+    private function sentMailTo(string $email, string $subject): ?Email
+    {
+        foreach (app('mailer')->getSymfonyTransport()->messages() as $sent) {
+            $message = $sent->getOriginalMessage();
+            $recipients = array_map(fn ($address) => $address->getAddress(), $message->getTo());
+
+            if (in_array($email, $recipients, true) && $message->getSubject() === $subject) {
+                return $message;
+            }
+        }
+
+        return null;
     }
 }

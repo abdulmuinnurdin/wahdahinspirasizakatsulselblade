@@ -35,4 +35,18 @@ class UserTest extends TestCase
 
         $this->assertNull($user->avatarUrl());
     }
+
+    public function test_preferred_locale_follows_user_language(): void
+    {
+        $user = User::factory()->make(['language' => 'en']);
+
+        $this->assertSame('en', $user->preferredLocale());
+    }
+
+    public function test_preferred_locale_falls_back_to_default_for_unsupported_language(): void
+    {
+        $user = User::factory()->make(['language' => 'fr']);
+
+        $this->assertSame(config('locale.default'), $user->preferredLocale());
+    }
 }
