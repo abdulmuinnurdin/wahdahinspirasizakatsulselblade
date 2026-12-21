@@ -10832,6 +10832,322 @@
             ]
         },
         {
+            "name": "Notifications",
+            "item": [
+                {
+                    "name": "List Notifications",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/vnd.api+json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/notifications?page[number]=1&page[size]=20&filter[unread]=1",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "notifications"
+                            ],
+                            "query": [
+                                {
+                                    "key": "page[number]",
+                                    "value": "1"
+                                },
+                                {
+                                    "key": "page[size]",
+                                    "value": "20"
+                                },
+                                {
+                                    "key": "filter[unread]",
+                                    "value": "1"
+                                }
+                            ]
+                        },
+                        "description": "Notifikasi milik user yang login, terbaru dulu. Teks (title/body) dirender dalam bahasa user saat request. meta.unread_count = jumlah belum dibaca. filter[unread]=1 hanya yang belum dibaca."
+                    },
+                    "response": [
+                        {
+                            "name": "Example",
+                            "originalRequest": {
+                                "method": "GET",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/vnd.api+json"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/v1/notifications"
+                                }
+                            },
+                            "status": "OK",
+                            "code": 200,
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/vnd.api+json"
+                                }
+                            ],
+                            "body": "{\n    \"jsonapi\": {\n        \"version\": \"1.1\"\n    },\n    \"data\": [\n        {\n            \"type\": \"notifications\",\n            \"id\": \"53748a99-2577-44af-b953-ce19c609a3b7\",\n            \"attributes\": {\n                \"notification_type\": \"test.created\",\n                \"title\": \"Reminder: your data is about to expire\",\n                \"body\": \"STR-01 (Certification) will expire on 2027-01-20.\",\n                \"resource_type\": \"amils\",\n                \"resource_id\": 7,\n                \"url\": null,\n                \"read_at\": null,\n                \"read_at_formatted\": null,\n                \"created_at\": \"2026-12-21T15:40:37+00:00\",\n                \"created_at_formatted\": \"21 December 2026, 23:40\"\n            }\n        }\n    ],\n    \"meta\": {\n        \"total\": 1,\n        \"unread_count\": 1\n    }\n}",
+                            "_postman_previewlanguage": "json"
+                        }
+                    ]
+                },
+                {
+                    "name": "Mark All Notifications Read",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/vnd.api+json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Idempotency-Key",
+                                "value": "{{$guid}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/notifications/read-all",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "notifications",
+                                "read-all"
+                            ]
+                        }
+                    },
+                    "response": [
+                        {
+                            "name": "Example",
+                            "originalRequest": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/vnd.api+json"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/v1/notifications/read-all"
+                                }
+                            },
+                            "status": "No Content",
+                            "code": 204,
+                            "header": [],
+                            "body": "",
+                            "_postman_previewlanguage": "json"
+                        }
+                    ]
+                },
+                {
+                    "name": "Mark Notification Read",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/vnd.api+json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Idempotency-Key",
+                                "value": "{{$guid}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/notifications/{{notification_id}}/read",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "notifications",
+                                "{{notification_id}}",
+                                "read"
+                            ]
+                        },
+                        "description": "notification_id = data.id (UUID) dari List Notifications atau data.notification_id di Push FCM. Notifikasi milik user lain -> 404."
+                    },
+                    "response": [
+                        {
+                            "name": "Example",
+                            "originalRequest": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/vnd.api+json"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/v1/notifications/{id}/read"
+                                }
+                            },
+                            "status": "OK",
+                            "code": 200,
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/vnd.api+json"
+                                }
+                            ],
+                            "body": "{\n    \"jsonapi\": {\n        \"version\": \"1.1\"\n    },\n    \"data\": {\n        \"type\": \"notifications\",\n        \"id\": \"a86ec026-e3dc-4950-8861-40b258fb716f\",\n        \"attributes\": {\n            \"notification_type\": \"test.created\",\n            \"title\": \"Pengingat: data Anda akan kadaluarsa\",\n            \"body\": \"STR-01 (Sertifikasi) akan kadaluarsa pada 2027-01-20.\",\n            \"resource_type\": \"amils\",\n            \"resource_id\": 7,\n            \"url\": null,\n            \"read_at\": \"2026-12-21T15:40:37+00:00\",\n            \"read_at_formatted\": \"21 Desember 2026, 23:40\",\n            \"created_at\": \"2026-12-21T15:40:37+00:00\",\n            \"created_at_formatted\": \"21 Desember 2026, 23:40\"\n        }\n    }\n}",
+                            "_postman_previewlanguage": "json"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Device Tokens",
+            "item": [
+                {
+                    "name": "Register Device Token",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/vnd.api+json"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/vnd.api+json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Idempotency-Key",
+                                "value": "{{$guid}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/device-tokens",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "device-tokens"
+                            ]
+                        },
+                        "description": "Dipanggil aplikasi Android setelah login dan setiap FCM memberi token baru. 201 kalau token baru, 200 kalau token sudah ada (diperbarui / dipindah ke user ini). platform: android.",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"data\": {\n    \"type\": \"device-tokens\",\n    \"attributes\": {\n      \"token\": \"{{device_token}}\",\n      \"platform\": \"android\"\n    }\n  }\n}"
+                        }
+                    },
+                    "response": [
+                        {
+                            "name": "Example",
+                            "originalRequest": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/vnd.api+json"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/v1/device-tokens"
+                                },
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\"data\":{\"type\":\"device-tokens\",\"attributes\":{\"token\":\"[REDACTED]\",\"platform\":\"android\"}}}"
+                                }
+                            },
+                            "status": "Created",
+                            "code": 201,
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/vnd.api+json"
+                                }
+                            ],
+                            "body": "{\n    \"jsonapi\": {\n        \"version\": \"1.1\"\n    },\n    \"data\": {\n        \"type\": \"device-tokens\",\n        \"id\": \"1\",\n        \"attributes\": {\n            \"token\": \"[REDACTED]\",\n            \"platform\": \"android\",\n            \"last_used_at\": \"2026-12-21T15:40:38+00:00\",\n            \"last_used_at_formatted\": \"21 Desember 2026, 23:40\"\n        }\n    }\n}",
+                            "_postman_previewlanguage": "json"
+                        }
+                    ]
+                },
+                {
+                    "name": "Unregister Device Token",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/vnd.api+json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/device-tokens/{{device_token}}",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "device-tokens",
+                                "{{device_token}}"
+                            ]
+                        },
+                        "description": "Dipanggil sebelum logout supaya HP tidak menerima Push lagi. Selalu 204 (idempotent)."
+                    },
+                    "response": [
+                        {
+                            "name": "Example",
+                            "originalRequest": {
+                                "method": "DELETE",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/vnd.api+json"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/v1/device-tokens/{token}"
+                                }
+                            },
+                            "status": "No Content",
+                            "code": 204,
+                            "header": [],
+                            "body": "",
+                            "_postman_previewlanguage": "json"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
             "name": "Leave Requests",
             "item": [
                 {

@@ -1,6 +1,6 @@
 {
     "version": "v1",
-    "generated_at": "2026-12-21T14:01:11+00:00",
+    "generated_at": "2026-12-21T15:40:38+00:00",
     "examples": {
         "Amils > Create Amil": {
             "group": "Amils",
@@ -1209,6 +1209,60 @@
             },
             "captured_by": "Tests\\Feature\\Api\\V1\\MasterData\\CountryControllerTest::test_authenticated_user_can_update_country",
             "captured_at": "2026-11-28T15:17:35+00:00"
+        },
+        "Device Tokens > Register Device Token": {
+            "group": "Device Tokens",
+            "name": "Register Device Token",
+            "method": "POST",
+            "uri": "/api/v1/device-tokens",
+            "status": 201,
+            "request": {
+                "data": {
+                    "type": "device-tokens",
+                    "attributes": {
+                        "token": "[REDACTED]",
+                        "platform": "android"
+                    }
+                }
+            },
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": {
+                        "type": "device-tokens",
+                        "id": "1",
+                        "attributes": {
+                            "token": "[REDACTED]",
+                            "platform": "android",
+                            "last_used_at": "2026-12-21T15:40:38+00:00",
+                            "last_used_at_formatted": "21 Desember 2026, 23:40"
+                        }
+                    }
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\DeviceTokenControllerTest::test_user_registers_new_device",
+            "captured_at": "2026-12-21T15:40:38+00:00"
+        },
+        "Device Tokens > Unregister Device Token": {
+            "group": "Device Tokens",
+            "name": "Unregister Device Token",
+            "method": "DELETE",
+            "uri": "/api/v1/device-tokens/{token}",
+            "status": 204,
+            "request": null,
+            "response": {
+                "headers": {
+                    "Content-Type": null
+                },
+                "body": null
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\DeviceTokenControllerTest::test_user_unregisters_own_device",
+            "captured_at": "2026-12-21T15:40:38+00:00"
         },
         "Donatur Categories > Activate Donatur Category": {
             "group": "Donatur Categories",
@@ -3090,6 +3144,100 @@
             },
             "captured_by": "Tests\\Feature\\Api\\V1\\Mustahik\\MustahikControllerTest::test_photo_uploads_are_stored_on_private_disk",
             "captured_at": "2026-12-16T01:33:58+00:00"
+        },
+        "Notifications > List Notifications": {
+            "group": "Notifications",
+            "name": "List Notifications",
+            "method": "GET",
+            "uri": "/api/v1/notifications",
+            "status": 200,
+            "request": null,
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": [
+                        {
+                            "type": "notifications",
+                            "id": "53748a99-2577-44af-b953-ce19c609a3b7",
+                            "attributes": {
+                                "notification_type": "test.created",
+                                "title": "Reminder: your data is about to expire",
+                                "body": "STR-01 (Certification) will expire on 2027-01-20.",
+                                "resource_type": "amils",
+                                "resource_id": 7,
+                                "url": null,
+                                "read_at": null,
+                                "read_at_formatted": null,
+                                "created_at": "2026-12-21T15:40:37+00:00",
+                                "created_at_formatted": "21 December 2026, 23:40"
+                            }
+                        }
+                    ],
+                    "meta": {
+                        "total": 1,
+                        "unread_count": 1
+                    }
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\NotificationControllerTest::test_user_lists_only_own_notifications_rendered_in_own_language",
+            "captured_at": "2026-12-21T15:40:37+00:00"
+        },
+        "Notifications > Mark All Notifications Read": {
+            "group": "Notifications",
+            "name": "Mark All Notifications Read",
+            "method": "POST",
+            "uri": "/api/v1/notifications/read-all",
+            "status": 204,
+            "request": null,
+            "response": {
+                "headers": {
+                    "Content-Type": null
+                },
+                "body": null
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\NotificationControllerTest::test_read_all_marks_every_own_notification_as_read",
+            "captured_at": "2026-12-21T15:40:37+00:00"
+        },
+        "Notifications > Mark Notification Read": {
+            "group": "Notifications",
+            "name": "Mark Notification Read",
+            "method": "POST",
+            "uri": "/api/v1/notifications/{id}/read",
+            "status": 200,
+            "request": null,
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": {
+                        "type": "notifications",
+                        "id": "a86ec026-e3dc-4950-8861-40b258fb716f",
+                        "attributes": {
+                            "notification_type": "test.created",
+                            "title": "Pengingat: data Anda akan kadaluarsa",
+                            "body": "STR-01 (Sertifikasi) akan kadaluarsa pada 2027-01-20.",
+                            "resource_type": "amils",
+                            "resource_id": 7,
+                            "url": null,
+                            "read_at": "2026-12-21T15:40:37+00:00",
+                            "read_at_formatted": "21 Desember 2026, 23:40",
+                            "created_at": "2026-12-21T15:40:37+00:00",
+                            "created_at_formatted": "21 Desember 2026, 23:40"
+                        }
+                    }
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\NotificationControllerTest::test_user_can_mark_own_notification_as_read",
+            "captured_at": "2026-12-21T15:40:37+00:00"
         },
         "Organization Units > Activate Organization Unit": {
             "group": "Organization Units",

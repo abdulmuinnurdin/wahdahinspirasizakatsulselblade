@@ -3,7 +3,9 @@
 namespace App\Providers;
 
 use App\Contracts\CampaignDonationSource;
+use App\Contracts\PushGatewayContract;
 use App\Contracts\WhatsappGatewayContract;
+use App\Http\Services\NullPushGatewayService;
 use App\Http\Services\WhatsappWebJsGatewayService;
 use App\Models\Amil\Amil;
 use App\Models\AmilAssignment\AmilAssignment;
@@ -96,6 +98,9 @@ class AppServiceProvider extends ServiceProvider
 
         // PRD 13 FR-WA-01: provider WA (whatsapp-web.js self-hosted) di belakang Contract.
         $this->app->bind(WhatsappGatewayContract::class, WhatsappWebJsGatewayService::class);
+
+        // PRD 21: driver Push dari config, supaya lokal/test tidak butuh kredensial FCM.
+        $this->app->bind(PushGatewayContract::class, NullPushGatewayService::class);
     }
 
     /**

@@ -19,3 +19,6 @@ Schedule::command('idempotency:prune')->hourly();
 
 // Store cache `database` tidak menghapus sendiri baris kedaluwarsa yang tidak dibaca lagi.
 Schedule::command('cache:prune-expired')->hourly();
+
+// .prd/feature/21-notification-locale-web-android.md Q9: retensi Notifikasi 365 hari.
+Schedule::command('notifications:prune')->daily();

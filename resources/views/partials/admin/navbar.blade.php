@@ -33,6 +33,7 @@
             <!-- /.Tutorial -->
         </ul>
         <ul class="nav navbar-top-links navbar-right">
+            @include('partials.admin.notification-bell')
             <!-- /.Dropdown -->
             <li class="dropdown">
                 <a class="dropdown-toggle" data-toggle="dropdown" href="#">
