@@ -8,12 +8,17 @@ use App\Models\AmilAssignment\AmilAssignment;
 use App\Models\LeaveRequest\LeaveRequest;
 use App\Models\OrganizationUnitClosure\OrganizationUnitClosure;
 use App\Models\User;
+use App\Notifications\LeaveRequestDecidedNotification;
+use App\Notifications\LeaveRequestSubmittedNotification;
 use App\Support\TraceId;
 use App\Support\TransactionRetry;
 use Illuminate\Http\Exceptions\HttpResponseException;
 use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Notification;
 use Illuminate\Validation\ValidationException;
+use Spatie\Permission\Models\Permission;
 
 /**
  * Orkestrasi Leave Request (.prd/feature/10-leave-management.md). BR-LEAVE-02: approver
@@ -56,7 +61,7 @@ class LeaveRequestService
         return $leaveRequest->loadMissing('leaveType', 'amil', 'approver');
     }
 
-    public function create(Amil $amil, array $attributes): LeaveRequest
+    public function create(Amil $amil, array $attributes, ?User $actor = null): LeaveRequest
     {
         $traceId = TraceId::current();
 
@@ -73,9 +78,12 @@ class LeaveRequestService
             'reason' => $attributes['reason'],
         ]);
 
+        $recipients = $this->approverRecipients($leaveRequest);
+        Notification::send($recipients, new LeaveRequestSubmittedNotification($leaveRequest, $actor?->id));
+
         Log::channel($this->channelLog)->info(
             $this->headerLog.'CREATE => '.$traceId.' => create : SUCCESS',
-            ['trace_id' => $traceId, 'amil_id' => $amil->id, 'leave_request_id' => $leaveRequest->id]
+            ['trace_id' => $traceId, 'amil_id' => $amil->id, 'leave_request_id' => $leaveRequest->id, 'notified_user_ids' => $recipients->pluck('id')->all()]
         );
 
         return $leaveRequest->loadMissing('leaveType', 'amil');
@@ -128,12 +136,15 @@ class LeaveRequestService
             ]);
         });
 
+        $leaveRequest = $leaveRequest->fresh()->loadMissing('leaveType', 'amil.user', 'approver');
+        $leaveRequest->amil->user?->notify(new LeaveRequestDecidedNotification($leaveRequest, $approver->id));
+
         Log::channel($this->channelLog)->info(
             $this->headerLog.$function.' => '.$traceId.' => process : SUCCESS',
             ['trace_id' => $traceId, 'leave_request_id' => $leaveRequest->id, 'approver_user_id' => $approver->id]
         );
 
-        return $leaveRequest->fresh()->loadMissing('leaveType', 'amil', 'approver');
+        return $leaveRequest;
     }
 
     /** BR-LEAVE-02 + fallback (lihat docblock class). */
@@ -147,6 +158,33 @@ class LeaveRequestService
 
         return $user->hasPermissionTo('leave.manage', 'web')
             && $this->accessService->canAccessAmil($user, $leaveRequest->amil);
+    }
+
+    /**
+     * Penerima Notifikasi pengajuan cuti (PRD 21 Q3): approver hasil resolveApprover(); kalau
+     * tidak ada, semua pemegang `leave.manage` yang boleh mengakses Amil pemohon (sama
+     * dengan fallback di canApprove()).
+     *
+     * @return Collection<int, User>
+     */
+    public function approverRecipients(LeaveRequest $leaveRequest): Collection
+    {
+        $resolved = $this->resolveApprover($leaveRequest->amil);
+
+        if ($resolved) {
+            return collect([$resolved]);
+        }
+
+        // Model Permission (bukan nama) supaya scope tidak mencari di guard request (`sanctum`).
+        $permission = Permission::query()->where('name', 'leave.manage')->where('guard_name', 'web')->first();
+
+        if ($permission === null) {
+            return collect();
+        }
+
+        return User::query()->permission($permission)->get()
+            ->filter(fn (User $user) => $this->accessService->canAccessAmil($user, $leaveRequest->amil))
+            ->values();
     }
 
     public function resolveApprover(Amil $requesterAmil): ?User

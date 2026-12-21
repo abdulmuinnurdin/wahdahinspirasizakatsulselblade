@@ -23,4 +23,13 @@ return [
         'status_read' => 'Dibaca',
     ],
 
+    'leave' => [
+        'submitted_title' => 'Pengajuan cuti baru',
+        'submitted_body' => ':amil mengajukan :type pada :start s.d. :end.',
+        'approved_title' => 'Cuti disetujui',
+        'approved_body' => 'Pengajuan :type Anda pada :start s.d. :end disetujui oleh :approver.',
+        'rejected_title' => 'Cuti ditolak',
+        'rejected_body' => 'Pengajuan :type Anda pada :start s.d. :end ditolak oleh :approver. Alasan: :reason',
+    ],
+
 ];

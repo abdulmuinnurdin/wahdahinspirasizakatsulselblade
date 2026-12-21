@@ -49,7 +49,7 @@ class LeaveRequestController extends Controller
     {
         $this->authorize('create', [LeaveRequest::class, $amil]);
 
-        $leaveRequest = $service->create($amil, $request->validated('data.attributes'));
+        $leaveRequest = $service->create($amil, $request->validated('data.attributes'), $request->user());
 
         return JsonApi::response(
             JsonApi::document(LeaveRequestSerializer::resource($leaveRequest)),

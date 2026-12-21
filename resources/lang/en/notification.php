@@ -23,4 +23,13 @@ return [
         'status_read' => 'Read',
     ],
 
+    'leave' => [
+        'submitted_title' => 'New leave request',
+        'submitted_body' => ':amil requested :type from :start to :end.',
+        'approved_title' => 'Leave approved',
+        'approved_body' => 'Your :type request from :start to :end was approved by :approver.',
+        'rejected_title' => 'Leave rejected',
+        'rejected_body' => 'Your :type request from :start to :end was rejected by :approver. Reason: :reason',
+    ],
+
 ];

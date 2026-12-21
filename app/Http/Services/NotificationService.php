@@ -3,6 +3,7 @@
 namespace App\Http\Services;
 
 use App\Models\User;
+use App\Support\ApiFormat;
 use App\Support\EncryptedId;
 use App\Support\TraceId;
 use Illuminate\Notifications\DatabaseNotification;
@@ -71,17 +72,21 @@ class NotificationService
         ];
     }
 
-    /** Params berbentuk `['key' => ...]` ikut diterjemahkan (mis. label jenis sumber expiry reminder). */
+    /**
+     * Params berbentuk `['key' => ...]` ikut diterjemahkan (mis. label jenis sumber expiry
+     * reminder), dan `['date' => 'Y-m-d']` diformat sesuai bahasa aktif (ApiFormat::date).
+     */
     private function translate(?array $message): string
     {
         if ($message === null || ! isset($message['key'])) {
             return '';
         }
 
-        $params = array_map(
-            fn ($value) => is_array($value) && isset($value['key']) ? $this->translate($value) : $value,
-            $message['params'] ?? [],
-        );
+        $params = array_map(fn ($value) => match (true) {
+            is_array($value) && isset($value['key']) => $this->translate($value),
+            is_array($value) && array_key_exists('date', $value) => (string) ApiFormat::date($value['date']),
+            default => $value,
+        }, $message['params'] ?? []);
 
         return __($message['key'], $params);
     }
