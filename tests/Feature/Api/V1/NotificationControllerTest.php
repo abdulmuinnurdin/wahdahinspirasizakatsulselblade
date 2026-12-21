@@ -38,6 +38,8 @@ class NotificationControllerTest extends TestCase
             ->assertJsonPath('data.0.attributes.resource_id', 7)
             ->assertJsonPath('meta.total', 1)
             ->assertJsonPath('meta.unread_count', 1);
+
+        $this->recordApiExample('v1', 'Notifications', 'List Notifications', 'GET', '/api/v1/notifications', $response);
     }
 
     public function test_history_follows_language_after_user_switches_it(): void
@@ -69,11 +71,12 @@ class NotificationControllerTest extends TestCase
         $user->notify(new FakeInAppNotification);
         $id = $user->notifications()->sole()->id;
 
-        $this->actingAs($user, 'sanctum')->postJson("/api/v1/notifications/{$id}/read", [], self::HEADERS)
+        $response = $this->actingAs($user, 'sanctum')->postJson("/api/v1/notifications/{$id}/read", [], self::HEADERS)
             ->assertOk()
             ->assertJsonPath('data.id', $id);
 
         $this->assertNotNull($user->notifications()->sole()->read_at);
+        $this->recordApiExample('v1', 'Notifications', 'Mark Notification Read', 'POST', '/api/v1/notifications/{id}/read', $response);
     }
 
     public function test_user_cannot_mark_notification_of_other_user(): void
@@ -103,9 +106,10 @@ class NotificationControllerTest extends TestCase
         $user->notify(new FakeInAppNotification);
         $user->notify(new FakeInAppNotification);
 
-        $this->actingAs($user, 'sanctum')->postJson('/api/v1/notifications/read-all', [], self::HEADERS)
+        $response = $this->actingAs($user, 'sanctum')->postJson('/api/v1/notifications/read-all', [], self::HEADERS)
             ->assertNoContent();
 
         $this->assertSame(0, $user->unreadNotifications()->count());
+        $this->recordApiExample('v1', 'Notifications', 'Mark All Notifications Read', 'POST', '/api/v1/notifications/read-all', $response);
     }
 }

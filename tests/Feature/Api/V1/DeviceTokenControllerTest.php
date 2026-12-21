@@ -37,7 +37,7 @@ class DeviceTokenControllerTest extends TestCase
             ->assertJsonPath('data.attributes.platform', 'android');
         $this->assertDatabaseHas('device_tokens', ['user_id' => $user->id, 'token' => self::TOKEN]);
 
-        $this->recordApiExample('v1', 'Notifications', 'Register Device Token', 'POST', '/api/v1/device-tokens', $response, $this->payload());
+        $this->recordApiExample('v1', 'Device Tokens', 'Register Device Token', 'POST', '/api/v1/device-tokens', $response, $this->payload());
     }
 
     public function test_registering_same_token_again_updates_instead_of_duplicating(): void
@@ -78,10 +78,11 @@ class DeviceTokenControllerTest extends TestCase
         $user = User::factory()->create();
         DeviceToken::factory()->create(['user_id' => $user->id, 'token' => self::TOKEN]);
 
-        $this->actingAs($user, 'sanctum')->deleteJson('/api/v1/device-tokens/'.self::TOKEN, [], self::HEADERS)
+        $response = $this->actingAs($user, 'sanctum')->deleteJson('/api/v1/device-tokens/'.self::TOKEN, [], self::HEADERS)
             ->assertNoContent();
 
         $this->assertSame(0, DeviceToken::query()->count());
+        $this->recordApiExample('v1', 'Device Tokens', 'Unregister Device Token', 'DELETE', '/api/v1/device-tokens/{token}', $response);
     }
 
     public function test_user_cannot_unregister_device_of_another_user(): void

@@ -67,6 +67,12 @@ Melihat & switch assignment aktif user yang sedang login (multi-role/multi-unit)
 ## Audit Logs
 Read-only log histori perubahan data — menu Administration → Audit Trail, untuk investigasi siapa mengubah apa.
 
+## Notifications
+Notifikasi milik user yang login (cuti, SPP, expiry reminder): daftar dengan `meta.unread_count`, tandai dibaca satu/semua — lonceng navbar web dan layar notifikasi Android. Teks selalu dalam bahasa user saat request.
+
+## Device Tokens
+Daftarkan/hapus token FCM HP Android (Perangkat Terdaftar) supaya user menerima Push. Panggil Register setelah login/token baru, Unregister sebelum logout. Logout-all juga menghapus semua perangkat.
+
 ## Leave Types / Leave Requests
 Master jenis cuti + pengajuan/approve/reject cuti amil — modul HR cuti di web (form pengajuan + approval atasan).
 
