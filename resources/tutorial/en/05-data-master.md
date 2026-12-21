@@ -28,6 +28,7 @@ deleted, only deactivated.
 | **Education Level** | Code, Name, Sort Order, Active | Amil education, Donor |
 | **Document Type** | Code, Name, Active | Amil documents |
 | **Donor Type** | Name, Active | Donor form (Individual/Institution) |
+| **Donor Category** | Name, Active | Donor form (more than one allowed) and Program form. Initial values: Zakat, Infaq Tidak Terikat, Infaq Terikat |
 | **Occupation** | Name, Entrepreneur?, Active | Donor and Mustahik forms |
 | **Business Field** | Name, Active | Donor and Mustahik forms |
 

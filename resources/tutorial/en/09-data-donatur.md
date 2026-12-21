@@ -11,11 +11,12 @@ The **Donor Data** menu stores data about donation givers, both **Individuals** 
 
 ## 1. Viewing and Searching Donors
 
-1. Choose the **Country → Province → City → Outlet** filter (cascading) if needed.
+1. Choose the **Country → Province → City → Outlet** filter (cascading) and/or **Category** if needed.
 2. Type a keyword in the search box.
 3. Click **Search**. Click **Reset Filter** to clear the filters.
 
-Table columns: **Donor Code**, **Name**, **Donor Type**, **City**, **Outlet**, and **Status**.
+Table columns: **Donor Code**, **Name**, **Donor Type**, **Donor Category**, **City**, **Outlet**,
+and **Status**.
 
 ## 2. Adding a Donor
 
@@ -27,6 +28,7 @@ Click **Add Donor** at the top. The form has five steps. Fields marked **\*** ar
 | Field | Required? | Description |
 |---|---|---|
 | Donor Type | Yes | Individual or Institution |
+| Donor Category | Yes | Tick at least one: Zakat, Infaq Tidak Terikat, Infaq Terikat. More than one is allowed |
 | Name | Yes | The donor's or institution's name |
 | Address | Yes | The full address |
 | Phone | Yes | A reachable phone number |
@@ -85,6 +87,13 @@ outlets inside your work area.
 Click **Detail** on the donor's row to see all data with the uploaded photos (**View File** /
 **Download**).
 
+Donor Categories appear as labels in the **Main Data** section:
+
+- A label marked **⚡ automatic** means the application added that category because the donor made
+  a transaction in a Program with that category.
+- A grey label marked **(inactive)** means the category was deactivated in Master Data but is
+  still recorded for this donor.
+
 ## 4. Editing a Donor
 
 1. Click **Edit** on the donor's row.
@@ -92,6 +101,19 @@ Click **Detail** on the donor's row to see all data with the uploaded photos (**
 3. Click **Save**.
 
 You cannot move a donor to an outlet outside your work area.
+
+**Donor Categories when editing:**
+
+- At least one category must stay ticked.
+- A category added automatically from a transaction may be removed (untick it).
+- An inactive category the donor already has stays visible and may be kept, but an inactive
+  category cannot be newly added.
+- An older donor without any category must be given one when edited.
+
+**Automatic category from transactions:** each Program has one Donor Category. When a donor makes a
+transaction in a campaign of that Program and does not have its category yet, the category is
+added automatically. Other categories are not changed. This works once the Donation Transaction
+module is available.
 
 ## 5. Changing a Donor's Status
 
@@ -110,4 +132,6 @@ Click the matching status button on the donor's row in the table.
 | Save the Donor data first before uploading photos/documents | Trying to upload before saving | Click **Save** first |
 | Failed to upload file | The file format or size is not allowed | Home Photo: JPG/PNG/WEBP max. 2 MB. ID Card/Family Card Photo: PDF/JPG/PNG max. 5 MB |
 | Business field is required for an entrepreneur occupation | The chosen occupation counts as entrepreneurship | Choose a **Business Field** |
+| Select at least one Donor Category | No category is ticked | Tick at least one **Donor Category** |
+| Donor category not found or inactive | The chosen category has been deactivated | Choose another active category |
 | An outlet cannot be chosen | The outlet is outside your work area | Contact the administrator if your work area needs to be extended |

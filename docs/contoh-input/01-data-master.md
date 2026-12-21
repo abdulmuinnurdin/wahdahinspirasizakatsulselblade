@@ -130,6 +130,16 @@ Sudah diisi seeder. Cukup periksa datanya ada:
 | Individu | ✔ |
 | Institusi | ✔ |
 
+### 5.1b Kategori Donatur — *Data Master → Donatur → Kategori Donatur*
+
+Tiga kategori awal sudah dibuat oleh seeder. Cukup periksa isinya:
+
+| Nama | Aktif |
+|---|---|
+| Zakat | ✔ |
+| Infaq Tidak Terikat | ✔ |
+| Infaq Terikat | ✔ |
+
 ### 5.2 Pekerjaan — *Data Master → Pekerjaan*
 
 | Nama | Pengusaha? | Aktif |

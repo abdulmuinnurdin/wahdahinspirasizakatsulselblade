@@ -49,6 +49,7 @@ To change it, click **Edit** in the table, change the values, then **Update**.
    | Annual Goals | Yes | The parent annual goal of this program |
    | Program Cluster | Yes | The broad program group |
    | Program Field | Yes | The program field |
+   | Donor Category | Yes | One category. Donors who transact in this program automatically get this category |
    | Organization Unit | Yes | The unit running the program |
    | Name | Yes | The program name |
    | Target Amount | No | Target amount |

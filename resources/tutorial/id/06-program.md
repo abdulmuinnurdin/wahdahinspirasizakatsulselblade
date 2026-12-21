@@ -49,6 +49,7 @@ Untuk mengubah, klik **Ubah** di tabel, ubah isinya, lalu **Perbarui**.
    | Target Tahunan | Ya | Target tahunan induk program ini |
    | Klaster Program | Ya | Kelompok besar program |
    | Bidang Program | Ya | Bidang program |
+   | Kategori Donatur | Ya | Satu kategori. Donatur yang bertransaksi di program ini otomatis mendapat kategori ini |
    | Unit Organisasi | Ya | Unit pelaksana program |
    | Nama | Ya | Nama program |
    | Target Dana | Tidak | Nominal target |
