@@ -21,6 +21,18 @@ return [
         'filter_date_from' => 'Dari Tanggal',
         'filter_date_to' => 'Sampai Tanggal',
         'detail_label' => 'Detail',
+        'sensitive_changes_column' => 'Data Sensitif (nilai tidak ditampilkan)',
+        'sensitive_filled' => ':field pada ID :id telah diisi oleh :actor',
+        'sensitive_changed' => ':field pada ID :id telah diubah oleh :actor',
+        'system_actor' => 'Sistem',
+        'sensitive_fields' => [
+            'nik' => 'NIK',
+            'npwp' => 'NPWP',
+            'no_kk' => 'No. KK',
+            'phone' => 'Telepon',
+            'whatsapp_number' => 'Nomor WhatsApp',
+            'email' => 'Email',
+        ],
     ],
 
 ];

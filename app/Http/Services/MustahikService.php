@@ -156,7 +156,7 @@ class MustahikService
             unset($changes['updated_at']);
 
             if (! empty($changes)) {
-                $old = array_intersect_key($mustahik->getOriginal(), $changes);
+                $old = array_intersect_key($mustahik->getPrevious(), $changes);
                 $this->auditService->log('mustahik.updated', $mustahik, $old, $changes);
             }
 

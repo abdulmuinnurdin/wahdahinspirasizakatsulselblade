@@ -4,13 +4,17 @@ namespace Tests\Feature;
 
 use App\Http\Services\AmilService;
 use App\Http\Services\MembershipService;
+use App\Http\Services\MustahikService;
 use App\Http\Services\RoleService;
 use App\Http\Services\UserAccessService;
 use App\Models\AccessLevel\AccessLevel;
 use App\Models\Amil\Amil;
+use App\Models\AuditLog\AuditLog;
+use App\Models\Mustahik\Mustahik;
 use App\Models\OrganizationMember\OrganizationMember;
 use App\Models\User;
 use App\Models\UserAccess\UserAccess;
+use App\Support\AuditSensitiveData;
 use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Spatie\Permission\Models\Role;
@@ -46,6 +50,22 @@ class AuditTrailIntegrationTest extends TestCase
             'auditable_type' => Amil::class,
             'auditable_id' => $amil->id,
         ]);
+    }
+
+    /** BUG-AUD-02: NIK/No. KK/telepon Mustahik pernah tersimpan plaintext di old_values. */
+    public function test_updating_mustahik_never_stores_sensitive_values(): void
+    {
+        $old = ['nik' => '7371000000000001', 'no_kk' => '7371000000000002', 'phone' => '081111111111'];
+        $new = ['nik' => '7371000000000003', 'no_kk' => '7371000000000004', 'phone' => '082222222222'];
+        $mustahik = Mustahik::factory()->create($old)->fresh();
+
+        app(MustahikService::class)->update($mustahik, $new);
+
+        $log = AuditLog::query()->where('event', 'mustahik.updated')->firstOrFail();
+        $masked = array_fill_keys(array_keys($old), AuditSensitiveData::MASK);
+
+        $this->assertEquals($masked, array_intersect_key($log->old_values, $old));
+        $this->assertEquals($masked, array_intersect_key($log->new_values, $new));
     }
 
     public function test_ending_membership_logs_full_offboarding_event_chain(): void

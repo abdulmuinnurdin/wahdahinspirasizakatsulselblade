@@ -4,6 +4,7 @@ namespace App\Http\Services;
 
 use App\Models\AuditLog\AuditLog;
 use App\Models\User;
+use App\Support\AuditSensitiveData;
 use App\Support\TraceId;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Arr;
@@ -19,7 +20,12 @@ use Illuminate\Support\Facades\Auth;
 class AuditService
 {
     /** BR-AUD-05: field ini TIDAK PERNAH masuk old_values/new_values meski ikut dikirim. */
-    private const REDACTED_FIELDS = ['password', 'token', 'remember_token', 'otp', 'secret'];
+    private const REDACTED_FIELDS = [
+        'password', 'token', 'remember_token', 'otp', 'secret',
+        'two_factor_secret', 'two_factor_recovery_codes',
+    ];
+
+    private const USER_AGENT_MAX_LENGTH = 255;
 
     public function log(
         string $event,
@@ -46,13 +52,21 @@ class AuditService
             'new_values' => $newValues !== null ? $this->redact($newValues) : null,
             'reason' => $reason,
             'ip_address' => request()?->ip(),
-            'user_agent' => request()?->userAgent(),
+            'user_agent' => $this->userAgent(),
             'trace_id' => TraceId::current(),
         ]);
     }
 
+    /** Dipotong sesuai panjang kolom supaya header client tidak bisa menggagalkan mutasi. */
+    private function userAgent(): ?string
+    {
+        $userAgent = request()?->userAgent();
+
+        return $userAgent === null ? null : mb_substr(mb_scrub($userAgent), 0, self::USER_AGENT_MAX_LENGTH);
+    }
+
     private function redact(array $values): array
     {
-        return Arr::except($values, self::REDACTED_FIELDS);
+        return AuditSensitiveData::mask(Arr::except($values, self::REDACTED_FIELDS));
     }
 }
