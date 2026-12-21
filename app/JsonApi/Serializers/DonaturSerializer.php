@@ -3,8 +3,11 @@
 namespace App\JsonApi\Serializers;
 
 use App\Http\Services\FileUploadService;
+use App\JsonApi\JsonApi;
 use App\Models\Donatur\Donatur;
+use App\Models\DonaturCategory\DonaturCategory;
 use App\Support\ApiFormat;
+use Illuminate\Support\Carbon;
 
 final class DonaturSerializer
 {
@@ -61,6 +64,19 @@ final class DonaturSerializer
                 'occupation' => self::toOne('occupations', $donatur->occupation_id),
                 'business-field' => self::toOne('business-fields', $donatur->business_field_id),
                 'education-level' => self::toOne('education-levels', $donatur->education_level_id),
+                // FR-DNT-13: meta.source = manual | transaction (BR-DNT-21). Nama ada di `included`.
+                'categories' => [
+                    'data' => $donatur->categories->map(fn (DonaturCategory $category) => [
+                        'type' => 'donatur-categories',
+                        'id' => (string) $category->getKey(),
+                        'meta' => [
+                            'source' => $category->pivot->source,
+                            'added_at' => $category->pivot->added_at
+                                ? Carbon::parse($category->pivot->added_at)->toIso8601String()
+                                : null,
+                        ],
+                    ])->values()->all(),
+                ],
             ],
         ];
     }
@@ -68,6 +84,40 @@ final class DonaturSerializer
     private static function toOne(string $type, ?int $id): array
     {
         return ['data' => $id ? ['type' => $type, 'id' => (string) $id] : null];
+    }
+
+    /** Dokumen satu Donatur + kategori di `included` (JSON:API compound document). */
+    public static function document(Donatur $donatur): array
+    {
+        return JsonApi::document(self::resource($donatur), [
+            'included' => self::includedCategories([$donatur]),
+        ]);
+    }
+
+    /**
+     * Kategori unik dari sekumpulan Donatur, untuk `included`.
+     *
+     * @param  iterable<Donatur>  $donaturs
+     * @return list<array<string, mixed>>
+     */
+    public static function includedCategories(iterable $donaturs): array
+    {
+        $included = [];
+
+        foreach ($donaturs as $donatur) {
+            foreach ($donatur->categories as $category) {
+                $included[$category->getKey()] ??= [
+                    'type' => 'donatur-categories',
+                    'id' => (string) $category->getKey(),
+                    'attributes' => [
+                        'name' => $category->name,
+                        'is_active' => (bool) $category->is_active,
+                    ],
+                ];
+            }
+        }
+
+        return array_values($included);
     }
 
     /** @return array<int, array<string, mixed>> */

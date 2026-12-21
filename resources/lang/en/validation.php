@@ -241,6 +241,7 @@ return [
         'domicile_status' => 'domicile status',
         'donatur_code' => 'donor code',
         'donatur_type_id' => 'donor type',
+        'donatur_category_ids' => 'donor category',
         'dropout_children_count' => 'number of school dropout children',
         'education_expense' => 'education expense',
         'education_level_id' => 'education level',

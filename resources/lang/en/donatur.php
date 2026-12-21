@@ -41,6 +41,13 @@ return [
 
     'donatur_code_column' => 'Donor Code',
     'donatur_type_column' => 'Donor Type',
+    'category_column' => 'Donor Category',
+    'category_required' => 'Select at least one Donor Category.',
+    'category_inactive_suffix' => 'inactive',
+    'category_auto' => 'automatic',
+    'category_auto_hint' => 'Added automatically from a donation transaction',
+    'category_none' => 'No category yet',
+    'all_categories' => 'All Categories',
     'address_column' => 'Address',
     'phone_column' => 'Phone',
     'country_column' => 'Country',

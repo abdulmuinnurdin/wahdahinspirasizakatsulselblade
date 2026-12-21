@@ -66,6 +66,8 @@
         'selectProvinceFirst' => __('common.select_province_first'),
         'selectCityFirst' => __('common.select_city_first'),
         'selectChoose' => __('common.select_choose'),
+        'categoryRequired' => __('donatur.category_required'),
+        'categoryInactiveSuffix' => __('donatur.category_inactive_suffix'),
         'occupationSearchPlaceholder' => __('donatur.occupation_search_placeholder'),
         'occupationAddNew' => __('donatur.occupation_add_new'),
         'occupationAdded' => __('donatur.occupation_added'),
@@ -147,6 +149,10 @@
                                                     class="text-danger">*</span></label>
                                             <input type="text" class="form-control" id="md-name" required>
                                         </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>{{ __('donatur.category_column') }} <span class="text-danger">*</span></label>
+                                        <div id="md-categories"><span class="text-muted">{{ __('common.loading') }}</span></div>
                                     </div>
                                     <div class="form-group">
                                         <label for="md-address">{{ __('donatur.address_column') }} <span
@@ -474,6 +480,7 @@
                 var field = pointer ? pointer.replace('/data/attributes/', '') : null;
                 var map = {
                     donatur_type_id: '#md-donatur-type',
+                    donatur_category_ids: '#md-categories',
                     name: '#md-name',
                     address: '#md-address',
                     phone: '#md-phone',
@@ -586,6 +593,10 @@
                         $firstInvalid = $firstInvalid || $(this);
                     }
                 });
+
+                if ($fieldset.find('#md-categories').length && !validateCategories()) {
+                    valid = false;
+                }
 
                 if ($firstInvalid) {
                     $firstInvalid.focus();
@@ -738,6 +749,73 @@
             $('#md-city').on('change', function() {
                 loadOutletOptionsForCity($('#md-outlet'), $(this).val(), null);
             });
+
+
+            /* ---------- Kategori Donatur (FR-DNT-13, wajib minimal satu — BR-DNT-17) ---------- */
+
+            // extraCategories: kategori NONAKTIF yang sudah melekat (dari `included`), tetap
+            // ditampilkan supaya tidak hilang diam-diam saat disimpan (BR-DNT-16).
+            function loadCategoryOptions(selectedIds, extraCategories) {
+                var selected = (selectedIds || []).map(String);
+
+                return apiRequest('GET', '/donatur-categories?filter[is_active]=1&page[size]=100').then(function(result) {
+                    var $box = $('#md-categories').empty();
+                    var items = result.ok ? result.data.data.map(function(r) {
+                        return { id: String(r.id), name: r.attributes.name, is_active: true };
+                    }) : [];
+
+                    (extraCategories || []).forEach(function(category) {
+                        if (!items.some(function(item) { return item.id === category.id; })) {
+                            items.push(category);
+                        }
+                    });
+
+                    if (items.length === 0) {
+                        $box.append($('<p class="text-muted m-0">').text(I18N.noData));
+
+                        return;
+                    }
+
+                    items.forEach(function(category) {
+                        var $label = $('<label class="checkbox-inline m-r-15">');
+                        $label.append(
+                            $('<input type="checkbox" class="md-category">')
+                            .val(category.id)
+                            .prop('checked', selected.indexOf(category.id) !== -1),
+                            ' ',
+                            document.createTextNode(category.name)
+                        );
+
+                        if (!category.is_active) {
+                            $label.append(' ', $('<span class="label label-default">').text(I18N.categoryInactiveSuffix));
+                        }
+
+                        $box.append($label);
+                    });
+                });
+            }
+
+            function selectedCategoryIds() {
+                return $('#md-categories .md-category:checked').map(function() {
+                    return parseInt(this.value, 10);
+                }).get();
+            }
+
+            function validateCategories() {
+                var $group = $('#md-categories').closest('.form-group');
+                $group.find('.md-category-error').remove();
+
+                if (selectedCategoryIds().length > 0) {
+                    $group.removeClass('has-error');
+
+                    return true;
+                }
+
+                $group.addClass('has-error');
+                $('#md-categories').after($('<span class="help-block text-danger md-category-error">').text(I18N.categoryRequired));
+
+                return false;
+            }
 
             /* ---------- Lookup master select ---------- */
 
@@ -918,8 +996,15 @@
                     return;
                 }
 
+                if (!validateCategories()) {
+                    goToStep(0);
+
+                    return;
+                }
+
                 var attributes = {
                     donatur_type_id: $('#md-donatur-type').val() || null,
+                    donatur_category_ids: selectedCategoryIds(),
                     name: $('#md-name').val(),
                     address: $('#md-address').val(),
                     phone: $('#md-phone').val(),
@@ -992,6 +1077,7 @@
             loadCityOptionsForProvince($('#md-city'), null, null);
             loadOutletOptionsForCity($('#md-outlet'), null, null);
             loadSimpleOptions($('#md-donatur-type'), 'donatur-types', null);
+            loadCategoryOptions([], []);
             loadSimpleOptions($('#md-business-field'), 'business-fields', null);
             loadSimpleOptions($('#md-education-level'), 'education-levels', null);
         })(jQuery);

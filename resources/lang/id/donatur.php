@@ -41,6 +41,13 @@ return [
 
     'donatur_code_column' => 'Kode Donatur',
     'donatur_type_column' => 'Jenis Donatur',
+    'category_column' => 'Kategori Donatur',
+    'category_required' => 'Pilih minimal satu Kategori Donatur.',
+    'category_inactive_suffix' => 'nonaktif',
+    'category_auto' => 'otomatis',
+    'category_auto_hint' => 'Ditambahkan otomatis dari transaksi donasi',
+    'category_none' => 'Belum ada kategori',
+    'all_categories' => 'Semua Kategori',
     'address_column' => 'Alamat',
     'phone_column' => 'No. HP',
     'country_column' => 'Negara',

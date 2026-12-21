@@ -2,6 +2,8 @@
 
 namespace App\Http\Requests\Api;
 
+use App\Models\Donatur\Donatur;
+use App\Models\DonaturCategory\DonaturCategory;
 use App\Models\DonaturType\DonaturType;
 use App\Models\Occupation\Occupation;
 use Illuminate\Validation\Validator;
@@ -26,6 +28,9 @@ class UpdateDonaturRequest extends JsonApiFormRequest
             'data.attributes.donatur_code' => ['prohibited'],
 
             'data.attributes.donatur_type_id' => ['sometimes', 'integer', 'exists:donatur_types,id'],
+            // BR-DNT-17: kalau dikirim, tidak boleh mengosongkan kategori.
+            'data.attributes.donatur_category_ids' => ['sometimes', 'array', 'min:1'],
+            'data.attributes.donatur_category_ids.*' => ['integer', 'distinct', 'exists:donatur_categories,id'],
             'data.attributes.name' => ['sometimes', 'string', 'max:255'],
             'data.attributes.address' => ['sometimes', 'string'],
             'data.attributes.phone' => ['sometimes', 'string', 'max:20'],
@@ -65,6 +70,25 @@ class UpdateDonaturRequest extends JsonApiFormRequest
                     'data.attributes.donatur_type_id',
                     __('errors.donatur.type_inactive'),
                 );
+            }
+
+            // BR-DNT-16: kategori nonaktif hanya boleh dipertahankan, tidak boleh ditambahkan baru.
+            $categoryIds = array_filter((array) $this->input('data.attributes.donatur_category_ids', []), 'is_numeric');
+            $donatur = $this->route('donatur');
+
+            if ($categoryIds !== [] && $donatur instanceof Donatur) {
+                $attachedIds = $donatur->categories()->pluck('donatur_categories.id')->all();
+                $newInactive = DonaturCategory::query()
+                    ->whereKey(array_diff($categoryIds, $attachedIds))
+                    ->where('is_active', false)
+                    ->exists();
+
+                if ($newInactive) {
+                    $validator->errors()->add(
+                        'data.attributes.donatur_category_ids',
+                        __('errors.donatur.category_inactive'),
+                    );
+                }
             }
 
             $occupationId = $this->input('data.attributes.occupation_id');

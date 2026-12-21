@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Api;
 
+use App\Models\DonaturCategory\DonaturCategory;
 use App\Models\DonaturType\DonaturType;
 use App\Models\Occupation\Occupation;
 use Illuminate\Validation\Validator;
@@ -22,6 +23,9 @@ class StoreDonaturRequest extends JsonApiFormRequest
     {
         return [
             'data.attributes.donatur_type_id' => ['required', 'integer', 'exists:donatur_types,id'],
+            // BR-DNT-17: wajib minimal satu kategori saat Add Donatur (dikonfirmasi).
+            'data.attributes.donatur_category_ids' => ['required', 'array', 'min:1'],
+            'data.attributes.donatur_category_ids.*' => ['integer', 'distinct', 'exists:donatur_categories,id'],
             'data.attributes.name' => ['required', 'string', 'max:255'],
             'data.attributes.address' => ['required', 'string'],
             'data.attributes.phone' => ['required', 'string', 'max:20'],
@@ -60,6 +64,16 @@ class StoreDonaturRequest extends JsonApiFormRequest
                 $validator->errors()->add(
                     'data.attributes.donatur_type_id',
                     __('errors.donatur.type_inactive'),
+                );
+            }
+
+            // BR-DNT-16: hanya kategori aktif yang boleh dipilih saat Add.
+            $categoryIds = array_filter((array) $this->input('data.attributes.donatur_category_ids', []), 'is_numeric');
+
+            if ($categoryIds !== [] && DonaturCategory::query()->whereKey($categoryIds)->where('is_active', false)->exists()) {
+                $validator->errors()->add(
+                    'data.attributes.donatur_category_ids',
+                    __('errors.donatur.category_inactive'),
                 );
             }
 

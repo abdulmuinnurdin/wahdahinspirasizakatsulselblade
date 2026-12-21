@@ -57,6 +57,7 @@ return [
     'donatur' => [
         'type_inactive' => 'Donor type not found or inactive.',  // BR-DNT-01
         'business_field_required' => 'Business field is required for an entrepreneur occupation.',  // BR-DNT-09 / BR-MHK
+        'category_inactive' => 'Donor category not found or inactive.',  // BR-DNT-16
     ],
 
     'assignment' => [

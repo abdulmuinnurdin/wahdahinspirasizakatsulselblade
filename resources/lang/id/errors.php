@@ -57,6 +57,7 @@ return [
     'donatur' => [
         'type_inactive' => 'Jenis Donatur tidak ditemukan atau sudah nonaktif.',  // BR-DNT-01
         'business_field_required' => 'Bidang Usaha wajib diisi untuk Pekerjaan bertipe pengusaha.',  // BR-DNT-09 / BR-MHK
+        'category_inactive' => 'Kategori Donatur tidak ditemukan atau sudah nonaktif.',  // BR-DNT-16
     ],
 
     'assignment' => [

@@ -85,6 +85,13 @@ $i18n = [
                         </div>
                     </div>
                 </div>
+                <div class="row m-t-10">
+                    <div class="col-md-3">
+                        <select class="form-control" id="flt-category" title="{{ __('donatur.category_column') }}">
+                            <option value="">{{ __('donatur.all_categories') }}</option>
+                        </select>
+                    </div>
+                </div>
 
                 <hr>
 
@@ -96,6 +103,7 @@ $i18n = [
                                 <th><i class="fa fa-tag"></i> {{ __('donatur.donatur_code_column') }}</th>
                                 <th><i class="fa fa-user"></i> {{ __('common.name_column') }}</th>
                                 <th data-hide="phone"><i class="fa fa-users"></i> {{ __('donatur.donatur_type_column') }}</th>
+                                <th data-hide="phone,tablet"><i class="fa fa-tags"></i> {{ __('donatur.category_column') }}</th>
                                 <th data-hide="phone,tablet"><i class="fa fa-building"></i> {{ __('donatur.city_column') }}</th>
                                 <th data-hide="phone,tablet"><i class="fa fa-shopping-bag"></i> {{ __('donatur.outlet_column') }}</th>
                                 <th><i class="fa fa-toggle-on"></i> {{ __('common.status_column') }}</th>
@@ -103,11 +111,11 @@ $i18n = [
                             </tr>
                         </thead>
                         <tbody id="md-table-body">
-                            <tr><td colspan="8">{{ __('common.loading') }}</td></tr>
+                            <tr><td colspan="9">{{ __('common.loading') }}</td></tr>
                         </tbody>
                         <tfoot>
                             <tr>
-                                <td colspan="8">
+                                <td colspan="9">
                                     <ul class="pagination pull-right" id="md-pagination"></ul>
                                 </td>
                             </tr>
@@ -145,7 +153,7 @@ $i18n = [
         var I18N = @json($i18n);
 
         var state = { page: 1, totalPages: 1 };
-        var filters = { country_id: '', province_id: '', city_id: '', outlet_id: '', search: '' };
+        var filters = { country_id: '', province_id: '', city_id: '', outlet_id: '', donatur_category_id: '', search: '' };
 
         var cityNameCache = {};
         var outletNameCache = {};
@@ -292,6 +300,7 @@ $i18n = [
             filters.province_id = $('#flt-province').val();
             filters.city_id = $('#flt-city').val();
             filters.outlet_id = $('#flt-outlet').val();
+            filters.donatur_category_id = $('#flt-category').val();
             filters.search = $.trim($('#flt-search').val());
             loadTable(1);
         }
@@ -303,8 +312,9 @@ $i18n = [
         });
 
         $('#flt-reset').on('click', function () {
-            filters = { country_id: '', province_id: '', city_id: '', outlet_id: '', search: '' };
+            filters = { country_id: '', province_id: '', city_id: '', outlet_id: '', donatur_category_id: '', search: '' };
             $('#flt-search').val('');
+            $('#flt-category').val('');
             loadCountryOptions($('#flt-country'), null, I18N.allLabel);
             loadProvinceOptionsForCountry($('#flt-province'), null, null, I18N.allLabel);
             loadCityOptionsForProvince($('#flt-city'), null, null, I18N.allLabel);
@@ -349,11 +359,24 @@ $i18n = [
             return map[status] || status;
         }
 
-        function renderRows(items) {
+        // Nama kategori diambil dari `included` respons list (JSON:API compound document).
+        function categoryNames(resource, included) {
+            var names = {};
+
+            (included || []).forEach(function (item) {
+                if (item.type === 'donatur-categories') { names[item.id] = item.attributes.name; }
+            });
+
+            var links = (resource.relationships.categories && resource.relationships.categories.data) || [];
+
+            return links.map(function (link) { return names[link.id]; }).filter(Boolean).join(', ');
+        }
+
+        function renderRows(items, included) {
             var $body = $('#md-table-body').empty();
 
             if (items.length === 0) {
-                $body.append('<tr><td colspan="8">' + I18N.noData + '</td></tr>');
+                $body.append('<tr><td colspan="9">' + I18N.noData + '</td></tr>');
 
                 return;
             }
@@ -369,6 +392,7 @@ $i18n = [
                 $row.append($('<td>').text(attrs.donatur_code));
                 $row.append($('<td>').text(attrs.name));
                 $row.append($('<td>').text(donaturTypeNameCache[donaturTypeId] || '-'));
+                $row.append($('<td>').text(categoryNames(resource, included) || '-'));
                 $row.append($('<td>').text(cityNameCache[cityId] || '-'));
                 $row.append($('<td>').text(outletNameCache[outletId] || '-'));
                 $row.append($('<td>').html(statusBadge(attrs.status)));
@@ -440,19 +464,20 @@ $i18n = [
             if (filters.province_id) { url += '&filter[province_id]=' + filters.province_id; }
             if (filters.city_id) { url += '&filter[city_id]=' + filters.city_id; }
             if (filters.outlet_id) { url += '&filter[outlet_id]=' + filters.outlet_id; }
+            if (filters.donatur_category_id) { url += '&filter[donatur_category_id]=' + filters.donatur_category_id; }
             if (filters.search) { url += '&filter[search]=' + encodeURIComponent(filters.search); }
 
-            $('#md-table-body').html('<tr><td colspan="8"><i class="fa fa-spinner fa-spin m-r-5"></i>' + I18N.loading + '</td></tr>');
+            $('#md-table-body').html('<tr><td colspan="9"><i class="fa fa-spinner fa-spin m-r-5"></i>' + I18N.loading + '</td></tr>');
 
             apiRequest('GET', url).then(function (result) {
                 if (!result.ok) {
-                    $('#md-table-body').html('<tr><td colspan="8">' + I18N.loadFailed + '</td></tr>');
+                    $('#md-table-body').html('<tr><td colspan="9">' + I18N.loadFailed + '</td></tr>');
                     toastr.error(I18N.loadEntityFailed);
 
                     return;
                 }
 
-                renderRows(result.data.data);
+                renderRows(result.data.data, result.data.included);
                 renderPagination(result.data.meta ? result.data.meta.total : result.data.data.length);
                 $('#md-table').trigger('footable_initialize');
             });
@@ -477,6 +502,13 @@ $i18n = [
 
         /* ---------- Init ---------- */
 
+        // Termasuk kategori nonaktif: Donatur lama tetap bisa dicari per kategorinya.
+        apiRequest('GET', '/donatur-categories?page[size]=100').then(function (result) {
+            if (!result.ok) { return; }
+            result.data.data.forEach(function (r) {
+                $('#flt-category').append($('<option>').val(r.id).text(r.attributes.name));
+            });
+        });
         loadCountryOptions($('#flt-country'), null, I18N.allLabel);
         $.when(loadNameCaches()).then(function () { loadTable(1); });
     })(jQuery);

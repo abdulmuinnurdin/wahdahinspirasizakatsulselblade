@@ -25,6 +25,10 @@
         'ktpPhotoColumn' => __('donatur.ktp_photo_column'),
         'kkPhotoColumn' => __('donatur.kk_photo_column'),
         'noData' => __('common.no_data'),
+        'categoryNone' => __('donatur.category_none'),
+        'categoryAuto' => __('donatur.category_auto'),
+        'categoryAutoHint' => __('donatur.category_auto_hint'),
+        'categoryInactiveSuffix' => __('donatur.category_inactive_suffix'),
     ];
 @endphp
 
@@ -66,6 +70,7 @@ konsisten dengan amil/show.blade.php. --}}
             <div class="inbox-mail-details p-20">
                 <h4 class="m-t-0"><i class="fa fa-info-circle m-r-5"></i>{{ __('donatur.card_main_data') }}</h4>
                 <ul>
+                    <li><span>{{ __('donatur.category_column') }}: <span id="dt-categories">-</span></span></li>
                     <li><span>{{ __('donatur.address_column') }}: <strong id="dt-address">-</strong></span></li>
                     <li><span>{{ __('donatur.country_column') }}: <strong id="dt-country">-</strong></span></li>
                     <li><span>{{ __('donatur.province_column') }}: <strong id="dt-province">-</strong></span></li>
@@ -282,6 +287,42 @@ konsisten dengan amil/show.blade.php. --}}
                 $('#dt-content').show();
             }
 
+            // FR-DNT-13: badge per kategori; hasil auto-add transaksi diberi penanda (BR-DNT-21).
+            function renderCategories(resource, included) {
+                var categories = {};
+                (included || []).forEach(function(item) {
+                    if (item.type === 'donatur-categories') {
+                        categories[item.id] = item.attributes;
+                    }
+                });
+
+                var links = (resource.relationships.categories && resource.relationships.categories.data) || [];
+                var $box = $('#dt-categories').empty();
+
+                if (links.length === 0) {
+                    $box.append($('<strong>').text(I18N.categoryNone));
+
+                    return;
+                }
+
+                links.forEach(function(link) {
+                    var category = categories[link.id] || { name: '#' + link.id, is_active: true };
+                    var $badge = $('<span class="label label-primary m-r-5">').text(category.name);
+
+                    if (link.meta && link.meta.source === 'transaction') {
+                        $badge.attr('title', I18N.categoryAutoHint)
+                            .append(' ', $('<i class="fa fa-bolt">'), ' ', document.createTextNode(I18N.categoryAuto));
+                    }
+
+                    if (!category.is_active) {
+                        $badge.removeClass('label-primary').addClass('label-default')
+                            .append(' (', document.createTextNode(I18N.categoryInactiveSuffix), ')');
+                    }
+
+                    $box.append($badge);
+                });
+            }
+
             apiRequest('GET', '/donaturs/' + DONATUR_ID).then(function(result) {
                 if (!result.ok) {
                     toastr.error(I18N.loadEntityFailed);
@@ -315,6 +356,7 @@ konsisten dengan amil/show.blade.php. --}}
                         statusLabel(attrs.status) + '</span>');
                     $('#dt-donatur-type').text(donaturTypeName);
                     $('#dt-name').text(attrs.name || I18N.none);
+                    renderCategories(resource, result.data.included);
                     $('#dt-address').text(attrs.address || I18N.none);
                     $('#dt-phone').text(attrs.phone || I18N.none);
                     $('#dt-email').text(attrs.email || I18N.none);

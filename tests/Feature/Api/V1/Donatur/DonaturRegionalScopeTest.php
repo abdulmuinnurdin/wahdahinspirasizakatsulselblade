@@ -3,6 +3,7 @@
 namespace Tests\Feature\Api\V1\Donatur;
 
 use App\Models\Donatur\Donatur;
+use App\Models\DonaturCategory\DonaturCategory;
 use App\Models\DonaturType\DonaturType;
 use App\Models\Outlet\Outlet;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -36,6 +37,7 @@ class DonaturRegionalScopeTest extends TestCase
 
         return [
             'donatur_type_id' => DonaturType::factory()->create()->id,
+            'donatur_category_ids' => [DonaturCategory::factory()->create()->id],
             'name' => 'Budi Santoso',
             'address' => 'Jl. Merdeka No. 1',
             'phone' => '081234567890',
