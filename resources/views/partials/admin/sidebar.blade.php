@@ -201,6 +201,12 @@
                             </li>
                         </ul>
                     </li>
+                    {{-- Pengajuan Batal (FR-PHM-09): antrean keputusan Keuangan, untuk Transaksi Program dan Zisco. --}}
+                    @can('viewAnyCancellation', App\Models\DonationTransaction\DonationTransaction::class)
+                    <li class="{{ request()->routeIs('penghimpunan.cancellation-requests.*') ? 'active' : '' }}"><a
+                            href="{{ route('penghimpunan.cancellation-requests.index') }}">{{ __('penghimpunan.cancellations.menu') }}</a>
+                    </li>
+                    @endcan
                 </ul>
             </li>
             <li class="{{ request()->routeIs(['administration.audit-logs']) ? 'active' : '' }}">

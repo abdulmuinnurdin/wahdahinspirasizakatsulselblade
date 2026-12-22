@@ -90,6 +90,38 @@ return [
         'decision_rejected' => 'Ditolak',
     ],
 
+    // Pengajuan Batal & keputusan Keuangan (BR-PHM-26/27, FR-PHM-09). Istilah mengikuti GLOSSARY.md.
+    'cancellations' => [
+        'menu' => 'Pengajuan Batal',
+        'subtitle' => 'Pengajuan Batal transaksi yang menunggu keputusan Keuangan',
+        'entity' => 'Pengajuan Batal',
+        'panel_title' => 'Pengajuan Batal',
+        'request_label' => 'Ajukan Batal',
+        'request_hint' => 'Transaksi tidak dihapus. Bila disetujui Keuangan, statusnya menjadi Dibatalkan dan tidak dihitung di total.',
+        'request_title' => 'Ajukan Batal Transaksi',
+        'reason_label' => 'Alasan pembatalan',
+        'reason_placeholder' => 'Contoh: salah input nominal, seharusnya Rp100.000',
+        'reason_required' => 'Alasan pembatalan wajib diisi.',
+        'submit_request_label' => 'Kirim Pengajuan',
+        'requested_toast' => 'Pengajuan Batal berhasil dikirim.',
+        'open_request_info' => 'Diajukan oleh :name pada :at. Alasan: :reason',
+        'waiting_decision' => 'Menunggu keputusan Keuangan.',
+        'own_request_hint' => 'Pengajuan ini Anda ajukan sendiri, sehingga harus diputuskan oleh pemegang hak lain.',
+        'approve_label' => 'Setujui',
+        'reject_label' => 'Tolak',
+        'approve_title' => 'Setujui Pengajuan Batal',
+        'reject_title' => 'Tolak Pengajuan Batal',
+        'decision_note_label' => 'Catatan keputusan',
+        'decision_note_optional_hint' => 'Opsional bila disetujui.',
+        'decision_note_required' => 'Catatan keputusan wajib diisi bila menolak.',
+        'approved_toast' => 'Pengajuan Batal disetujui. Transaksi Dibatalkan.',
+        'rejected_toast' => 'Pengajuan Batal ditolak. Transaksi kembali Berhasil.',
+        'action_failed' => 'Gagal memproses Pengajuan Batal.',
+        'empty' => 'Tidak ada Pengajuan Batal yang menunggu keputusan.',
+        'requested_at_column' => 'Diajukan',
+        'requested_by_column' => 'Pengaju',
+        'reason_column' => 'Alasan',
+    ],
 
     // Pundi Sedekah & Kotak Amal (FR-PHM-03/04). Untuk Kotak Amal, Donatur tampil sebagai "Lokasi".
     'zisco' => [
