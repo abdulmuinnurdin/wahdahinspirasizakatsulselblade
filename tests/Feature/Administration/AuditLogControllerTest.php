@@ -152,4 +152,19 @@ class AuditLogControllerTest extends TestCase
             ->assertDontSee('Unit Provinsi Sejajar')
             ->assertDontSee('Unit Negara Induk');
     }
+
+    /** FR-ACT-06: Aktivitas dan Perubahan Data saling bertautan lewat trace_id. */
+    public function test_page_links_activities_and_data_changes_by_trace_id(): void
+    {
+        $user = $this->userWithPermissions(['audit-log.view']);
+        $user->update(['language' => 'id']);
+
+        $this->actingAs($user)
+            ->get(route('administration.audit-logs'))
+            ->assertOk()
+            ->assertSee("addFilter(url, 'trace_id', activities.traceId)", false)
+            ->assertSee("addFilter(url, 'trace_id', changes.traceId)", false)
+            ->assertSee('Menampilkan baris dari request yang sama')
+            ->assertSee('Hapus tautan');
+    }
 }

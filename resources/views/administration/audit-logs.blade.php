@@ -19,6 +19,9 @@ $i18n = [
 'loadChangesFailed' => __('common.load_entity_failed', ['entity' => __('administration.audit_logs.tab_changes')]),
 'loading' => __('common.loading'),
 'detailLabel' => __('administration.audit_logs.detail_label'),
+'viewChanges' => __('administration.audit_logs.view_changes'),
+'viewActivity' => __('administration.audit_logs.view_activity'),
+'traceFilterActive' => __('administration.audit_logs.trace_filter_active', ['trace' => ':trace']),
 'noFieldChanges' => __('administration.audit_logs.no_field_changes'),
 ];
 $resultBadgeClass = ['success' => 'label-success', 'denied' => 'label-warning', 'failed' => 'label-danger'];
@@ -95,6 +98,11 @@ $resultBadgeClass = ['success' => 'label-success', 'denied' => 'label-warning', 
                         </div>
                         <p class="text-muted m-b-10"><small><i class="fa fa-filter m-r-5"></i>{{ __('administration.audit_logs.default_range_note', ['days' => config('administration.audit_default_days')]) }}</small></p>
 
+                        <div class="alert alert-info" id="act-trace-alert" style="display:none;">
+                            <i class="fa fa-link m-r-5"></i><span id="act-trace-text"></span>
+                            <button type="button" class="btn btn-xs btn-default m-l-5" id="act-trace-clear"><i class="fa fa-unlink m-r-5"></i>{{ __('administration.audit_logs.clear_trace') }}</button>
+                        </div>
+
                         <div class="table-responsive">
                             <table id="act-table" class="footable table table-bordered toggle-arrow-tiny">
                                 <thead>
@@ -107,16 +115,17 @@ $resultBadgeClass = ['success' => 'label-success', 'denied' => 'label-warning', 
                                         <th><i class="fa fa-flag"></i> {{ __('administration.audit_logs.result_column') }}</th>
                                         <th data-hide="phone,tablet"><i class="fa fa-globe"></i> {{ __('administration.audit_logs.ip_column') }}</th>
                                         <th data-hide="phone,tablet"><i class="fa fa-desktop"></i> {{ __('administration.audit_logs.device_column') }}</th>
+                                        <th data-hide="phone"><i class="fa fa-cogs"></i> {{ __('common.actions_column') }}</th>
                                     </tr>
                                 </thead>
                                 <tbody id="act-table-body">
                                     <tr>
-                                        <td colspan="8">{{ __('common.loading') }}</td>
+                                        <td colspan="9">{{ __('common.loading') }}</td>
                                     </tr>
                                 </tbody>
                                 <tfoot>
                                     <tr>
-                                        <td colspan="8">
+                                        <td colspan="9">
                                             <ul class="pagination pull-right" id="act-pagination"></ul>
                                         </td>
                                     </tr>
@@ -177,6 +186,11 @@ $resultBadgeClass = ['success' => 'label-success', 'denied' => 'label-warning', 
                             <div class="col-sm-1 m-b-5">
                                 <button type="button" class="btn btn-sm btn-primary" id="md-filter-apply" title="{{ __('administration.audit_logs.filter_apply') }}"><i class="fa fa-search"></i></button>
                             </div>
+                        </div>
+
+                        <div class="alert alert-info" id="md-trace-alert" style="display:none;">
+                            <i class="fa fa-link m-r-5"></i><span id="md-trace-text"></span>
+                            <button type="button" class="btn btn-xs btn-default m-l-5" id="md-trace-clear"><i class="fa fa-unlink m-r-5"></i>{{ __('administration.audit_logs.clear_trace') }}</button>
                         </div>
 
                         <div class="table-responsive">
@@ -288,6 +302,18 @@ $resultBadgeClass = ['success' => 'label-success', 'denied' => 'label-warning', 
             $pagination.append($next);
         }
 
+        /**
+         * Tautan dua arah lewat trace_id (FR-ACT-06). Saat aktif, filter tanggal dikosongkan karena
+         * baris pasangannya bisa di luar rentang default; saat dihapus, rentang default dipulihkan.
+         */
+        function setTrace(prefix, state, traceId) {
+            state.traceId = traceId;
+            $('#' + prefix + '-filter-date-from').val(traceId ? '' : DEFAULT_RANGE.date_from);
+            $('#' + prefix + '-filter-date-to').val(traceId ? '' : DEFAULT_RANGE.date_to);
+            $('#' + prefix + '-trace-text').text(I18N.traceFilterActive.replace(':trace', traceId || ''));
+            $('#' + prefix + '-trace-alert').toggle(!!traceId);
+        }
+
         function formatValue(value) {
             if (value === null || value === undefined || value === '') { return '-'; }
 
@@ -295,7 +321,7 @@ $resultBadgeClass = ['success' => 'label-success', 'denied' => 'label-warning', 
         }
 
         // ---------------------------------------------------------------- Aktivitas User
-        var activities = { page: 1, totalPages: 1, pageSize: {{ (int) $activityPageSize }} };
+        var activities = { page: 1, totalPages: 1, traceId: null, pageSize: {{ (int) $activityPageSize }} };
 
         function resultBadge(attrs) {
             return $('<span>').addClass('label ' + (RESULT_BADGE[attrs.result] || 'label-default')).text(attrs.result_label);
@@ -305,7 +331,7 @@ $resultBadgeClass = ['success' => 'label-success', 'denied' => 'label-warning', 
             var $body = $('#act-table-body').empty();
 
             if (items.length === 0) {
-                $body.append($('<tr>').append($('<td colspan="8">').text(I18N.noData)));
+                $body.append($('<tr>').append($('<td colspan="9">').text(I18N.noData)));
 
                 return;
             }
@@ -324,6 +350,16 @@ $resultBadgeClass = ['success' => 'label-success', 'denied' => 'label-warning', 
                 $row.append($('<td>').text(attrs.ip_address || '-'));
                 $row.append($('<td>').attr('title', device).text(device.length > 60 ? device.substring(0, 60) + '…' : device));
 
+                var $actions = $('<td>');
+                if (attrs.trace_id) {
+                    $actions.append(
+                        $('<button>').addClass('btn btn-xs btn-info')
+                        .html('<i class="fa fa-link m-r-5"></i>' + I18N.viewChanges)
+                        .on('click', function() { openChangesForTrace(attrs.trace_id); })
+                    );
+                }
+                $row.append($actions);
+
                 $body.append($row);
             });
         }
@@ -340,12 +376,13 @@ $resultBadgeClass = ['success' => 'label-success', 'denied' => 'label-warning', 
             url = addFilter(url, 'organization_unit_id', $('#act-filter-unit').val());
             url = addFilter(url, 'date_from', $('#act-filter-date-from').val());
             url = addFilter(url, 'date_to', $('#act-filter-date-to').val());
+            url = addFilter(url, 'trace_id', activities.traceId);
 
-            $('#act-table-body').html('<tr><td colspan="8"><i class="fa fa-spinner fa-spin m-r-5"></i>' + I18N.loading + '</td></tr>');
+            $('#act-table-body').html('<tr><td colspan="9"><i class="fa fa-spinner fa-spin m-r-5"></i>' + I18N.loading + '</td></tr>');
 
             apiRequest('GET', url).then(function(result) {
                 if (!result.ok) {
-                    $('#act-table-body').html('<tr><td colspan="8">' + I18N.loadFailed + '</td></tr>');
+                    $('#act-table-body').html('<tr><td colspan="9">' + I18N.loadFailed + '</td></tr>');
                     toastr.error(I18N.loadActivitiesFailed);
 
                     return;
@@ -357,8 +394,14 @@ $resultBadgeClass = ['success' => 'label-success', 'denied' => 'label-warning', 
             });
         }
 
+        function openActivitiesForTrace(traceId) {
+            setTrace('act', activities, traceId);
+            $('#tab-link-activities').tab('show');
+            loadActivities(1);
+        }
+
         // ---------------------------------------------------------------- Perubahan Data
-        var changes = { page: 1, totalPages: 1, pageSize: {{ (int) $pageSize }}, loaded: false };
+        var changes = { page: 1, totalPages: 1, traceId: null, pageSize: {{ (int) $pageSize }}, loaded: false };
 
         function renderChangeRows(items) {
             var $body = $('#md-table-body').empty();
@@ -386,6 +429,13 @@ $resultBadgeClass = ['success' => 'label-success', 'denied' => 'label-warning', 
                     .html('<i class="fa fa-eye m-r-5"></i>' + I18N.detailLabel)
                     .on('click', function() { showDetail(attrs); })
                 );
+                if (attrs.trace_id) {
+                    $actions.append(
+                        $('<button>').addClass('btn btn-xs btn-default')
+                        .html('<i class="fa fa-link m-r-5"></i>' + I18N.viewActivity)
+                        .on('click', function() { openActivitiesForTrace(attrs.trace_id); })
+                    );
+                }
                 $row.append($actions);
 
                 $body.append($row);
@@ -431,6 +481,7 @@ $resultBadgeClass = ['success' => 'label-success', 'denied' => 'label-warning', 
             url = addFilter(url, 'subject_user_id', $('#md-filter-subject').val());
             url = addFilter(url, 'date_from', $('#md-filter-date-from').val());
             url = addFilter(url, 'date_to', $('#md-filter-date-to').val());
+            url = addFilter(url, 'trace_id', changes.traceId);
 
             $('#md-table-body').html('<tr><td colspan="7"><i class="fa fa-spinner fa-spin m-r-5"></i>' + I18N.loading + '</td></tr>');
 
@@ -448,9 +499,18 @@ $resultBadgeClass = ['success' => 'label-success', 'denied' => 'label-warning', 
             });
         }
 
+        function openChangesForTrace(traceId) {
+            setTrace('md', changes, traceId);
+            changes.loaded = true;
+            $('#tab-link-changes').tab('show');
+            loadChanges(1);
+        }
+
         // ---------------------------------------------------------------- Events
         $('#act-filter-apply').on('click', function() { loadActivities(1); });
         $('#md-filter-apply').on('click', function() { loadChanges(1); });
+        $('#act-trace-clear').on('click', function() { setTrace('act', activities, null); loadActivities(1); });
+        $('#md-trace-clear').on('click', function() { setTrace('md', changes, null); loadChanges(1); });
 
         // Tab Perubahan Data baru dimuat saat pertama kali dibuka, supaya halaman cukup satu query di awal.
         $('#tab-link-changes').on('shown.bs.tab', function() {
