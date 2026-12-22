@@ -7,13 +7,14 @@ use App\Http\Services\UserService;
 use App\Models\Amil\Amil;
 use App\Models\AuditLog\AuditLog;
 use App\Models\User;
+use App\Support\AuditSensitiveData;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Exceptions\HttpResponseException;
 use Illuminate\Support\Facades\DB;
 use RuntimeException;
 use Tests\TestCase;
 
-/** Soft delete User (.prd/feature/09-audit-trail.md §25 D-03, ADR 0001). */
+/** Audit User (FR-ACT-05) dan soft delete User (.prd/feature/09-audit-trail.md §25 D-03, ADR 0001). */
 class UserServiceTest extends TestCase
 {
     use RefreshDatabase;
@@ -21,6 +22,97 @@ class UserServiceTest extends TestCase
     private function service(): UserService
     {
         return $this->app->make(UserService::class);
+    }
+
+    public function test_create_records_user_created_audit_with_email_marker_only(): void
+    {
+        $admin = User::factory()->create();
+        $this->actingAs($admin);
+
+        $user = $this->service()->create(['name' => 'Siti Baru', 'email' => 'siti@example.test', 'password' => 'rahasia-123']);
+
+        $log = AuditLog::query()->where('event', 'user.created')->sole();
+        $this->assertSame($user->id, (int) $log->auditable_id);
+        $this->assertSame($user->id, $log->subject_user_id);
+        $this->assertSame($admin->id, $log->actor_id);
+        $this->assertNull($log->old_values);
+        $this->assertSame(['name' => 'Siti Baru', 'email' => AuditSensitiveData::MASK], $log->new_values);
+        $this->assertNoAccountSecretsStored(['siti@example.test', 'rahasia-123']);
+    }
+
+    public function test_update_records_only_changed_fields_with_previous_values(): void
+    {
+        $admin = User::factory()->create();
+        $target = User::factory()->create(['name' => 'Nama Lama', 'email' => 'tetap@example.test']);
+        $this->actingAs($admin);
+
+        $this->service()->update($target, ['name' => 'Nama Baru', 'email' => 'tetap@example.test']);
+
+        $log = AuditLog::query()->where('event', 'user.updated')->sole();
+        $this->assertSame($target->id, $log->subject_user_id);
+        $this->assertSame(['name' => 'Nama Lama'], $log->old_values);
+        $this->assertSame(['name' => 'Nama Baru'], $log->new_values);
+    }
+
+    public function test_update_of_email_stores_marker_not_the_addresses(): void
+    {
+        $admin = User::factory()->create();
+        $target = User::factory()->create(['email' => 'lama@example.test']);
+        $this->actingAs($admin);
+
+        $this->service()->update($target, ['name' => $target->name, 'email' => 'baru@example.test']);
+
+        $log = AuditLog::query()->where('event', 'user.updated')->sole();
+        $this->assertSame(['email' => AuditSensitiveData::MASK], $log->old_values);
+        $this->assertSame(['email' => AuditSensitiveData::MASK], $log->new_values);
+        $this->assertNoAccountSecretsStored(['lama@example.test', 'baru@example.test']);
+    }
+
+    public function test_update_with_new_password_records_password_changed_without_values(): void
+    {
+        $admin = User::factory()->create();
+        $target = User::factory()->create();
+        $this->actingAs($admin);
+
+        $this->service()->update($target, ['name' => $target->name, 'email' => $target->email, 'password' => 'password-baru-1']);
+
+        $log = AuditLog::query()->where('event', 'user.password_changed')->sole();
+        $this->assertSame($target->id, $log->subject_user_id);
+        $this->assertNull($log->old_values);
+        $this->assertNull($log->new_values);
+        $this->assertDatabaseMissing('audit_logs', ['event' => 'user.updated']);
+        $this->assertNoAccountSecretsStored(['password-baru-1']);
+    }
+
+    public function test_update_without_changes_records_no_audit(): void
+    {
+        $admin = User::factory()->create();
+        $target = User::factory()->create();
+        $this->actingAs($admin);
+
+        $this->service()->update($target, ['name' => $target->name, 'email' => $target->email]);
+
+        $this->assertDatabaseCount('audit_logs', 0);
+    }
+
+    public function test_update_rolls_back_when_audit_fails(): void
+    {
+        $admin = User::factory()->create();
+        $target = User::factory()->create(['name' => 'Nama Lama']);
+        $this->actingAs($admin);
+        $this->mock(AuditService::class, function ($mock) {
+            $mock->shouldReceive('log')->once()->andThrow(new RuntimeException('audit down'));
+        });
+
+        try {
+            $this->service()->update($target, ['name' => 'Nama Baru']);
+            $this->fail('Expected RuntimeException was not thrown.');
+        } catch (RuntimeException $e) {
+            $this->assertSame('audit down', $e->getMessage());
+        }
+
+        $this->assertSame('Nama Lama', $target->fresh()->name);
+        $this->assertDatabaseCount('audit_logs', 0);
     }
 
     public function test_delete_soft_deletes_user_and_keeps_the_row(): void
@@ -122,6 +214,22 @@ class UserServiceTest extends TestCase
 
         $this->assertNotSoftDeleted($amil->user);
         $this->assertDatabaseCount('audit_logs', 0);
+    }
+
+    /** BR-ACT-05: email/telepon dan password tidak boleh tersimpan di baris audit mana pun. */
+    private function assertNoAccountSecretsStored(array $plainValues): void
+    {
+        foreach (AuditLog::query()->get() as $log) {
+            $stored = json_encode([$log->old_values, $log->new_values]);
+
+            foreach (['password', 'remember_token', 'two_factor_secret', 'two_factor_recovery_codes'] as $field) {
+                $this->assertStringNotContainsString('"'.$field.'"', $stored);
+            }
+
+            foreach ($plainValues as $value) {
+                $this->assertStringNotContainsString($value, $stored);
+            }
+        }
     }
 
     private function insertSession(string $id, int $userId): void
