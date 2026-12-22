@@ -94,6 +94,15 @@ return [
         'not_active' => 'Pundi/Kotak ini sudah tidak aktif, sehingga tidak dapat diubah dan statusnya tidak dapat kembali ke Aktif.',  // BR-PHM-07
     ],
 
+    'pickup_schedule' => [
+        'unit_out_of_scope' => 'Unit ini di luar cakupan akses Anda.',  // BR-PHM-01
+        'container_out_of_scope' => 'Pundi/Kotak tidak ditemukan atau di luar cakupan akses Anda.',  // BR-PHM-01
+        'container_not_active' => 'Hanya Pundi/Kotak yang aktif yang dapat dijadwalkan.',  // BR-PHM-12
+        'open_schedule_exists' => 'Pundi/Kotak ini sudah punya jadwal terbuka. Ubah tanggal jadwal itu, bukan membuat jadwal baru.',  // BR-PHM-12
+        'not_open' => 'Jadwal ini sudah selesai atau ditunda, sehingga tidak dapat diubah.',  // BR-PHM-13
+        'collector_not_in_unit' => 'Petugas harus Amil dengan amanah aktif di unit pemilik Pundi/Kotak atau unit di bawahnya.',  // BR-PHM-13
+    ],
+
     'assignment' => [
         'no_membership' => 'Amil belum punya keanggotaan aktif.',  // BR-MEM-06
         'position_not_eligible' => 'Jabatan ini tidak diizinkan untuk level unit organisasi tujuan.',  // BR-POS-04

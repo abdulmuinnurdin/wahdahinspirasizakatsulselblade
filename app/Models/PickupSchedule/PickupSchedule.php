@@ -59,6 +59,8 @@ class PickupSchedule extends Model
     protected function casts(): array
     {
         return [
+            'zisco_container_id' => 'integer',
+            'amil_id' => 'integer',
             'scheduled_date' => 'date',
             'completed_at' => 'datetime',
             'collected_amount' => 'decimal:2',

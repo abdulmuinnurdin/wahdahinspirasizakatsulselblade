@@ -33,6 +33,7 @@ return [
         'payment_methods' => env('MASTERDATA_PAYMENT_METHOD_PAGE_SIZE', 10),
         'receiving_accounts' => env('MASTERDATA_RECEIVING_ACCOUNT_PAGE_SIZE', 10),
         'zisco_containers' => env('MASTERDATA_ZISCO_CONTAINER_PAGE_SIZE', 10),
+        'pickup_schedules' => env('MASTERDATA_PICKUP_SCHEDULE_PAGE_SIZE', 20),
         'donaturs' => env('MASTERDATA_DONATUR_PAGE_SIZE', 10),
         'donation_transactions' => env('MASTERDATA_DONATION_TRANSACTION_PAGE_SIZE', 10),
         'mustahiks' => env('MASTERDATA_MUSTAHIK_PAGE_SIZE', 10),
