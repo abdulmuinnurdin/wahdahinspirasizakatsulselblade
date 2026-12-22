@@ -35,6 +35,7 @@ use App\Http\Controllers\MasterData\ProvinceController;
 use App\Http\Controllers\MasterData\ReceivingAccountController;
 use App\Http\Controllers\Mustahik\MustahikController;
 use App\Http\Controllers\Notification\NotificationController;
+use App\Http\Controllers\Penghimpunan\ZiscoContainerController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Program\AnnualGoalController;
 use App\Http\Controllers\Program\ProgramCampaignController;
@@ -167,6 +168,23 @@ Route::middleware(['auth', 'verified'])->group(function () {
             ->name('disbursements');
         Route::get('/monitoring', [ProgramMonitoringController::class, 'index'])
             ->name('monitoring');
+    });
+
+    // Penghimpunan (.prd/feature/22-penghimpunan-transaksi.md) — sidebar sendiri "Penghimpunan".
+    // Pundi Sedekah & Kotak Amal memakai controller/view yang sama, dibedakan route default
+    // `containerType`. /create didaftar SEBELUM /{ziscoContainer:encrypted}; ID di URL berupa
+    // token terenkripsi (msd-laravel-url).
+    Route::prefix('penghimpunan')->name('penghimpunan.')->group(function () {
+        foreach (['pundi' => 'pundi', 'kotak-amal' => 'kotak_amal'] as $slug => $containerType) {
+            Route::prefix($slug)->name($slug.'.')->group(function () use ($containerType) {
+                Route::get('/', [ZiscoContainerController::class, 'index'])
+                    ->defaults('containerType', $containerType)->name('index');
+                Route::get('/create', [ZiscoContainerController::class, 'create'])
+                    ->defaults('containerType', $containerType)->name('create');
+                Route::get('/{ziscoContainer:encrypted}/edit', [ZiscoContainerController::class, 'edit'])
+                    ->defaults('containerType', $containerType)->name('edit');
+            });
+        }
     });
 
     // Donatur (.prd/feature/14-master-donatur.md) — sidebar sendiri "Donatur".

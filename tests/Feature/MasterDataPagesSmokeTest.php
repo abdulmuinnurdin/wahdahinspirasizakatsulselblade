@@ -36,6 +36,8 @@ class MasterDataPagesSmokeTest extends TestCase
             'program.campaigns' => ['program.campaigns'],
             'program.disbursements' => ['program.disbursements'],
             'program.monitoring' => ['program.monitoring'],
+            'penghimpunan.pundi.index' => ['penghimpunan.pundi.index'],
+            'penghimpunan.kotak-amal.index' => ['penghimpunan.kotak-amal.index'],
         ];
     }
 
