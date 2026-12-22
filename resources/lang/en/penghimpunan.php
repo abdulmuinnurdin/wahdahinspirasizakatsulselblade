@@ -4,6 +4,7 @@
 return [
     'menu' => 'Fundraising',
     'crm_menu' => 'CRM',
+    'finance_menu' => 'Finance',
 
     // CRM › Program Donations (FR-PHM-06). Domain terms follow GLOSSARY.md.
     'program_transactions' => [
@@ -121,6 +122,49 @@ return [
         'requested_at_column' => 'Requested',
         'requested_by_column' => 'Requested by',
         'reason_column' => 'Reason',
+    ],
+
+    // Finance › Financial Verification (FR-PHM-09, BR-PHM-25).
+    'verifications' => [
+        'menu' => 'Financial Verification',
+        'subtitle' => 'Unverified transactions within your scope',
+        'list_title' => 'Unverified Transactions',
+        'no_pending' => 'No transactions are awaiting verification.',
+        'select_all_label' => 'Select all on this page',
+        'own_transaction_hint' => 'You cannot verify a transaction you recorded yourself.',
+        'verify_label' => 'Verify',
+        'verify_selected_label' => 'Verify selected',
+        'confirm_verify_label' => 'Click again to confirm',
+        'irreversible_hint' => 'Verification cannot be revoked.',
+        'verified_toast' => ':count transactions verified.',
+        'verified_single_toast' => 'Transaction verified.',
+        'rejected_toast' => ':count transactions rejected, see the reasons above the table.',
+        'rejected_title' => 'Transactions that were not verified:',
+        'verify_failed' => 'Failed to verify the transactions.',
+        'too_many' => 'At most :max transactions per verification.',
+    ],
+
+    // Shared filters & summary for every transaction list/history (FR-PHM-08, Q31).
+    'transaction_filters' => [
+        'date_from_label' => 'Received from',
+        'date_to_label' => 'Received until',
+        'unit_label' => 'Unit',
+        'unit_hint' => 'Includes every unit below it.',
+        'fund_type_label' => 'Fund Type',
+        'campaign_label' => 'Campaign',
+        'payment_method_label' => 'Payment Method',
+        'receiving_account_label' => 'Receiving Account',
+        'recorded_by_label' => 'Recorded by',
+        'source_label' => 'Source',
+        'source_program' => 'Program Transaction',
+        'source_zisco' => 'Zisco Transaction',
+        'summary_success' => 'Total Successful',
+        'summary_verified' => 'Total Verified',
+        'summary_cancelled' => 'Total Cancelled',
+        'summary_transactions' => 'transactions',
+        'summary_hint' => 'Follows the filters. Successful includes pending cancellation requests; Verified is part of Successful.',
+        'breakdown_toggle' => 'Breakdown by Fund Type and Method',
+        'summary_failed' => 'Failed to load the transaction summary.',
     ],
 
     // Charity Jars & Charity Boxes (FR-PHM-03/04). For Charity Boxes, the donor is shown as "Location".

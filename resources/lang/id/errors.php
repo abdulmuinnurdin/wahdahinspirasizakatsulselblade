@@ -83,6 +83,11 @@ return [
         'proof_already_attached' => 'Bukti transfer sudah dilampirkan dan tidak bisa diganti.',  // BR-PHM-22, ADR 0003
         'proof_on_cancelled' => 'Transaksi yang sudah dibatalkan tidak bisa diberi bukti transfer.',  // BR-PHM-22
         'invalid_filter' => 'Nilai filter :filter tidak dikenal.',
+        // Verifikasi Keuangan (BR-PHM-25)
+        'verify_not_found' => 'Transaksi tidak ditemukan atau di luar cakupan verifikasi Anda.',
+        'verify_own_transaction' => 'Anda tidak bisa memverifikasi transaksi yang Anda catat sendiri.',
+        'verify_cancelled' => 'Transaksi yang sudah dibatalkan tidak bisa diverifikasi.',
+        'verify_already_verified' => 'Transaksi ini sudah diverifikasi.',
     ],
 
     'donation_transaction_cancellation' => [

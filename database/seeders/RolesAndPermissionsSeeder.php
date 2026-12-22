@@ -174,6 +174,8 @@ class RolesAndPermissionsSeeder extends Seeder
             'donation-transaction.cancel-request',
             'donation-transaction.cancel-decide',
             'donation-transaction.create',
+            // Verifikasi Keuangan (FR-PHM-09, BR-PHM-25).
+            'donation-transaction.verify',
         ];
 
         foreach ($permissions as $permission) {

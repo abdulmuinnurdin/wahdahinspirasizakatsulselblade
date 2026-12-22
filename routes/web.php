@@ -38,6 +38,7 @@ use App\Http\Controllers\Notification\NotificationController;
 use App\Http\Controllers\Penghimpunan\CancellationRequestController;
 use App\Http\Controllers\Penghimpunan\PickupScheduleController;
 use App\Http\Controllers\Penghimpunan\ProgramTransactionController;
+use App\Http\Controllers\Penghimpunan\VerificationController;
 use App\Http\Controllers\Penghimpunan\ZiscoContainerController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Program\AnnualGoalController;
@@ -186,6 +187,8 @@ Route::middleware(['auth', 'verified', 'activity.page'])->group(function () {
         });
         // Pengajuan Batal (FR-PHM-09): antrean pengajuan terbuka untuk pemutus (BR-PHM-27).
         Route::get('/cancellation-requests', [CancellationRequestController::class, 'index'])->name('cancellation-requests.index');
+        // Verifikasi Keuangan (FR-PHM-09): semua sumber transaksi, hanya web (Q27).
+        Route::get('/verifications', [VerificationController::class, 'index'])->name('verifications.index');
         foreach (['pundi' => 'pundi', 'kotak-amal' => 'kotak_amal'] as $slug => $containerType) {
             Route::prefix($slug)->name($slug.'.')->group(function () use ($containerType) {
                 Route::get('/', [ZiscoContainerController::class, 'index'])

@@ -57,6 +57,8 @@ return [
     'pickup_schedule' => [
         'assigned_title' => 'Tugas Penjemputan baru',
         'assigned_body' => 'Anda ditugaskan menjemput :container :code pada :date.',
+        'morning_digest_title' => 'Ringkasan Penjemputan hari ini',
+        'morning_digest_body' => 'Hari ini (:date) Anda punya :today jadwal penjemputan dan :overdue jadwal Terlambat.',
     ],
 
 ];
