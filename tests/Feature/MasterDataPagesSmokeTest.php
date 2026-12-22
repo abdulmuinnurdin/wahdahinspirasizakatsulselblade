@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Spatie\Permission\Models\Permission;
 use Tests\TestCase;
 
 class MasterDataPagesSmokeTest extends TestCase
@@ -36,6 +37,8 @@ class MasterDataPagesSmokeTest extends TestCase
             'program.campaigns' => ['program.campaigns'],
             'program.disbursements' => ['program.disbursements'],
             'program.monitoring' => ['program.monitoring'],
+            'penghimpunan.program-transactions.index' => ['penghimpunan.program-transactions.index'],
+            'penghimpunan.program-transactions.create' => ['penghimpunan.program-transactions.create'],
         ];
     }
 
@@ -47,6 +50,9 @@ class MasterDataPagesSmokeTest extends TestCase
     public function test_admin_pages_render_successfully_in_both_locales(): void
     {
         $user = User::factory()->create(['language' => 'id']);
+        // Halaman catat Transaksi Program dicek Policy create (PRD 22 FR-PHM-12).
+        Permission::firstOrCreate(['name' => 'donation-transaction.create', 'guard_name' => 'web']);
+        $user->givePermissionTo('donation-transaction.create');
 
         foreach (self::pageRoutes() as [$routeName]) {
             $this->actingAs($user)->get(route($routeName))->assertOk();
