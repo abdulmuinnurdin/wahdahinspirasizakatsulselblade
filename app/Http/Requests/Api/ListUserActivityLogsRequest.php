@@ -2,11 +2,7 @@
 
 namespace App\Http\Requests\Api;
 
-use App\JsonApi\JsonApi;
 use App\Models\UserActivityLog\UserActivityLog;
-use Illuminate\Contracts\Validation\Validator;
-use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Http\Exceptions\HttpResponseException;
 use Illuminate\Validation\Rule;
 
 /**
@@ -15,7 +11,7 @@ use Illuminate\Validation\Rule;
  * Hak akses dicek di sini (sebelum validasi), supaya user tanpa `audit-log.view` selalu
  * mendapat 403 apa pun query-nya (AC-ACT-11).
  */
-class ListUserActivityLogsRequest extends FormRequest
+class ListUserActivityLogsRequest extends JsonApiQueryRequest
 {
     public function authorize(): bool
     {
@@ -44,31 +40,6 @@ class ListUserActivityLogsRequest extends FormRequest
         ];
     }
 
-    /** Nama parameter di pesan error mengikuti bentuk query string, mis. `filter[category]`. */
-    public function attributes(): array
-    {
-        $attributes = [];
-
-        foreach (array_keys($this->rules()) as $key) {
-            $attributes[$key] = self::parameterName($key);
-        }
-
-        return $attributes;
-    }
-
-    protected function failedValidation(Validator $validator): void
-    {
-        $errors = [];
-
-        foreach ($validator->errors()->messages() as $key => $messages) {
-            foreach ($messages as $message) {
-                $errors[] = JsonApi::error(400, 'Bad Request', $message, parameter: self::parameterName($key), code: 'invalid_query_parameter');
-            }
-        }
-
-        throw new HttpResponseException(JsonApi::response(['errors' => $errors], 400));
-    }
-
     /**
      * Filter yang sudah divalidasi, string kosong dianggap tidak difilter.
      *
@@ -87,12 +58,5 @@ class ListUserActivityLogsRequest extends FormRequest
         }
 
         return $filters;
-    }
-
-    private static function parameterName(string $key): string
-    {
-        $segments = explode('.', $key);
-
-        return array_shift($segments).implode('', array_map(fn (string $segment) => "[{$segment}]", $segments));
     }
 }

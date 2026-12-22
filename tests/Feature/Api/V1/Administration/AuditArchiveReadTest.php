@@ -126,6 +126,27 @@ class AuditArchiveReadTest extends TestCase
             ->assertJsonPath('errors.0.source.parameter', 'filter[source]');
     }
 
+    public function test_unknown_audit_log_source_is_rejected_instead_of_reading_live_rows(): void
+    {
+        $this->getAs($this->unitAdmin(), '/api/v1/audit-logs?filter[source]=other')
+            ->assertStatus(400)
+            ->assertJsonPath('errors.0.status', '400')
+            ->assertJsonPath('errors.0.code', 'invalid_query_parameter')
+            ->assertJsonPath('errors.0.source.parameter', 'filter[source]');
+    }
+
+    public function test_explicit_live_audit_log_source_reads_live_rows(): void
+    {
+        $response = $this->getAs($this->unitAdmin(), '/api/v1/audit-logs?filter[source]=live');
+
+        $this->assertSame(['live.own'], $this->column($response->assertOk(), 'event'));
+    }
+
+    public function test_user_without_permission_gets_forbidden_even_with_unknown_source(): void
+    {
+        $this->getAs(User::factory()->create(), '/api/v1/audit-logs?filter[source]=other')->assertForbidden();
+    }
+
     private function unitAdmin(): User
     {
         return $this->userWithProvinceScope($this->units['own'], ['audit-log.view']);
