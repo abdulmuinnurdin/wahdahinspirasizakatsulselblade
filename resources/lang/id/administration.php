@@ -154,6 +154,7 @@ return [
         'ZiscoContainer' => 'Pundi/Kotak',
         'PickupSchedule' => 'Jadwal Penjemputan',
         'DonationTransaction' => 'Transaksi Donasi',
+        'ReceivingAccount' => 'Rekening Penerimaan',
     ],
 
 ];
