@@ -27,6 +27,7 @@ final class ZiscoContainerSerializer
                 'placed_at_formatted' => ApiFormat::date($container->placed_at),
                 'location_note' => $container->location_note,
                 'created_at' => $container->created_at?->toIso8601String(),
+                'created_at_formatted' => ApiFormat::datetime($container->created_at),
             ],
             'relationships' => [
                 'donatur' => ['data' => ['type' => 'donaturs', 'id' => (string) $container->donatur_id]],
