@@ -5,7 +5,9 @@ namespace Tests\Unit\Services;
 use App\Http\Services\AuditOwnerUnitResolver;
 use App\Models\Amil\Amil;
 use App\Models\AmilAssignment\AmilAssignment;
+use App\Models\AmilAttendance\AmilAttendance;
 use App\Models\Donatur\Donatur;
+use App\Models\LeaveRequest\LeaveRequest;
 use App\Models\OrganizationMember\OrganizationMember;
 use App\Models\OrganizationUnit\OrganizationUnit;
 use App\Models\Outlet\Outlet;
@@ -60,6 +62,27 @@ class AuditOwnerUnitResolverTest extends TestCase
         AmilAssignment::factory()->create(['organization_member_id' => $member->id, 'status' => AmilAssignment::STATUS_ENDED]);
 
         $this->assertNull($this->resolver->forRecord($amil));
+    }
+
+    public function test_leave_request_uses_the_unit_of_the_amil_primary_active_assignment(): void
+    {
+        $amil = Amil::factory()->create();
+        $member = OrganizationMember::factory()->create(['amil_id' => $amil->id]);
+        $primary = AmilAssignment::factory()->create(['organization_member_id' => $member->id, 'is_primary' => true]);
+        $leaveRequest = LeaveRequest::factory()->create(['amil_id' => $amil->id]);
+
+        $this->assertSame($primary->organization_unit_id, $this->resolver->forRecord($leaveRequest));
+    }
+
+    public function test_attendance_uses_the_unit_of_its_assignment_not_the_primary_one(): void
+    {
+        $amil = Amil::factory()->create();
+        $member = OrganizationMember::factory()->create(['amil_id' => $amil->id]);
+        AmilAssignment::factory()->create(['organization_member_id' => $member->id, 'is_primary' => true]);
+        $secondary = AmilAssignment::factory()->create(['organization_member_id' => $member->id, 'is_primary' => false]);
+        $attendance = AmilAttendance::factory()->create(['amil_assignment_id' => $secondary->id]);
+
+        $this->assertSame($secondary->organization_unit_id, $this->resolver->forRecord($attendance));
     }
 
     public function test_donatur_uses_the_outlet_unit_of_its_outlet(): void

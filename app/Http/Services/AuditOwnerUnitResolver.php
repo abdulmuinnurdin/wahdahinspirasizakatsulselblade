@@ -4,8 +4,10 @@ namespace App\Http\Services;
 
 use App\Models\Amil\Amil;
 use App\Models\AmilAssignment\AmilAssignment;
+use App\Models\AmilAttendance\AmilAttendance;
 use App\Models\AmilEmployment\AmilEmployment;
 use App\Models\Donatur\Donatur;
+use App\Models\LeaveRequest\LeaveRequest;
 use App\Models\Mustahik\Mustahik;
 use App\Models\OrganizationUnit\OrganizationUnit;
 use App\Models\ProgramCampaign\ProgramCampaign;
@@ -40,6 +42,9 @@ class AuditOwnerUnitResolver
             $record instanceof ProgramCampaign => $record->program?->organization_unit_id,
             $record instanceof Amil => $this->amilUnitId($record),
             $record instanceof AmilEmployment => $record->amil !== null ? $this->amilUnitId($record->amil) : null,
+            $record instanceof LeaveRequest => $record->amil !== null ? $this->amilUnitId($record->amil) : null,
+            // Absensi milik satu Assignment: unitnya unit Assignment itu, bukan assignment primary Amil.
+            $record instanceof AmilAttendance => $record->amilAssignment?->organization_unit_id,
             $record instanceof Donatur, $record instanceof Mustahik => $this->outletUnitId($record->outlet_id),
             default => $record->getAttributes()['organization_unit_id'] ?? null,
         };
