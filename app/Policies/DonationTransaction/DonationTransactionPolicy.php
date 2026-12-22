@@ -17,9 +17,14 @@ class DonationTransactionPolicy
 
     public function __construct(private OrganizationUnitAccessService $accessService) {}
 
+    /**
+     * checkPermissionTo (bukan hasPermissionTo): dipakai juga untuk menampilkan/menyembunyikan
+     * bagian halaman lain (mis. tab di Detail Donatur), jadi permission yang belum di-seed
+     * berarti "tidak berhak", bukan exception 500.
+     */
     public function viewAny(User $user): bool
     {
-        return $user->hasPermissionTo('donation-transaction.view', self::GUARD);
+        return $user->checkPermissionTo('donation-transaction.view', self::GUARD);
     }
 
     public function view(User $user, DonationTransaction $transaction): bool
