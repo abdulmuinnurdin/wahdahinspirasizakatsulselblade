@@ -9,6 +9,7 @@ use App\Models\Mustahik\Mustahik;
 use App\Models\User;
 use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\Concerns\GrantsFullAccess;
 use Tests\TestCase;
 
@@ -231,13 +232,59 @@ class AuditLogControllerTest extends TestCase
         );
     }
 
-    public function test_invalid_trace_id_filter_is_ignored(): void
+    /** §25 D-15: filter tidak valid ditolak 400 (sama dengan /user-activity-logs), bukan diabaikan. */
+    #[DataProvider('invalidFilters')]
+    public function test_invalid_filter_is_rejected_with_bad_request(string $query, string $parameter): void
     {
         $user = $this->userWithPermissions(['audit-log.view']);
         AuditLog::factory()->create();
 
         $this->actingAs($user, 'sanctum')
+            ->getJson('/api/v1/audit-logs?'.$query, ['Accept' => self::MEDIA_TYPE])
+            ->assertStatus(400)
+            ->assertHeader('Content-Type', self::MEDIA_TYPE)
+            ->assertJsonPath('errors.0.status', '400')
+            ->assertJsonPath('errors.0.code', 'invalid_query_parameter')
+            ->assertJsonPath('errors.0.source.parameter', $parameter);
+    }
+
+    /** @return array<string, array{string, string}> */
+    public static function invalidFilters(): array
+    {
+        return [
+            'trace id not uuid' => ['filter[trace_id]=not-a-uuid', 'filter[trace_id]'],
+            'date from wrong format' => ['filter[date_from]=22-12-2026', 'filter[date_from]'],
+            'date to impossible' => ['filter[date_to]=2026-02-30', 'filter[date_to]'],
+            'date to before date from' => ['filter[date_from]=2026-12-10&filter[date_to]=2026-12-01', 'filter[date_to]'],
+            'actor id not numeric' => ['filter[actor_id]=abc', 'filter[actor_id]'],
+            'subject user id zero' => ['filter[subject_user_id]=0', 'filter[subject_user_id]'],
+            'organization unit id not numeric' => ['filter[organization_unit_id]=x1', 'filter[organization_unit_id]'],
+            'event too long' => ['filter[event]='.str_repeat('a', 101), 'filter[event]'],
+            'search too long' => ['filter[search]='.str_repeat('a', 101), 'filter[search]'],
+            'filter not an object' => ['filter=abc', 'filter'],
+            'page number not numeric' => ['page[number]=first', 'page[number]'],
+        ];
+    }
+
+    public function test_user_without_permission_gets_forbidden_even_with_invalid_filter(): void
+    {
+        $this->seed(RolesAndPermissionsSeeder::class);
+
+        $this->actingAs(User::factory()->create(), 'sanctum')
             ->getJson('/api/v1/audit-logs?filter[trace_id]=not-a-uuid', ['Accept' => self::MEDIA_TYPE])
+            ->assertForbidden();
+    }
+
+    public function test_valid_filters_are_combined(): void
+    {
+        $user = $this->userWithPermissions(['audit-log.view']);
+        $actor = User::factory()->create();
+        $traceId = '0d8a3b6e-7f21-4c55-9a0e-5b4c3d2e1f00';
+        AuditLog::factory()->create(['event' => 'amil.updated', 'actor_id' => $actor->id, 'trace_id' => $traceId, 'created_at' => '2026-12-20 02:00:00']);
+        AuditLog::factory()->create(['event' => 'amil.updated', 'actor_id' => $actor->id, 'created_at' => '2026-12-20 02:00:00']);
+
+        $this->actingAs($user, 'sanctum')
+            ->getJson("/api/v1/audit-logs?filter[actor_id]={$actor->id}&filter[event]=amil.updated&filter[trace_id]={$traceId}&filter[date_from]=2026-12-20&filter[date_to]=2026-12-20&page[number]=1&page[size]=10", ['Accept' => self::MEDIA_TYPE])
             ->assertOk()
             ->assertJsonPath('meta.total', 1);
     }

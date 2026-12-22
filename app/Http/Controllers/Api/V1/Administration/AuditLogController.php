@@ -7,11 +7,10 @@ use App\Http\Requests\Api\ListAuditLogsRequest;
 use App\Http\Services\AuditLogService;
 use App\JsonApi\JsonApi;
 use App\JsonApi\Serializers\AuditLogSerializer;
-use Illuminate\Support\Str;
 
 /**
  * FR-AUD-03/04 (.prd/feature/09-audit-trail.md): read-only, tidak ada store/update/destroy.
- * Permission dan `filter[source]` dicek di ListAuditLogsRequest.
+ * Permission dan semua filter (400 jika tidak valid, §25 D-15) dicek di ListAuditLogsRequest.
  */
 class AuditLogController extends Controller
 {
@@ -23,18 +22,7 @@ class AuditLogController extends Controller
         );
         $page = max($request->integer('page.number', 1), 1);
 
-        $paginator = $service->list($request->user(), [
-            'source' => $request->source(),
-            'actor_id' => $request->integer('filter.actor_id') ?: null,
-            'subject_user_id' => $request->integer('filter.subject_user_id') ?: null,
-            'auditable_type' => $request->string('filter.auditable_type')->toString() ?: null,
-            'event' => $request->string('filter.event')->toString() ?: null,
-            'organization_unit_id' => $request->integer('filter.organization_unit_id') ?: null,
-            'date_from' => $request->string('filter.date_from')->toString() ?: null,
-            'date_to' => $request->string('filter.date_to')->toString() ?: null,
-            'trace_id' => Str::isUuid($traceId = $request->string('filter.trace_id')->toString()) ? $traceId : null,
-            'search' => $request->string('filter.search')->toString() ?: null,
-        ], $size, $page);
+        $paginator = $service->list($request->user(), $request->filters(), $size, $page);
 
         return JsonApi::response(JsonApi::document(
             AuditLogSerializer::collection($paginator->getCollection()),

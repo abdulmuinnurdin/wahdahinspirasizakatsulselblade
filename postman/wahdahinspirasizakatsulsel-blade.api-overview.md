@@ -65,7 +65,7 @@ Riwayat hubungan kerja amil (mulai/akhiri) — tab riwayat kerja di profil amil.
 Melihat & switch assignment aktif user yang sedang login (multi-role/multi-unit) — dropdown "ganti konteks kerja" di navbar web.
 
 ## Audit Logs
-Read-only log histori perubahan data — menu Administration → Audit Trail, untuk investigasi siapa mengubah apa.
+Read-only log histori perubahan data — menu Administration → Audit Trail, untuk investigasi siapa mengubah apa. Filter tanggal dibaca sebagai tanggal WITA; filter yang tidak valid (tanggal, `trace_id` bukan UUID, id bukan angka) ditolak `400 invalid_query_parameter`.
 
 ## User Activity Logs
 Read-only Aktivitas user (login, buka menu, aksi, unduhan, akses ditolak) beserta IP dan perangkat — tab Aktivitas User di menu Administration → Audit Trail. Scope unit sama dengan Audit Logs; tanpa filter tanggal hanya 7 hari terakhir. Tautkan ke Audit Logs lewat `filter[trace_id]`.
