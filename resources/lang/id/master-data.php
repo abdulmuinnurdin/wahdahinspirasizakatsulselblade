@@ -117,6 +117,17 @@ return [
         ],
     ],
 
+    'receiving_accounts' => [
+        'entity' => 'Rekening Penerimaan',
+        'subtitle' => 'Rekening bank atau akun merchant milik unit, tempat dana non-tunai masuk',
+        'payment_method_column' => 'Metode',
+        'account_number_column' => 'No. Rekening / ID Merchant',
+        'account_name_column' => 'Atas Nama',
+        'unit_column' => 'Unit Pemilik',
+        'locked_hint' => 'Metode dan unit pemilik tidak dapat diubah setelah disimpan. Jika salah, nonaktifkan lalu buat rekening baru.',
+        'filter_all_methods' => 'Semua metode',
+    ],
+
     'program_clusters' => [
         'entity' => 'Klaster Program',
         'subtitle' => 'Data master klaster program',

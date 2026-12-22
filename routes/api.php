@@ -45,6 +45,7 @@ use App\Http\Controllers\Api\V1\MasterData\PositionController;
 use App\Http\Controllers\Api\V1\MasterData\ProgramClusterController;
 use App\Http\Controllers\Api\V1\MasterData\ProgramFieldController;
 use App\Http\Controllers\Api\V1\MasterData\ProvinceController;
+use App\Http\Controllers\Api\V1\MasterData\ReceivingAccountController;
 use App\Http\Controllers\Api\V1\Mustahik\MustahikController;
 use App\Http\Controllers\Api\V1\NotificationController;
 use App\Http\Controllers\Api\V1\Program\AnnualGoalController;
@@ -192,6 +193,14 @@ Route::middleware(EnforceJsonApi::class)
             Route::patch('/payment-methods/{paymentMethod}', [PaymentMethodController::class, 'update']);
             Route::post('/payment-methods/{paymentMethod}/activate', [PaymentMethodController::class, 'activate']);
             Route::post('/payment-methods/{paymentMethod}/deactivate', [PaymentMethodController::class, 'deactivate']);
+
+            // Rekening Penerimaan (.prd/feature/22-penghimpunan-transaksi.md FR-PHM-02): tanpa delete, scoped unit.
+            Route::get('/receiving-accounts', [ReceivingAccountController::class, 'index']);
+            Route::post('/receiving-accounts', [ReceivingAccountController::class, 'store'])->middleware('idempotent');
+            Route::get('/receiving-accounts/{receivingAccount}', [ReceivingAccountController::class, 'show']);
+            Route::patch('/receiving-accounts/{receivingAccount}', [ReceivingAccountController::class, 'update']);
+            Route::post('/receiving-accounts/{receivingAccount}/activate', [ReceivingAccountController::class, 'activate']);
+            Route::post('/receiving-accounts/{receivingAccount}/deactivate', [ReceivingAccountController::class, 'deactivate']);
 
             // FR-DNT-10: store() juga dipakai inline-add dari form Donatur (autocomplete Pekerjaan).
             Route::get('/occupations', [OccupationController::class, 'index']);

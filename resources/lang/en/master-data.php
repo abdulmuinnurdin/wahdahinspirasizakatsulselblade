@@ -115,6 +115,17 @@ return [
         ],
     ],
 
+    'receiving_accounts' => [
+        'entity' => 'Receiving Account',
+        'subtitle' => 'Bank accounts or merchant accounts owned by a unit, where non-cash funds arrive',
+        'payment_method_column' => 'Method',
+        'account_number_column' => 'Account No. / Merchant ID',
+        'account_name_column' => 'Account Name',
+        'unit_column' => 'Owning Unit',
+        'locked_hint' => 'The method and owning unit cannot be changed after saving. If wrong, deactivate it and create a new account.',
+        'filter_all_methods' => 'All methods',
+    ],
+
     'program_clusters' => [
         'entity' => 'Program Cluster',
         'subtitle' => 'Program cluster master data',

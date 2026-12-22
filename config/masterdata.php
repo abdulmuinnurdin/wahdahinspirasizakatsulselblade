@@ -31,6 +31,7 @@ return [
         'occupations' => env('MASTERDATA_OCCUPATION_PAGE_SIZE', 10),
         'business_fields' => env('MASTERDATA_BUSINESS_FIELD_PAGE_SIZE', 10),
         'payment_methods' => env('MASTERDATA_PAYMENT_METHOD_PAGE_SIZE', 10),
+        'receiving_accounts' => env('MASTERDATA_RECEIVING_ACCOUNT_PAGE_SIZE', 10),
         'donaturs' => env('MASTERDATA_DONATUR_PAGE_SIZE', 10),
         'mustahiks' => env('MASTERDATA_MUSTAHIK_PAGE_SIZE', 10),
         'program_clusters' => env('MASTERDATA_PROGRAM_CLUSTER_PAGE_SIZE', 10),
