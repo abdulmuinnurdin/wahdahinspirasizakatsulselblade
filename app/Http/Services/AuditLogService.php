@@ -3,17 +3,23 @@
 namespace App\Http\Services;
 
 use App\Models\AuditLog\AuditLog;
+use App\Models\User;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Pagination\LengthAwarePaginator;
 
 /** FR-AUD-03: listing + filter untuk UI Audit Trail. Read-only (FR-AUD-04). */
 class AuditLogService
 {
+    public function __construct(private OrganizationUnitAccessService $accessService) {}
+
     /**
      * @param  array{actor_id?: int|null, subject_user_id?: int|null, auditable_type?: string|null, event?: string|null, organization_unit_id?: int|null, date_from?: string|null, date_to?: string|null, search?: string|null}  $filters
      */
-    public function list(array $filters, int $size, int $page): LengthAwarePaginator
+    public function list(User $viewer, array $filters, int $size, int $page): LengthAwarePaginator
     {
         $query = AuditLog::query()->with(['actor', 'subjectUser', 'organizationUnit']);
+
+        $this->scopeToViewer($query, $viewer);
 
         if (filled($filters['actor_id'] ?? null)) {
             $query->where('actor_id', $filters['actor_id']);
@@ -54,5 +60,23 @@ class AuditLogService
         }
 
         return $query->orderByDesc('created_at')->paginate($size, ['*'], 'page', $page);
+    }
+
+    /**
+     * BR-ACT-15/16: log terlihat oleh Unit Pemilik Log dan unit di atasnya, yaitu viewer
+     * yang accessibleUnitIds()-nya (unit sendiri + turunan) memuat unit log itu. Scope ALL
+     * melihat semua, termasuk baris tanpa unit; selain ALL, baris tanpa unit tidak tampil
+     * karena whereIn tidak pernah cocok dengan NULL. Filter organization_unit_id ditumpuk
+     * (AND) di atas batas ini, jadi tidak bisa dipakai keluar dari scope.
+     *
+     * @param  Builder<AuditLog>  $query
+     */
+    private function scopeToViewer(Builder $query, User $viewer): void
+    {
+        if ($this->accessService->hasAllScope($viewer)) {
+            return;
+        }
+
+        $query->whereIn('organization_unit_id', $this->accessService->accessibleUnitIds($viewer)->all());
     }
 }
