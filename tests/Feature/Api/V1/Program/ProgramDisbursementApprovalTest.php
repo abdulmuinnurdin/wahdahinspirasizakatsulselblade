@@ -699,6 +699,29 @@ class ProgramDisbursementApprovalTest extends TestCase
             ->assertDontSee('id="md-unit"', false);
     }
 
+    /** Detail modal menampilkan ketiga peran dari `meta.labels` (yang sudah membawa penanda "(dihapus)"). */
+    public function test_page_detail_shows_submitter_disburser_and_approver_labels(): void
+    {
+        $this->actingAs($this->submitter)
+            ->get(route('program.disbursements'))
+            ->assertOk()
+            ->assertSee('"submittedBy":"Diajukan Oleh"', false)
+            ->assertSee('"disbursedBy":"Dicairkan Oleh"', false)
+            ->assertSee('detailRow(L.submittedBy, labels.submitted_by)', false)
+            ->assertSee('detailRow(L.disbursedBy, labels.disbursed_by)', false)
+            ->assertSee('approval.meta.labels.approver', false);
+    }
+
+    public function test_page_detail_labels_follow_english_locale(): void
+    {
+        $this->submitter->update(['language' => 'en']);
+
+        $this->actingAs($this->submitter)
+            ->get(route('program.disbursements'))
+            ->assertOk()
+            ->assertSee('"disbursedBy":"Disbursed By"', false);
+    }
+
     public function test_page_lets_multi_unit_user_pick_only_own_units(): void
     {
         UserAccess::factory()->create([
