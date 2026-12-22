@@ -69,6 +69,7 @@
             'status' => __('common.status_column'),
             'currentTier' => __('program.disbursements_current_tier'),
             'submittedBy' => __('program.disbursements_submitted_by'),
+            'disbursedBy' => __('program.disbursements_disbursed_by'),
             'disbursedAt' => __('program.disbursements_disbursed_at'),
         ],
     ];
@@ -588,7 +589,8 @@
                         detailRow(L.status, I18N.statuses[attrs.status] || attrs.status),
                         detailRow(L.currentTier, labels.current_tier_organization_unit),
                         detailRow(L.submittedBy, labels.submitted_by),
-                        detailRow(L.disbursedAt, attrs.disbursed_at_formatted)
+                        detailRow(L.disbursedAt, attrs.disbursed_at_formatted),
+                        detailRow(L.disbursedBy, labels.disbursed_by)
                     );
 
                     var $history = $('#md-history-body').empty();

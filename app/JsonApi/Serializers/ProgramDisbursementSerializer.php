@@ -6,11 +6,13 @@ use App\Models\ProgramDisbursement\ProgramDisbursement;
 use App\Models\ProgramDisbursementApproval\ProgramDisbursementApproval;
 use App\Models\User;
 use App\Support\ApiFormat;
+use App\Support\UserDisplayName;
 
 /**
  * Resource `meta` membawa label relasi (untuk tabel admin tanpa N lookup) dan hak aksi
  * user login (`can_decide`, `can_update`, `can_disburse`) — tombol Approve/Reject hanya
- * tampil bagi approver tier berjalan (AC-PRG-10).
+ * tampil bagi approver tier berjalan (AC-PRG-10). Label pengaju/pencair/approver yang sudah
+ * menjadi Akun Terhapus tetap tampil dengan penanda "(dihapus)" (§25 D-10).
  */
 final class ProgramDisbursementSerializer
 {
@@ -52,8 +54,8 @@ final class ProgramDisbursementSerializer
                     'asnaf_category' => $disbursement->relationLoaded('asnafCategory') ? $disbursement->asnafCategory?->name : null,
                     'fund_source' => $disbursement->relationLoaded('fundSource') ? $disbursement->fundSource?->name : null,
                     'distribution_type' => $disbursement->relationLoaded('distributionType') ? $disbursement->distributionType?->name : null,
-                    'submitted_by' => $disbursement->relationLoaded('submittedBy') ? $disbursement->submittedBy?->name : null,
-                    'disbursed_by' => $disbursement->relationLoaded('disbursedBy') ? $disbursement->disbursedBy?->name : null,
+                    'submitted_by' => $disbursement->relationLoaded('submittedBy') ? UserDisplayName::of($disbursement->submittedBy) : null,
+                    'disbursed_by' => $disbursement->relationLoaded('disbursedBy') ? UserDisplayName::of($disbursement->disbursedBy) : null,
                 ],
             ],
         ];
@@ -108,7 +110,7 @@ final class ProgramDisbursementSerializer
             ],
             'meta' => [
                 'labels' => [
-                    'approver' => $approval->approver?->name,
+                    'approver' => UserDisplayName::of($approval->approver),
                     'organization_unit' => $approval->organizationUnit?->name,
                 ],
             ],

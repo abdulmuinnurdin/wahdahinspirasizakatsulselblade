@@ -3,6 +3,8 @@
 namespace Tests\Feature\Api\V1\Access;
 
 use App\Models\Amil\Amil;
+use App\Models\ProgramDisbursement\ProgramDisbursement;
+use App\Models\ProgramDisbursementApproval\ProgramDisbursementApproval;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Spatie\Permission\Models\Permission;
@@ -158,6 +160,33 @@ class UserControllerTest extends TestCase
             ->assertJsonPath('errors.0.detail', __('errors.user.linked_to_amil'));
 
         $this->assertNotSoftDeleted($amil->user);
+    }
+
+    /** §25 D-10: pengaju, pencair, dan penyetuju SPP tetap boleh dihapus (hanya Amil yang 409). */
+    public function test_user_recorded_in_program_disbursement_can_be_deleted(): void
+    {
+        $admin = $this->userWithPermissions(self::PERMISSIONS);
+        $submitter = User::factory()->create();
+        $disburser = User::factory()->create();
+        $approver = User::factory()->create();
+        $disbursement = ProgramDisbursement::factory()->create([
+            'submitted_by' => $submitter->id,
+            'disbursed_by' => $disburser->id,
+            'status' => ProgramDisbursement::STATUS_DISBURSED,
+            'disbursed_at' => now(),
+        ]);
+        ProgramDisbursementApproval::factory()->create([
+            'disbursement_id' => $disbursement->id,
+            'approver_user_id' => $approver->id,
+        ]);
+
+        foreach ([$submitter, $disburser, $approver] as $user) {
+            $this->actingAs($admin, 'sanctum')
+                ->deleteJson("/api/v1/users/{$user->id}", [], ['Accept' => self::MEDIA_TYPE])
+                ->assertStatus(204);
+
+            $this->assertSoftDeleted($user);
+        }
     }
 
     public function test_user_cannot_delete_own_account(): void
