@@ -48,6 +48,7 @@ return [
         'filter_all_modules' => 'All modules',
         'filter_apply' => 'Apply filter',
         'default_range_note' => 'Without a date filter, only the last :days days are loaded.',
+        'filter_source' => 'Data source',
         'view_changes' => 'Data Changes',
         'view_activity' => 'Activity',
         'trace_filter_active' => 'Showing rows from the same request (trace ID :trace).',

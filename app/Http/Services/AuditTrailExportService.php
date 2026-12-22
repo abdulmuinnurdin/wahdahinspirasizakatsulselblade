@@ -88,6 +88,8 @@ class AuditTrailExportService
     /** @param  array<string, string|int|null>  $filters */
     private function fileName(string $prefix, array $filters): string
     {
-        return "{$prefix}_{$filters['date_from']}_{$filters['date_to']}.xlsx";
+        $source = ($filters['source'] ?? null) === 'archive' ? '-archive' : '';
+
+        return "{$prefix}{$source}_{$filters['date_from']}_{$filters['date_to']}.xlsx";
     }
 }
