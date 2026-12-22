@@ -9,6 +9,7 @@ use App\Support\TransactionRetry;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\Exceptions\HttpResponseException;
 use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
@@ -58,15 +59,31 @@ class UserService
         return $user->load('roles');
     }
 
+    /**
+     * `user.created` dicatat dalam transaction yang sama (FR-ACT-05). Email tersimpan hanya
+     * sebagai penanda (AuditService, BR-ACT-05/09), password tidak pernah ikut.
+     */
     public function create(array $attributes): User
     {
         $traceId = TraceId::current();
 
-        $user = User::create([
-            'name' => $attributes['name'],
-            'email' => $attributes['email'],
-            'password' => Hash::make($attributes['password']),
-        ]);
+        $user = TransactionRetry::run(function () use ($attributes) {
+            $user = User::create([
+                'name' => $attributes['name'],
+                'email' => $attributes['email'],
+                'password' => Hash::make($attributes['password']),
+            ]);
+
+            $this->auditService->log(
+                'user.created',
+                $user,
+                null,
+                ['name' => $user->name, 'email' => $user->email],
+                subjectUserId: $user->id,
+            );
+
+            return $user;
+        });
 
         Log::channel($this->channelLog)->info(
             $this->headerLog.'CREATE => '.$traceId.' => create : SUCCESS',
@@ -76,21 +93,45 @@ class UserService
         return $user;
     }
 
+    /**
+     * `user.updated` hanya untuk field yang berubah, old_values dari nilai sebelum update
+     * (BR-ACT-10). Password baru dicatat sebagai event terpisah `user.password_changed`
+     * tanpa nilai apa pun.
+     */
     public function update(User $user, array $attributes): User
     {
         $traceId = TraceId::current();
 
         $payload = array_intersect_key($attributes, ['name' => null, 'email' => null]);
+        $passwordChanged = array_key_exists('password', $attributes) && filled($attributes['password']);
 
-        if (array_key_exists('password', $attributes) && filled($attributes['password'])) {
+        if ($passwordChanged) {
             $payload['password'] = Hash::make($attributes['password']);
         }
 
-        $user->update($payload);
+        TransactionRetry::run(function () use ($user, $payload, $passwordChanged) {
+            $user->update($payload);
+
+            $changes = Arr::only($user->getChanges(), ['name', 'email']);
+
+            if ($changes !== []) {
+                $this->auditService->log(
+                    'user.updated',
+                    $user,
+                    Arr::only($user->getPrevious(), array_keys($changes)),
+                    $changes,
+                    subjectUserId: $user->id,
+                );
+            }
+
+            if ($passwordChanged) {
+                $this->auditService->log('user.password_changed', $user, subjectUserId: $user->id);
+            }
+        });
 
         Log::channel($this->channelLog)->info(
             $this->headerLog.'UPDATE => '.$traceId.' => update : SUCCESS',
-            ['trace_id' => $traceId, 'user_id' => $user->id]
+            ['trace_id' => $traceId, 'user_id' => $user->id, 'password_changed' => $passwordChanged]
         );
 
         return $user->fresh();

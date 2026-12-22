@@ -57,6 +57,24 @@ class AuditServiceTest extends TestCase
         $this->assertSame('Baru', $log->new_values['full_name']);
     }
 
+    /** Kredensial akun (remember token, 2FA) juga dibuang dari kedua sisi, bukan hanya password. */
+    public function test_account_credentials_are_stripped_from_old_and_new_values(): void
+    {
+        $user = User::factory()->create();
+        $credentials = [
+            'password' => 'hash-lama',
+            'remember_token' => 'remember-abc',
+            'two_factor_secret' => 'totp-secret',
+            'two_factor_recovery_codes' => ['code-1', 'code-2'],
+            'name' => 'Nama',
+        ];
+
+        $log = $this->service->log('user.updated', $user, $credentials, $credentials);
+
+        $this->assertSame(['name' => 'Nama'], $log->old_values);
+        $this->assertSame(['name' => 'Nama'], $log->new_values);
+    }
+
     /** BR-ACT-12: user agent lebih panjang dari kolomnya tidak boleh menggagalkan mutasi. */
     public function test_long_user_agent_is_truncated_to_column_length(): void
     {

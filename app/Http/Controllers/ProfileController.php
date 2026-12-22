@@ -8,6 +8,7 @@ use App\Http\Requests\Profile\RegenerateRecoveryCodesRequest;
 use App\Http\Requests\UpdateProfileAvatarRequest;
 use App\Http\Requests\UpdateProfileRequest;
 use App\Http\Services\ProfileAvatarService;
+use App\Http\Services\ProfileService;
 use App\Http\Services\TwoFactorAuthenticationService;
 use App\Support\TraceId;
 use Illuminate\Http\RedirectResponse;
@@ -50,32 +51,17 @@ class ProfileController extends Controller
         ]);
     }
 
-    public function update(UpdateProfileRequest $request): RedirectResponse
+    public function update(UpdateProfileRequest $request, ProfileService $profileService): RedirectResponse
     {
         $traceId = TraceId::current();
-        $user = auth()->user();
-        $data = $request->validated();
+        $user = $request->user();
 
-        $passwordChanged = ! empty($data['password']);
-
-        if (! $passwordChanged) {
-            unset($data['password']);
-        }
-
-        $user->fill($data);
-        $user->save();
+        $profileService->update($user, $request->validated());
 
         Log::channel($this->channelLog)->info(
             $this->headerLog.'UPDATE => '.$traceId.' => update : SUCCESS',
-            ['trace_id' => $traceId, 'user_id' => $user->id, 'password_changed' => $passwordChanged]
+            ['trace_id' => $traceId, 'user_id' => $user->id]
         );
-
-        if ($passwordChanged) {
-            Log::channel('auth')->info(
-                $this->headerLog.'UPDATE => '.$traceId.' => update : PASSWORD_CHANGED',
-                ['trace_id' => $traceId, 'user_id' => $user->id]
-            );
-        }
 
         return redirect()->route('profile.edit')->with('status', __('profile.status.updated'));
     }
@@ -85,7 +71,7 @@ class ProfileController extends Controller
         $traceId = TraceId::current();
         $user = auth()->user();
 
-        $profileAvatarService->replace($user, $request->file('avatar'));
+        $profileAvatarService->replace($user, $request->file('avatar'), audit: true);
 
         Log::channel($this->channelLog)->info(
             $this->headerLog.'UPDATE_AVATAR => '.$traceId.' => updateAvatar : SUCCESS',
@@ -100,7 +86,7 @@ class ProfileController extends Controller
         $traceId = TraceId::current();
         $user = $request->user();
 
-        $profileAvatarService->remove($user);
+        $profileAvatarService->remove($user, audit: true);
 
         Log::channel($this->channelLog)->info(
             $this->headerLog.'REMOVE_AVATAR => '.$traceId.' => removeAvatar : SUCCESS',

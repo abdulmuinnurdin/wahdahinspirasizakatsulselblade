@@ -25,6 +25,7 @@ class ProfileControllerTest extends TestCase
             ->assertSessionHas('status');
 
         $this->assertDatabaseHas('users', ['id' => $user->id, 'name' => 'New Name']);
+        $this->assertDatabaseHas('audit_logs', ['event' => 'user.profile.updated', 'subject_user_id' => $user->id]);
     }
 
     public function test_guest_cannot_access_profile_edit(): void
