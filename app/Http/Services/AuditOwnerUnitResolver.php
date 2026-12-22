@@ -3,8 +3,13 @@
 namespace App\Http\Services;
 
 use App\Models\Amil\Amil;
+use App\Models\AmilAddress\AmilAddress;
 use App\Models\AmilAssignment\AmilAssignment;
+use App\Models\AmilCertification\AmilCertification;
+use App\Models\AmilEducation\AmilEducation;
 use App\Models\AmilEmployment\AmilEmployment;
+use App\Models\AmilFamilyMember\AmilFamilyMember;
+use App\Models\AmilTraining\AmilTraining;
 use App\Models\Donatur\Donatur;
 use App\Models\Mustahik\Mustahik;
 use App\Models\OrganizationUnit\OrganizationUnit;
@@ -40,6 +45,12 @@ class AuditOwnerUnitResolver
             $record instanceof ProgramCampaign => $record->program?->organization_unit_id,
             $record instanceof Amil => $this->amilUnitId($record),
             $record instanceof AmilEmployment => $record->amil !== null ? $this->amilUnitId($record->amil) : null,
+            // Data pendukung Amil (alamat, keluarga, pendidikan, sertifikasi, pelatihan) ikut unit Amil-nya.
+            $record instanceof AmilAddress,
+            $record instanceof AmilFamilyMember,
+            $record instanceof AmilEducation,
+            $record instanceof AmilCertification,
+            $record instanceof AmilTraining => $record->amil !== null ? $this->amilUnitId($record->amil) : null,
             $record instanceof Donatur, $record instanceof Mustahik => $this->outletUnitId($record->outlet_id),
             default => $record->getAttributes()['organization_unit_id'] ?? null,
         };
