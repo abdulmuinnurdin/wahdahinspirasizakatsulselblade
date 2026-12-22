@@ -70,6 +70,15 @@ return [
         'payment_method_invalid' => 'Metode pembayaran harus non-tunai dan aktif.',  // BR-PHM-01/03
     ],
 
+    'zisco_container' => [
+        'unit_out_of_scope' => 'Unit ini di luar cakupan akses Anda.',  // BR-PHM-01
+        'unit_required' => 'Anda belum punya amanah aktif. Pilih unit pemilik.',  // BR-PHM-02
+        'donatur_out_of_scope' => 'Donatur tidak ditemukan atau di luar cakupan akses Anda.',  // BR-PHM-05
+        'kotak_amal_individual' => 'Kotak Amal hanya dapat dititipkan ke Donatur yang jenisnya bukan Individu.',  // BR-PHM-05
+        'collector_not_in_unit' => 'Petugas Langganan harus Amil dengan amanah aktif di unit pemilik atau unit di bawahnya.',  // BR-PHM-11/13
+        'not_active' => 'Pundi/Kotak ini sudah tidak aktif, sehingga tidak dapat diubah dan statusnya tidak dapat kembali ke Aktif.',  // BR-PHM-07
+    ],
+
     'assignment' => [
         'no_membership' => 'Amil belum punya keanggotaan aktif.',  // BR-MEM-06
         'position_not_eligible' => 'Jabatan ini tidak diizinkan untuk level unit organisasi tujuan.',  // BR-POS-04
