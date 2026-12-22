@@ -150,6 +150,7 @@ class ZiscoContainerHistoryTest extends TestCase
         $types = array_count_values(array_column($response->json('included'), 'type'));
         $this->assertSame(3, $types['pickup-schedules']);
         $this->assertSame(2, $types['donation-transactions']);
+        $this->assertArrayNotHasKey('zisco-containers', $types, 'Resource primer tidak boleh diulang di included.');
 
         $this->recordApiExample('v1', 'Zisco Containers', 'Container History', 'GET', '/api/v1/zisco-containers/{id}/history', $response);
     }

@@ -139,10 +139,15 @@ class ZiscoContainerController extends Controller
             $meta['summary'] = $transactionService->summary($request->user(), $filters);
         }
 
-        // Buang duplikat (amil/unit bisa muncul dari beberapa sumber).
+        // Buang duplikat (amil/unit bisa muncul dari beberapa sumber) dan resource primer itu
+        // sendiri: JSON:API melarang satu pasangan type+id muncul dua kali dalam dokumen.
+        $primaryKey = 'zisco-containers:'.$container->id;
         $unique = [];
         foreach ($included as $item) {
-            $unique[$item['type'].':'.$item['id']] ??= $item;
+            $key = $item['type'].':'.$item['id'];
+            if ($key !== $primaryKey) {
+                $unique[$key] ??= $item;
+            }
         }
 
         $members = ['included' => array_values($unique)];
