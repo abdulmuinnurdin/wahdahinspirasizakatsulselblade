@@ -46,6 +46,8 @@ class AuditLogControllerTest extends TestCase
         $response->assertStatus(200)
             ->assertJsonPath('meta.total', 1)
             ->assertJsonPath('data.0.attributes.event', 'amil.created');
+
+        $this->recordApiExample('v1', 'Audit Logs', 'List Audit Logs', 'GET', '/api/v1/audit-logs', $response);
     }
 
     public function test_can_filter_by_event(): void
@@ -170,5 +172,54 @@ class AuditLogControllerTest extends TestCase
             ->getJson('/api/v1/audit-logs', ['Accept' => self::MEDIA_TYPE])
             ->assertStatus(200)
             ->assertJsonPath('data.0.attributes.actor_display_name', 'Old Admin (deleted)');
+    }
+
+    /** FR-ACT-06: detail per field (sebelum → sesudah) tanpa field sensitif. */
+    public function test_changes_list_each_field_before_and_after_without_sensitive_fields(): void
+    {
+        $user = $this->userWithPermissions(['audit-log.view']);
+        AuditLog::factory()->create([
+            'event' => 'mustahik.updated',
+            'auditable_type' => Mustahik::class,
+            'old_values' => ['name' => 'Lama', 'nik' => '[HIDDEN]', 'removed' => 'x'],
+            'new_values' => ['name' => 'Baru', 'nik' => '[HIDDEN]', 'status' => 'active'],
+        ]);
+
+        $response = $this->actingAs($user, 'sanctum')
+            ->getJson('/api/v1/audit-logs', ['Accept' => self::MEDIA_TYPE]);
+
+        $response->assertOk()
+            ->assertJsonPath('data.0.attributes.auditable_type_label', 'Mustahik')
+            ->assertJsonPath('data.0.attributes.changes', [
+                ['field' => 'name', 'old' => 'Lama', 'new' => 'Baru'],
+                ['field' => 'status', 'old' => null, 'new' => 'active'],
+                ['field' => 'removed', 'old' => 'x', 'new' => null],
+            ]);
+    }
+
+    /** Tautan dari tab Aktivitas User lewat trace_id (FR-ACT-06). */
+    public function test_can_filter_by_trace_id(): void
+    {
+        $user = $this->userWithPermissions(['audit-log.view']);
+        $traceId = '0d8a3b6e-7f21-4c55-9a0e-5b4c3d2e1f00';
+        AuditLog::factory()->create(['event' => 'amil.updated', 'trace_id' => $traceId]);
+        AuditLog::factory()->create(['event' => 'amil.created']);
+
+        $this->actingAs($user, 'sanctum')
+            ->getJson('/api/v1/audit-logs?filter[trace_id]='.$traceId, ['Accept' => self::MEDIA_TYPE])
+            ->assertOk()
+            ->assertJsonPath('meta.total', 1)
+            ->assertJsonPath('data.0.attributes.event', 'amil.updated');
+    }
+
+    public function test_invalid_trace_id_filter_is_ignored(): void
+    {
+        $user = $this->userWithPermissions(['audit-log.view']);
+        AuditLog::factory()->create();
+
+        $this->actingAs($user, 'sanctum')
+            ->getJson('/api/v1/audit-logs?filter[trace_id]=not-a-uuid', ['Accept' => self::MEDIA_TYPE])
+            ->assertOk()
+            ->assertJsonPath('meta.total', 1);
     }
 }

@@ -1,6 +1,6 @@
 {
     "version": "v1",
-    "generated_at": "2026-12-22T05:06:35+00:00",
+    "generated_at": "2026-12-22T06:51:02+00:00",
     "examples": {
         "Amils > Create Amil": {
             "group": "Amils",
@@ -687,6 +687,68 @@
             },
             "captured_by": "Tests\\Feature\\Api\\V1\\Program\\AnnualGoalControllerTest::test_authenticated_user_can_update_annual_goal_status",
             "captured_at": "2026-12-16T01:33:30+00:00"
+        },
+        "Audit Logs > List Audit Logs": {
+            "group": "Audit Logs",
+            "name": "List Audit Logs",
+            "method": "GET",
+            "uri": "/api/v1/audit-logs",
+            "status": 200,
+            "request": null,
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": [
+                        {
+                            "type": "audit-logs",
+                            "id": "1",
+                            "attributes": {
+                                "actor_id": null,
+                                "actor_name": null,
+                                "actor_deleted": false,
+                                "actor_display_name": null,
+                                "subject_user_id": null,
+                                "subject_user_name": null,
+                                "subject_user_deleted": false,
+                                "subject_user_display_name": null,
+                                "organization_unit_id": null,
+                                "organization_unit_name": null,
+                                "event": "amil.created",
+                                "auditable_type": "App\\Models\\Amil\\Amil",
+                                "auditable_type_label": "Amil",
+                                "auditable_id": 1,
+                                "old_values": null,
+                                "new_values": {
+                                    "full_name": "Edwina Stiedemann III"
+                                },
+                                "changes": [
+                                    {
+                                        "field": "full_name",
+                                        "old": null,
+                                        "new": "Edwina Stiedemann III"
+                                    }
+                                ],
+                                "sensitive_changes": [],
+                                "reason": null,
+                                "ip_address": "127.0.0.1",
+                                "trace_id": "0df1658b-465c-457e-8e8e-3deba8581c23",
+                                "created_at": "2026-12-22 06:51:01",
+                                "created_at_formatted": "22 Desember 2026, 14:51"
+                            }
+                        }
+                    ],
+                    "meta": {
+                        "total": 1
+                    }
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\Administration\\AuditLogControllerTest::test_authenticated_user_can_list_audit_logs",
+            "captured_at": "2026-12-22T06:51:02+00:00"
         },
         "Auth > Login": {
             "group": "Auth",
@@ -7520,6 +7582,66 @@
             },
             "captured_by": "Tests\\Feature\\Api\\V1\\MasterData\\ReceivingAccountControllerTest::test_update_changes_number_but_method_and_unit_are_locked",
             "captured_at": "2026-12-22T03:31:58+00:00"
+        },
+        "User Activity Logs > List User Activity Logs": {
+            "group": "User Activity Logs",
+            "name": "List User Activity Logs",
+            "method": "GET",
+            "uri": "/api/v1/user-activity-logs",
+            "status": 200,
+            "request": null,
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": [
+                        {
+                            "type": "user-activity-logs",
+                            "id": "1",
+                            "attributes": {
+                                "user_id": 2,
+                                "user_name": "Admin Satu",
+                                "user_deleted": false,
+                                "user_display_name": "Admin Satu",
+                                "actor_type": "user",
+                                "organization_unit_id": null,
+                                "organization_unit_name": null,
+                                "category": "page_view",
+                                "category_label": "Akses Menu",
+                                "activity": "page.viewed",
+                                "activity_description": "Membuka menu Donatur",
+                                "menu_key": "donatur.index",
+                                "menu_label": "Donatur",
+                                "route": "/donaturs",
+                                "http_method": "GET",
+                                "subject_type": null,
+                                "subject_type_label": null,
+                                "subject_id": null,
+                                "subject_label": null,
+                                "result": "success",
+                                "result_label": "Berhasil",
+                                "status_code": 200,
+                                "channel": "web",
+                                "metadata": null,
+                                "ip_address": "10.1.2.3",
+                                "user_agent": "Mozilla/5.0 Test",
+                                "trace_id": "deb3d426-cef2-3ed2-a168-5a9878f97109",
+                                "created_at": "2026-12-22 10:00:00",
+                                "created_at_formatted": "22 Desember 2026, 18:00"
+                            }
+                        }
+                    ],
+                    "meta": {
+                        "total": 1
+                    }
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\Administration\\UserActivityLogControllerTest::test_lists_activity_logs_as_json_api_document",
+            "captured_at": "2026-12-22T06:51:02+00:00"
         },
         "Zisco Containers > Create Kotak Amal": {
             "group": "Zisco Containers",

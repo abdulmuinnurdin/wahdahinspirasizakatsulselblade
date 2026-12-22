@@ -6,6 +6,7 @@ use App\Models\AuditLog\AuditLog;
 use App\Models\User;
 use App\Support\ApiFormat;
 use App\Support\AuditSensitiveData;
+use App\Support\AuditSubjectLabel;
 
 final class AuditLogSerializer
 {
@@ -27,9 +28,11 @@ final class AuditLogSerializer
                 'organization_unit_name' => $log->organizationUnit?->name,
                 'event' => $log->event,
                 'auditable_type' => $log->auditable_type,
+                'auditable_type_label' => AuditSubjectLabel::for($log->auditable_type),
                 'auditable_id' => $log->auditable_id,
                 'old_values' => AuditSensitiveData::strip($log->old_values),
                 'new_values' => AuditSensitiveData::strip($log->new_values),
+                'changes' => self::changes($log),
                 'sensitive_changes' => AuditSensitiveData::notes(
                     $log->old_values, $log->new_values, (int) $log->auditable_id, $log->actor_name,
                 ),
@@ -40,6 +43,27 @@ final class AuditLogSerializer
                 'created_at_formatted' => ApiFormat::datetime($log->created_at),
             ],
         ];
+    }
+
+    /**
+     * FR-ACT-06: detail per field (sebelum → sesudah) untuk ditampilkan sebagai tabel, bukan
+     * JSON mentah. Field sensitif sudah dibuang (BR-ACT-09); keterangannya ada di
+     * `sensitive_changes`. Urutan field mengikuti new_values, lalu field yang hanya ada di
+     * old_values (mis. data yang dihapus).
+     *
+     * @return list<array{field: string, old: mixed, new: mixed}>
+     */
+    private static function changes(AuditLog $log): array
+    {
+        $old = AuditSensitiveData::strip($log->old_values) ?? [];
+        $new = AuditSensitiveData::strip($log->new_values) ?? [];
+        $changes = [];
+
+        foreach (array_unique([...array_keys($new), ...array_keys($old)]) as $field) {
+            $changes[] = ['field' => (string) $field, 'old' => $old[$field] ?? null, 'new' => $new[$field] ?? null];
+        }
+
+        return $changes;
     }
 
     private static function isDeleted(?User $user): bool
