@@ -58,4 +58,11 @@ return [
         'decay_minutes' => env('RATE_LIMIT_TWO_FACTOR_VERIFY_DECAY', 1),
     ],
 
+    // GET /administration/audit-logs/export/* — export Excel Audit Trail dibuat sinkron
+    // (§25 D-07), jadi dibatasi per user supaya tidak diulang-ulang. Key user_id, fallback IP.
+    'audit_export' => [
+        'max_attempts' => env('RATE_LIMIT_AUDIT_EXPORT_MAX', 5),
+        'decay_minutes' => env('RATE_LIMIT_AUDIT_EXPORT_DECAY', 1),
+    ],
+
 ];

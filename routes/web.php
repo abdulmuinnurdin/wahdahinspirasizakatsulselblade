@@ -4,6 +4,7 @@ use App\Http\Controllers\Access\RoleController;
 use App\Http\Controllers\Access\UserAccessController;
 use App\Http\Controllers\Access\UserController;
 use App\Http\Controllers\Administration\AuditLogController;
+use App\Http\Controllers\Administration\AuditLogExportController;
 use App\Http\Controllers\Amil\AmilController;
 use App\Http\Controllers\Auth\TwoFactorChallengeController;
 use App\Http\Controllers\DashboardController;
@@ -238,6 +239,13 @@ Route::middleware(['auth', 'verified', 'activity.page'])->group(function () {
     // Administration (.prd/feature/09-audit-trail.md FR-AUD-03): menu "Administration -> Audit Trail".
     Route::prefix('administration')->name('administration.')->group(function () {
         Route::get('/audit-logs', [AuditLogController::class, 'index'])->name('audit-logs');
+        // Export Excel (FR-ACT-07, §25 D-07): sinkron, dibatasi per user (rate-limit.audit_export).
+        Route::middleware('throttle:audit-export')->group(function () {
+            Route::get('/audit-logs/export/activities', [AuditLogExportController::class, 'activities'])
+                ->name('audit-logs.export.activities');
+            Route::get('/audit-logs/export/changes', [AuditLogExportController::class, 'changes'])
+                ->name('audit-logs.export.changes');
+        });
     });
 
     // Access (.prd/feature/03-master-access-rbac.md) — sidebar sendiri "Access":
