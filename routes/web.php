@@ -57,7 +57,12 @@ Route::get('/', function () {
 
 // OQ-LGN-02/03 (.prd/Fix/PRD-Login.md): self-registration publik dimatikan (akun
 // diprovisioning admin lewat UserService), verifikasi email diaktifkan.
-Auth::routes(['register' => false, 'verify' => true]);
+// `activity.action`: konfirmasi password dan kirim ulang email verifikasi (user login, belum
+// dicatat sebagai `auth`) jadi baris `action` (BR-ACT-07). Login/logout/reset password ada
+// di RecordWriteAction::EXCLUDED_ROUTES karena sudah dicatat sebagai kategori `auth`.
+Route::middleware('activity.action')->group(function () {
+    Auth::routes(['register' => false, 'verify' => true]);
+});
 
 // Login challenge 2FA — berdiri sendiri dari LoginController, middleware 'guest' sama
 // seperti login (lihat TwoFactorChallengeController::__construct()).
@@ -74,11 +79,13 @@ Route::get('/home', [HomeController::class, 'index'])->middleware('activity.page
 // Language switcher (./.claude/skills/msd-laravel-i18n/SKILL.md). Diakses guest maupun
 // user login, jadi sengaja di luar middleware 'auth'.
 Route::post('/locale/{locale}', [LocaleController::class, 'switch'])
+    ->middleware('activity.action')
     ->name('locale.switch');
 
 // `verified`: user dengan email belum terverifikasi diarahkan ke verification.notice.
 // `activity.page`: akses menu dicatat ke Audit Trail (.prd/feature/09-audit-trail.md FR-ACT-03).
-Route::middleware(['auth', 'verified', 'activity.page'])->group(function () {
+// `activity.action`: aksi tulis (POST/PUT/PATCH/DELETE) dicatat ke Audit Trail (FR-ACT-04).
+Route::middleware(['auth', 'verified', 'activity.page', 'activity.action'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     // Tutorial penggunaan aplikasi (mode baca), dibuka di tab baru dari ikon navbar.

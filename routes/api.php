@@ -79,7 +79,8 @@ Route::middleware(EnforceJsonApi::class)
         // `verified` (OQ-LGN-03): endpoint bisnis butuh email terverifikasi (403 kalau belum).
         // Endpoint akun milik user sendiri (/auth/*) dikecualikan supaya user yang belum
         // verifikasi tetap bisa cek profil, logout, dan mengelola 2FA.
-        Route::middleware(['auth:sanctum', 'verified', 'throttle:api-write'])->group(function () {
+        // `activity.action`: aksi tulis user login dicatat ke Audit Trail (FR-ACT-04, BR-ACT-07).
+        Route::middleware(['auth:sanctum', 'verified', 'throttle:api-write', 'activity.action'])->group(function () {
             Route::withoutMiddleware('verified')->group(function () {
                 Route::get('/auth/me', [AuthController::class, 'me']);
                 Route::delete('/auth/logout', [AuthController::class, 'logout']);
