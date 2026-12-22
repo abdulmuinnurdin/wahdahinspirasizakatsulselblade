@@ -52,6 +52,7 @@ use App\Http\Controllers\Api\V1\Penghimpunan\DonationTransactionCancellationCont
 use App\Http\Controllers\Api\V1\Penghimpunan\DonationTransactionController;
 use App\Http\Controllers\Api\V1\Penghimpunan\PickupScheduleController;
 use App\Http\Controllers\Api\V1\Penghimpunan\DonationTransactionVerificationController;
+use App\Http\Controllers\Api\V1\Penghimpunan\MobileDonationTransactionController;
 use App\Http\Controllers\Api\V1\Penghimpunan\ZiscoContainerController;
 use App\Http\Controllers\Api\V1\Program\AnnualGoalController;
 use App\Http\Controllers\Api\V1\Program\ProgramCampaignController;
@@ -330,6 +331,10 @@ Route::middleware(EnforceJsonApi::class)
             Route::post('/donation-transactions', [DonationTransactionController::class, 'store'])->middleware('idempotent');
             Route::get('/donation-transactions/campaign-options', [DonationTransactionController::class, 'campaignOptions']);
             Route::get('/donation-transactions/summary', [DonationTransactionController::class, 'summary']);
+            // API Android (FR-PHM-11 butir 4–5): "transaksi saya" + ringkasan, dan lookup Metode/Rekening.
+            // Dibatasi juga untuk GET (throttle:api-mobile) karena dipanggil berulang oleh client mobile.
+            Route::get('/donation-transactions/mine', [MobileDonationTransactionController::class, 'mine'])->middleware('throttle:api-mobile');
+            Route::get('/donation-transactions/payment-options', [MobileDonationTransactionController::class, 'paymentOptions'])->middleware('throttle:api-mobile');
             Route::get('/donation-transactions/{donationTransaction}', [DonationTransactionController::class, 'show'])->whereNumber('donationTransaction');
             Route::post('/donation-transactions/{donationTransaction}/proof', [DonationTransactionController::class, 'uploadProof'])->whereNumber('donationTransaction');
             Route::get('/donation-transactions/{donationTransaction}/proof/download', [DonationTransactionController::class, 'downloadProof'])->whereNumber('donationTransaction');

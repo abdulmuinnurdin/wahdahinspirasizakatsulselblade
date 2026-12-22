@@ -205,6 +205,14 @@ class AppServiceProvider extends ServiceProvider
             )->by($request->user()?->id ?: $request->ip());
         });
 
+        // Endpoint API Android: GET juga dihitung (polling/refresh client mobile), per user.
+        RateLimiter::for('api-mobile', function (Request $request) {
+            return Limit::perMinutes(
+                config('rate-limit.api_mobile.decay_minutes'),
+                config('rate-limit.api_mobile.max_attempts'),
+            )->by($request->user()?->id ?: $request->ip());
+        });
+
         RateLimiter::for('password-reset', function (Request $request) {
             return Limit::perMinutes(
                 config('rate-limit.password_reset.decay_minutes'),
