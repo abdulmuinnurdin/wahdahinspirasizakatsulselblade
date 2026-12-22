@@ -1,6 +1,6 @@
 {
     "version": "v1",
-    "generated_at": "2026-12-22T02:25:51+00:00",
+    "generated_at": "2026-12-22T02:43:56+00:00",
     "examples": {
         "Amils > Create Amil": {
             "group": "Amils",
@@ -3992,6 +3992,262 @@
             },
             "captured_by": "Tests\\Feature\\Api\\V1\\MasterData\\OutletControllerTest::test_authenticated_user_can_update_outlet",
             "captured_at": "2026-11-28T15:17:37+00:00"
+        },
+        "Payment Methods > Activate Payment Method": {
+            "group": "Payment Methods",
+            "name": "Activate Payment Method",
+            "method": "POST",
+            "uri": "/api/v1/payment-methods/{id}/activate",
+            "status": 200,
+            "request": null,
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": {
+                        "type": "payment-methods",
+                        "id": "1",
+                        "attributes": {
+                            "group": "bank_transfer",
+                            "name": "Hyatt-Bergstrom",
+                            "is_active": true
+                        }
+                    }
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\MasterData\\PaymentMethodControllerTest::test_deactivate_and_activate_toggle_status",
+            "captured_at": "2026-12-22T02:43:56+00:00"
+        },
+        "Payment Methods > Create Payment Method": {
+            "group": "Payment Methods",
+            "name": "Create Payment Method",
+            "method": "POST",
+            "uri": "/api/v1/payment-methods",
+            "status": 201,
+            "request": {
+                "data": {
+                    "type": "payment-methods",
+                    "attributes": {
+                        "group": "bank_transfer",
+                        "name": "Bank Jago Syariah"
+                    }
+                }
+            },
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": {
+                        "type": "payment-methods",
+                        "id": "1",
+                        "attributes": {
+                            "group": "bank_transfer",
+                            "name": "Bank Jago Syariah",
+                            "is_active": true
+                        }
+                    }
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\MasterData\\PaymentMethodControllerTest::test_authenticated_user_can_create_payment_method",
+            "captured_at": "2026-12-22T02:43:52+00:00"
+        },
+        "Payment Methods > Deactivate Cash Payment Method (409)": {
+            "group": "Payment Methods",
+            "name": "Deactivate Cash Payment Method (409)",
+            "method": "POST",
+            "uri": "/api/v1/payment-methods/{id}/deactivate",
+            "status": 409,
+            "request": null,
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "errors": [
+                        {
+                            "status": "409",
+                            "code": "conflict",
+                            "title": "Conflict",
+                            "detail": "Metode Tunai dipakai setiap transaksi Zisco, sehingga tidak dapat dinonaktifkan."
+                        }
+                    ]
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\MasterData\\PaymentMethodControllerTest::test_cash_cannot_be_deactivated",
+            "captured_at": "2026-12-22T02:43:56+00:00"
+        },
+        "Payment Methods > Deactivate Payment Method": {
+            "group": "Payment Methods",
+            "name": "Deactivate Payment Method",
+            "method": "POST",
+            "uri": "/api/v1/payment-methods/{id}/deactivate",
+            "status": 200,
+            "request": null,
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": {
+                        "type": "payment-methods",
+                        "id": "1",
+                        "attributes": {
+                            "group": "bank_transfer",
+                            "name": "Hyatt-Bergstrom",
+                            "is_active": false
+                        }
+                    }
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\MasterData\\PaymentMethodControllerTest::test_deactivate_and_activate_toggle_status",
+            "captured_at": "2026-12-22T02:43:56+00:00"
+        },
+        "Payment Methods > List Payment Methods": {
+            "group": "Payment Methods",
+            "name": "List Payment Methods",
+            "method": "GET",
+            "uri": "/api/v1/payment-methods?filter[group]=ewallet_qris",
+            "status": 200,
+            "request": null,
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": [
+                        {
+                            "type": "payment-methods",
+                            "id": "3",
+                            "attributes": {
+                                "group": "ewallet_qris",
+                                "name": "DANA",
+                                "is_active": true
+                            }
+                        },
+                        {
+                            "type": "payment-methods",
+                            "id": "5",
+                            "attributes": {
+                                "group": "ewallet_qris",
+                                "name": "GoPay",
+                                "is_active": true
+                            }
+                        },
+                        {
+                            "type": "payment-methods",
+                            "id": "6",
+                            "attributes": {
+                                "group": "ewallet_qris",
+                                "name": "LinkAja",
+                                "is_active": true
+                            }
+                        },
+                        {
+                            "type": "payment-methods",
+                            "id": "4",
+                            "attributes": {
+                                "group": "ewallet_qris",
+                                "name": "OVO",
+                                "is_active": true
+                            }
+                        },
+                        {
+                            "type": "payment-methods",
+                            "id": "2",
+                            "attributes": {
+                                "group": "ewallet_qris",
+                                "name": "QRIS",
+                                "is_active": true
+                            }
+                        }
+                    ],
+                    "meta": {
+                        "total": 5
+                    }
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\MasterData\\PaymentMethodControllerTest::test_list_filters_by_group_and_search",
+            "captured_at": "2026-12-22T02:43:53+00:00"
+        },
+        "Payment Methods > Show Payment Method": {
+            "group": "Payment Methods",
+            "name": "Show Payment Method",
+            "method": "GET",
+            "uri": "/api/v1/payment-methods/{id}",
+            "status": 200,
+            "request": null,
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": {
+                        "type": "payment-methods",
+                        "id": "1",
+                        "attributes": {
+                            "group": "ewallet_qris",
+                            "name": "OVO",
+                            "is_active": true
+                        }
+                    }
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\MasterData\\PaymentMethodControllerTest::test_show_returns_payment_method",
+            "captured_at": "2026-12-22T02:43:54+00:00"
+        },
+        "Payment Methods > Update Payment Method": {
+            "group": "Payment Methods",
+            "name": "Update Payment Method",
+            "method": "PATCH",
+            "uri": "/api/v1/payment-methods/{id}",
+            "status": 200,
+            "request": {
+                "data": {
+                    "type": "payment-methods",
+                    "id": "1",
+                    "attributes": {
+                        "name": "Bank Syariah Indonesia"
+                    }
+                }
+            },
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": {
+                        "type": "payment-methods",
+                        "id": "1",
+                        "attributes": {
+                            "group": "bank_transfer",
+                            "name": "Bank Syariah Indonesia",
+                            "is_active": true
+                        }
+                    }
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\MasterData\\PaymentMethodControllerTest::test_update_renames_payment_method",
+            "captured_at": "2026-12-22T02:43:55+00:00"
         },
         "Positions > Activate Position": {
             "group": "Positions",

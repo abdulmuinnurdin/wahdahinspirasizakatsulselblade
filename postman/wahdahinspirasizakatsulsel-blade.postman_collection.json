@@ -4129,6 +4129,226 @@
             ]
         },
         {
+            "name": "Payment Methods",
+            "item": [
+                {
+                    "name": "List Payment Methods",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/vnd.api+json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/payment-methods",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "payment-methods"
+                            ],
+                            "query": [
+                                {
+                                    "key": "filter[group]",
+                                    "value": "bank_transfer",
+                                    "disabled": true,
+                                    "description": "cash | ewallet_qris | bank_transfer"
+                                },
+                                {
+                                    "key": "filter[search]",
+                                    "value": "",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "filter[is_active]",
+                                    "value": "true",
+                                    "disabled": true
+                                }
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Create Payment Method",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/vnd.api+json"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/vnd.api+json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Idempotency-Key",
+                                "value": "{{$guid}}"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"data\": {\n    \"type\": \"payment-methods\",\n    \"attributes\": {\n      \"group\": \"bank_transfer\",\n      \"name\": \"Contoh Bank\",\n      \"is_active\": true\n    }\n  }\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/payment-methods",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "payment-methods"
+                            ]
+                        },
+                        "description": "group hanya `ewallet_qris` atau `bank_transfer`. Grup `cash` hanya berisi \"Tunai\" dari seeder (BR-PHM-03). Nama unik per grup."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Show Payment Method",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/vnd.api+json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/payment-methods/{{payment_method_id}}",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "payment-methods",
+                                "{{payment_method_id}}"
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Update Payment Method",
+                    "request": {
+                        "method": "PATCH",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/vnd.api+json"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/vnd.api+json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"data\": {\n    \"type\": \"payment-methods\",\n    \"id\": \"{{payment_method_id}}\",\n    \"attributes\": {\n      \"name\": \"Contoh Bank\",\n      \"is_active\": true\n    }\n  }\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/payment-methods/{{payment_method_id}}",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "payment-methods",
+                                "{{payment_method_id}}"
+                            ]
+                        },
+                        "description": "`group` tidak bisa diubah (422). Menonaktifkan Tunai lewat is_active=false: 409."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Activate Payment Method",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/vnd.api+json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/payment-methods/{{payment_method_id}}/activate",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "payment-methods",
+                                "{{payment_method_id}}",
+                                "activate"
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Deactivate Payment Method",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/vnd.api+json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/payment-methods/{{payment_method_id}}/deactivate",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "payment-methods",
+                                "{{payment_method_id}}",
+                                "deactivate"
+                            ]
+                        },
+                        "description": "Metode Tunai (group cash) tidak bisa dinonaktifkan: 409 Conflict, karena dipakai setiap Transaksi Zisco."
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
             "name": "Occupations",
             "item": [
                 {
