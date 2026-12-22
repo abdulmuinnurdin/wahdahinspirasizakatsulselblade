@@ -60,6 +60,23 @@ class AuditLogExportTest extends TestCase
         $this->assertSame(0, UserActivityLog::query()->where('activity', 'audit.exported')->count());
     }
 
+    public function test_page_shows_export_buttons_only_to_users_who_can_export(): void
+    {
+        $this->actingAs($this->userWithPermissions(['audit-log.view']))
+            ->get(route('administration.audit-logs'))
+            ->assertOk()
+            ->assertDontSee('id="act-export"', false)
+            ->assertDontSee('id="md-export"', false);
+
+        $this->actingAs($this->userWithPermissions(['audit-log.view', 'audit-log.export']))
+            ->get(route('administration.audit-logs'))
+            ->assertOk()
+            ->assertSee('id="act-export"', false)
+            ->assertSee('id="md-export"', false)
+            ->assertSee(route('administration.audit-logs.export.activities'), false)
+            ->assertSee(route('administration.audit-logs.export.changes'), false);
+    }
+
     public function test_export_without_date_range_is_rejected_with_indonesian_message(): void
     {
         Excel::fake();
