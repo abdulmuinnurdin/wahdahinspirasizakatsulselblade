@@ -539,8 +539,13 @@ class PickupScheduleService
         ]], 409));
     }
 
-    /** @param  Builder<PickupSchedule>  $query */
-    private function applyFilters(Builder $query, array $filters): void
+    /**
+     * Filter list jadwal FR-PHM-05. Publik supaya "Jadwal saya" Android
+     * (MobilePickupScheduleService, FR-PHM-11) memakai definisi filter yang sama.
+     *
+     * @param  Builder<PickupSchedule>  $query
+     */
+    public function applyFilters(Builder $query, array $filters): void
     {
         if (filled($filters['date_from'] ?? null)) {
             $query->whereDate('scheduled_date', '>=', $filters['date_from']);
