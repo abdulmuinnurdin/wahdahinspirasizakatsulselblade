@@ -48,6 +48,7 @@ use App\Http\Controllers\Program\ProgramController;
 use App\Http\Controllers\Program\ProgramDisbursementController;
 use App\Http\Controllers\Program\ProgramMonitoringController;
 use App\Http\Controllers\TutorialController;
+use App\Http\Middleware\RecordDetailView;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -58,7 +59,12 @@ Route::get('/', function () {
 
 // OQ-LGN-02/03 (.prd/Fix/PRD-Login.md): self-registration publik dimatikan (akun
 // diprovisioning admin lewat UserService), verifikasi email diaktifkan.
-Auth::routes(['register' => false, 'verify' => true]);
+// `activity.action`: konfirmasi password dan kirim ulang email verifikasi (user login, belum
+// dicatat sebagai `auth`) jadi baris `action` (BR-ACT-07). Login/logout/reset password ada
+// di RecordWriteAction::EXCLUDED_ROUTES karena sudah dicatat sebagai kategori `auth`.
+Route::middleware('activity.action')->group(function () {
+    Auth::routes(['register' => false, 'verify' => true]);
+});
 
 // Login challenge 2FA — berdiri sendiri dari LoginController, middleware 'guest' sama
 // seperti login (lihat TwoFactorChallengeController::__construct()).
@@ -75,11 +81,13 @@ Route::get('/home', [HomeController::class, 'index'])->middleware('activity.page
 // Language switcher (./.claude/skills/msd-laravel-i18n/SKILL.md). Diakses guest maupun
 // user login, jadi sengaja di luar middleware 'auth'.
 Route::post('/locale/{locale}', [LocaleController::class, 'switch'])
+    ->middleware('activity.action')
     ->name('locale.switch');
 
 // `verified`: user dengan email belum terverifikasi diarahkan ke verification.notice.
 // `activity.page`: akses menu dicatat ke Audit Trail (.prd/feature/09-audit-trail.md FR-ACT-03).
-Route::middleware(['auth', 'verified', 'activity.page'])->group(function () {
+// `activity.action`: aksi tulis (POST/PUT/PATCH/DELETE) dicatat ke Audit Trail (FR-ACT-04).
+Route::middleware(['auth', 'verified', 'activity.page', 'activity.action'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     // Tutorial penggunaan aplikasi (mode baca), dibuka di tab baru dari ikon navbar.
@@ -214,7 +222,8 @@ Route::middleware(['auth', 'verified', 'activity.page'])->group(function () {
         Route::get('/create', [DonaturController::class, 'create'])->name('create');
         // msd-laravel-url: ID di URL berupa token terenkripsi ({donatur:encrypted}).
         Route::get('/{donatur:encrypted}/edit', [DonaturController::class, 'edit'])->name('edit');
-        Route::get('/{donatur:encrypted}', [DonaturController::class, 'show'])->name('show');
+        // record.viewed (09-audit-trail §25 D-05): satu baris per buka detail.
+        Route::get('/{donatur:encrypted}', [DonaturController::class, 'show'])->middleware(RecordDetailView::class)->name('show');
     });
 
     // Mustahik (.prd/feature/15-master-mustahik.md) — submenu di grup sidebar yang sama
@@ -224,7 +233,7 @@ Route::middleware(['auth', 'verified', 'activity.page'])->group(function () {
         // /create didaftar SEBELUM /{mustahik:encrypted} supaya tidak tertangkap wildcard-nya.
         Route::get('/create', [MustahikController::class, 'create'])->name('create');
         // msd-laravel-url: ID di URL berupa token terenkripsi ({mustahik:encrypted}).
-        Route::get('/{mustahik:encrypted}', [MustahikController::class, 'show'])->name('show');
+        Route::get('/{mustahik:encrypted}', [MustahikController::class, 'show'])->middleware(RecordDetailView::class)->name('show');
         Route::get('/{mustahik:encrypted}/edit', [MustahikController::class, 'edit'])->name('edit');
     });
 
@@ -235,7 +244,7 @@ Route::middleware(['auth', 'verified', 'activity.page'])->group(function () {
         // /create didaftar SEBELUM /{amil:encrypted} supaya tidak tertangkap wildcard-nya.
         Route::get('/create', [AmilController::class, 'create'])->name('create');
         // msd-laravel-url: ID di URL berupa token terenkripsi ({amil:encrypted}).
-        Route::get('/{amil:encrypted}', [AmilController::class, 'show'])->name('show');
+        Route::get('/{amil:encrypted}', [AmilController::class, 'show'])->middleware(RecordDetailView::class)->name('show');
         Route::get('/{amil:encrypted}/edit', [AmilController::class, 'edit'])->name('edit');
     });
 

@@ -156,4 +156,21 @@ return [
         'hr.attendances' => ['label' => 'hr.attendances.entity', 'routes' => ['hr.attendances']],
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Arsip Log (audit:archive)
+    |--------------------------------------------------------------------------
+    |
+    | BR-ACT-13/14, FR-ACT-08: baris audit_logs dan user_activity_logs yang lebih
+    | tua dari `retention_days` hari dipindah ke tabel `{table}_completed` oleh
+    | command harian `audit:archive`, `archive_chunk_size` baris per batch (satu
+    | transaction per batch: salin lalu hapus). Nilai < 1 ditolak command supaya
+    | salah konfigurasi tidak memindahkan seluruh log.
+    |
+    */
+
+    'retention_days' => (int) env('AUDIT_RETENTION_DAYS', 365),
+
+    'archive_chunk_size' => (int) env('AUDIT_ARCHIVE_CHUNK_SIZE', 500),
+
 ];

@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\StoreDonationTransactionProofRequest;
 use App\Http\Requests\Api\StoreDonationTransactionRequest;
 use App\Http\Services\DonationTransactionService;
+use App\Http\Services\FileDownloadRecorder;
 use App\JsonApi\JsonApi;
 use App\JsonApi\Serializers\DonationTransactionSerializer;
 use App\Models\DonationTransaction\DonationTransaction;
@@ -114,11 +115,15 @@ class DonationTransactionController extends Controller
         ));
     }
 
-    /** File privat — lewat route + authorization, bukan URL publik (skill msd-laravel-upload §6). */
-    public function downloadProof(DonationTransaction $donationTransaction)
+    /**
+     * File privat — lewat route + authorization, bukan URL publik (skill msd-laravel-upload §6).
+     * Unduhan wajib tercatat sebelum file dikirim (.prd/feature/09-audit-trail.md §25 D-04).
+     */
+    public function downloadProof(Request $request, DonationTransaction $donationTransaction, FileDownloadRecorder $downloads)
     {
         $this->authorize('view', $donationTransaction);
         abort_unless($donationTransaction->hasProof(), 404);
+        $downloads->recordPrivate($request, $donationTransaction, 'transfer_proof');
 
         return Storage::disk($donationTransaction->proof_disk)
             ->download($donationTransaction->proof_path, $donationTransaction->proof_original_name);

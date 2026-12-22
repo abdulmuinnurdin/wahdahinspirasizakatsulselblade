@@ -102,7 +102,8 @@ class RecordPageViewTest extends TestCase
 
         $this->actingAs($user)->get('/donatur/'.$token)->assertOk();
 
-        $log = UserActivityLog::query()->sole();
+        // Halaman detail juga menulis `record.viewed` (RecordDetailView); di sini hanya akses menu.
+        $log = UserActivityLog::query()->where('category', 'page_view')->sole();
         $this->assertSame('donatur.index', $log->menu_key);
         $this->assertSame(Donatur::class, $log->subject_type);
         $this->assertSame($donatur->id, (int) $log->subject_id);

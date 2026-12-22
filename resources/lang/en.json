@@ -32,6 +32,8 @@
     "403 - Forbidden": "403 - Forbidden",
     "404 - Page Not Found": "404 - Page Not Found",
     "500 - Server Error": "500 - Server Error",
+    "503 - Service Unavailable": "503 - Service Unavailable",
+    "The service is temporarily unavailable. Please try again in a moment. You can go back to main page:": "The service is temporarily unavailable. Please try again in a moment. You can go back to main page:",
     "Sorry, but the page you are looking for has not been found. Try checking the URL for error, then hit the refresh button on your browser or go back to the homepage.": "Sorry, but the page you are looking for has not been found. Try checking the URL for error, then hit the refresh button on your browser or go back to the homepage.",
     "Sorry, you are not authorized to access this page. We apologize for the inconvenience. You can go back to main page:": "Sorry, you are not authorized to access this page. We apologize for the inconvenience. You can go back to main page:",
     "The server encountered something unexpected that didn't allow it to complete the request. We apologize. You can go back to main page:": "The server encountered something unexpected that didn't allow it to complete the request. We apologize. You can go back to main page:",

@@ -3,6 +3,7 @@
 namespace App\Http\Services;
 
 use App\Models\AuditLog\AuditLog;
+use App\Models\AuditLog\AuditLogCompleted;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Pagination\LengthAwarePaginator;
@@ -13,7 +14,10 @@ class AuditLogService
     public function __construct(private OrganizationUnitAccessService $accessService) {}
 
     /**
-     * @param  array{actor_id?: int|null, subject_user_id?: int|null, auditable_type?: string|null, event?: string|null, organization_unit_id?: int|null, date_from?: string|null, date_to?: string|null, trace_id?: string|null, search?: string|null}  $filters
+     * `source` = `archive` membaca arsip `audit_logs_completed` (FR-ACT-08) dengan scope unit,
+     * filter, dan serializer yang sama; selain itu tabel aktif.
+     *
+     * @param  array{source?: string|null, actor_id?: int|null, subject_user_id?: int|null, auditable_type?: string|null, event?: string|null, organization_unit_id?: int|null, date_from?: string|null, date_to?: string|null, trace_id?: string|null, search?: string|null}  $filters
      */
     public function list(User $viewer, array $filters, int $size, int $page): LengthAwarePaginator
     {
@@ -30,7 +34,8 @@ class AuditLogService
      */
     public function filteredQuery(User $viewer, array $filters): Builder
     {
-        $query = AuditLog::query()->with(['actor', 'subjectUser', 'organizationUnit']);
+        $model = ($filters['source'] ?? null) === 'archive' ? AuditLogCompleted::class : AuditLog::class;
+        $query = $model::query()->with(['actor', 'subjectUser', 'organizationUnit']);
 
         $this->scopeToViewer($query, $viewer);
 

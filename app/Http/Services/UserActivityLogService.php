@@ -4,6 +4,7 @@ namespace App\Http\Services;
 
 use App\Models\User;
 use App\Models\UserActivityLog\UserActivityLog;
+use App\Models\UserActivityLog\UserActivityLogCompleted;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Pagination\LengthAwarePaginator;
@@ -26,7 +27,11 @@ class UserActivityLogService
      * diberi rentang default, karena Perubahan Data yang ditautkan bisa lebih tua dari 7 hari
      * dan kolom trace_id sudah ber-index.
      *
-     * @param  array{user_id?: int|null, category?: string|null, activity?: string|null, menu_key?: string|null, result?: string|null, organization_unit_id?: int|null, date_from?: string|null, date_to?: string|null, trace_id?: string|null, search?: string|null}  $filters
+     * `source` = `archive` membaca arsip `user_activity_logs_completed` (FR-ACT-08) dengan
+     * scope unit dan filter yang sama. Arsip juga tanpa rentang default: isinya selalu lebih
+     * tua dari masa simpan, jadi rentang 7 hari terakhir pasti kosong.
+     *
+     * @param  array{source?: string|null, user_id?: int|null, category?: string|null, activity?: string|null, menu_key?: string|null, result?: string|null, organization_unit_id?: int|null, date_from?: string|null, date_to?: string|null, trace_id?: string|null, search?: string|null}  $filters
      */
     public function list(User $viewer, array $filters, int $size, int $page): LengthAwarePaginator
     {
@@ -42,7 +47,8 @@ class UserActivityLogService
      */
     public function filteredQuery(User $viewer, array $filters): Builder
     {
-        $query = UserActivityLog::query()->with(['user', 'organizationUnit']);
+        $model = ($filters['source'] ?? null) === 'archive' ? UserActivityLogCompleted::class : UserActivityLog::class;
+        $query = $model::query()->with(['user', 'organizationUnit']);
 
         $this->scopeToViewer($query, $viewer);
 
@@ -96,7 +102,7 @@ class UserActivityLogService
         $from = $filters['date_from'] ?? null;
         $to = $filters['date_to'] ?? null;
 
-        if ($from === null && $to === null && filled($filters['trace_id'] ?? null)) {
+        if ($from === null && $to === null && (filled($filters['trace_id'] ?? null) || ($filters['source'] ?? null) === 'archive')) {
             return;
         }
 
