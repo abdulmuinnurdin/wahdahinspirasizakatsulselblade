@@ -4,7 +4,12 @@ namespace Tests\Unit\Services;
 
 use App\Http\Services\AuditOwnerUnitResolver;
 use App\Models\Amil\Amil;
+use App\Models\AmilAddress\AmilAddress;
 use App\Models\AmilAssignment\AmilAssignment;
+use App\Models\AmilCertification\AmilCertification;
+use App\Models\AmilEducation\AmilEducation;
+use App\Models\AmilFamilyMember\AmilFamilyMember;
+use App\Models\AmilTraining\AmilTraining;
 use App\Models\Donatur\Donatur;
 use App\Models\OrganizationMember\OrganizationMember;
 use App\Models\OrganizationUnit\OrganizationUnit;
@@ -12,7 +17,9 @@ use App\Models\Outlet\Outlet;
 use App\Models\Program\Program;
 use App\Models\ProgramCampaign\ProgramCampaign;
 use App\Models\User;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 class AuditOwnerUnitResolverTest extends TestCase
@@ -60,6 +67,30 @@ class AuditOwnerUnitResolverTest extends TestCase
         AmilAssignment::factory()->create(['organization_member_id' => $member->id, 'status' => AmilAssignment::STATUS_ENDED]);
 
         $this->assertNull($this->resolver->forRecord($amil));
+    }
+
+    /** @param  class-string<Model>  $model */
+    #[DataProvider('amilSupportModels')]
+    public function test_amil_support_data_uses_the_unit_of_its_amil(string $model): void
+    {
+        $amil = Amil::factory()->create();
+        $member = OrganizationMember::factory()->create(['amil_id' => $amil->id]);
+        $assignment = AmilAssignment::factory()->create(['organization_member_id' => $member->id, 'is_primary' => true]);
+        $record = $model::factory()->create(['amil_id' => $amil->id]);
+
+        $this->assertSame($assignment->organization_unit_id, $this->resolver->forRecord($record));
+    }
+
+    /** @return array<string, array{class-string<Model>}> */
+    public static function amilSupportModels(): array
+    {
+        return [
+            'address' => [AmilAddress::class],
+            'family member' => [AmilFamilyMember::class],
+            'education' => [AmilEducation::class],
+            'certification' => [AmilCertification::class],
+            'training' => [AmilTraining::class],
+        ];
     }
 
     public function test_donatur_uses_the_outlet_unit_of_its_outlet(): void
