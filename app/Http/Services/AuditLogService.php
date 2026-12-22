@@ -13,7 +13,7 @@ class AuditLogService
     public function __construct(private OrganizationUnitAccessService $accessService) {}
 
     /**
-     * @param  array{actor_id?: int|null, subject_user_id?: int|null, auditable_type?: string|null, event?: string|null, organization_unit_id?: int|null, date_from?: string|null, date_to?: string|null, search?: string|null}  $filters
+     * @param  array{actor_id?: int|null, subject_user_id?: int|null, auditable_type?: string|null, event?: string|null, organization_unit_id?: int|null, date_from?: string|null, date_to?: string|null, trace_id?: string|null, search?: string|null}  $filters
      */
     public function list(User $viewer, array $filters, int $size, int $page): LengthAwarePaginator
     {
@@ -39,6 +39,11 @@ class AuditLogService
 
         if (filled($filters['organization_unit_id'] ?? null)) {
             $query->where('organization_unit_id', $filters['organization_unit_id']);
+        }
+
+        // Tautan dari tab Aktivitas User (FR-ACT-06): Perubahan Data dalam request yang sama.
+        if (filled($filters['trace_id'] ?? null)) {
+            $query->where('trace_id', $filters['trace_id']);
         }
 
         if (filled($filters['date_from'] ?? null)) {

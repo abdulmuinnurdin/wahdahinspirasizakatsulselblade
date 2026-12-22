@@ -12,6 +12,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
  * Jadwal Penjemputan (GLOSSARY.md, .prd/feature/22-penghimpunan-transaksi.md §4.4). Semua
@@ -113,6 +114,15 @@ class PickupSchedule extends Model
     public function donationTransaction(): BelongsTo
     {
         return $this->belongsTo(DonationTransaction::class);
+    }
+
+    /**
+     * Semua Transaksi Zisco jadwal ini: hasil pertama dan transaksi koreksi (BR-PHM-28).
+     * `donationTransaction()` tetap menunjuk transaksi hasil pertama.
+     */
+    public function donationTransactions(): HasMany
+    {
+        return $this->hasMany(DonationTransaction::class);
     }
 
     public function rescheduledSchedule(): BelongsTo

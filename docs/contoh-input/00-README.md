@@ -1,8 +1,8 @@
 # Contoh Input — Data Uji Alur Aplikasi
 
 Folder ini berisi **satu file contoh input untuk setiap sistem/modul**. Jika diisi **berurutan
-dari file 01 sampai 08** di database baru, semua alur utama aplikasi bisa berjalan: master
-data, hak akses, Amil, Donatur, Mustahik, Program dan SPP dengan approval berjenjang, serta HR.
+dari file 01 sampai 09** di database baru, semua alur utama aplikasi bisa berjalan: master
+data, hak akses, Amil, Donatur, Mustahik, Program dan SPP dengan approval berjenjang, HR, serta Penghimpunan.
 
 Dokumen ini adalah bagian C dari `docs/prd/PRD-dokumentasi-aplikasi.md`. Data yang sama
 dipakai untuk screenshot tutorial.
@@ -22,6 +22,8 @@ flowchart TD
     A --> P[06 Program dan SPP]
     AM --> HR[07 HR: Cuti dan Absensi]
     A --> L[08 Login, Profil, Audit]
+    P --> PH[09 Penghimpunan]
+    D --> PH
 ```
 
 | File | Sistem | Wajib selesai dulu |
@@ -34,6 +36,7 @@ flowchart TD
 | [06-program-dan-spp.md](06-program-dan-spp.md) | Goals Tahunan, Program, Campaign, SPP (setuju, tolak, cair) | 01, 02 |
 | [07-hr-cuti-dan-absensi.md](07-hr-cuti-dan-absensi.md) | Jenis Cuti, Pengajuan Cuti, Absensi | 01, 02, 03 |
 | [08-login-profil-dan-audit.md](08-login-profil-dan-audit.md) | Login, 2FA, profil, bahasa, Audit Trail | 02 |
+| [09-penghimpunan.md](09-penghimpunan.md) | Transaksi Program, Pengajuan Batal, Verifikasi Keuangan, Pundi Sedekah & Kotak Amal, Jadwal Penjemputan | 01–04, 06 |
 
 ## 2. Persiapan Environment
 

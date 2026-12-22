@@ -5,6 +5,8 @@ namespace App\Http\Controllers\Penghimpunan;
 use App\Http\Controllers\Controller;
 use App\Http\Services\ContextSwitchingService;
 use App\Http\Services\OrganizationUnitAccessService;
+use App\Http\Services\ZiscoContainerService;
+use App\Models\DonationTransaction\DonationTransaction;
 use App\Models\OrganizationUnit\OrganizationUnit;
 use App\Models\ZiscoContainer\ZiscoContainer;
 use Illuminate\Contracts\View\View;
@@ -21,6 +23,7 @@ class ZiscoContainerController extends Controller
     public function __construct(
         private OrganizationUnitAccessService $accessService,
         private ContextSwitchingService $contextSwitchingService,
+        private ZiscoContainerService $containerService,
     ) {}
 
     public function index(Request $request): View
@@ -60,6 +63,31 @@ class ZiscoContainerController extends Controller
             'container' => $ziscoContainer,
             'units' => collect(),
             'assignmentUnit' => null,
+        ]);
+    }
+
+    /**
+     * Detail/History (FR-PHM-03/04): identitas Pundi/Kotak, riwayat jadwal semua status, dan
+     * Transaksi Zisco dengan filter + ringkasan (komponen FR-PHM-08). Daftar jadwal & transaksi
+     * dimuat lewat JSON:API; tombol "Catat koreksi" (BR-PHM-28) per jadwal dari `meta.can_correct`.
+     */
+    public function show(Request $request, ZiscoContainer $ziscoContainer): View
+    {
+        $containerType = $this->containerType($request);
+
+        abort_unless($ziscoContainer->type === $containerType, 404);
+
+        $this->authorize('view', $ziscoContainer);
+
+        $user = $request->user();
+
+        return view('penghimpunan.zisco-containers.show', [
+            'containerType' => $containerType,
+            'container' => $this->containerService->show($ziscoContainer),
+            'canEdit' => $ziscoContainer->isActive() && $user->can('update', $ziscoContainer),
+            'canViewTransactions' => $user->can('viewAny', DonationTransaction::class),
+            'schedulePageSize' => config('masterdata.page_size.pickup_schedules'),
+            'transactionPageSize' => config('masterdata.page_size.donation_transactions'),
         ]);
     }
 
