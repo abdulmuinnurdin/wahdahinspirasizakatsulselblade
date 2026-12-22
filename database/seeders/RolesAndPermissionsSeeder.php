@@ -115,6 +115,8 @@ class RolesAndPermissionsSeeder extends Seeder
             'zisco-container.manage',
             'pickup-schedule.view',
             'pickup-schedule.assign',
+            'pickup-schedule.record',
+            'pickup-schedule.record-on-behalf',
             'occupation.view',
             'occupation.create',
             'occupation.update',

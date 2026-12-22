@@ -10,7 +10,9 @@ use App\Models\User;
  * Dua lapis (msd-laravel-authorization §4): permission umum DAN scoping unit pemilik
  * Pundi/Kotak jadwal (.prd/feature/22-penghimpunan-transaksi.md BR-PHM-01, FR-PHM-12).
  * `assign` = bagi tugas, ganti petugas, jadwal manual, ubah tanggal (FR-PHM-05).
- * `record` / `record-on-behalf` (catat hasil) diatur ticket 10.
+ * `record` = catat hasil jadwal yang petugasnya adalah Amil milik user sendiri (tanpa syarat
+ * scope: petugas boleh berasal dari unit di bawah unit pemilik, BR-PHM-13). `record-on-behalf`
+ * = admin mencatat atas nama petugas, dalam scope unit pemilik (BR-PHM-14).
  */
 class PickupSchedulePolicy
 {
@@ -35,9 +37,40 @@ class PickupSchedulePolicy
         return $user->hasPermissionTo('pickup-schedule.assign', self::GUARD);
     }
 
+    /**
+     * Lookup petugas sah: untuk bagi tugas, dan untuk memilih penjemput saat mencatat hasil atas
+     * nama petugas pada jadwal yang belum punya petugas (BR-PHM-14).
+     */
+    public function listCollectors(User $user): bool
+    {
+        return $user->checkPermissionTo('pickup-schedule.assign', self::GUARD)
+            || $user->checkPermissionTo('pickup-schedule.record-on-behalf', self::GUARD);
+    }
+
     public function assign(User $user, PickupSchedule $schedule): bool
     {
         return $user->hasPermissionTo('pickup-schedule.assign', self::GUARD)
+            && $this->inScope($user, $schedule);
+    }
+
+    /** Catat hasil Penjemputan (BR-PHM-14): petugas jadwal itu sendiri, atau atas nama petugas. */
+    public function record(User $user, PickupSchedule $schedule): bool
+    {
+        return $this->recordsOwn($user, $schedule) || $this->recordsOnBehalf($user, $schedule);
+    }
+
+    public function recordsOwn(User $user, PickupSchedule $schedule): bool
+    {
+        $amilId = $user->amil?->id;
+
+        return $amilId !== null
+            && $schedule->amil_id === $amilId
+            && $user->checkPermissionTo('pickup-schedule.record', self::GUARD);
+    }
+
+    public function recordsOnBehalf(User $user, PickupSchedule $schedule): bool
+    {
+        return $user->checkPermissionTo('pickup-schedule.record-on-behalf', self::GUARD)
             && $this->inScope($user, $schedule);
     }
 

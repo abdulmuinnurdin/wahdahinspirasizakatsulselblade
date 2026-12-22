@@ -84,7 +84,7 @@ class PickupScheduleService
     /**
      * Amil yang sah menjadi Petugas Penjemputan untuk unit pemilik: assignment aktif di unit
      * itu atau unit di bawahnya (closure table, BR-PHM-11/13). Dipakai juga oleh
-     * ZiscoContainerService untuk Petugas Langganan.
+     * ZiscoContainerService untuk Petugas Langganan dan PickupResultService untuk penjemput.
      *
      * @return Builder<Amil>
      */
@@ -238,6 +238,35 @@ class PickupScheduleService
             $this->headerLog.'CLOSE_OPEN => '.$traceId.' => closeOpenSchedules : SUCCESS',
             ['trace_id' => $traceId, 'zisco_container_id' => $container->id, 'closed' => $schedules->pluck('id')->all()]
         );
+    }
+
+    /**
+     * BR-PHM-14 (3): jadwal `manual` baru dari penundaan, dengan petugas yang sama dengan jadwal
+     * yang ditunda. WAJIB dipanggil di dalam transaction pemanggil, setelah jadwal lama diubah ke
+     * `postponed` (slot jadwal terbuka sudah kosong) dan dengan baris Pundi/Kotak terkunci.
+     */
+    public function createRescheduled(ZiscoContainer $container, PickupSchedule $postponed, string $date, ?int $actorId): PickupSchedule
+    {
+        $traceId = TraceId::current();
+
+        $schedule = PickupSchedule::query()->create([
+            'zisco_container_id' => $container->id,
+            'scheduled_date' => $date,
+            'amil_id' => $postponed->amil_id,
+            'origin' => PickupSchedule::ORIGIN_MANUAL,
+            'status' => PickupSchedule::STATUS_SCHEDULED,
+            'created_by' => $actorId,
+        ]);
+
+        $this->auditService->log('pickup_schedule.created', $schedule, null, $this->auditValues($schedule), organizationUnitId: $container->organization_unit_id);
+        $this->notifyAssigned($schedule, $container, $actorId);
+
+        Log::channel($this->channelLog)->info(
+            $this->headerLog.'CREATE_RESCHEDULED => '.$traceId.' => createRescheduled : SUCCESS',
+            ['trace_id' => $traceId, 'pickup_schedule_id' => $schedule->id, 'postponed_schedule_id' => $postponed->id, 'zisco_container_id' => $container->id]
+        );
+
+        return $schedule;
     }
 
     /**
