@@ -2,13 +2,14 @@
 
 namespace App\Models\DocumentType;
 
+use App\Contracts\GlobalMasterData;
 use Database\Factories\DocumentType\DocumentTypeFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 #[Fillable(['code', 'name', 'is_active'])]
-class DocumentType extends Model
+class DocumentType extends Model implements GlobalMasterData
 {
     /** @use HasFactory<DocumentTypeFactory> */
     use HasFactory;

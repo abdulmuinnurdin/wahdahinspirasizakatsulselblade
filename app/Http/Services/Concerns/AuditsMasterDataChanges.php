@@ -81,13 +81,14 @@ trait AuditsMasterDataChanges
         return $model;
     }
 
-    protected function auditMasterDataCreated(Model $model): void
+    /** @param  array<string, mixed>  $extraNew  Nilai di luar kolom model, mis. relasi. */
+    protected function auditMasterDataCreated(Model $model, array $extraNew = []): void
     {
         $this->masterDataAuditService()->log(
             $this->masterDataAuditEvent('created'),
             $model,
             null,
-            Arr::except($model->getAttributes(), self::AUDIT_IGNORED_FIELDS),
+            Arr::except($model->getAttributes(), self::AUDIT_IGNORED_FIELDS) + $extraNew,
         );
     }
 
