@@ -302,5 +302,25 @@ return [
         // System postponement reasons (BR-PHM-07), stored as keys in postponed_reason.
         'system_reason_withdrawn' => 'Container withdrawn',
         'system_reason_lost_damaged' => 'Container lost/damaged',
+
+        // Record pickup result (FR-PHM-05, BR-PHM-14).
+        'record_action' => 'Record Result',
+        'record_title' => 'Record Pickup Result :code',
+        'outcome_label' => 'Result',
+        'outcome_completed' => 'Picked up',
+        'outcome_postponed' => 'Not picked up (Postponed)',
+        'collected_amount_label' => 'Amount (Rp)',
+        'collected_amount_hint' => 'Enter 0 if the container is empty: the schedule is still completed, without a transaction.',
+        'collected_date_label' => 'Pickup date',
+        'collected_by_label' => 'Collector',
+        'collected_by_hint' => 'Required when the schedule has no collector yet.',
+        'collector_from_schedule' => '-- Schedule collector --',
+        'notes_label' => 'Transaction notes',
+        'rescheduled_date_label' => 'New schedule date',
+        'rescheduled_hint' => 'A new manual schedule is created with the same collector.',
+        'collected_summary' => 'Collected :amount',
+        'recorded_completed' => 'Pickup result recorded.',
+        'recorded_with_transaction' => 'Pickup result recorded as transaction :number.',
+        'recorded_postponed' => 'Schedule postponed and a new schedule created.',
     ],
 ];

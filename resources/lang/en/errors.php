@@ -115,6 +115,14 @@ return [
         'collector_not_in_unit' => 'The collector must be an Amil with an active assignment in the container\'s owning unit or a unit below it.',  // BR-PHM-13
     ],
 
+    'pickup_result' => [
+        'already_recorded' => 'The result of this schedule has already been recorded. A schedule can only be completed once.',  // BR-PHM-15
+        'collector_changed' => 'The collector of this schedule has been changed, so you can no longer record its result.',  // BR-PHM-14
+        'collector_required' => 'This schedule has no collector yet. Choose the collector who did the pickup.',  // BR-PHM-14
+        'collector_not_in_unit' => 'The collector must be an Amil with an active assignment in the container\'s owning unit or a unit below it.',  // BR-PHM-13
+        'collector_self_only' => 'A collector can only record a result in their own name.',  // BR-PHM-14
+    ],
+
     'assignment' => [
         'no_membership' => 'The Amil does not have an active membership yet.',  // BR-MEM-06
         'position_not_eligible' => 'This position is not allowed for the target organization unit level.',  // BR-POS-04

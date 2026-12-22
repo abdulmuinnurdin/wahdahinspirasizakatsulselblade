@@ -40,6 +40,37 @@ class PickupSchedulePagesTest extends TestCase
             ->assertDontSee('id="manual-submit"', false);
     }
 
+    public function test_record_permission_renders_record_result_modal_in_both_locales(): void
+    {
+        $this->seed(RolesAndPermissionsSeeder::class);
+
+        foreach (['pickup-schedule.record', 'pickup-schedule.record-on-behalf'] as $permission) {
+            $user = $this->userWithPermissions(['pickup-schedule.view', $permission]);
+
+            foreach (['id', 'en'] as $locale) {
+                $user->update(['language' => $locale]);
+                app()->setLocale($locale);
+
+                $this->actingAs($user)->get(route('penghimpunan.pickup-schedules.index'))
+                    ->assertOk()
+                    ->assertSee('id="record-modal"', false)
+                    ->assertSee(__('penghimpunan.pickup_schedules.outcome_completed'))
+                    ->assertSee(__('penghimpunan.pickup_schedules.outcome_postponed'))
+                    ->assertDontSee('id="bulk-submit"', false);
+            }
+        }
+    }
+
+    public function test_view_only_user_does_not_get_record_result_modal(): void
+    {
+        $this->seed(RolesAndPermissionsSeeder::class);
+        $user = $this->userWithPermissions(['pickup-schedule.view']);
+
+        $this->actingAs($user)->get(route('penghimpunan.pickup-schedules.index'))
+            ->assertOk()
+            ->assertDontSee('id="record-modal"', false);
+    }
+
     public function test_page_requires_view_permission(): void
     {
         $this->seed(RolesAndPermissionsSeeder::class);

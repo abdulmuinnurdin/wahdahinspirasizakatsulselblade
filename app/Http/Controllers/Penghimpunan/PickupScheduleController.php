@@ -12,7 +12,8 @@ use Illuminate\Http\Request;
 /**
  * Halaman Penghimpunan › Zisco › Jadwal Penjemputan (.prd/feature/22-penghimpunan-transaksi.md
  * FR-PHM-05). Data dan aksi lewat JSON:API; panel bagi tugas, ubah jadwal, dan jadwal manual
- * hanya dirender untuk pemegang `pickup-schedule.assign`. Tanpa ID di URL (tidak ada halaman
+ * hanya dirender untuk pemegang `pickup-schedule.assign`; modal Catat hasil untuk pemegang
+ * `pickup-schedule.record` / `record-on-behalf`. Tanpa ID di URL (tidak ada halaman
  * detail), jadi tidak butuh route model binding terenkripsi.
  */
 class PickupScheduleController extends Controller
@@ -30,6 +31,12 @@ class PickupScheduleController extends Controller
                 ->get(['id', 'name']),
             'pageSize' => config('masterdata.page_size.pickup_schedules'),
             'canAssign' => $request->user()->can('assignAny', PickupSchedule::class),
+            // Catat hasil (BR-PHM-14): tombol per baris untuk petugas jadwal itu sendiri, atau
+            // semua jadwal terbuka dalam scope bagi pemegang record-on-behalf. API tetap mengecek Policy.
+            'canRecordOwn' => $request->user()->checkPermissionTo('pickup-schedule.record', 'web'),
+            'canRecordOnBehalf' => $request->user()->checkPermissionTo('pickup-schedule.record-on-behalf', 'web'),
+            'myAmilId' => $request->user()->amil?->id,
+            'today' => now(config('api-format.timezone'))->toDateString(),
         ]);
     }
 }

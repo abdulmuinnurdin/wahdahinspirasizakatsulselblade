@@ -427,6 +427,7 @@ class DonationTransactionService
         return [
             'organizationUnit:id,name',
             'donatur:id,donatur_code,name',
+            'ziscoContainer:id,type,code',
             'donaturCategory:id,name,fund_type',
             'campaign:id,name,program_id',
             'campaign.program:id,name,program_code',

@@ -115,6 +115,14 @@ return [
         'collector_not_in_unit' => 'Petugas harus Amil dengan amanah aktif di unit pemilik Pundi/Kotak atau unit di bawahnya.',  // BR-PHM-13
     ],
 
+    'pickup_result' => [
+        'already_recorded' => 'Hasil jadwal ini sudah dicatat. Satu jadwal hanya bisa diselesaikan sekali.',  // BR-PHM-15
+        'collector_changed' => 'Petugas jadwal ini sudah diganti, sehingga Anda tidak lagi bisa mencatat hasilnya.',  // BR-PHM-14
+        'collector_required' => 'Jadwal ini belum punya petugas. Pilih petugas yang menjemput.',  // BR-PHM-14
+        'collector_not_in_unit' => 'Petugas penjemput harus Amil dengan amanah aktif di unit pemilik Pundi/Kotak atau unit di bawahnya.',  // BR-PHM-13
+        'collector_self_only' => 'Petugas hanya bisa mencatat hasil atas namanya sendiri.',  // BR-PHM-14
+    ],
+
     'assignment' => [
         'no_membership' => 'Amil belum punya keanggotaan aktif.',  // BR-MEM-06
         'position_not_eligible' => 'Jabatan ini tidak diizinkan untuk level unit organisasi tujuan.',  // BR-POS-04

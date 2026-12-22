@@ -228,6 +228,8 @@ Route::middleware(EnforceJsonApi::class)
             Route::get('/pickup-schedules/{pickupSchedule}', [PickupScheduleController::class, 'show'])->whereNumber('pickupSchedule');
             Route::patch('/pickup-schedules/{pickupSchedule}', [PickupScheduleController::class, 'update'])->whereNumber('pickupSchedule');
             Route::post('/pickup-schedules/{pickupSchedule}/assign', [PickupScheduleController::class, 'assign'])->whereNumber('pickupSchedule');
+            // Catat hasil Penjemputan (BR-PHM-14/15): satu jadwal hanya bisa dicatat sekali.
+            Route::post('/pickup-schedules/{pickupSchedule}/result', [PickupScheduleController::class, 'recordResult'])->whereNumber('pickupSchedule')->middleware('idempotent');
 
             // FR-DNT-10: store() juga dipakai inline-add dari form Donatur (autocomplete Pekerjaan).
             Route::get('/occupations', [OccupationController::class, 'index']);
