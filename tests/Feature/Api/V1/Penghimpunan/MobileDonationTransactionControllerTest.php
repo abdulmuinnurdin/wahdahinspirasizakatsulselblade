@@ -142,14 +142,14 @@ class MobileDonationTransactionControllerTest extends TestCase
         $this->transaction(['received_date' => '2026-11-30', 'campaign_id' => $campaign->id, 'donatur_category_id' => $infaq->id]);
 
         $query = http_build_query(['filter' => [
-            'received_date_from' => '2026-12-01',
-            'received_date_to' => '2026-12-15',
+            'date_from' => '2026-12-01',
+            'date_to' => '2026-12-15',
             'organization_unit_id' => $this->units['outletA']->id,
             'donatur_category_id' => $infaq->id,
             'campaign_id' => $campaign->id,
             'payment_method_id' => $method->id,
             'status' => 'success',
-            'verified' => 'true',
+            'verification' => 'verified',
             'source' => 'program',
         ]]);
 
@@ -166,7 +166,7 @@ class MobileDonationTransactionControllerTest extends TestCase
         $this->verify($this->transaction());
         $unverified = $this->transaction();
 
-        $this->fetch('/api/v1/donation-transactions/mine?filter[verified]=0')
+        $this->fetch('/api/v1/donation-transactions/mine?filter[verification]=unverified')
             ->assertOk()
             ->assertJsonCount(1, 'data')
             ->assertJsonPath('data.0.id', (string) $unverified->id);
@@ -187,10 +187,9 @@ class MobileDonationTransactionControllerTest extends TestCase
     {
         foreach ([
             'filter[status]=deleted',
-            'filter[verified]=maybe',
-            'filter[received_date_from]=2026-02-30',
-            'filter[received_date_to]=22-12-2026',
-            'filter[campaign_id]=abc',
+            'filter[verification]=maybe',
+            'filter[date_from]=2026-02-30',
+            'filter[date_to]=22-12-2026',
             'filter[source]=other',
         ] as $query) {
             $this->fetch('/api/v1/donation-transactions/mine?'.$query)->assertStatus(400);

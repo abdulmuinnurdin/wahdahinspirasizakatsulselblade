@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers\Api\V1\Penghimpunan;
 
+use App\Http\Controllers\Api\V1\Penghimpunan\Concerns\ParsesDonationTransactionFilters;
 use App\Http\Controllers\Controller;
+use App\Http\Services\DonationTransactionService;
 use App\Http\Services\MobileDonationTransactionService;
 use App\JsonApi\JsonApi;
 use App\JsonApi\Serializers\DonationTransactionSerializer;
@@ -10,9 +12,7 @@ use App\JsonApi\Serializers\PaymentMethodSerializer;
 use App\JsonApi\Serializers\ReceivingAccountSerializer;
 use App\Models\DonationTransaction\DonationTransaction;
 use App\Models\ReceivingAccount\ReceivingAccount;
-use App\Support\ApiFormat;
 use Illuminate\Http\Request;
-use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 
 /**
  * Endpoint khusus aplikasi Android Amil (.prd/feature/22-penghimpunan-transaksi.md FR-PHM-11
@@ -23,12 +23,10 @@ use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
  */
 class MobileDonationTransactionController extends Controller
 {
-    private const SOURCES = [DonationTransaction::SOURCE_PROGRAM, DonationTransaction::SOURCE_ZISCO];
-
-    private const BOOLEAN_VALUES = ['1' => true, 'true' => true, '0' => false, 'false' => false];
+    use ParsesDonationTransactionFilters;
 
     /** GET transaksi yang dicatat user login, filter FR-PHM-08, ringkasan di `meta.summary`. */
-    public function mine(Request $request, MobileDonationTransactionService $service)
+    public function mine(Request $request, DonationTransactionService $transactions)
     {
         $this->authorize('viewAny', DonationTransaction::class);
 
@@ -38,31 +36,18 @@ class MobileDonationTransactionController extends Controller
         );
         $page = max($request->integer('page.number', 1), 1);
 
-        $filters = [
-            'source' => $this->whitelisted($request, 'source', self::SOURCES),
-            'status' => $this->whitelisted($request, 'status', DonationTransaction::STATUSES),
-            'verified' => $this->boolean($request, 'verified'),
-            'organization_unit_id' => $this->id($request, 'organization_unit_id'),
-            'donatur_category_id' => $this->id($request, 'donatur_category_id'),
-            'campaign_id' => $this->id($request, 'campaign_id'),
-            'payment_method_id' => $this->id($request, 'payment_method_id'),
-            'received_date_from' => $this->date($request, 'received_date_from'),
-            'received_date_to' => $this->date($request, 'received_date_to'),
-            'search' => $request->string('filter.search')->trim()->toString() ?: null,
-        ];
+        // Filter sama persis dengan list web (FR-PHM-08); pencatat dikunci ke user login.
+        $filters = ['recorded_by' => $request->user()->id] + $this->filters($request);
 
-        $paginator = $service->myTransactions($request->user(), $filters, $size, $page);
-        $summary = $service->mySummary($request->user(), $filters);
+        $paginator = $transactions->list($request->user(), $filters, $size, $page);
+        $summary = $transactions->summary($request->user(), $filters);
 
         return JsonApi::response(JsonApi::document(
             DonationTransactionSerializer::collection($paginator->getCollection()),
             [
                 'meta' => [
                     'total' => $paginator->total(),
-                    'summary' => array_map(fn (array $bucket) => [
-                        ...$bucket,
-                        'amount_formatted' => ApiFormat::rupiah($bucket['amount']),
-                    ], $summary),
+                    'summary' => $summary,
                 ],
                 'included' => DonationTransactionSerializer::included($paginator->getCollection()),
             ],
@@ -106,72 +91,5 @@ class MobileDonationTransactionController extends Controller
                 )),
             ],
         ]));
-    }
-
-    /** Nilai filter enum di luar whitelist ditolak 400 (msd-laravel-jsonapi), bukan diabaikan diam-diam. */
-    private function whitelisted(Request $request, string $filter, array $allowed): ?string
-    {
-        $value = $request->string("filter.{$filter}")->toString();
-
-        if ($value === '') {
-            return null;
-        }
-
-        if (! in_array($value, $allowed, true)) {
-            $this->rejectFilter($filter);
-        }
-
-        return $value;
-    }
-
-    private function boolean(Request $request, string $filter): ?bool
-    {
-        $value = strtolower($request->string("filter.{$filter}")->toString());
-
-        if ($value === '') {
-            return null;
-        }
-
-        if (! array_key_exists($value, self::BOOLEAN_VALUES)) {
-            $this->rejectFilter($filter);
-        }
-
-        return self::BOOLEAN_VALUES[$value];
-    }
-
-    private function id(Request $request, string $filter): ?int
-    {
-        $value = $request->string("filter.{$filter}")->toString();
-
-        if ($value === '') {
-            return null;
-        }
-
-        if (! ctype_digit($value) || (int) $value < 1) {
-            $this->rejectFilter($filter);
-        }
-
-        return (int) $value;
-    }
-
-    private function date(Request $request, string $filter): ?string
-    {
-        $value = $request->string("filter.{$filter}")->toString();
-
-        if ($value === '') {
-            return null;
-        }
-
-        if (! preg_match('/^(\d{4})-(\d{2})-(\d{2})$/', $value, $parts)
-            || ! checkdate((int) $parts[2], (int) $parts[3], (int) $parts[1])) {
-            $this->rejectFilter($filter);
-        }
-
-        return $value;
-    }
-
-    private function rejectFilter(string $filter): never
-    {
-        throw new BadRequestHttpException(__('errors.donation_transaction.invalid_filter', ['filter' => $filter]));
     }
 }
