@@ -177,6 +177,18 @@ Coba klik **Edit** pada **Zakat**: checkbox Aktif terkunci dan tidak ada tombol 
 - Baris **Tunai** tidak punya tombol **Nonaktifkan**.
 - Menambah **BSI** lagi di grup Transfer Bank ditolak karena nama sudah ada di grup itu.
 
+### 5.5 Rekening Penerimaan — *Data Master → Penghimpunan → Rekening Penerimaan*
+
+| Metode | No. Rekening / ID Merchant | Atas Nama | Unit Pemilik | Aktif |
+|---|---|---|---|---|
+| BSI | 7123456789 | LAZNAS Wahdah Inspirasi Zakat | (unit Pusat/Provinsi) | ✔ |
+| QRIS | ID1020304050 | WIZ Sulsel | (unit Provinsi) | ✔ |
+
+**Hasil yang diharapkan:**
+- Pilihan metode tidak memuat **Tunai**.
+- Saat **Edit**, metode dan unit pemilik terkunci.
+- Menyimpan no rekening **7123456789** lagi untuk BSI ditolak.
+
 ## 6. Uji Aktif/Nonaktif
 
 1. Tambah Bidang Usaha **Contoh Nonaktif**, lalu klik **Nonaktifkan**.
