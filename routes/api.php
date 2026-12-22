@@ -323,6 +323,9 @@ Route::middleware(EnforceJsonApi::class)
             // (BR-DNT-14). List di-scope per wilayah lewat OrganizationUnitAccessService (BR-DNT-13).
             Route::get('/donaturs', [DonaturController::class, 'index']);
             Route::post('/donaturs', [DonaturController::class, 'store'])->middleware('idempotent');
+            // Tambah Donatur cepat (PRD 22 FR-PHM-06/11.4) — sebelum {donatur} supaya tidak tertangkap binding.
+            Route::post('/donaturs/quick', [DonaturController::class, 'quickStore'])->middleware('idempotent');
+            Route::get('/donaturs/quick-outlet-options', [DonaturController::class, 'quickOutletOptions']);
             Route::get('/donaturs/{donatur}', [DonaturController::class, 'show']);
             Route::patch('/donaturs/{donatur}', [DonaturController::class, 'update']);
             Route::post('/donaturs/{donatur}/activate', [DonaturController::class, 'activate']);

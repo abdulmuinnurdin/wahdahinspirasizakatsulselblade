@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api\V1\Donatur;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Api\QuickStoreDonaturRequest;
 use App\Http\Requests\Api\StoreDonaturHomePhotoRequest;
 use App\Http\Requests\Api\StoreDonaturKkPhotoRequest;
 use App\Http\Requests\Api\StoreDonaturKtpPhotoRequest;
@@ -11,6 +12,7 @@ use App\Http\Requests\Api\UpdateDonaturRequest;
 use App\Http\Services\DonaturService;
 use App\JsonApi\JsonApi;
 use App\JsonApi\Serializers\DonaturSerializer;
+use App\JsonApi\Serializers\OutletSerializer;
 use App\Models\Donatur\Donatur;
 use App\Policies\Donatur\DonaturPolicy;
 use Illuminate\Http\Request;
@@ -74,6 +76,51 @@ class DonaturController extends Controller
             201,
             ['Location' => url("/api/v1/donaturs/{$donatur->id}")],
         );
+    }
+
+    /**
+     * PRD 22 FR-PHM-06 / FR-PHM-11.4: Tambah Donatur cepat dari form transaksi & Pundi/Kotak.
+     * Permission, scope outlet, dan service create() sama dengan store() (PRD 14); hanya
+     * field wajibnya lebih sedikit (lihat QuickStoreDonaturRequest).
+     */
+    public function quickStore(QuickStoreDonaturRequest $request, DonaturService $service, DonaturPolicy $policy)
+    {
+        $this->authorize('create', Donatur::class);
+
+        $attributes = $service->quickCreateAttributes($request->validated('data.attributes'));
+
+        abort_unless(
+            $policy->canCreateForOutlet($request->user(), (int) $attributes['outlet_id']),
+            403,
+            __('errors.scope.donatur_create'),
+        );
+
+        $donatur = $service->create($attributes);
+
+        return JsonApi::response(
+            DonaturSerializer::document($donatur),
+            201,
+            ['Location' => url("/api/v1/donaturs/{$donatur->id}")],
+        );
+    }
+
+    /**
+     * Pilihan Gerai untuk modal Tambah Donatur cepat. `meta.fixed` = true bila unit pencatat
+     * (`filter[organization_unit_id]`) adalah Gerai, sehingga outlet tidak perlu dipilih.
+     */
+    public function quickOutletOptions(Request $request, DonaturService $service)
+    {
+        $this->authorize('create', Donatur::class);
+
+        $result = $service->quickOutletOptions(
+            $request->user(),
+            $request->integer('filter.organization_unit_id') ?: null,
+        );
+
+        return JsonApi::response(JsonApi::document(
+            OutletSerializer::collection($result['outlets']),
+            ['meta' => ['fixed' => $result['fixed']]],
+        ));
     }
 
     public function update(UpdateDonaturRequest $request, Donatur $donatur, DonaturService $service, DonaturPolicy $policy)
