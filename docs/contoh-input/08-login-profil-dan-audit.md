@@ -60,7 +60,8 @@ Gunakan akun `keuangan@example.com`. Scan QR dengan Google Authenticator di HP u
 | `program_disbursement.created` | `SPP-000001`, `SPP-000002` | 06 |
 | `program_disbursement.tier_skipped` | SPP-000001 melewati tahap Nasional dan Pusat | 06 |
 | `program_disbursement.disbursed` | SPP-000001 | 06 |
-| `role.created` | Admin Gerai, Staf Program, Approver SPP, Keuangan, Admin HR | 02 |
+| `role.created` | Admin Gerai, Staf Program, Approver SPP, Admin HR | 02 |
+| `role.permissions.updated` | Setiap role yang permission-nya diubah. Detail: permission yang ditambah dan dicabut | 02 |
 
 **Uji data sensitif:** buka **Detail** `donatur.created` Budi Demo. NIK/NPWP tampil sebagai
 teks terenkripsi (ciphertext), **bukan** `7371000000000201`. Password dan token tidak pernah
