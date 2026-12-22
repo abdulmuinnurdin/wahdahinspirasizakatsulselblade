@@ -24,4 +24,16 @@ return [
         'email',
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Pembersihan Baris Lama (audit:scrub-sensitive)
+    |--------------------------------------------------------------------------
+    |
+    | Jumlah baris audit_logs yang diperiksa per batch (satu transaction per
+    | batch) saat membersihkan nilai field sensitif di baris lama (§25 D-08).
+    |
+    */
+
+    'scrub_chunk_size' => (int) env('AUDIT_SCRUB_CHUNK_SIZE', 500),
+
 ];
