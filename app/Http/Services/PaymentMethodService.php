@@ -2,6 +2,7 @@
 
 namespace App\Http\Services;
 
+use App\Http\Services\Concerns\AuditsMasterDataChanges;
 use App\Http\Services\Concerns\CachesMasterDataList;
 use App\JsonApi\JsonApi;
 use App\Models\PaymentMethod\PaymentMethod;
@@ -13,6 +14,7 @@ use Illuminate\Support\Facades\Log;
 /** Master Metode Pembayaran (.prd/feature/22-penghimpunan-transaksi.md FR-PHM-01, BR-PHM-03). */
 class PaymentMethodService
 {
+    use AuditsMasterDataChanges;
     use CachesMasterDataList;
 
     /**
@@ -24,6 +26,11 @@ class PaymentMethodService
      * @var string
      */
     protected $channelLog = 'frontend';
+
+    protected function masterDataAuditEntity(): string
+    {
+        return 'payment_method';
+    }
 
     protected function masterDataCacheModel(): string
     {
@@ -65,7 +72,7 @@ class PaymentMethodService
         $traceId = TraceId::current();
 
         // Default kolom DB (is_active = true) tidak ikut ter-hydrate tanpa refresh.
-        $paymentMethod = PaymentMethod::query()->create($attributes + ['is_active' => true]);
+        $paymentMethod = $this->createAudited(fn () => PaymentMethod::query()->create($attributes + ['is_active' => true]));
 
         Log::channel($this->channelLog)->info(
             $this->headerLog.'CREATE => '.$traceId.' => create : SUCCESS',
@@ -83,7 +90,7 @@ class PaymentMethodService
             $this->ensureCanDeactivate($paymentMethod, 'UPDATE', 'update');
         }
 
-        $paymentMethod->update($attributes);
+        $this->updateAudited($paymentMethod, $attributes);
 
         Log::channel($this->channelLog)->info(
             $this->headerLog.'UPDATE => '.$traceId.' => update : SUCCESS',
@@ -128,7 +135,7 @@ class PaymentMethodService
     {
         $traceId = TraceId::current();
 
-        $paymentMethod->update(['is_active' => $isActive]);
+        $this->setActiveAudited($paymentMethod, $isActive);
 
         Log::channel($this->channelLog)->info(
             $this->headerLog.($isActive ? 'ACTIVATE' : 'DEACTIVATE').' => '.$traceId.' => setActive : SUCCESS',

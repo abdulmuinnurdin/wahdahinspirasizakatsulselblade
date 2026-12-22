@@ -9,6 +9,7 @@ use App\Http\Services\CityService;
 use App\Http\Services\CountryService;
 use App\Http\Services\DistributionTypeService;
 use App\Http\Services\DocumentTypeService;
+use App\Http\Services\DonaturCategoryService;
 use App\Http\Services\DonaturTypeService;
 use App\Http\Services\EducationLevelService;
 use App\Http\Services\EmploymentTypeService;
@@ -16,6 +17,7 @@ use App\Http\Services\FundSourceService;
 use App\Http\Services\LeaveTypeService;
 use App\Http\Services\OccupationService;
 use App\Http\Services\OutletService;
+use App\Http\Services\PaymentMethodService;
 use App\Http\Services\PositionService;
 use App\Http\Services\ProgramClusterService;
 use App\Http\Services\ProgramFieldService;
@@ -29,6 +31,7 @@ use App\Models\City\City;
 use App\Models\Country\Country;
 use App\Models\DistributionType\DistributionType;
 use App\Models\DocumentType\DocumentType;
+use App\Models\DonaturCategory\DonaturCategory;
 use App\Models\DonaturType\DonaturType;
 use App\Models\EducationLevel\EducationLevel;
 use App\Models\EmploymentType\EmploymentType;
@@ -38,6 +41,7 @@ use App\Models\Occupation\Occupation;
 use App\Models\OrganizationMember\OrganizationMember;
 use App\Models\OrganizationUnit\OrganizationUnit;
 use App\Models\Outlet\Outlet;
+use App\Models\PaymentMethod\PaymentMethod;
 use App\Models\Position\Position;
 use App\Models\ProgramCluster\ProgramCluster;
 use App\Models\ProgramField\ProgramField;
@@ -76,6 +80,9 @@ class AuditsMasterDataChangesTest extends TestCase
             'asnaf_category' => ['asnaf_category', AsnafCategoryService::class, AsnafCategory::class],
             'fund_source' => ['fund_source', FundSourceService::class, FundSource::class],
             'distribution_type' => ['distribution_type', DistributionTypeService::class, DistributionType::class],
+            // Master data baru di luar katalog §17.2 dengan bentuk create/update/activate/deactivate yang sama.
+            'payment_method' => ['payment_method', PaymentMethodService::class, PaymentMethod::class],
+            'donatur_category' => ['donatur_category', DonaturCategoryService::class, DonaturCategory::class],
         ];
     }
 
