@@ -12,6 +12,7 @@ use App\Models\Province\Province;
 use App\Models\User;
 use App\Models\UserActivityLog\UserActivityLog;
 use App\Support\AuditMenu;
+use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Schema;
@@ -24,20 +25,6 @@ use Tests\TestCase;
 class RecordPageViewTest extends TestCase
 {
     use CapturesLogChannels, GrantsFullAccess, RefreshDatabase;
-
-    /**
-     * Permission yang dicek halaman sidebar saat render (tombol Tambah, Policy create),
-     * supaya setiap menu terbuka 200 untuk user uji.
-     */
-    private const SIDEBAR_PERMISSIONS = [
-        'donation-transaction.create',
-        'donation-transaction.cancel-decide',
-        'donation-transaction.verify',
-        'donatur.create',
-        'pickup-schedule.view',
-        'pickup-schedule.assign',
-        'audit-log.view',
-    ];
 
     /** Route halaman ber-auth yang ditautkan dari sidebar (menu demo admin-ui yang publik diabaikan). */
     private function sidebarPageRoutes(): array
@@ -57,7 +44,10 @@ class RecordPageViewTest extends TestCase
 
     public function test_each_sidebar_menu_records_exactly_one_page_view_with_its_menu_key(): void
     {
-        $user = $this->userWithPermissions(self::SIDEBAR_PERMISSIONS);
+        // Menu hanya terbuka untuk pemegang izinnya; super-admin memegang semuanya.
+        $this->seed(RolesAndPermissionsSeeder::class);
+        $user = User::factory()->create();
+        $user->assignRole('super-admin');
         $menus = app(AuditMenu::class);
         $routes = $this->sidebarPageRoutes();
         $this->assertGreaterThan(30, count($routes), 'Sidebar menu routes could not be collected.');
@@ -78,7 +68,7 @@ class RecordPageViewTest extends TestCase
 
     public function test_page_view_stores_route_pattern_method_and_status(): void
     {
-        $user = User::factory()->create();
+        $user = $this->userWithPermissions(['country.view']);
 
         $this->actingAs($user)->get(route('master-data.countries').'?search=rahasia')->assertOk();
 
@@ -158,9 +148,9 @@ class RecordPageViewTest extends TestCase
 
     public function test_api_and_health_check_record_no_page_view(): void
     {
-        $user = User::factory()->create();
+        $user = $this->userWithPermissions(['country.view']);
 
-        $this->actingAs($user)->getJson('/api/v1/countries');
+        $this->actingAs($user)->getJson('/api/v1/countries')->assertOk();
         $this->get('/up')->assertOk();
 
         $this->assertDatabaseCount('user_activity_logs', 0);
@@ -169,7 +159,7 @@ class RecordPageViewTest extends TestCase
     public function test_route_without_menu_mapping_is_recorded_with_route_name(): void
     {
         config(['audit.menus' => []]);
-        $user = User::factory()->create();
+        $user = $this->userWithPermissions(['leave-type.view']);
 
         $this->actingAs($user)->get(route('hr.leave-types'))->assertOk();
 

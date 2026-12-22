@@ -14,7 +14,7 @@ class ProvincePolicy
 
     public function viewAny(User $user): bool
     {
-        return $user->hasPermissionTo('province.view', self::GUARD);
+        return $user->checkPermissionTo('province.view', self::GUARD);
     }
 
     public function view(User $user): bool

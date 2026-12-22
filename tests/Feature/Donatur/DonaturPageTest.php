@@ -77,7 +77,7 @@ class DonaturPageTest extends TestCase
 
     public function test_index_page_builds_links_from_url_key_placeholder(): void
     {
-        $user = User::factory()->create();
+        $user = $this->userWithPermissions(['donatur.view']);
 
         $this->actingAs($user)
             ->get(route('donatur.index'))

@@ -80,7 +80,7 @@ class PickupSchedulePagesTest extends TestCase
 
     public function test_sidebar_links_to_pickup_schedules(): void
     {
-        $user = $this->userWithPermissions(['pickup-schedule.view']);
+        $user = $this->userWithPermissions(['pickup-schedule.view', 'zisco-container.view']);
 
         $this->actingAs($user)->get(route('penghimpunan.pundi.index'))
             ->assertOk()

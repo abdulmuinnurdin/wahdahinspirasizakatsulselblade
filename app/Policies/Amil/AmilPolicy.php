@@ -24,7 +24,7 @@ class AmilPolicy
 
     public function viewAny(User $user): bool
     {
-        return $user->hasPermissionTo('amil.view', self::GUARD);
+        return $user->checkPermissionTo('amil.view', self::GUARD);
     }
 
     public function view(User $user, Amil $amil): bool
@@ -35,7 +35,7 @@ class AmilPolicy
 
     public function create(User $user): bool
     {
-        return $user->hasPermissionTo('amil.create', self::GUARD);
+        return $user->checkPermissionTo('amil.create', self::GUARD);
     }
 
     public function update(User $user, Amil $amil): bool

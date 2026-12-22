@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\GrantsFullAccess;
 use Tests\TestCase;
 
 /**
@@ -12,11 +13,12 @@ use Tests\TestCase;
  */
 class AdminPagesLanguageTest extends TestCase
 {
-    use RefreshDatabase;
+    use GrantsFullAccess, RefreshDatabase;
 
     public function test_roles_page_permission_category_labels_follow_indonesian_locale(): void
     {
-        $user = User::factory()->create(['language' => 'id']);
+        $user = $this->userWithPermissions(['role.view']);
+        $user->update(['language' => 'id']);
 
         $this->actingAs($user)
             ->get(route('access.roles'))
@@ -28,7 +30,8 @@ class AdminPagesLanguageTest extends TestCase
 
     public function test_leave_request_page_id_labels_follow_indonesian_locale(): void
     {
-        $user = User::factory()->create(['language' => 'id']);
+        $user = $this->userWithPermissions(['leave.view']);
+        $user->update(['language' => 'id']);
 
         $this->actingAs($user)
             ->get(route('hr.leave-requests'))

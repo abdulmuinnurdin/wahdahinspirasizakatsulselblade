@@ -14,7 +14,7 @@ class CountryPolicy
 
     public function viewAny(User $user): bool
     {
-        return $user->hasPermissionTo('country.view', self::GUARD);
+        return $user->checkPermissionTo('country.view', self::GUARD);
     }
 
     public function view(User $user): bool

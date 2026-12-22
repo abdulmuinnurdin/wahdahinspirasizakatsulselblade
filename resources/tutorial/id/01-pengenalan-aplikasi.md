@@ -27,6 +27,8 @@ Ikon di navbar, dari kiri ke kanan:
 
 ## 2. Urutan Menu di Sidebar
 
+Menu yang tampil mengikuti izin akses peran Anda. Kalau sebuah menu tidak terlihat, minta admin menambahkan izinnya.
+
 | Menu | Isi | Bab |
 |---|---|---|
 | **Dasbor** | Halaman awal setelah masuk | Dasbor dan Profil |

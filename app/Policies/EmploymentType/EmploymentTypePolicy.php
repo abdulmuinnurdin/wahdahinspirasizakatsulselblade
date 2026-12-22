@@ -11,7 +11,7 @@ class EmploymentTypePolicy
 
     public function viewAny(User $user): bool
     {
-        return $user->hasPermissionTo('employment-type.view', self::GUARD);
+        return $user->checkPermissionTo('employment-type.view', self::GUARD);
     }
 
     public function view(User $user): bool

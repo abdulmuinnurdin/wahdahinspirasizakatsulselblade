@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\MasterData;
 
 use App\Http\Controllers\Controller;
+use App\Models\OrganizationUnit\OrganizationUnit;
 use Illuminate\Contracts\View\View;
 
 /**
@@ -14,6 +15,8 @@ class OrganizationUnitController extends Controller
 {
     public function index(): View
     {
+        $this->authorize('viewAny', OrganizationUnit::class);
+
         return view('master-data.organization-units', [
             'pageSize' => config('masterdata.page_size.organization_units'),
         ]);

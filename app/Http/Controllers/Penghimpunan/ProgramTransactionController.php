@@ -20,6 +20,8 @@ class ProgramTransactionController extends Controller
 {
     public function index(): View
     {
+        $this->authorize('viewAny', DonationTransaction::class);
+
         return view('penghimpunan.program-transactions.index', [
             'pageSize' => config('masterdata.page_size.donation_transactions'),
         ]);

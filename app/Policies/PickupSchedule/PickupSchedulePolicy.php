@@ -23,7 +23,7 @@ class PickupSchedulePolicy
 
     public function viewAny(User $user): bool
     {
-        return $user->hasPermissionTo('pickup-schedule.view', self::GUARD);
+        return $user->checkPermissionTo('pickup-schedule.view', self::GUARD);
     }
 
     public function view(User $user, PickupSchedule $schedule): bool

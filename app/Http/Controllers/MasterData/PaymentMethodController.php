@@ -10,6 +10,8 @@ class PaymentMethodController extends Controller
 {
     public function index(): View
     {
+        $this->authorize('viewAny', PaymentMethod::class);
+
         return view('master-data.payment-methods', [
             'pageSize' => config('masterdata.page_size.payment_methods'),
             'creatableGroups' => PaymentMethod::CREATABLE_GROUPS,
