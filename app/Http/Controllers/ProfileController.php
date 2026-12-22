@@ -71,7 +71,7 @@ class ProfileController extends Controller
         $traceId = TraceId::current();
         $user = auth()->user();
 
-        $profileAvatarService->replace($user, $request->file('avatar'));
+        $profileAvatarService->replace($user, $request->file('avatar'), audit: true);
 
         Log::channel($this->channelLog)->info(
             $this->headerLog.'UPDATE_AVATAR => '.$traceId.' => updateAvatar : SUCCESS',
@@ -86,7 +86,7 @@ class ProfileController extends Controller
         $traceId = TraceId::current();
         $user = $request->user();
 
-        $profileAvatarService->remove($user);
+        $profileAvatarService->remove($user, audit: true);
 
         Log::channel($this->channelLog)->info(
             $this->headerLog.'REMOVE_AVATAR => '.$traceId.' => removeAvatar : SUCCESS',
