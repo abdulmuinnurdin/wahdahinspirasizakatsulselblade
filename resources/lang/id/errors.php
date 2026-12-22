@@ -74,9 +74,9 @@ return [
         'choose_unit' => 'Pilih unit pemilik transaksi, karena Anda tidak punya amanah aktif.',  // BR-PHM-02
         'unit_out_of_scope' => 'Unit ini di luar cakupan akses Anda.',  // BR-PHM-01
         'donatur_invalid' => 'Donatur tidak ditemukan atau di luar cakupan akses Anda.',  // BR-PHM-17
-        'campaign_invalid' => 'Campaign tidak aktif atau bukan milik Program unit ini maupun unit di atasnya.',  // BR-PHM-18
-        'fund_type_locked' => 'Jenis Dana mengikuti kategori Program dari Campaign ini dan tidak bisa diganti.',  // BR-PHM-19
-        'fund_type_invalid' => 'Jenis Dana tidak sesuai. Dengan Campaign pilih Zakat atau Infaq Terikat; tanpa Campaign pilih Zakat atau Infaq Tidak Terikat.',  // BR-PHM-19
+        'campaign_invalid' => 'Kampanye tidak aktif atau bukan milik Program unit ini maupun unit di atasnya.',  // BR-PHM-18
+        'fund_type_locked' => 'Jenis Dana mengikuti kategori Program dari Kampanye ini dan tidak bisa diganti.',  // BR-PHM-19
+        'fund_type_invalid' => 'Jenis Dana tidak sesuai. Dengan Kampanye pilih Zakat atau Infaq Terikat; tanpa Kampanye pilih Zakat atau Infaq Tidak Terikat.',  // BR-PHM-19
         'payment_method_invalid' => 'Metode pembayaran tidak ditemukan atau nonaktif.',  // BR-PHM-03
         'cash_without_account' => 'Metode Tunai tidak memakai rekening penerimaan.',  // BR-PHM-03
         'receiving_account_invalid' => 'Pilih rekening penerimaan aktif dengan metode yang sama, milik unit transaksi atau unit di atasnya.',  // BR-PHM-04/22
@@ -121,6 +121,11 @@ return [
         'collector_required' => 'Jadwal ini belum punya petugas. Pilih petugas yang menjemput.',  // BR-PHM-14
         'collector_not_in_unit' => 'Petugas penjemput harus Amil dengan amanah aktif di unit pemilik Pundi/Kotak atau unit di bawahnya.',  // BR-PHM-13
         'collector_self_only' => 'Petugas hanya bisa mencatat hasil atas namanya sendiri.',  // BR-PHM-14
+    ],
+
+    'pickup_correction' => [
+        'not_completed' => 'Koreksi hanya bisa dicatat untuk jadwal yang sudah Selesai.',  // BR-PHM-28
+        'counted_transaction_exists' => 'Jadwal ini masih punya transaksi yang belum dibatalkan. Ajukan pembatalan transaksi lama dan tunggu disetujui sebelum mencatat koreksi.',  // BR-PHM-28
     ],
 
     'assignment' => [

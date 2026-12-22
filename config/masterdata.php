@@ -34,6 +34,8 @@ return [
         'receiving_accounts' => env('MASTERDATA_RECEIVING_ACCOUNT_PAGE_SIZE', 10),
         'zisco_containers' => env('MASTERDATA_ZISCO_CONTAINER_PAGE_SIZE', 10),
         'pickup_schedules' => env('MASTERDATA_PICKUP_SCHEDULE_PAGE_SIZE', 20),
+        // History ringkas Pundi/Kotak di detail "Jadwal saya" Android (FR-PHM-11).
+        'mobile_pickup_history' => env('MASTERDATA_MOBILE_PICKUP_HISTORY_SIZE', 5),
         'donaturs' => env('MASTERDATA_DONATUR_PAGE_SIZE', 10),
         'donation_transactions' => env('MASTERDATA_DONATION_TRANSACTION_PAGE_SIZE', 10),
         'mustahiks' => env('MASTERDATA_MUSTAHIK_PAGE_SIZE', 10),

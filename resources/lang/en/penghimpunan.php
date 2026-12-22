@@ -221,6 +221,30 @@ return [
         'status_changed' => 'Status changed successfully.',
         'inactive_readonly_hint' => 'This container is no longer active, so it cannot be changed.',
         'status_changed_at_label' => 'Status changed at',
+        'total_collected_column' => 'Total Collected',
+    ],
+
+    // Charity Jar & Charity Box detail/history (FR-PHM-03/04) and corrections (BR-PHM-28).
+    'zisco_history' => [
+        'subtitle' => 'Details, pickup schedule history, and Zisco transactions',
+        'info_title' => 'Information',
+        'type_label' => 'Type',
+        'total_collected_label' => 'Total Collected',
+        'total_collected_hint' => 'Sum of successful transactions, including corrections, excluding cancelled transactions.',
+        'status_note_label' => 'Status note',
+        'schedules_title' => 'Pickup Schedule History',
+        'collected_by_column' => 'Collected by',
+        'transaction_count_column' => 'Transactions',
+        'transactions_title' => 'Zisco Transactions',
+        'correct_action' => 'Record correction',
+        'correct_title' => 'Record Correction for Schedule :date',
+        'correct_hint' => 'The correction is recorded as a replacement transaction on the same schedule, without creating a new schedule. The old transaction must already be cancelled through a Cancellation Request.',
+        'correct_unavailable_hint' => 'Record correction appears on completed schedules that no longer have a successful transaction. Request cancellation of the wrong transaction first.',
+        'received_date_info' => 'The received date follows the pickup date: :date.',
+        'amount_label' => 'Correct amount (Rp)',
+        'reason_label' => 'Correction reason',
+        'reason_placeholder' => 'E.g. miscounted, should be Rp175,000',
+        'corrected' => 'Correction recorded as transaction :number.',
     ],
 
     // Quick add donor modal (FR-PHM-06), used by the Program Transaction & Box/Charity Box forms.

@@ -28,6 +28,8 @@ final class ZiscoContainerSerializer
                 'location_note' => $container->location_note,
                 // Jadwal berikutnya = jadwal terbuka (FR-PHM-03), bila relasinya di-eager-load.
                 ...self::nextPickup($container),
+                // Total terhimpun (FR-PHM-03), bila di-load lewat withSum/loadSum.
+                ...self::totalCollected($container),
                 'created_at' => $container->created_at?->toIso8601String(),
                 'created_at_formatted' => ApiFormat::datetime($container->created_at),
             ],
@@ -108,6 +110,18 @@ final class ZiscoContainerSerializer
             'next_pickup_date_formatted' => ApiFormat::date($schedule?->scheduled_date),
             'next_pickup_overdue' => (bool) $schedule?->isOverdue(),
         ];
+    }
+
+    /** @return array<string, mixed> */
+    private static function totalCollected(ZiscoContainer $container): array
+    {
+        if (! array_key_exists('total_collected', $container->getAttributes())) {
+            return [];
+        }
+
+        $total = number_format((float) $container->getAttribute('total_collected'), 2, '.', '');
+
+        return ['total_collected' => $total, 'total_collected_formatted' => ApiFormat::rupiah($total)];
     }
 
     /** Resource ringkas Amil untuk included dan lookup Petugas Langganan. */

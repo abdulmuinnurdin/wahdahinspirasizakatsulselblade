@@ -14,8 +14,22 @@ return [
 
     'page_size' => [
         'audit_logs' => env('ADMINISTRATION_AUDIT_LOG_PAGE_SIZE', 25),
+        'user_activity_logs' => env('ADMINISTRATION_ACTIVITY_LOG_PAGE_SIZE', 25),
     ],
 
     'max_page_size' => env('ADMINISTRATION_MAX_PAGE_SIZE', 100),
+
+    /*
+    |--------------------------------------------------------------------------
+    | Rentang Tanggal Default Audit Trail
+    |--------------------------------------------------------------------------
+    |
+    | FR-ACT-06: tanpa filter tanggal, tab Aktivitas User (API + halaman) dan tab
+    | Perubahan Data (halaman) hanya memuat N hari terakhir, termasuk hari ini,
+    | supaya query pada tabel bervolume tinggi tetap ringan.
+    |
+    */
+
+    'audit_default_days' => (int) env('ADMINISTRATION_AUDIT_DEFAULT_DAYS', 7),
 
 ];

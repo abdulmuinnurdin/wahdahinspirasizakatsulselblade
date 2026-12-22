@@ -134,11 +134,13 @@ return [
             'penghimpunan.pundi.index',
             'penghimpunan.pundi.create',
             'penghimpunan.pundi.edit',
+            'penghimpunan.pundi.show',
         ]],
         'penghimpunan.kotak-amal.index' => ['label' => 'penghimpunan.zisco.kotak_amal.entity', 'routes' => [
             'penghimpunan.kotak-amal.index',
             'penghimpunan.kotak-amal.create',
             'penghimpunan.kotak-amal.edit',
+            'penghimpunan.kotak-amal.show',
         ]],
         'penghimpunan.pickup-schedules.index' => ['label' => 'penghimpunan.pickup_schedules.menu', 'routes' => ['penghimpunan.pickup-schedules.index']],
         'penghimpunan.verifications.index' => ['label' => 'penghimpunan.verifications.menu', 'routes' => ['penghimpunan.verifications.index']],
