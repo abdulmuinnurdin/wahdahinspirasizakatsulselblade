@@ -32,6 +32,7 @@ class RecordPageViewTest extends TestCase
     private const SIDEBAR_PERMISSIONS = [
         'donation-transaction.create',
         'donation-transaction.cancel-decide',
+        'donation-transaction.verify',
         'donatur.create',
         'pickup-schedule.view',
         'pickup-schedule.assign',

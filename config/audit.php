@@ -125,6 +125,7 @@ return [
             'penghimpunan.kotak-amal.edit',
         ]],
         'penghimpunan.pickup-schedules.index' => ['label' => 'penghimpunan.pickup_schedules.menu', 'routes' => ['penghimpunan.pickup-schedules.index']],
+        'penghimpunan.verifications.index' => ['label' => 'penghimpunan.verifications.menu', 'routes' => ['penghimpunan.verifications.index']],
 
         'amil.index' => ['label' => 'amil.menu', 'routes' => ['amil.index', 'amil.create', 'amil.show', 'amil.edit']],
         'donatur.index' => ['label' => 'donatur.menu', 'routes' => ['donatur.index', 'donatur.create', 'donatur.show', 'donatur.edit']],
