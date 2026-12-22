@@ -4,8 +4,10 @@ namespace App\Http\Services;
 
 use App\JsonApi\JsonApi;
 use App\Models\Amil\Amil;
+use App\Models\DonationTransaction\DonationTransaction;
 use App\Models\Donatur\Donatur;
 use App\Models\DonaturType\DonaturType;
+use App\Models\PickupSchedule\PickupSchedule;
 use App\Models\User;
 use App\Models\ZiscoContainer\ZiscoContainer;
 use App\Support\TraceId;
@@ -57,6 +59,7 @@ class ZiscoContainerService
     {
         $query = ZiscoContainer::query()
             ->with(self::RELATIONS)
+            ->withSum($this->totalCollected(), 'amount')
             ->whereIn('organization_unit_id', $this->accessService->accessibleUnitIds($user));
 
         $this->applyFilters($query, $filters);
@@ -66,7 +69,37 @@ class ZiscoContainerService
 
     public function show(ZiscoContainer $container): ZiscoContainer
     {
-        return $container->loadMissing(self::RELATIONS);
+        return $container->loadMissing(self::RELATIONS)->loadSum($this->totalCollected(), 'amount');
+    }
+
+    /**
+     * Riwayat jadwal satu Pundi/Kotak, semua status, terbaru dulu (FR-PHM-03/04 Detail/History).
+     * Setiap jadwal membawa jumlah transaksinya dan yang masih dihitung Berhasil, untuk
+     * menentukan apakah "Catat koreksi" bisa dipakai (BR-PHM-28).
+     */
+    public function pickupSchedules(ZiscoContainer $container, int $size, int $page): LengthAwarePaginator
+    {
+        return PickupSchedule::query()
+            ->where('zisco_container_id', $container->id)
+            ->with(['amil:id,code,full_name', 'collectedByAmil:id,code,full_name'])
+            ->withCount([
+                'donationTransactions as transaction_count',
+                'donationTransactions as counted_transaction_count' => fn (Builder $q) => $q->whereIn('status', DonationTransaction::COUNTED_STATUSES),
+            ])
+            ->orderByDesc('scheduled_date')
+            ->orderByDesc('id')
+            ->paginate($size, ['*'], 'page', $page);
+    }
+
+    /**
+     * Total terhimpun = jumlah Transaksi Zisco yang dihitung Berhasil (`success` +
+     * `cancel_requested`, BR-PHM-31), termasuk transaksi koreksi; yang Dibatalkan tidak.
+     *
+     * @return array<string, \Closure>
+     */
+    private function totalCollected(): array
+    {
+        return ['donationTransactions as total_collected' => fn (Builder $q) => $q->whereIn('status', DonationTransaction::COUNTED_STATUSES)];
     }
 
     /**

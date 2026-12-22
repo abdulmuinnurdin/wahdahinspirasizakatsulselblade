@@ -67,6 +67,9 @@ Melihat & switch assignment aktif user yang sedang login (multi-role/multi-unit)
 ## Audit Logs
 Read-only log histori perubahan data — menu Administration → Audit Trail, untuk investigasi siapa mengubah apa.
 
+## User Activity Logs
+Read-only Aktivitas user (login, buka menu, aksi, unduhan, akses ditolak) beserta IP dan perangkat — tab Aktivitas User di menu Administration → Audit Trail. Scope unit sama dengan Audit Logs; tanpa filter tanggal hanya 7 hari terakhir. Tautkan ke Audit Logs lewat `filter[trace_id]`.
+
 ## Notifications
 Notifikasi milik user yang login (cuti, SPP, expiry reminder): daftar dengan `meta.unread_count`, tandai dibaca satu/semua — lonceng navbar web dan layar notifikasi Android. Teks selalu dalam bahasa user saat request.
 

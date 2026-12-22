@@ -198,6 +198,9 @@ Route::middleware(['auth', 'verified', 'activity.page'])->group(function () {
                     ->defaults('containerType', $containerType)->name('create');
                 Route::get('/{ziscoContainer:encrypted}/edit', [ZiscoContainerController::class, 'edit'])
                     ->defaults('containerType', $containerType)->name('edit');
+                // Detail/History (FR-PHM-03/04): identitas, riwayat jadwal, Transaksi Zisco, Catat koreksi.
+                Route::get('/{ziscoContainer:encrypted}', [ZiscoContainerController::class, 'show'])
+                    ->defaults('containerType', $containerType)->name('show');
             });
         }
         // Zisco › Jadwal Penjemputan (FR-PHM-05).

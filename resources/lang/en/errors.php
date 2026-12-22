@@ -128,6 +128,11 @@ return [
         'collector_self_only' => 'A collector can only record a result in their own name.',  // BR-PHM-14
     ],
 
+    'pickup_correction' => [
+        'not_completed' => 'A correction can only be recorded for a completed schedule.',  // BR-PHM-28
+        'counted_transaction_exists' => 'This schedule still has a transaction that is not cancelled. Request cancellation of the old transaction and wait for approval before recording a correction.',  // BR-PHM-28
+    ],
+
     'assignment' => [
         'no_membership' => 'The Amil does not have an active membership yet.',  // BR-MEM-06
         'position_not_eligible' => 'This position is not allowed for the target organization unit level.',  // BR-POS-04
