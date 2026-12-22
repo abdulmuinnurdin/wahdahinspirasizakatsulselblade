@@ -68,7 +68,7 @@ Route::post('/two-factor-challenge/resend', [TwoFactorChallengeController::class
     ->name('two-factor.challenge.resend')
     ->middleware('throttle:two-factor-verify');
 
-Route::get('/home', [HomeController::class, 'index'])->name('home');
+Route::get('/home', [HomeController::class, 'index'])->middleware('activity.page')->name('home');
 
 // Language switcher (./.claude/skills/msd-laravel-i18n/SKILL.md). Diakses guest maupun
 // user login, jadi sengaja di luar middleware 'auth'.
@@ -76,7 +76,8 @@ Route::post('/locale/{locale}', [LocaleController::class, 'switch'])
     ->name('locale.switch');
 
 // `verified`: user dengan email belum terverifikasi diarahkan ke verification.notice.
-Route::middleware(['auth', 'verified'])->group(function () {
+// `activity.page`: akses menu dicatat ke Audit Trail (.prd/feature/09-audit-trail.md FR-ACT-03).
+Route::middleware(['auth', 'verified', 'activity.page'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     // Tutorial penggunaan aplikasi (mode baca), dibuka di tab baru dari ikon navbar.
