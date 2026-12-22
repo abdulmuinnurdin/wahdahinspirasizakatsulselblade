@@ -102,6 +102,20 @@ class UserActivityLogControllerTest extends TestCase
         $this->assertSame(['november'], $this->activities($response));
     }
 
+    /** §25 D-15: tanggal filter = tanggal WITA, sama dengan tab Perubahan Data. */
+    public function test_date_filter_follows_wita_local_dates(): void
+    {
+        $viewer = $this->viewer();
+        $this->activityAt('2026-12-19 23:30:00', 'wita.morning');   // 20 Des 07:30 WITA
+        $this->activityAt('2026-12-20 15:30:00', 'wita.late');      // 20 Des 23:30 WITA
+        $this->activityAt('2026-12-20 16:30:00', 'wita.next_day');  // 21 Des 00:30 WITA
+        $this->activityAt('2026-12-19 15:59:59', 'wita.day_before'); // 19 Des 23:59 WITA
+
+        $response = $this->listAs($viewer, '?filter[date_from]=2026-12-20&filter[date_to]=2026-12-20');
+
+        $this->assertEqualsCanonicalizing(['wita.morning', 'wita.late'], $this->activities($response));
+    }
+
     public function test_trace_id_filter_is_not_limited_by_the_default_range(): void
     {
         $viewer = $this->viewer();

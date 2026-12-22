@@ -12402,19 +12402,19 @@
                                     "key": "filter[date_from]",
                                     "value": "2026-12-16",
                                     "disabled": true,
-                                    "description": "Y-m-d"
+                                    "description": "Y-m-d, tanggal WITA; format salah ditolak 400"
                                 },
                                 {
                                     "key": "filter[date_to]",
                                     "value": "2026-12-22",
                                     "disabled": true,
-                                    "description": "Y-m-d"
+                                    "description": "Y-m-d, tanggal WITA; format salah ditolak 400"
                                 },
                                 {
                                     "key": "filter[trace_id]",
                                     "value": "",
                                     "disabled": true,
-                                    "description": "UUID; Perubahan Data dari request yang sama dengan sebuah Aktivitas"
+                                    "description": "UUID (selain UUID ditolak 400); Perubahan Data dari request yang sama dengan sebuah Aktivitas"
                                 },
                                 {
                                     "key": "filter[search]",
