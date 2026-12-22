@@ -20,6 +20,24 @@ class AuditSensitiveDataTest extends TestCase
         $this->assertNull(AuditSensitiveData::mask(null));
     }
 
+    /** §25 D-11: nomor rekening hanya tersimpan 4 digit terakhir. */
+    public function test_mask_keeps_only_the_last_four_digits_of_an_account_number(): void
+    {
+        $this->assertSame(
+            ['account_number' => '****6789', 'account_name' => 'WIZ'],
+            AuditSensitiveData::mask(['account_number' => '7123456789', 'account_name' => 'WIZ']),
+        );
+        $this->assertSame(['account_number' => null], AuditSensitiveData::mask(['account_number' => null]));
+    }
+
+    public function test_last_four_ignores_separators_hides_short_numbers_and_is_idempotent(): void
+    {
+        $this->assertSame('****3456', AuditSensitiveData::lastFour('712-34 56'));
+        $this->assertSame('****', AuditSensitiveData::lastFour('1234'));
+        $this->assertSame('****6789', AuditSensitiveData::lastFour('****6789'));
+        $this->assertSame('****', AuditSensitiveData::lastFour('****'));
+    }
+
     public function test_notes_distinguish_filled_from_changed_and_skip_empty_fields(): void
     {
         app()->setLocale('id');
