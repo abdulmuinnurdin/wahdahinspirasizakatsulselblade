@@ -19,8 +19,9 @@ class AuditLogPolicy
         return $user->checkPermissionTo('audit-log.view', self::GUARD);
     }
 
+    /** §25 D-07: export Excel kedua tab Audit Trail. checkPermissionTo: dipakai juga oleh tombol di halaman. */
     public function export(User $user): bool
     {
-        return $user->hasPermissionTo('audit-log.export', self::GUARD);
+        return $user->checkPermissionTo('audit-log.export', self::GUARD);
     }
 }
