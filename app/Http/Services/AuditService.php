@@ -27,6 +27,12 @@ class AuditService
 
     private const USER_AGENT_MAX_LENGTH = 255;
 
+    public function __construct(private AuditOwnerUnitResolver $ownerUnitResolver) {}
+
+    /**
+     * $organizationUnitId diisi pemanggil bila unitnya sudah diketahui; kalau kosong,
+     * Unit Pemilik Log diturunkan dari Data Terkait atau Pelaku (BR-ACT-15).
+     */
     public function log(
         string $event,
         Model $auditable,
@@ -45,7 +51,7 @@ class AuditService
             'actor_name' => $actor?->name,
             'subject_user_id' => $subjectUser?->id,
             'subject_user_name' => $subjectUser?->name,
-            'organization_unit_id' => $organizationUnitId,
+            'organization_unit_id' => $organizationUnitId ?? $this->ownerUnitResolver->resolve($auditable, $actor instanceof User ? $actor : null),
             'event' => $event,
             'auditable_type' => $auditable::class,
             'auditable_id' => $auditable->getKey(),
