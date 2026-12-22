@@ -30,6 +30,18 @@ class UserActivityLogService
      */
     public function list(User $viewer, array $filters, int $size, int $page): LengthAwarePaginator
     {
+        return $this->filteredQuery($viewer, $filters)->paginate($size, ['*'], 'page', $page);
+    }
+
+    /**
+     * Query yang sama untuk listing dan export Excel (App\Exports\UserActivityLogExport,
+     * §25 D-07): scope unit viewer + filter + urutan terbaru. Aturan tanggal sama dengan list().
+     *
+     * @param  array{user_id?: int|null, category?: string|null, activity?: string|null, menu_key?: string|null, result?: string|null, organization_unit_id?: int|null, date_from?: string|null, date_to?: string|null, trace_id?: string|null, search?: string|null}  $filters
+     * @return Builder<UserActivityLog>
+     */
+    public function filteredQuery(User $viewer, array $filters): Builder
+    {
         $query = UserActivityLog::query()->with(['user', 'organizationUnit']);
 
         $this->scopeToViewer($query, $viewer);
@@ -59,7 +71,7 @@ class UserActivityLogService
             });
         }
 
-        return $query->orderByDesc('created_at')->orderByDesc('id')->paginate($size, ['*'], 'page', $page);
+        return $query->orderByDesc('created_at')->orderByDesc('id');
     }
 
     /**
