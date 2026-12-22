@@ -55,6 +55,8 @@ class MasterDataPagesSmokeTest extends TestCase
         // Halaman catat Transaksi Program dicek Policy create (PRD 22 FR-PHM-12).
         Permission::firstOrCreate(['name' => 'donation-transaction.create', 'guard_name' => 'web']);
         $user->givePermissionTo('donation-transaction.create');
+        // Tombol Tambah Donatur cepat dicek DonaturPolicy::create (PRD 22 FR-PHM-06).
+        Permission::firstOrCreate(['name' => 'donatur.create', 'guard_name' => 'web']);
 
         foreach (self::pageRoutes() as [$routeName]) {
             $this->actingAs($user)->get(route($routeName))->assertOk();

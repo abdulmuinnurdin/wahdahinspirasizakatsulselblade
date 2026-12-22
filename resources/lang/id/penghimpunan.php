@@ -90,7 +90,6 @@ return [
         'decision_rejected' => 'Ditolak',
     ],
 
-
     // Pundi Sedekah & Kotak Amal (FR-PHM-03/04). Untuk Kotak Amal, Donatur tampil sebagai "Lokasi".
     'zisco' => [
         'menu' => 'Zisco',
@@ -144,5 +143,17 @@ return [
         'status_changed' => 'Status berhasil diubah.',
         'inactive_readonly_hint' => 'Pundi/Kotak ini sudah tidak aktif sehingga tidak dapat diubah.',
         'status_changed_at_label' => 'Status diubah pada',
+    ],
+
+    // Modal Tambah Donatur cepat (FR-PHM-06), dipakai form Transaksi Program & Pundi/Kotak.
+    'quick_donatur' => [
+        'open_action' => 'Tambah Donatur cepat',
+        'title' => 'Tambah Donatur cepat',
+        'hint' => 'Isi data minimal. Data lengkap (alamat, identitas, dll.) dapat dilengkapi nanti di menu Donatur.',
+        'kotak_amal_type_hint' => 'Kotak Amal hanya untuk Donatur bukan Individu.',
+        'outlet_from_unit' => 'Gerai mengikuti unit pencatat.',
+        'outlet_empty' => 'Tidak ada Gerai dalam cakupan unit ini.',
+        'cancel' => 'Batal',
+        'created' => 'Donatur :name berhasil disimpan dan dipilih.',
     ],
 ];

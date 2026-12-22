@@ -6,6 +6,7 @@ use App\Models\DonationTransaction\DonationTransaction;
 use App\Models\DonaturCategory\DonaturCategory;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Spatie\Permission\Models\Permission;
 use Tests\Concerns\BuildsPenghimpunanScenario;
 use Tests\Concerns\BuildsRegionalScope;
 use Tests\TestCase;
@@ -24,6 +25,8 @@ class ProgramTransactionControllerTest extends TestCase
         parent::setUp();
 
         $this->buildPenghimpunanUnits();
+        // Halaman create mengecek DonaturPolicy::create (tombol Tambah Donatur cepat).
+        Permission::findOrCreate('donatur.create', 'web');
         $this->recorder = $this->unitUser($this->units['outletA'], self::PERMISSIONS);
     }
 

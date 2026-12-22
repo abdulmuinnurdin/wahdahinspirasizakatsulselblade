@@ -10,6 +10,7 @@ use App\Models\Province\Province;
 use App\Models\User;
 use App\Support\TraceId;
 use App\Support\TransactionRetry;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Pagination\LengthAwarePaginator;
@@ -36,6 +37,7 @@ class DonaturService
         private OrganizationUnitAccessService $accessService,
         private FileUploadService $fileUploadService,
         private AuditService $auditService,
+        private OrganizationUnitService $organizationUnitService,
     ) {}
 
     /**
@@ -140,6 +142,79 @@ class DonaturService
         );
 
         return $donatur->load('categories');
+    }
+
+    /**
+     * PRD 22 FR-PHM-06 (Tambah Donatur cepat): lengkapi atribut modal (nama, no HP, jenis,
+     * Kategori, outlet) jadi atribut create() PRD 14. Outlet diambil dari unit pencatat
+     * bila unit itu Gerai, kalau tidak wajib dipilih user. Negara/Provinsi/Kota diturunkan
+     * dari outlet (BR-DNT-03-05 otomatis konsisten), alamat dibiarkan kosong. Scope outlet
+     * tetap dicek pemanggil lewat DonaturPolicy::canCreateForOutlet() sebelum create().
+     */
+    public function quickCreateAttributes(array $attributes): array
+    {
+        $unitId = $attributes['organization_unit_id'] ?? null;
+        unset($attributes['organization_unit_id']);
+
+        $outletFromUnit = $unitId !== null
+            ? OrganizationUnit::query()
+                ->whereKey($unitId)
+                ->where('unit_type', OrganizationUnit::TYPE_OUTLET)
+                ->value('outlet_id')
+            : null;
+
+        if ($outletFromUnit !== null) {
+            $attributes['outlet_id'] = (int) $outletFromUnit;
+        }
+
+        $outlet = filled($attributes['outlet_id'] ?? null)
+            ? Outlet::query()->with('city.province')->find($attributes['outlet_id'])
+            : null;
+
+        if ($outlet === null) {
+            throw ValidationException::withMessages([
+                'data.attributes.outlet_id' => [__('validation.required', ['attribute' => __('validation.attributes.outlet_id')])],
+            ]);
+        }
+
+        return $attributes + [
+            'address' => null,
+            'city_id' => $outlet->city_id,
+            'province_id' => $outlet->city->province_id,
+            'country_id' => $outlet->city->province->country_id,
+        ];
+    }
+
+    /**
+     * Pilihan outlet modal Tambah Donatur cepat: Gerai aktif dalam scope user (BR-DNT-13),
+     * dipersempit ke Gerai di bawah unit pencatat bila `$organizationUnitId` diisi.
+     *
+     * @return array{outlets: EloquentCollection<int, Outlet>, fixed: bool}
+     */
+    public function quickOutletOptions(User $user, ?int $organizationUnitId): array
+    {
+        $outletIds = $this->accessibleOutletIds($user);
+        $fixed = false;
+
+        if ($organizationUnitId !== null) {
+            $unit = OrganizationUnit::query()->find($organizationUnitId, ['id', 'unit_type', 'outlet_id']);
+            $fixed = $unit?->unit_type === OrganizationUnit::TYPE_OUTLET;
+
+            $unitOutletIds = $unit === null ? collect() : OrganizationUnit::query()
+                ->whereIn('id', $this->organizationUnitService->descendantIdsWithSelf($unit->id))
+                ->where('unit_type', OrganizationUnit::TYPE_OUTLET)
+                ->pluck('outlet_id');
+
+            $outletIds = $outletIds->intersect($unitOutletIds)->values();
+        }
+
+        $outlets = Outlet::query()
+            ->whereIn('id', $outletIds)
+            ->when(! $fixed, fn ($query) => $query->where('is_active', true))
+            ->orderBy('name')
+            ->get();
+
+        return ['outlets' => $outlets, 'fixed' => $fixed && $outlets->isNotEmpty()];
     }
 
     public function update(Donatur $donatur, array $attributes): Donatur

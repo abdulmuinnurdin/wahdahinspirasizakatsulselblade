@@ -72,6 +72,9 @@ $config = [
                         <select class="form-control" id="tx-donatur">
                             <option value="">{{ __('penghimpunan.program_transactions.donatur_select_placeholder') }}</option>
                         </select>
+                        @can('create', \App\Models\Donatur\Donatur::class)
+                        <button type="button" class="btn btn-default btn-sm m-t-5" id="tx-quick-donatur"><i class="fa fa-plus-circle m-r-5"></i>{{ __('penghimpunan.quick_donatur.open_action') }}</button>
+                        @endcan
                     </div>
 
                     <div class="form-group">
@@ -147,6 +150,10 @@ $config = [
         </div>
     </div>
 </div>
+
+@can('create', \App\Models\Donatur\Donatur::class)
+@include('penghimpunan.partials.quick-donatur-modal')
+@endcan
 @endsection
 
 @push('scripts')
@@ -282,6 +289,20 @@ $config = [
                     .val(String(result.data.data.id));
             });
         }
+
+        // FR-PHM-06: Tambah Donatur cepat — Donatur baru langsung terpilih tanpa reload.
+        $('#tx-quick-donatur').on('click', function () {
+            window.QuickDonaturModal.open({
+                unitId: $('#tx-unit').val() || null,
+                onCreated: function (resource) {
+                    $('#tx-donatur').find('option[value="' + resource.id + '"]').remove();
+                    $('#tx-donatur')
+                        .append($('<option>').val(resource.id).text(resource.attributes.name + ' (' + resource.attributes.donatur_code + ')'))
+                        .val(String(resource.id))
+                        .trigger('change');
+                },
+            });
+        });
 
         $('#tx-donatur-search').on('input', function () {
             clearTimeout(state.donaturTimer);
