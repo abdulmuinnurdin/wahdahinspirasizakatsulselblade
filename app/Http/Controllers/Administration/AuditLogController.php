@@ -31,6 +31,8 @@ class AuditLogController extends Controller
             'canExportActivities' => $viewer->can('export', UserActivityLog::class),
             'canExportChanges' => $viewer->can('export', AuditLog::class),
             'exportMaxDays' => config('administration.audit_export_max_days'),
+            // FR-ACT-08: pilihan Arsip membaca tabel `_completed`, berisi log yang lebih tua dari masa retensi.
+            'archiveRetentionDays' => config('audit.retention_days'),
             'userOptions' => $options->users($viewer),
             'unitOptions' => $options->organizationUnits($viewer),
             'moduleOptions' => $options->modules(),
