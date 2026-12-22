@@ -203,6 +203,7 @@
                     </li>
                 </ul>
             </li>
+            @can('viewAny', App\Models\AuditLog\AuditLog::class)
             <li class="{{ request()->routeIs(['administration.audit-logs']) ? 'active' : '' }}">
                 <a href="#" class="material-ripple"><i class="material-icons">verified_user</i>
                     {{ __('administration.menu') }}<span class="fa arrow"></span></a>
@@ -212,6 +213,7 @@
                     </li>
                 </ul>
             </li>
+            @endcan
             <li class="nav-heading "> <span>{{ __('common.nav_heading_main') }}&nbsp;&nbsp;&nbsp;&nbsp;------</span></li>
             <li class="{{ request()->routeIs(['amil.*', 'donatur.*', 'mustahik.*']) ? 'active' : '' }}">
                 <a href="#" class="material-ripple"><i class="material-icons">folder</i>
