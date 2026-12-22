@@ -38,6 +38,16 @@ Audit Trail records **cannot be changed or deleted** from the application.
 
 Only the fields that **changed** are shown. Certain sensitive data is masked.
 
+## 4. Viewing the Archive
+
+Logs older than the retention period (365 days by default) are moved to the archive every day.
+
+1. In the data source choice above the filters, switch **Active data** to **Archive**.
+2. The date filters are cleared; fill in **From Date** and **To Date** to narrow the results.
+3. **Export Excel** also reads the archive while **Archive** is selected (the date range is still at most 31 days).
+
+The archive uses the same organization limits and sensitive-data masking as active data.
+
 ## Example
 
 > A Donor's address is suddenly different from usual.

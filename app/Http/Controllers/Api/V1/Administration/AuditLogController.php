@@ -3,20 +3,20 @@
 namespace App\Http\Controllers\Api\V1\Administration;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Api\ListAuditLogsRequest;
 use App\Http\Services\AuditLogService;
 use App\JsonApi\JsonApi;
 use App\JsonApi\Serializers\AuditLogSerializer;
-use App\Models\AuditLog\AuditLog;
-use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 
-/** FR-AUD-03/04 (.prd/feature/09-audit-trail.md): read-only, tidak ada store/update/destroy. */
+/**
+ * FR-AUD-03/04 (.prd/feature/09-audit-trail.md): read-only, tidak ada store/update/destroy.
+ * Permission dan `filter[source]` dicek di ListAuditLogsRequest.
+ */
 class AuditLogController extends Controller
 {
-    public function index(Request $request, AuditLogService $service)
+    public function index(ListAuditLogsRequest $request, AuditLogService $service)
     {
-        $this->authorize('viewAny', AuditLog::class);
-
         $size = min(
             $request->integer('page.size', config('administration.page_size.audit_logs')),
             config('administration.max_page_size'),
@@ -24,7 +24,7 @@ class AuditLogController extends Controller
         $page = max($request->integer('page.number', 1), 1);
 
         $paginator = $service->list($request->user(), [
-            'source' => $request->string('filter.source')->toString() === 'archive' ? 'archive' : null,
+            'source' => $request->source(),
             'actor_id' => $request->integer('filter.actor_id') ?: null,
             'subject_user_id' => $request->integer('filter.subject_user_id') ?: null,
             'auditable_type' => $request->string('filter.auditable_type')->toString() ?: null,

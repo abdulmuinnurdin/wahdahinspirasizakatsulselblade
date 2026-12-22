@@ -4,6 +4,7 @@ namespace App\Http\Requests\Administration;
 
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\Validator;
 
 /**
@@ -12,7 +13,8 @@ use Illuminate\Validation\Validator;
  * awal dan akhir), karena export diproses langsung tanpa queue. Hak akses dicek di
  * authorize() turunan (sebelum validasi), supaya user tanpa `audit-log.export` selalu 403.
  * Halaman memanggil endpoint dengan `Accept: application/json`, jadi kegagalan validasi
- * menjadi 422 JSON yang pesannya ditampilkan sebagai toast.
+ * menjadi 422 JSON yang pesannya ditampilkan sebagai toast. `filter[source]` = `archive`
+ * mengekspor arsip `_completed` (FR-ACT-08) dengan aturan rentang tanggal yang sama.
  */
 abstract class ExportAuditTrailRequest extends FormRequest
 {
@@ -22,7 +24,7 @@ abstract class ExportAuditTrailRequest extends FormRequest
     /** @return list<string> nama filter integer */
     abstract protected function integerFilters(): array;
 
-    /** @return list<string> nama filter teks (tanpa date_from/date_to) */
+    /** @return list<string> nama filter teks (tanpa source/date_from/date_to) */
     abstract protected function stringFilters(): array;
 
     /** @return array<string, mixed> */
@@ -30,6 +32,7 @@ abstract class ExportAuditTrailRequest extends FormRequest
     {
         return [
             'filter' => ['sometimes', 'array'],
+            'filter.source' => ['nullable', Rule::in(['live', 'archive'])],
             ...$this->filterRules(),
             'filter.date_from' => ['required', 'date_format:Y-m-d'],
             'filter.date_to' => ['required', 'date_format:Y-m-d', 'after_or_equal:filter.date_from'],
@@ -51,6 +54,7 @@ abstract class ExportAuditTrailRequest extends FormRequest
     public function attributes(): array
     {
         return [
+            'filter.source' => __('administration.audit_logs.filter_source'),
             'filter.date_from' => __('administration.audit_logs.filter_date_from'),
             'filter.date_to' => __('administration.audit_logs.filter_date_to'),
         ];
@@ -91,7 +95,7 @@ abstract class ExportAuditTrailRequest extends FormRequest
             $filters[$key] = $this->integer("filter.{$key}") ?: null;
         }
 
-        foreach ([...$this->stringFilters(), 'date_from', 'date_to'] as $key) {
+        foreach (['source', ...$this->stringFilters(), 'date_from', 'date_to'] as $key) {
             $filters[$key] = $this->string("filter.{$key}")->trim()->toString() ?: null;
         }
 

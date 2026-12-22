@@ -53,6 +53,17 @@ $resultBadgeClass = ['success' => 'label-success', 'denied' => 'label-warning', 
                     {{-- Tab Aktivitas User (FR-ACT-06) --}}
                     <div class="tab-pane fade in active" id="tab-activities">
                         <div class="row m-b-10">
+                            <div class="col-sm-3 m-b-5">
+                                <select class="form-control input-sm" id="act-filter-source" title="{{ __('administration.audit_logs.filter_source') }}">
+                                    <option value="live">{{ __('administration.audit_logs.source_live') }}</option>
+                                    <option value="archive">{{ __('administration.audit_logs.source_archive') }}</option>
+                                </select>
+                            </div>
+                            <div class="col-sm-9 m-b-5">
+                                <p class="text-info" id="act-archive-note" style="display:none; margin: 5px 0 0;"><small><i class="fa fa-archive m-r-5"></i>{{ __('administration.audit_logs.archive_note', ['days' => $archiveRetentionDays]) }}</small></p>
+                            </div>
+                        </div>
+                        <div class="row m-b-10">
                             <div class="col-sm-4 m-b-5">
                                 <input type="text" class="form-control input-sm" id="act-filter-search" placeholder="{{ __('administration.audit_logs.filter_activity_search_placeholder') }}">
                             </div>
@@ -105,7 +116,7 @@ $resultBadgeClass = ['success' => 'label-success', 'denied' => 'label-warning', 
                         </div>
                         <div class="row m-b-10">
                             <div class="col-sm-8">
-                                <p class="text-muted" style="margin-bottom: 0;"><small><i class="fa fa-filter m-r-5"></i>{{ __('administration.audit_logs.default_range_note', ['days' => config('administration.audit_default_days')]) }}</small></p>
+                                <p class="text-muted" id="act-default-range-note" style="margin-bottom: 0;"><small><i class="fa fa-filter m-r-5"></i>{{ __('administration.audit_logs.default_range_note', ['days' => config('administration.audit_default_days')]) }}</small></p>
                             </div>
                             @if ($canExportActivities)
                             <div class="col-sm-4 text-right">
@@ -152,6 +163,17 @@ $resultBadgeClass = ['success' => 'label-success', 'denied' => 'label-warning', 
 
                     {{-- Tab Perubahan Data (FR-AUD-03 + FR-ACT-06) --}}
                     <div class="tab-pane fade" id="tab-changes">
+                        <div class="row m-b-10">
+                            <div class="col-sm-3 m-b-5">
+                                <select class="form-control input-sm" id="md-filter-source" title="{{ __('administration.audit_logs.filter_source') }}">
+                                    <option value="live">{{ __('administration.audit_logs.source_live') }}</option>
+                                    <option value="archive">{{ __('administration.audit_logs.source_archive') }}</option>
+                                </select>
+                            </div>
+                            <div class="col-sm-9 m-b-5">
+                                <p class="text-info" id="md-archive-note" style="display:none; margin: 5px 0 0;"><small><i class="fa fa-archive m-r-5"></i>{{ __('administration.audit_logs.archive_note', ['days' => $archiveRetentionDays]) }}</small></p>
+                            </div>
+                        </div>
                         <div class="row m-b-10">
                             <div class="col-sm-4 m-b-5">
                                 <input type="text" class="form-control input-sm" id="md-filter-search" placeholder="{{ __('administration.audit_logs.filter_search_placeholder') }}">
@@ -392,10 +414,35 @@ $resultBadgeClass = ['success' => 'label-success', 'denied' => 'label-warning', 
          */
         function setTrace(prefix, state, traceId) {
             state.traceId = traceId;
-            $('#' + prefix + '-filter-date-from').val(traceId ? '' : DEFAULT_RANGE.date_from);
-            $('#' + prefix + '-filter-date-to').val(traceId ? '' : DEFAULT_RANGE.date_to);
+            resetDateRange(prefix, state);
             $('#' + prefix + '-trace-text').text(I18N.traceFilterActive.replace(':trace', traceId || ''));
             $('#' + prefix + '-trace-alert').toggle(!!traceId);
+        }
+
+        function isArchive(prefix) {
+            return $('#' + prefix + '-filter-source').val() === 'archive';
+        }
+
+        /**
+         * Rentang default (7 hari terakhir) hanya untuk data aktif. Saat tautan trace aktif atau sumber
+         * Arsip dipilih (FR-ACT-08: arsip = log yang lebih tua dari masa retensi), tanggal dikosongkan.
+         */
+        function resetDateRange(prefix, state) {
+            var clear = !!state.traceId || isArchive(prefix);
+            $('#' + prefix + '-filter-date-from').val(clear ? '' : DEFAULT_RANGE.date_from);
+            $('#' + prefix + '-filter-date-to').val(clear ? '' : DEFAULT_RANGE.date_to);
+        }
+
+        /** Pilihan sumber data (live / archive); dipakai tabel dan Export Excel lewat fungsi filter query yang sama. */
+        function setSource(prefix, state, source) {
+            $('#' + prefix + '-filter-source').val(source);
+            $('#' + prefix + '-archive-note').toggle(source === 'archive');
+            $('#' + prefix + '-default-range-note').toggle(source !== 'archive');
+            resetDateRange(prefix, state);
+        }
+
+        function sourceFilter(prefix) {
+            return isArchive(prefix) ? 'archive' : '';
         }
 
         function formatValue(value) {
@@ -450,6 +497,7 @@ $resultBadgeClass = ['success' => 'label-success', 'denied' => 'label-warning', 
 
         function activityFilterQuery() {
             var query = '';
+            query = addFilter(query, 'source', sourceFilter('act'));
             query = addFilter(query, 'search', $('#act-filter-search').val());
             query = addFilter(query, 'user_id', $('#act-filter-user').val());
             query = addFilter(query, 'category', $('#act-filter-category').val());
@@ -485,6 +533,7 @@ $resultBadgeClass = ['success' => 'label-success', 'denied' => 'label-warning', 
         }
 
         function openActivitiesForTrace(traceId) {
+            setSource('act', activities, $('#md-filter-source').val());
             setTrace('act', activities, traceId);
             $('#tab-link-activities').tab('show');
             loadActivities(1);
@@ -560,6 +609,7 @@ $resultBadgeClass = ['success' => 'label-success', 'denied' => 'label-warning', 
 
         function changeFilterQuery() {
             var query = '';
+            query = addFilter(query, 'source', sourceFilter('md'));
             query = addFilter(query, 'search', $('#md-filter-search').val());
             query = addFilter(query, 'event', $('#md-filter-event').val());
             query = addFilter(query, 'auditable_type', $('#md-filter-module').val());
@@ -596,6 +646,7 @@ $resultBadgeClass = ['success' => 'label-success', 'denied' => 'label-warning', 
         }
 
         function openChangesForTrace(traceId) {
+            setSource('md', changes, $('#act-filter-source').val());
             setTrace('md', changes, traceId);
             changes.loaded = true;
             $('#tab-link-changes').tab('show');
@@ -607,6 +658,8 @@ $resultBadgeClass = ['success' => 'label-success', 'denied' => 'label-warning', 
         $('#md-filter-apply').on('click', function() { loadChanges(1); });
         $('#act-export').on('click', function() { exportExcel($(this), $(this).data('url'), activityFilterQuery()); });
         $('#md-export').on('click', function() { exportExcel($(this), $(this).data('url'), changeFilterQuery()); });
+        $('#act-filter-source').on('change', function() { setSource('act', activities, $(this).val()); loadActivities(1); });
+        $('#md-filter-source').on('change', function() { setSource('md', changes, $(this).val()); loadChanges(1); });
         $('#act-trace-clear').on('click', function() { setTrace('act', activities, null); loadActivities(1); });
         $('#md-trace-clear').on('click', function() { setTrace('md', changes, null); loadChanges(1); });
 

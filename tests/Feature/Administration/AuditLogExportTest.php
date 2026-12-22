@@ -196,6 +196,92 @@ class AuditLogExportTest extends TestCase
         });
     }
 
+    public function test_archive_export_reads_only_archived_rows_within_unit_scope(): void
+    {
+        Excel::fake();
+        $this->buildUnits();
+        $old = '2025-11-10 10:00:00';
+        $archiveRange = 'filter[source]=archive&filter[date_from]=2025-11-01&filter[date_to]=2025-11-30';
+
+        foreach ($this->units as $name => $unit) {
+            UserActivityLog::factory()->create(['organization_unit_id' => $unit->id, 'activity' => "archived.{$name}", 'created_at' => $old]);
+            AuditLog::factory()->create(['organization_unit_id' => $unit->id, 'event' => "archived.{$name}", 'created_at' => $old]);
+        }
+        $this->artisan('audit:archive')->assertSuccessful();
+
+        UserActivityLog::factory()->create(['organization_unit_id' => $this->units['own']->id, 'activity' => 'live.own']);
+        AuditLog::factory()->create(['organization_unit_id' => $this->units['own']->id, 'event' => 'live.own']);
+
+        $admin = $this->userWithProvinceScope($this->units['own'], ['audit-log.view', 'audit-log.export']);
+
+        $this->exportActivities($admin, $archiveRange)->assertOk();
+        Excel::assertDownloaded('audit-activities-archive_2025-11-01_2025-11-30.xlsx', function (UserActivityLogExport $export) {
+            $this->assertEqualsCanonicalizing(['archived.own', 'archived.child'], $export->query()->pluck('activity')->all());
+
+            return true;
+        });
+
+        $this->exportChanges($admin, $archiveRange)->assertOk();
+        Excel::assertDownloaded('audit-changes-archive_2025-11-01_2025-11-30.xlsx', function (AuditLogExport $export) {
+            $this->assertEqualsCanonicalizing(['archived.own', 'archived.child'], $export->query()->pluck('event')->all());
+
+            return true;
+        });
+
+        // Tanpa source (data aktif), rentang yang sama tidak berisi apa pun karena barisnya sudah diarsip.
+        $this->exportChanges($admin, 'filter[date_from]=2025-11-01&filter[date_to]=2025-11-30')->assertOk();
+        Excel::assertDownloaded('audit-changes_2025-11-01_2025-11-30.xlsx', function (AuditLogExport $export) {
+            $this->assertSame([], $export->query()->pluck('event')->all());
+
+            return true;
+        });
+
+        $recorded = UserActivityLog::query()->where('activity', 'audit.exported')->oldest('id')->first();
+        $this->assertSame(2, $recorded->metadata['export_rows']);
+        $this->assertEqualsCanonicalizing(['source', 'date_from', 'date_to'], $recorded->metadata['filters']);
+    }
+
+    public function test_real_xlsx_file_is_downloaded_from_the_archive(): void
+    {
+        UserActivityLog::factory()->create(['activity' => 'archived.activity', 'created_at' => '2025-11-10 10:00:00']);
+        AuditLog::factory()->create(['event' => 'archived.change', 'created_at' => '2025-11-10 10:00:00']);
+        $this->artisan('audit:archive')->assertSuccessful();
+        $user = $this->exporter();
+        $range = 'filter[source]=archive&filter[date_from]=2025-11-01&filter[date_to]=2025-11-30';
+
+        foreach (['activities' => $this->exportActivities($user, $range), 'changes' => $this->exportChanges($user, $range)] as $prefix => $response) {
+            $response->assertOk();
+            $this->assertStringContainsString("audit-{$prefix}-archive_2025-11-01_2025-11-30.xlsx", (string) $response->headers->get('Content-Disposition'));
+
+            $sheet = IOFactory::load($response->baseResponse->getFile()->getPathname())->getActiveSheet();
+            $this->assertSame(2, $sheet->getHighestDataRow());
+        }
+    }
+
+    public function test_archive_export_keeps_the_31_day_rule(): void
+    {
+        Excel::fake();
+
+        $this->exportChanges($this->exporter('id'), 'filter[source]=archive&filter[date_from]=2025-10-01&filter[date_to]=2025-11-30')
+            ->assertStatus(422)
+            ->assertJsonValidationErrors(['filter.date_to' => 'Rentang tanggal export maksimal 31 hari.']);
+    }
+
+    public function test_export_with_unknown_source_is_rejected(): void
+    {
+        Excel::fake();
+        $user = $this->exporter('id');
+
+        $this->exportActivities($user, self::RANGE.'&filter[source]=other')
+            ->assertStatus(422)
+            ->assertJsonValidationErrors(['filter.source']);
+        $this->exportChanges($user, self::RANGE.'&filter[source]=other')
+            ->assertStatus(422)
+            ->assertJsonValidationErrors(['filter.source']);
+
+        $this->assertSame(0, UserActivityLog::query()->where('activity', 'audit.exported')->count());
+    }
+
     public function test_activity_rows_are_human_readable_and_never_contain_email_hash_or_metadata(): void
     {
         Excel::fake();

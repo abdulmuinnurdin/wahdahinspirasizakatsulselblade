@@ -104,6 +104,40 @@ class AuditLogControllerTest extends TestCase
             ->assertDontSee('Semua kategori');
     }
 
+    /** FR-ACT-08: pilihan sumber Data aktif / Arsip di kedua tab, ikut dikirim sebagai filter[source]. */
+    public function test_page_renders_source_selector_on_both_tabs_in_indonesian(): void
+    {
+        config(['audit.retention_days' => 400]);
+        $user = $this->userWithPermissions(['audit-log.view']);
+        $user->update(['language' => 'id']);
+
+        $this->actingAs($user)
+            ->get(route('administration.audit-logs'))
+            ->assertOk()
+            ->assertSeeInOrder(['id="act-filter-source"', 'value="live"', 'Data aktif', 'value="archive"', 'Arsip'], false)
+            ->assertSeeInOrder(['id="md-filter-source"', 'value="live"', 'Data aktif', 'value="archive"', 'Arsip'], false)
+            ->assertSee('id="act-archive-note"', false)
+            ->assertSee('id="md-archive-note"', false)
+            ->assertSee('Arsip berisi log yang lebih tua dari 400 hari.')
+            ->assertSee("addFilter(query, 'source', sourceFilter('act'))", false)
+            ->assertSee("addFilter(query, 'source', sourceFilter('md'))", false);
+    }
+
+    public function test_page_renders_source_selector_in_english(): void
+    {
+        config(['audit.retention_days' => 365]);
+        $user = $this->userWithPermissions(['audit-log.view']);
+        $user->update(['language' => 'en']);
+
+        $this->actingAs($user)
+            ->get(route('administration.audit-logs'))
+            ->assertOk()
+            ->assertSeeInOrder(['id="act-filter-source"', 'Active data', 'Archive'], false)
+            ->assertSeeInOrder(['id="md-filter-source"', 'Active data', 'Archive'], false)
+            ->assertSee('The archive holds logs older than 365 days.')
+            ->assertDontSee('Data aktif');
+    }
+
     /** §25 D-03: Akun Terhapus tetap bisa dipilih sebagai filter, dengan penanda "(dihapus)". */
     public function test_user_filter_lists_deleted_accounts_with_marker(): void
     {
