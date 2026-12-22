@@ -12,7 +12,8 @@ use App\Models\User;
  * `assign` = bagi tugas, ganti petugas, jadwal manual, ubah tanggal (FR-PHM-05).
  * `record` = catat hasil jadwal yang petugasnya adalah Amil milik user sendiri (tanpa syarat
  * scope: petugas boleh berasal dari unit di bawah unit pemilik, BR-PHM-13). `record-on-behalf`
- * = admin mencatat atas nama petugas, dalam scope unit pemilik (BR-PHM-14).
+ * = admin mencatat atas nama petugas, dalam scope unit pemilik (BR-PHM-14), dan juga
+ * mencatat koreksi (BR-PHM-28).
  */
 class PickupSchedulePolicy
 {
@@ -72,6 +73,17 @@ class PickupSchedulePolicy
     {
         return $user->checkPermissionTo('pickup-schedule.record-on-behalf', self::GUARD)
             && $this->inScope($user, $schedule);
+    }
+
+    /**
+     * "Catat koreksi" (BR-PHM-28): Transaksi Zisco pengganti untuk jadwal yang sudah selesai.
+     * Spec tidak menyebut permission khusus; dipakai `pickup-schedule.record-on-behalf` dalam
+     * scope unit pemilik (admin unit yang boleh mencatat hasil atas nama petugas), karena
+     * koreksi dilakukan dari halaman History Pundi/Kotak di portal, bukan oleh petugas.
+     */
+    public function correct(User $user, PickupSchedule $schedule): bool
+    {
+        return $this->recordsOnBehalf($user, $schedule);
     }
 
     private function inScope(User $user, PickupSchedule $schedule): bool

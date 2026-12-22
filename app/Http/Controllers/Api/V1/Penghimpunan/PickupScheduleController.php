@@ -6,8 +6,10 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\AssignPickupScheduleRequest;
 use App\Http\Requests\Api\BulkAssignPickupScheduleRequest;
 use App\Http\Requests\Api\RecordPickupResultRequest;
+use App\Http\Requests\Api\StorePickupCorrectionRequest;
 use App\Http\Requests\Api\StorePickupScheduleRequest;
 use App\Http\Requests\Api\UpdatePickupScheduleRequest;
+use App\Http\Services\PickupCorrectionService;
 use App\Http\Services\PickupResultService;
 use App\Http\Services\PickupScheduleService;
 use App\JsonApi\JsonApi;
@@ -202,6 +204,26 @@ class PickupScheduleController extends Controller
                 'next_pickup_schedule_id' => $result['next_schedule'] ? (string) $result['next_schedule']->id : null,
             ],
         ]));
+    }
+
+    /**
+     * "Catat koreksi" (BR-PHM-28): Transaksi Zisco pengganti dengan `pickup_schedule_id` sama,
+     * tanpa jadwal baru. Respons: transaksi baru (201), jadwal di `included`.
+     */
+    public function storeCorrection(StorePickupCorrectionRequest $request, PickupSchedule $pickupSchedule, PickupScheduleService $scheduleService, PickupCorrectionService $correctionService)
+    {
+        $this->authorize('correct', $pickupSchedule);
+
+        $transaction = $correctionService->record($request->user(), $pickupSchedule, $request->validated('data.attributes'));
+        $schedule = $scheduleService->show($pickupSchedule->refresh());
+
+        return JsonApi::response(
+            JsonApi::document(DonationTransactionSerializer::resource($transaction), [
+                'included' => [PickupScheduleSerializer::resource($schedule), ...PickupScheduleSerializer::included([$schedule])],
+            ]),
+            201,
+            ['Location' => url("/api/v1/donation-transactions/{$transaction->id}")],
+        );
     }
 
     private function single(PickupSchedule $schedule, int $status = 200, array $headers = [])
