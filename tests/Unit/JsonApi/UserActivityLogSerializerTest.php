@@ -66,7 +66,7 @@ class UserActivityLogSerializerTest extends TestCase
         $log = UserActivityLog::factory()->system()->make(['menu_key' => 'donatur.index']);
         $attributes = UserActivityLogSerializer::resource($log)['attributes'];
 
-        $this->assertSame('Opened the Donatur menu', $attributes['activity_description']);
+        $this->assertSame('Opened the '.__('donatur.menu', [], 'en').' menu', $attributes['activity_description']);
         $this->assertSame('System', $attributes['user_display_name']);
         $this->assertSame('Success', $attributes['result_label']);
     }

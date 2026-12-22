@@ -67,7 +67,7 @@ final class UserActivityDescription
     }
 
     /**
-     * Label menu dari menu_key. Pemetaan route → label menu (FR-ACT-03) dicari di
+     * Label menu dari menu_key: pemetaan `config('audit.menus')` (AuditMenu), lalu
      * `activity_logs.menus.{menu_key}`; tanpa pemetaan, nama dibentuk dari menu_key itu sendiri
      * (mis. `master-data.countries` → "Master Data Countries").
      */
@@ -75,6 +75,13 @@ final class UserActivityDescription
     {
         if ($menuKey === null || $menuKey === '') {
             return null;
+        }
+
+        // Pemetaan menu dari RecordPageView (config('audit.menus'), FR-ACT-03) didahulukan.
+        $audit = app(AuditMenu::class);
+
+        if ($audit->labelKey($menuKey) !== null) {
+            return $audit->label($menuKey);
         }
 
         $key = self::LANG.'.menus.'.$menuKey;
