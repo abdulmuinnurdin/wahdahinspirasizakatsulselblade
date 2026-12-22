@@ -81,6 +81,8 @@ class RecordWriteActionRouteGuardTest extends TestCase
         $this->assertTrue($this->recordsActions($routes['POST profile/two-factor/confirm']));
         $this->assertTrue($this->recordsActions($routes['POST api/v1/auth/two-factor/confirm']));
         $this->assertTrue($this->recordsActions(Route::getRoutes()->getByName('locale.switch')));
+        $this->assertTrue($this->recordsActions($routes['POST email/resend']));
+        $this->assertTrue($this->recordsActions($routes['POST password/confirm']));
     }
 
     public function test_exclusion_list_only_names_existing_write_routes(): void

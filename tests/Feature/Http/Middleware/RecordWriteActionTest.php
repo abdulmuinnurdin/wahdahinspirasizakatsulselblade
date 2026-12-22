@@ -236,6 +236,17 @@ class RecordWriteActionTest extends TestCase
         $this->assertSame(UserActivityLog::RESULT_SUCCESS, $row->result);
     }
 
+    public function test_resend_verification_email_by_logged_in_user_records_action(): void
+    {
+        $user = User::factory()->unverified()->create();
+
+        $this->actingAs($user)->post(route('verification.resend'))->assertRedirect();
+
+        $row = $this->actionRows()->sole();
+        $this->assertSame('/email/resend', $row->route);
+        $this->assertSame(UserActivityLog::RESULT_SUCCESS, $row->result);
+    }
+
     public function test_api_two_factor_management_is_recorded_as_action(): void
     {
         $user = User::factory()->create();

@@ -57,7 +57,12 @@ Route::get('/', function () {
 
 // OQ-LGN-02/03 (.prd/Fix/PRD-Login.md): self-registration publik dimatikan (akun
 // diprovisioning admin lewat UserService), verifikasi email diaktifkan.
-Auth::routes(['register' => false, 'verify' => true]);
+// `activity.action`: konfirmasi password dan kirim ulang email verifikasi (user login, belum
+// dicatat sebagai `auth`) jadi baris `action` (BR-ACT-07). Login/logout/reset password ada
+// di RecordWriteAction::EXCLUDED_ROUTES karena sudah dicatat sebagai kategori `auth`.
+Route::middleware('activity.action')->group(function () {
+    Auth::routes(['register' => false, 'verify' => true]);
+});
 
 // Login challenge 2FA — berdiri sendiri dari LoginController, middleware 'guest' sama
 // seperti login (lihat TwoFactorChallengeController::__construct()).

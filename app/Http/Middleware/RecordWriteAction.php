@@ -48,8 +48,6 @@ class RecordWriteAction
         'POST logout',
         'POST password/email',
         'POST password/reset',
-        'POST password/confirm',
-        'POST email/resend',
         'POST two-factor-challenge',
         'POST two-factor-challenge/resend',
         // API v1 (Sanctum).
