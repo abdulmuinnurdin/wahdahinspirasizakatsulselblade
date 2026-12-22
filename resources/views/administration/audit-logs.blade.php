@@ -23,7 +23,14 @@ $i18n = [
 'viewActivity' => __('administration.audit_logs.view_activity'),
 'traceFilterActive' => __('administration.audit_logs.trace_filter_active', ['trace' => ':trace']),
 'noFieldChanges' => __('administration.audit_logs.no_field_changes'),
+'exportExcel' => __('administration.audit_logs.export_excel'),
+'exporting' => __('administration.audit_logs.exporting'),
+'exportSuccess' => __('administration.audit_logs.export_success'),
+'exportFailed' => __('administration.audit_logs.export_failed'),
+'exportForbidden' => __('administration.audit_logs.export_forbidden'),
+'exportTooMany' => __('administration.audit_logs.export_too_many'),
 ];
+
 $resultBadgeClass = ['success' => 'label-success', 'denied' => 'label-warning', 'failed' => 'label-danger'];
 @endphp
 
@@ -96,7 +103,16 @@ $resultBadgeClass = ['success' => 'label-success', 'denied' => 'label-warning', 
                                 <button type="button" class="btn btn-sm btn-primary" id="act-filter-apply" title="{{ __('administration.audit_logs.filter_apply') }}"><i class="fa fa-search"></i></button>
                             </div>
                         </div>
-                        <p class="text-muted m-b-10"><small><i class="fa fa-filter m-r-5"></i>{{ __('administration.audit_logs.default_range_note', ['days' => config('administration.audit_default_days')]) }}</small></p>
+                        <div class="row m-b-10">
+                            <div class="col-sm-8">
+                                <p class="text-muted" style="margin-bottom: 0;"><small><i class="fa fa-filter m-r-5"></i>{{ __('administration.audit_logs.default_range_note', ['days' => config('administration.audit_default_days')]) }}</small></p>
+                            </div>
+                            @if ($canExportActivities)
+                            <div class="col-sm-4 text-right">
+                                <button type="button" class="btn btn-sm btn-success" id="act-export" data-url="{{ route('administration.audit-logs.export.activities') }}" title="{{ __('administration.audit_logs.export_range_too_wide', ['days' => $exportMaxDays]) }}"><i class="fa fa-file-excel-o m-r-5"></i>{{ __('administration.audit_logs.export_excel') }}</button>
+                            </div>
+                            @endif
+                        </div>
 
                         <div class="alert alert-info" id="act-trace-alert" style="display:none;">
                             <i class="fa fa-link m-r-5"></i><span id="act-trace-text"></span>
@@ -188,6 +204,14 @@ $resultBadgeClass = ['success' => 'label-success', 'denied' => 'label-warning', 
                             </div>
                         </div>
 
+                        @if ($canExportChanges)
+                        <div class="row m-b-10">
+                            <div class="col-sm-12 text-right">
+                                <button type="button" class="btn btn-sm btn-success" id="md-export" data-url="{{ route('administration.audit-logs.export.changes') }}" title="{{ __('administration.audit_logs.export_range_too_wide', ['days' => $exportMaxDays]) }}"><i class="fa fa-file-excel-o m-r-5"></i>{{ __('administration.audit_logs.export_excel') }}</button>
+                            </div>
+                        </div>
+                        @endif
+
                         <div class="alert alert-info" id="md-trace-alert" style="display:none;">
                             <i class="fa fa-link m-r-5"></i><span id="md-trace-text"></span>
                             <button type="button" class="btn btn-xs btn-default m-l-5" id="md-trace-clear"><i class="fa fa-unlink m-r-5"></i>{{ __('administration.audit_logs.clear_trace') }}</button>
@@ -260,6 +284,13 @@ $resultBadgeClass = ['success' => 'label-success', 'denied' => 'label-warning', 
         var RESULT_BADGE = @json($resultBadgeClass);
         var I18N = @json($i18n);
 
+        toastr.options = {
+            closeButton: true,
+            progressBar: true,
+            positionClass: 'toast-top-right',
+            timeOut: 3000,
+        };
+
         function apiRequest(method, url) {
             var deferred = $.Deferred();
 
@@ -278,6 +309,59 @@ $resultBadgeClass = ['success' => 'label-success', 'denied' => 'label-warning', 
 
         function addFilter(url, name, value) {
             return value ? url + '&filter[' + name + ']=' + encodeURIComponent(value) : url;
+        }
+
+        function exportErrorMessage(status, body) {
+            if (status === 403) { return I18N.exportForbidden; }
+            if (status === 429) { return I18N.exportTooMany; }
+
+            if (status === 422 && body && body.errors) {
+                var fields = Object.keys(body.errors);
+                if (fields.length > 0 && body.errors[fields[0]].length > 0) { return body.errors[fields[0]][0]; }
+            }
+
+            return I18N.exportFailed;
+        }
+
+        function fileNameFrom(response, fallback) {
+            var match = /filename="?([^";]+)"?/i.exec(response.headers.get('Content-Disposition') || '');
+
+            return match ? match[1] : fallback;
+        }
+
+        /**
+         * Export Excel (§25 D-07) dengan filter yang sedang aktif di tab. Lewat fetch (bukan link
+         * biasa) supaya error 422 rentang tanggal / 403 / 429 tampil sebagai toast, bukan halaman baru.
+         */
+        function exportExcel($button, baseUrl, filterQuery) {
+            var original = $button.html();
+            $button.prop('disabled', true).html('<i class="fa fa-spinner fa-spin m-r-5"></i>' + I18N.exporting);
+
+            var restore = function() { $button.prop('disabled', false).html(original); };
+
+            fetch(baseUrl + '?' + filterQuery.replace(/^&/, ''), {
+                credentials: 'same-origin',
+                headers: { 'Accept': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+            }).then(function(response) {
+                if (!response.ok) {
+                    return response.json().catch(function() { return null; }).then(function(body) {
+                        toastr.error(exportErrorMessage(response.status, body));
+                    });
+                }
+
+                return response.blob().then(function(blob) {
+                    var link = document.createElement('a');
+                    link.href = URL.createObjectURL(blob);
+                    link.download = fileNameFrom(response, 'audit-trail.xlsx');
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                    setTimeout(function() { URL.revokeObjectURL(link.href); }, 1000);
+                    toastr.success(I18N.exportSuccess);
+                });
+            }).catch(function() {
+                toastr.error(I18N.exportFailed);
+            }).then(restore, restore);
         }
 
         function renderPagination($pagination, state, pageSize, total, load) {
@@ -364,19 +448,25 @@ $resultBadgeClass = ['success' => 'label-success', 'denied' => 'label-warning', 
             });
         }
 
+        function activityFilterQuery() {
+            var query = '';
+            query = addFilter(query, 'search', $('#act-filter-search').val());
+            query = addFilter(query, 'user_id', $('#act-filter-user').val());
+            query = addFilter(query, 'category', $('#act-filter-category').val());
+            query = addFilter(query, 'menu_key', $('#act-filter-menu').val());
+            query = addFilter(query, 'result', $('#act-filter-result').val());
+            query = addFilter(query, 'organization_unit_id', $('#act-filter-unit').val());
+            query = addFilter(query, 'date_from', $('#act-filter-date-from').val());
+            query = addFilter(query, 'date_to', $('#act-filter-date-to').val());
+            query = addFilter(query, 'trace_id', activities.traceId);
+
+            return query;
+        }
+
         function loadActivities(page) {
             activities.page = page || 1;
 
-            var url = '/user-activity-logs?page[number]=' + activities.page + '&page[size]=' + activities.pageSize;
-            url = addFilter(url, 'search', $('#act-filter-search').val());
-            url = addFilter(url, 'user_id', $('#act-filter-user').val());
-            url = addFilter(url, 'category', $('#act-filter-category').val());
-            url = addFilter(url, 'menu_key', $('#act-filter-menu').val());
-            url = addFilter(url, 'result', $('#act-filter-result').val());
-            url = addFilter(url, 'organization_unit_id', $('#act-filter-unit').val());
-            url = addFilter(url, 'date_from', $('#act-filter-date-from').val());
-            url = addFilter(url, 'date_to', $('#act-filter-date-to').val());
-            url = addFilter(url, 'trace_id', activities.traceId);
+            var url = '/user-activity-logs?page[number]=' + activities.page + '&page[size]=' + activities.pageSize + activityFilterQuery();
 
             $('#act-table-body').html('<tr><td colspan="9"><i class="fa fa-spinner fa-spin m-r-5"></i>' + I18N.loading + '</td></tr>');
 
@@ -468,20 +558,26 @@ $resultBadgeClass = ['success' => 'label-success', 'denied' => 'label-warning', 
             $('#md-detail-panel').show();
         }
 
+        function changeFilterQuery() {
+            var query = '';
+            query = addFilter(query, 'search', $('#md-filter-search').val());
+            query = addFilter(query, 'event', $('#md-filter-event').val());
+            query = addFilter(query, 'auditable_type', $('#md-filter-module').val());
+            query = addFilter(query, 'organization_unit_id', $('#md-filter-unit').val());
+            query = addFilter(query, 'actor_id', $('#md-filter-actor').val());
+            query = addFilter(query, 'subject_user_id', $('#md-filter-subject').val());
+            query = addFilter(query, 'date_from', $('#md-filter-date-from').val());
+            query = addFilter(query, 'date_to', $('#md-filter-date-to').val());
+            query = addFilter(query, 'trace_id', changes.traceId);
+
+            return query;
+        }
+
         function loadChanges(page) {
             changes.page = page || 1;
             changes.loaded = true;
 
-            var url = '/audit-logs?page[number]=' + changes.page + '&page[size]=' + changes.pageSize;
-            url = addFilter(url, 'search', $('#md-filter-search').val());
-            url = addFilter(url, 'event', $('#md-filter-event').val());
-            url = addFilter(url, 'auditable_type', $('#md-filter-module').val());
-            url = addFilter(url, 'organization_unit_id', $('#md-filter-unit').val());
-            url = addFilter(url, 'actor_id', $('#md-filter-actor').val());
-            url = addFilter(url, 'subject_user_id', $('#md-filter-subject').val());
-            url = addFilter(url, 'date_from', $('#md-filter-date-from').val());
-            url = addFilter(url, 'date_to', $('#md-filter-date-to').val());
-            url = addFilter(url, 'trace_id', changes.traceId);
+            var url = '/audit-logs?page[number]=' + changes.page + '&page[size]=' + changes.pageSize + changeFilterQuery();
 
             $('#md-table-body').html('<tr><td colspan="7"><i class="fa fa-spinner fa-spin m-r-5"></i>' + I18N.loading + '</td></tr>');
 
@@ -509,6 +605,8 @@ $resultBadgeClass = ['success' => 'label-success', 'denied' => 'label-warning', 
         // ---------------------------------------------------------------- Events
         $('#act-filter-apply').on('click', function() { loadActivities(1); });
         $('#md-filter-apply').on('click', function() { loadChanges(1); });
+        $('#act-export').on('click', function() { exportExcel($(this), $(this).data('url'), activityFilterQuery()); });
+        $('#md-export').on('click', function() { exportExcel($(this), $(this).data('url'), changeFilterQuery()); });
         $('#act-trace-clear').on('click', function() { setTrace('act', activities, null); loadActivities(1); });
         $('#md-trace-clear').on('click', function() { setTrace('md', changes, null); loadChanges(1); });
 

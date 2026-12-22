@@ -32,4 +32,17 @@ return [
 
     'audit_default_days' => (int) env('ADMINISTRATION_AUDIT_DEFAULT_DAYS', 7),
 
+    /*
+    |--------------------------------------------------------------------------
+    | Export Excel Audit Trail
+    |--------------------------------------------------------------------------
+    |
+    | §25 D-07: export kedua tab Audit Trail diproses langsung (tanpa queue), jadi
+    | rentang tanggal wajib diisi dan dibatasi N hari (termasuk tanggal awal dan
+    | akhir) supaya satu request tetap ringan.
+    |
+    */
+
+    'audit_export_max_days' => (int) env('ADMINISTRATION_AUDIT_EXPORT_MAX_DAYS', 31),
+
 ];

@@ -21,6 +21,19 @@ class AuditLogService
      */
     public function list(User $viewer, array $filters, int $size, int $page): LengthAwarePaginator
     {
+        return $this->filteredQuery($viewer, $filters)->paginate($size, ['*'], 'page', $page);
+    }
+
+    /**
+     * Query yang sama untuk listing dan export Excel (App\Exports\AuditLogExport, §25 D-07):
+     * scope unit viewer + filter + urutan terbaru. `id` ikut diurutkan supaya chunk export
+     * tidak melompati/menggandakan baris dengan created_at sama.
+     *
+     * @param  array{actor_id?: int|null, subject_user_id?: int|null, auditable_type?: string|null, event?: string|null, organization_unit_id?: int|null, date_from?: string|null, date_to?: string|null, trace_id?: string|null, search?: string|null}  $filters
+     * @return Builder<AuditLog>
+     */
+    public function filteredQuery(User $viewer, array $filters): Builder
+    {
         $model = ($filters['source'] ?? null) === 'archive' ? AuditLogCompleted::class : AuditLog::class;
         $query = $model::query()->with(['actor', 'subjectUser', 'organizationUnit']);
 
@@ -69,7 +82,7 @@ class AuditLogService
             });
         }
 
-        return $query->orderByDesc('created_at')->paginate($size, ['*'], 'page', $page);
+        return $query->orderByDesc('created_at')->orderByDesc('id');
     }
 
     /**

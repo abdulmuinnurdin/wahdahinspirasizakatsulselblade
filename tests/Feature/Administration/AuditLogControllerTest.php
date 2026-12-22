@@ -162,8 +162,8 @@ class AuditLogControllerTest extends TestCase
         $this->actingAs($user)
             ->get(route('administration.audit-logs'))
             ->assertOk()
-            ->assertSee("addFilter(url, 'trace_id', activities.traceId)", false)
-            ->assertSee("addFilter(url, 'trace_id', changes.traceId)", false)
+            ->assertSee("addFilter(query, 'trace_id', activities.traceId)", false)
+            ->assertSee("addFilter(query, 'trace_id', changes.traceId)", false)
             ->assertSee('Menampilkan baris dari request yang sama')
             ->assertSee('Hapus tautan');
     }

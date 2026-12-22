@@ -237,5 +237,13 @@ class AppServiceProvider extends ServiceProvider
                 config('rate-limit.email_verification.max_attempts'),
             )->by($request->user()?->id ?: $request->ip());
         });
+
+        // Export Excel Audit Trail (§25 D-07): sinkron, jadi dibatasi per user.
+        RateLimiter::for('audit-export', function (Request $request) {
+            return Limit::perMinutes(
+                config('rate-limit.audit_export.decay_minutes'),
+                config('rate-limit.audit_export.max_attempts'),
+            )->by($request->user()?->id ?: $request->ip());
+        });
     }
 }

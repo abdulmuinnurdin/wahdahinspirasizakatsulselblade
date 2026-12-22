@@ -18,4 +18,10 @@ class UserActivityLogPolicy
     {
         return $user->checkPermissionTo('audit-log.view', self::GUARD);
     }
+
+    /** §25 D-07: permission export sama dengan tab Perubahan Data (`audit-log.export`). */
+    public function export(User $user): bool
+    {
+        return $user->checkPermissionTo('audit-log.export', self::GUARD);
+    }
 }

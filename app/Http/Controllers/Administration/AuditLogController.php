@@ -27,6 +27,10 @@ class AuditLogController extends Controller
             'pageSize' => config('administration.page_size.audit_logs'),
             'activityPageSize' => config('administration.page_size.user_activity_logs'),
             'defaultDateRange' => UserActivityLogService::defaultDateRange(),
+            // §25 D-07: tombol Export Excel hanya untuk `audit-log.export` (policy yang sama dengan endpoint-nya).
+            'canExportActivities' => $viewer->can('export', UserActivityLog::class),
+            'canExportChanges' => $viewer->can('export', AuditLog::class),
+            'exportMaxDays' => config('administration.audit_export_max_days'),
             'userOptions' => $options->users($viewer),
             'unitOptions' => $options->organizationUnits($viewer),
             'moduleOptions' => $options->modules(),
