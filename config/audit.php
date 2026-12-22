@@ -36,4 +36,38 @@ return [
 
     'scrub_chunk_size' => (int) env('AUDIT_SCRUB_CHUNK_SIZE', 500),
 
+    /*
+    |--------------------------------------------------------------------------
+    | Kunci HMAC Email (email_hash)
+    |--------------------------------------------------------------------------
+    |
+    | Kunci HMAC-SHA256 untuk email_hash di file log dan audit (BR-ACT-05, §25
+    | D-01), lewat App\Support\EmailHash. Sengaja terpisah dari APP_KEY. Kosong =
+    | email_hash tidak dicatat sama sekali (fail safe) + peringatan di channel urgent.
+    | Mengganti kunci memutus pengelompokan dengan hash lama.
+    |
+    */
+
+    'hash_key' => env('AUDIT_HASH_KEY', ''),
+
+    /*
+    |--------------------------------------------------------------------------
+    | Aktivitas User (user_activity_logs) — kunci metadata yang diizinkan
+    |--------------------------------------------------------------------------
+    |
+    | BR-ACT-04: allowlist, bukan daftar larangan. Kunci lain dibuang diam-diam
+    | oleh App\Http\Services\UserActivityLogger. Jangan tambahkan kunci yang bisa
+    | berisi request body, query string, password, OTP, token, ID terenkripsi dari
+    | URL, email, atau telepon. `filters` hanya menyimpan NAMA filter, bukan nilai.
+    |
+    */
+
+    'activity_metadata_keys' => [
+        'replayed',
+        'reason_code',
+        'file_type',
+        'export_rows',
+        'filters',
+    ],
+
 ];

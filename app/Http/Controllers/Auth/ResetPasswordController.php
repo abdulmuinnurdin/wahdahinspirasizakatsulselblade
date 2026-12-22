@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Support\EmailHash;
 use App\Support\TraceId;
 use Illuminate\Foundation\Auth\ResetsPasswords;
 use Illuminate\Http\Request;
@@ -53,7 +54,7 @@ class ResetPasswordController extends Controller
 
         Log::channel($this->channelLog)->info(
             $this->headerLog.'RESET => '.$traceId.' => sendResetResponse : SUCCESS',
-            ['trace_id' => $traceId, 'email' => $request->input('email')]
+            ['trace_id' => $traceId, 'user_id' => $request->user()?->id, 'email_hash' => EmailHash::make($request->input('email'))]
         );
 
         return $this->traitSendResetResponse($request, $response);
@@ -65,7 +66,7 @@ class ResetPasswordController extends Controller
 
         Log::channel($this->channelLog)->warning(
             $this->headerLog.'RESET => '.$traceId.' => sendResetFailedResponse : FAILED',
-            ['trace_id' => $traceId, 'email' => $request->input('email')]
+            ['trace_id' => $traceId, 'email_hash' => EmailHash::make($request->input('email'))]
         );
 
         return $this->traitSendResetFailedResponse($request, $response);

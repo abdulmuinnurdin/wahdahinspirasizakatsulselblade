@@ -5,6 +5,7 @@ namespace App\Http\Services;
 use App\Models\AmilAssignment\AmilAssignment;
 use App\Models\User;
 use App\Support\TraceId;
+use App\Support\TransactionRetry;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\ValidationException;
@@ -63,7 +64,34 @@ class ContextSwitchingService
             throw ValidationException::withMessages(['assignment_id' => __('errors.assignment.context_invalid')]);
         }
 
-        $user->update(['last_active_assignment_id' => $assignment->id]);
+        TransactionRetry::run(function () use ($user, $assignment) {
+            // fill()+isDirty(), bukan getChanges() setelah update(): getChanges() masih memuat
+            // perubahan save sebelumnya kalau save ini tidak mengubah apa pun.
+            $user->fill(['last_active_assignment_id' => $assignment->id]);
+
+            // Pindah ke assignment yang sudah aktif tidak mengubah apa pun -> tidak dicatat.
+            if (! $user->isDirty('last_active_assignment_id')) {
+                return;
+            }
+
+            // BR-ACT-10: nilai sebelum perubahan diambil sebelum save().
+            $old = ['last_active_assignment_id' => $user->getOriginal('last_active_assignment_id')];
+            $user->save();
+
+            // Di-resolve saat dipakai, bukan constructor injection: AuditService ->
+            // AuditOwnerUnitResolver -> ContextSwitchingService akan jadi dependency melingkar.
+            // Unit Pemilik Log = unit assignment tujuan, tidak bergantung pada instance Auth::user()
+            // yang mungkin masih memegang last_active_assignment_id lama.
+            app(AuditService::class)->log(
+                'user.active_assignment.switched',
+                $user,
+                $old,
+                ['last_active_assignment_id' => $assignment->id],
+                null,
+                $user->id,
+                (int) $assignment->organization_unit_id,
+            );
+        });
 
         Log::channel($this->channelLog)->info(
             $this->headerLog.'SWITCH => '.$traceId.' => switchActiveAssignment : SUCCESS',

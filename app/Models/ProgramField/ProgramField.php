@@ -2,6 +2,7 @@
 
 namespace App\Models\ProgramField;
 
+use App\Contracts\GlobalMasterData;
 use App\Models\Concerns\InvalidatesMasterDataCache;
 use Database\Factories\ProgramField\ProgramFieldFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -15,7 +16,7 @@ use Illuminate\Database\Eloquent\Model;
  * entitas kaya yang memilih `field_id` independen (lihat App\Models\Program\Program).
  */
 #[Fillable(['name', 'is_active'])]
-class ProgramField extends Model
+class ProgramField extends Model implements GlobalMasterData
 {
     /** @use HasFactory<ProgramFieldFactory> */
     use HasFactory;

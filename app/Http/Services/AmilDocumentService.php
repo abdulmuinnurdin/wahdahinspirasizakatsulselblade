@@ -68,7 +68,15 @@ class AmilDocumentService
     {
         $traceId = TraceId::current();
 
-        $amil->amilDocuments()->where('document_id', $document->id)->delete();
+        TransactionRetry::run(function () use ($amil, $document) {
+            $detached = $amil->amilDocuments()->where('document_id', $document->id)->delete();
+
+            if ($detached > 0) {
+                $this->auditService->log('amil.document.detached', $amil, [
+                    'document_id' => $document->id, 'document_type_id' => $document->document_type_id,
+                ], null, null, $amil->user_id);
+            }
+        });
 
         Log::channel($this->channelLog)->info(
             $this->headerLog.'DETACH => '.$traceId.' => detach : SUCCESS',

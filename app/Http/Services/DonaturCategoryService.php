@@ -2,6 +2,7 @@
 
 namespace App\Http\Services;
 
+use App\Http\Services\Concerns\AuditsMasterDataChanges;
 use App\Http\Services\Concerns\CachesMasterDataList;
 use App\JsonApi\JsonApi;
 use App\Models\Donatur\Donatur;
@@ -17,6 +18,7 @@ use Illuminate\Support\Facades\Log;
 
 class DonaturCategoryService
 {
+    use AuditsMasterDataChanges;
     use CachesMasterDataList;
 
     /**
@@ -30,6 +32,11 @@ class DonaturCategoryService
     protected $channelLog = 'frontend';
 
     public function __construct(private AuditService $auditService) {}
+
+    protected function masterDataAuditEntity(): string
+    {
+        return 'donatur_category';
+    }
 
     protected function masterDataCacheModel(): string
     {
@@ -63,7 +70,7 @@ class DonaturCategoryService
     {
         $traceId = TraceId::current();
 
-        $donaturCategory = DonaturCategory::query()->create($attributes);
+        $donaturCategory = $this->createAudited(fn () => DonaturCategory::query()->create($attributes));
 
         Log::channel($this->channelLog)->info(
             $this->headerLog.'CREATE => '.$traceId.' => create : SUCCESS',
@@ -81,7 +88,7 @@ class DonaturCategoryService
             $this->ensureCanDeactivate($donaturCategory, 'UPDATE', 'update');
         }
 
-        $donaturCategory->update($attributes);
+        $this->updateAudited($donaturCategory, $attributes);
 
         Log::channel($this->channelLog)->info(
             $this->headerLog.'UPDATE => '.$traceId.' => update : SUCCESS',
@@ -126,7 +133,7 @@ class DonaturCategoryService
     {
         $traceId = TraceId::current();
 
-        $donaturCategory->update(['is_active' => $isActive]);
+        $this->setActiveAudited($donaturCategory, $isActive);
 
         Log::channel($this->channelLog)->info(
             $this->headerLog.($isActive ? 'ACTIVATE' : 'DEACTIVATE').' => '.$traceId.' => setActive : SUCCESS',

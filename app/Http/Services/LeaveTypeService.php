@@ -2,6 +2,7 @@
 
 namespace App\Http\Services;
 
+use App\Http\Services\Concerns\AuditsMasterDataChanges;
 use App\Models\LeaveType\LeaveType;
 use App\Support\TraceId;
 use Illuminate\Pagination\LengthAwarePaginator;
@@ -10,9 +11,16 @@ use Illuminate\Support\Facades\Log;
 /** CRUD master jenis cuti (.prd/feature/10-leave-management.md FR-LEAVE-04). */
 class LeaveTypeService
 {
+    use AuditsMasterDataChanges;
+
     protected $headerLog = '[LeaveTypeService] => ';
 
     protected $channelLog = 'frontend';
+
+    protected function masterDataAuditEntity(): string
+    {
+        return 'leave_type';
+    }
 
     /** @param array{is_active?: bool|null, search?: string|null} $filters */
     public function list(array $filters, int $size, int $page): LengthAwarePaginator
@@ -50,7 +58,7 @@ class LeaveTypeService
     {
         $traceId = TraceId::current();
 
-        $leaveType = LeaveType::query()->create($attributes);
+        $leaveType = $this->createAudited(fn () => LeaveType::query()->create($attributes));
 
         Log::channel($this->channelLog)->info(
             $this->headerLog.'CREATE => '.$traceId.' => create : SUCCESS',
@@ -64,7 +72,7 @@ class LeaveTypeService
     {
         $traceId = TraceId::current();
 
-        $leaveType->update($attributes);
+        $this->updateAudited($leaveType, $attributes);
 
         Log::channel($this->channelLog)->info(
             $this->headerLog.'UPDATE => '.$traceId.' => update : SUCCESS',
@@ -88,7 +96,7 @@ class LeaveTypeService
     {
         $traceId = TraceId::current();
 
-        $leaveType->update(['is_active' => $isActive]);
+        $this->setActiveAudited($leaveType, $isActive);
 
         Log::channel($this->channelLog)->info(
             $this->headerLog.($isActive ? 'ACTIVATE' : 'DEACTIVATE').' => '.$traceId.' => setActive : SUCCESS',

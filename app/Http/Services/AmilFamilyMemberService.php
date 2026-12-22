@@ -5,6 +5,7 @@ namespace App\Http\Services;
 use App\Models\Amil\Amil;
 use App\Models\AmilFamilyMember\AmilFamilyMember;
 use App\Support\TraceId;
+use App\Support\TransactionRetry;
 use Illuminate\Support\Facades\Log;
 
 class AmilFamilyMemberService
@@ -19,12 +20,21 @@ class AmilFamilyMemberService
      */
     protected $channelLog = 'frontend';
 
+    public function __construct(private readonly AuditService $auditService) {}
+
     /** BR-AMIL (diskusPRD3.txt topik 2): istri boleh poligami, tidak ada unique constraint. */
     public function create(Amil $amil, array $attributes): AmilFamilyMember
     {
         $traceId = TraceId::current();
 
-        $member = $amil->familyMembers()->create($attributes);
+        // BR-AUD-03/04: audit ditulis di transaction yang sama dengan mutasinya.
+        $member = TransactionRetry::run(function () use ($amil, $attributes) {
+            $member = $amil->familyMembers()->create($attributes);
+
+            $this->auditService->log('amil.family_member.created', $member, null, $member->getAttributes(), null, $amil->user_id);
+
+            return $member;
+        });
 
         Log::channel($this->channelLog)->info(
             $this->headerLog.'CREATE => '.$traceId.' => create : SUCCESS',
@@ -38,7 +48,17 @@ class AmilFamilyMemberService
     {
         $traceId = TraceId::current();
 
-        $member->update($attributes);
+        TransactionRetry::run(function () use ($member, $attributes) {
+            $member->update($attributes);
+            $changes = $member->getChanges();
+            unset($changes['updated_at']);
+
+            if (! empty($changes)) {
+                // BR-ACT-10: getPrevious() = nilai mentah SEBELUM update, hanya field yang berubah.
+                $old = array_intersect_key($member->getPrevious(), $changes);
+                $this->auditService->log('amil.family_member.updated', $member, $old, $changes, null, $member->amil?->user_id);
+            }
+        });
 
         Log::channel($this->channelLog)->info(
             $this->headerLog.'UPDATE => '.$traceId.' => update : SUCCESS',
@@ -53,7 +73,12 @@ class AmilFamilyMemberService
         $traceId = TraceId::current();
         $memberId = $member->id;
 
-        $member->delete();
+        TransactionRetry::run(function () use ($member) {
+            $old = $member->getAttributes();
+            $member->delete();
+
+            $this->auditService->log('amil.family_member.deleted', $member, $old, null, null, $member->amil?->user_id);
+        });
 
         Log::channel($this->channelLog)->info(
             $this->headerLog.'DELETE => '.$traceId.' => delete : SUCCESS',
