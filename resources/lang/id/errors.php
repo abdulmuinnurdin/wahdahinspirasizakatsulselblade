@@ -61,6 +61,10 @@ return [
         'category_fund_type_cannot_deactivate' => 'Kategori ini dipakai sebagai Jenis Dana transaksi penghimpunan, sehingga tidak dapat dinonaktifkan.',  // BR-DNT-24
     ],
 
+    'payment_method' => [
+        'cash_cannot_deactivate' => 'Metode Tunai dipakai setiap transaksi Zisco, sehingga tidak dapat dinonaktifkan.',  // BR-PHM-03
+    ],
+
     'assignment' => [
         'no_membership' => 'Amil belum punya keanggotaan aktif.',  // BR-MEM-06
         'position_not_eligible' => 'Jabatan ini tidak diizinkan untuk level unit organisasi tujuan.',  // BR-POS-04

@@ -27,6 +27,7 @@ class MasterDataPagesSmokeTest extends TestCase
             'master-data.program-fields' => ['master-data.program-fields'],
             'master-data.asnaf-categories' => ['master-data.asnaf-categories'],
             'master-data.donatur-categories' => ['master-data.donatur-categories'],
+            'master-data.payment-methods' => ['master-data.payment-methods'],
             'master-data.fund-sources' => ['master-data.fund-sources'],
             'master-data.distribution-types' => ['master-data.distribution-types'],
             'program.annual-goals' => ['program.annual-goals'],

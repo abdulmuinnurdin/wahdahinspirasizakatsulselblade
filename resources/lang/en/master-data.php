@@ -100,6 +100,21 @@ return [
         'subtitle' => 'Donor business field master data',
     ],
 
+    'payment_methods' => [
+        'entity' => 'Payment Method',
+        'subtitle' => 'Master data of how funds are received: Cash, E-Wallet/QRIS, and Bank Transfer',
+        'group_column' => 'Group',
+        'group_placeholder' => 'Select a group',
+        'group_locked_hint' => 'The group cannot be changed after saving.',
+        'cash_locked_hint' => 'Cash is used by every Zisco transaction, so it cannot be deactivated.',
+        'filter_all_groups' => 'All groups',
+        'groups' => [
+            'cash' => 'Cash',
+            'ewallet_qris' => 'E-Wallet/QRIS',
+            'bank_transfer' => 'Bank Transfer',
+        ],
+    ],
+
     'program_clusters' => [
         'entity' => 'Program Cluster',
         'subtitle' => 'Program cluster master data',

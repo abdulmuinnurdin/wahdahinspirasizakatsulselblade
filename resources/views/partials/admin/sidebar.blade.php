@@ -50,6 +50,7 @@
                     'master-data.donatur-categories',
                     'master-data.occupations',
                     'master-data.business-fields',
+                    'master-data.payment-methods',
                 ])
                     ? 'active'
                     : '' }}">
@@ -106,6 +107,14 @@
                             </li>
                             <li class="{{ request()->routeIs('master-data.business-fields') ? 'active' : '' }}"><a
                                     href="{{ route('master-data.business-fields') }}">{{ __('master-data.business_fields.entity') }}</a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="#">{{ __('penghimpunan.menu') }} <span class="fa arrow"></span></a>
+                        <ul class="nav nav-third-level">
+                            <li class="{{ request()->routeIs('master-data.payment-methods') ? 'active' : '' }}"><a
+                                    href="{{ route('master-data.payment-methods') }}">{{ __('master-data.payment_methods.entity') }}</a>
                             </li>
                         </ul>
                     </li>
