@@ -27,6 +27,7 @@ class ListUserActivityLogsRequest extends FormRequest
     {
         return [
             'filter' => ['sometimes', 'array'],
+            'filter.source' => ['nullable', Rule::in(['live', 'archive'])],
             'filter.user_id' => ['nullable', 'integer', 'min:1'],
             'filter.category' => ['nullable', Rule::in(UserActivityLog::CATEGORIES)],
             'filter.activity' => ['nullable', 'string', 'max:100'],
@@ -81,7 +82,7 @@ class ListUserActivityLogsRequest extends FormRequest
             $filters[$key] = $this->integer("filter.{$key}") ?: null;
         }
 
-        foreach (['category', 'activity', 'menu_key', 'result', 'date_from', 'date_to', 'trace_id', 'search'] as $key) {
+        foreach (['source', 'category', 'activity', 'menu_key', 'result', 'date_from', 'date_to', 'trace_id', 'search'] as $key) {
             $filters[$key] = $this->string("filter.{$key}")->trim()->toString() ?: null;
         }
 

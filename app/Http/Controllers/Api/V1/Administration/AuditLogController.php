@@ -24,6 +24,7 @@ class AuditLogController extends Controller
         $page = max($request->integer('page.number', 1), 1);
 
         $paginator = $service->list($request->user(), [
+            'source' => $request->string('filter.source')->toString() === 'archive' ? 'archive' : null,
             'actor_id' => $request->integer('filter.actor_id') ?: null,
             'subject_user_id' => $request->integer('filter.subject_user_id') ?: null,
             'auditable_type' => $request->string('filter.auditable_type')->toString() ?: null,
