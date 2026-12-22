@@ -36,4 +36,24 @@ return [
 
     'scrub_chunk_size' => (int) env('AUDIT_SCRUB_CHUNK_SIZE', 500),
 
+    /*
+    |--------------------------------------------------------------------------
+    | Aktivitas User (user_activity_logs) — kunci metadata yang diizinkan
+    |--------------------------------------------------------------------------
+    |
+    | BR-ACT-04: allowlist, bukan daftar larangan. Kunci lain dibuang diam-diam
+    | oleh App\Http\Services\UserActivityLogger. Jangan tambahkan kunci yang bisa
+    | berisi request body, query string, password, OTP, token, ID terenkripsi dari
+    | URL, email, atau telepon. `filters` hanya menyimpan NAMA filter, bukan nilai.
+    |
+    */
+
+    'activity_metadata_keys' => [
+        'replayed',
+        'reason_code',
+        'file_type',
+        'export_rows',
+        'filters',
+    ],
+
 ];
