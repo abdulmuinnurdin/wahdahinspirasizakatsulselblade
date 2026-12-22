@@ -2,13 +2,18 @@
 
 namespace App\Http\Services;
 
+use App\Contracts\GlobalMasterData;
 use App\Models\Amil\Amil;
 use App\Models\AmilAssignment\AmilAssignment;
 use App\Models\AmilEmployment\AmilEmployment;
+use App\Models\City\City;
+use App\Models\Country\Country;
 use App\Models\Donatur\Donatur;
 use App\Models\Mustahik\Mustahik;
 use App\Models\OrganizationUnit\OrganizationUnit;
+use App\Models\Outlet\Outlet;
 use App\Models\ProgramCampaign\ProgramCampaign;
+use App\Models\Province\Province;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
 
@@ -22,16 +27,27 @@ class AuditOwnerUnitResolver
 {
     public function __construct(private ContextSwitchingService $contextSwitchingService) {}
 
+    /**
+     * Master data global (GlobalMasterData) tidak jatuh ke unit Pelaku: tanpa unit dari
+     * datanya sendiri, baris tersimpan tanpa unit dan hanya terlihat scope ALL (BR-ACT-16).
+     */
     public function resolve(Model $record, ?User $actor): ?int
     {
-        return $this->forRecord($record) ?? ($actor !== null ? $this->forActor($actor) : null);
+        $unitId = $this->forRecord($record);
+
+        if ($unitId !== null || $record instanceof GlobalMasterData || $actor === null) {
+            return $unitId;
+        }
+
+        return $this->forActor($actor);
     }
 
     /**
      * Aturan per model, eksplisit. Model lain memakai kolom `organization_unit_id` miliknya
      * bila ada (AmilAssignment, OrganizationMember, UserAccess, Program, ProgramDisbursement,
-     * DonationTransaction, ZiscoContainer, dst.). User, Role, dan master data global tidak
-     * punya unit, sehingga jatuh ke unit Pelaku.
+     * DonationTransaction, ZiscoContainer, dst.). User dan Role tidak punya unit, sehingga
+     * jatuh ke unit Pelaku. Wilayah (Country/Province/City/Outlet) memakai Organization Unit
+     * yang dipetakan ke wilayah itu, bila ada.
      */
     public function forRecord(Model $record): ?int
     {
@@ -41,6 +57,10 @@ class AuditOwnerUnitResolver
             $record instanceof Amil => $this->amilUnitId($record),
             $record instanceof AmilEmployment => $record->amil !== null ? $this->amilUnitId($record->amil) : null,
             $record instanceof Donatur, $record instanceof Mustahik => $this->outletUnitId($record->outlet_id),
+            $record instanceof Outlet => $this->outletUnitId($record->getKey()),
+            $record instanceof City => $this->regionUnitId(OrganizationUnit::TYPE_CITY, 'city_id', $record->getKey()),
+            $record instanceof Province => $this->regionUnitId(OrganizationUnit::TYPE_PROVINCE, 'province_id', $record->getKey()),
+            $record instanceof Country => $this->regionUnitId(OrganizationUnit::TYPE_COUNTRY, 'country_id', $record->getKey()),
             default => $record->getAttributes()['organization_unit_id'] ?? null,
         };
 
@@ -70,13 +90,19 @@ class AuditOwnerUnitResolver
     /** Donatur/Mustahik terikat Gerai: unitnya adalah Organization Unit bertipe outlet milik Gerai itu (sama dengan DonaturPolicy). */
     private function outletUnitId(int|string|null $outletId): ?int
     {
-        if ($outletId === null) {
+        return $this->regionUnitId(OrganizationUnit::TYPE_OUTLET, 'outlet_id', $outletId);
+    }
+
+    /** Organization Unit bertipe wilayah yang dipetakan ke data wilayah itu; yang pertama dibuat bila ada lebih dari satu. */
+    private function regionUnitId(string $unitType, string $column, int|string|null $regionId): ?int
+    {
+        if ($regionId === null) {
             return null;
         }
 
         $unitId = OrganizationUnit::query()
-            ->where('unit_type', OrganizationUnit::TYPE_OUTLET)
-            ->where('outlet_id', $outletId)
+            ->where('unit_type', $unitType)
+            ->where($column, $regionId)
             ->orderBy('id')
             ->value('id');
 
