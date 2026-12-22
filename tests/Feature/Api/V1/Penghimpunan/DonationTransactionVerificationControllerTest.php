@@ -159,7 +159,7 @@ class DonationTransactionVerificationControllerTest extends TestCase
     public function test_there_is_no_unverify_route(): void
     {
         $uris = collect(Route::getRoutes()->getRoutes())
-            ->filter(fn ($route) => str_contains($route->uri(), 'verification'))
+            ->filter(fn ($route) => str_contains($route->uri(), 'donation-transactions') && str_contains($route->uri(), 'verification'))
             ->flatMap(fn ($route) => $route->methods())
             ->unique()
             ->values()

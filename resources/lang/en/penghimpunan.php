@@ -4,6 +4,7 @@
 return [
     'menu' => 'Fundraising',
     'crm_menu' => 'CRM',
+    'finance_menu' => 'Finance',
 
     // CRM › Program Donations (FR-PHM-06). Domain terms follow GLOSSARY.md.
     'program_transactions' => [
@@ -88,6 +89,26 @@ return [
         'decision_pending' => 'Awaiting decision',
         'decision_approved' => 'Approved',
         'decision_rejected' => 'Rejected',
+    ],
+
+    // Finance › Financial Verification (FR-PHM-09, BR-PHM-25).
+    'verifications' => [
+        'menu' => 'Financial Verification',
+        'subtitle' => 'Unverified transactions within your scope',
+        'list_title' => 'Unverified Transactions',
+        'no_pending' => 'No transactions are awaiting verification.',
+        'select_all_label' => 'Select all on this page',
+        'own_transaction_hint' => 'You cannot verify a transaction you recorded yourself.',
+        'verify_label' => 'Verify',
+        'verify_selected_label' => 'Verify selected',
+        'confirm_verify_label' => 'Click again to confirm',
+        'irreversible_hint' => 'Verification cannot be revoked.',
+        'verified_toast' => ':count transactions verified.',
+        'verified_single_toast' => 'Transaction verified.',
+        'rejected_toast' => ':count transactions rejected, see the reasons above the table.',
+        'rejected_title' => 'Transactions that were not verified:',
+        'verify_failed' => 'Failed to verify the transactions.',
+        'too_many' => 'At most :max transactions per verification.',
     ],
 
     // Shared filters & summary for every transaction list/history (FR-PHM-08, Q31).

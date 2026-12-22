@@ -4,6 +4,7 @@
 return [
     'menu' => 'Penghimpunan',
     'crm_menu' => 'CRM',
+    'finance_menu' => 'Keuangan',
 
     // CRM › Donasi Program (FR-PHM-06). Istilah domain mengikuti GLOSSARY.md.
     'program_transactions' => [
@@ -88,6 +89,26 @@ return [
         'decision_pending' => 'Menunggu keputusan',
         'decision_approved' => 'Disetujui',
         'decision_rejected' => 'Ditolak',
+    ],
+
+    // Keuangan › Verifikasi Keuangan (FR-PHM-09, BR-PHM-25).
+    'verifications' => [
+        'menu' => 'Verifikasi Keuangan',
+        'subtitle' => 'Transaksi Belum Diverifikasi dalam cakupan Anda',
+        'list_title' => 'Transaksi Belum Diverifikasi',
+        'no_pending' => 'Tidak ada transaksi yang menunggu verifikasi.',
+        'select_all_label' => 'Pilih semua di halaman ini',
+        'own_transaction_hint' => 'Transaksi yang Anda catat sendiri tidak bisa Anda verifikasi.',
+        'verify_label' => 'Verifikasi',
+        'verify_selected_label' => 'Verifikasi terpilih',
+        'confirm_verify_label' => 'Klik lagi untuk konfirmasi',
+        'irreversible_hint' => 'Verifikasi tidak bisa dicabut.',
+        'verified_toast' => ':count transaksi berhasil diverifikasi.',
+        'verified_single_toast' => 'Transaksi berhasil diverifikasi.',
+        'rejected_toast' => ':count transaksi ditolak, lihat alasannya di atas tabel.',
+        'rejected_title' => 'Transaksi yang tidak diverifikasi:',
+        'verify_failed' => 'Gagal memverifikasi transaksi.',
+        'too_many' => 'Maksimal :max transaksi sekali verifikasi.',
     ],
 
     // Filter & ringkasan bersama semua List/History transaksi (FR-PHM-08, Q31).

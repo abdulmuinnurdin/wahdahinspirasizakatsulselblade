@@ -36,6 +36,7 @@ use App\Http\Controllers\MasterData\ReceivingAccountController;
 use App\Http\Controllers\Mustahik\MustahikController;
 use App\Http\Controllers\Notification\NotificationController;
 use App\Http\Controllers\Penghimpunan\ProgramTransactionController;
+use App\Http\Controllers\Penghimpunan\VerificationController;
 use App\Http\Controllers\Penghimpunan\ZiscoContainerController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Program\AnnualGoalController;
@@ -181,6 +182,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
             // msd-laravel-url: ID di URL berupa token terenkripsi.
             Route::get('/{donationTransaction:encrypted}', [ProgramTransactionController::class, 'show'])->name('show');
         });
+        // Verifikasi Keuangan (FR-PHM-09): semua sumber transaksi, hanya web (Q27).
+        Route::get('/verifications', [VerificationController::class, 'index'])->name('verifications.index');
         foreach (['pundi' => 'pundi', 'kotak-amal' => 'kotak_amal'] as $slug => $containerType) {
             Route::prefix($slug)->name($slug.'.')->group(function () use ($containerType) {
                 Route::get('/', [ZiscoContainerController::class, 'index'])

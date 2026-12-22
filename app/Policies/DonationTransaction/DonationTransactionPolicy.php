@@ -44,10 +44,14 @@ class DonationTransactionPolicy
             && $this->accessService->canAccessUnit($user, $transaction->organization_unit_id);
     }
 
-    /** Akses halaman/endpoint Verifikasi Keuangan (FR-PHM-09). */
+    /**
+     * Akses halaman/endpoint Verifikasi Keuangan (FR-PHM-09). checkPermissionTo (bukan
+     * hasPermissionTo) karena ability ini juga dicek sidebar di setiap halaman: permission
+     * yang belum di-seed cukup berarti "tidak berhak", bukan 500.
+     */
     public function verifyAny(User $user): bool
     {
-        return $user->hasPermissionTo('donation-transaction.verify', self::GUARD);
+        return $user->checkPermissionTo('donation-transaction.verify', self::GUARD);
     }
 
     /**
@@ -57,7 +61,7 @@ class DonationTransactionPolicy
      */
     public function verify(User $user, DonationTransaction $transaction): bool
     {
-        return $user->hasPermissionTo('donation-transaction.verify', self::GUARD)
+        return $this->verifyAny($user)
             && (int) $transaction->recorded_by !== (int) $user->id
             && $this->accessService->canAccessUnit($user, $transaction->organization_unit_id);
     }

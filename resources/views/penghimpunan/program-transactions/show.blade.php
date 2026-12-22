@@ -31,6 +31,9 @@ $i18n = [
 'proofUploaded' => __('penghimpunan.program_transactions.proof_uploaded'),
 'uploadFailed' => __('common.save_failed'),
 'processing' => __('common.processing'),
+'confirmVerifyLabel' => __('penghimpunan.verifications.confirm_verify_label'),
+'verifiedSingleToast' => __('penghimpunan.verifications.verified_single_toast'),
+'verifyFailed' => __('penghimpunan.verifications.verify_failed'),
 ];
 @endphp
 
@@ -67,7 +70,12 @@ $i18n = [
                             <tr><th>{{ __('penghimpunan.program_transactions.receiving_account_column') }}</th><td id="dt-receiving-account">-</td></tr>
                             <tr><th>{{ __('penghimpunan.program_transactions.unit_column') }}</th><td id="dt-unit">-</td></tr>
                             <tr><th>{{ __('penghimpunan.program_transactions.recorded_by_column') }}</th><td id="dt-recorded-by">-</td></tr>
-                            <tr><th>{{ __('penghimpunan.program_transactions.verification_column') }}</th><td id="dt-verified">-</td></tr>
+                            <tr><th>{{ __('penghimpunan.program_transactions.verification_column') }}</th><td>
+                                <span id="dt-verified">-</span>
+                                @if ($canVerify)
+                                <button type="button" class="btn btn-success btn-xs m-l-10" id="dt-verify" style="display:none;"><i class="fa fa-check m-r-5"></i>{{ __('penghimpunan.verifications.verify_label') }}</button>
+                                @endif
+                            </td></tr>
                             <tr><th>{{ __('penghimpunan.program_transactions.anonymous_column') }}</th><td id="dt-anonymous">-</td></tr>
                             <tr><th>{{ __('penghimpunan.program_transactions.notes_column') }}</th><td id="dt-notes" style="white-space:pre-line;">-</td></tr>
                         </tbody>
@@ -149,6 +157,8 @@ $i18n = [
         var I18N = @json($i18n);
         var TRANSACTION_ID = {{ (int) $transaction->id }};
         var CAN_ATTACH_PROOF = {{ $canAttachProof ? 'true' : 'false' }};
+        var CAN_VERIFY = {{ $canVerify ? 'true' : 'false' }};
+        var verifyConfirming = false;
         var DONATUR_URL_TEMPLATE = '{{ route('donatur.show', ['donatur' => '__KEY__']) }}';
 
         function apiRequest(method, url, body, isMultipart) {
@@ -244,6 +254,8 @@ $i18n = [
                     .replace(':name', verifiedBy ? verifiedBy.attributes.name : '-')
                     .replace(':at', attrs.verified_at_formatted)
                 : I18N.unverifiedLabel);
+            // Verifikasi tidak bisa dicabut dan tidak untuk transaksi Dibatalkan (BR-PHM-25).
+            $('#dt-verify').toggle(CAN_VERIFY && !attrs.verified_at && attrs.status !== 'cancelled');
             $('#dt-anonymous').text(attrs.is_anonymous ? I18N.yesLabel : I18N.noLabel);
             $('#dt-notes').text(attrs.notes || '-');
 
@@ -316,6 +328,41 @@ $i18n = [
 
                 toastr.success(I18N.proofUploaded);
                 render(result.data);
+            });
+        });
+
+        // Konfirmasi klik dua kali (msd-laravel-admin-ui §2.3).
+        $('#dt-verify').on('click', function () {
+            var $button = $(this);
+            var originalHtml = $button.html();
+
+            if (!verifyConfirming) {
+                verifyConfirming = true;
+                $button.html('<i class="fa fa-check m-r-5"></i>' + I18N.confirmVerifyLabel);
+                setTimeout(function () {
+                    if (verifyConfirming) { verifyConfirming = false; $button.html(originalHtml); }
+                }, 4000);
+
+                return;
+            }
+
+            verifyConfirming = false;
+            $button.prop('disabled', true).html('<i class="fa fa-spinner fa-spin m-r-5"></i>' + I18N.processing);
+
+            $.ajax({
+                method: 'POST',
+                url: API_BASE + '/donation-transactions/' + TRANSACTION_ID + '/verification',
+                headers: { 'Accept': MEDIA_TYPE, 'X-CSRF-TOKEN': csrfToken },
+                contentType: MEDIA_TYPE,
+                xhrFields: { withCredentials: true },
+            }).then(function (document) {
+                toastr.success(I18N.verifiedSingleToast);
+                render(document);
+            }, function (xhr) {
+                var errors = (xhr.responseJSON && xhr.responseJSON.errors) || [];
+                toastr.error(errors.length ? (errors[0].detail || errors[0].title) : I18N.verifyFailed);
+            }).always(function () {
+                $button.prop('disabled', false).html('<i class="fa fa-check m-r-5"></i>' + @json(__('penghimpunan.verifications.verify_label')));
             });
         });
 
