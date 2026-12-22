@@ -11596,10 +11596,224 @@
                                 "api",
                                 "v1",
                                 "audit-logs"
+                            ],
+                            "query": [
+                                {
+                                    "key": "filter[actor_id]",
+                                    "value": "1",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "filter[subject_user_id]",
+                                    "value": "1",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "filter[auditable_type]",
+                                    "value": "App\\Models\\Mustahik\\Mustahik",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "filter[event]",
+                                    "value": "mustahik.updated",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "filter[organization_unit_id]",
+                                    "value": "1",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "filter[date_from]",
+                                    "value": "2026-12-16",
+                                    "disabled": true,
+                                    "description": "Y-m-d"
+                                },
+                                {
+                                    "key": "filter[date_to]",
+                                    "value": "2026-12-22",
+                                    "disabled": true,
+                                    "description": "Y-m-d"
+                                },
+                                {
+                                    "key": "filter[trace_id]",
+                                    "value": "",
+                                    "disabled": true,
+                                    "description": "UUID; Perubahan Data dari request yang sama dengan sebuah Aktivitas"
+                                },
+                                {
+                                    "key": "filter[search]",
+                                    "value": "",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "page[number]",
+                                    "value": "1",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "page[size]",
+                                    "value": "25",
+                                    "disabled": true
+                                }
                             ]
                         }
                     },
-                    "response": []
+                    "response": [
+                        {
+                            "name": "Example",
+                            "originalRequest": {
+                                "method": "GET",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/vnd.api+json"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/v1/audit-logs"
+                                }
+                            },
+                            "status": "OK",
+                            "code": 200,
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/vnd.api+json"
+                                }
+                            ],
+                            "body": "{\n    \"jsonapi\": {\n        \"version\": \"1.1\"\n    },\n    \"data\": [\n        {\n            \"type\": \"audit-logs\",\n            \"id\": \"1\",\n            \"attributes\": {\n                \"actor_id\": null,\n                \"actor_name\": null,\n                \"actor_deleted\": false,\n                \"actor_display_name\": null,\n                \"subject_user_id\": null,\n                \"subject_user_name\": null,\n                \"subject_user_deleted\": false,\n                \"subject_user_display_name\": null,\n                \"organization_unit_id\": null,\n                \"organization_unit_name\": null,\n                \"event\": \"amil.created\",\n                \"auditable_type\": \"App\\\\Models\\\\Amil\\\\Amil\",\n                \"auditable_type_label\": \"Amil\",\n                \"auditable_id\": 1,\n                \"old_values\": null,\n                \"new_values\": {\n                    \"full_name\": \"Edwina Stiedemann III\"\n                },\n                \"changes\": [\n                    {\n                        \"field\": \"full_name\",\n                        \"old\": null,\n                        \"new\": \"Edwina Stiedemann III\"\n                    }\n                ],\n                \"sensitive_changes\": [],\n                \"reason\": null,\n                \"ip_address\": \"127.0.0.1\",\n                \"trace_id\": \"0df1658b-465c-457e-8e8e-3deba8581c23\",\n                \"created_at\": \"2026-12-22 06:51:01\",\n                \"created_at_formatted\": \"22 Desember 2026, 14:51\"\n            }\n        }\n    ],\n    \"meta\": {\n        \"total\": 1\n    }\n}",
+                            "_postman_previewlanguage": "json"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "User Activity Logs",
+            "item": [
+                {
+                    "name": "List User Activity Logs",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/vnd.api+json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/user-activity-logs",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "user-activity-logs"
+                            ],
+                            "query": [
+                                {
+                                    "key": "filter[user_id]",
+                                    "value": "1",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "filter[category]",
+                                    "value": "page_view",
+                                    "disabled": true,
+                                    "description": "auth | page_view | action | download | record | security"
+                                },
+                                {
+                                    "key": "filter[activity]",
+                                    "value": "page.viewed",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "filter[menu_key]",
+                                    "value": "donatur",
+                                    "disabled": true,
+                                    "description": "prefix match"
+                                },
+                                {
+                                    "key": "filter[result]",
+                                    "value": "success",
+                                    "disabled": true,
+                                    "description": "success | denied | failed"
+                                },
+                                {
+                                    "key": "filter[organization_unit_id]",
+                                    "value": "1",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "filter[date_from]",
+                                    "value": "2026-12-16",
+                                    "disabled": true,
+                                    "description": "Y-m-d, tanggal lokal; tanpa date_from/date_to = 7 hari terakhir"
+                                },
+                                {
+                                    "key": "filter[date_to]",
+                                    "value": "2026-12-22",
+                                    "disabled": true,
+                                    "description": "Y-m-d, tanggal lokal"
+                                },
+                                {
+                                    "key": "filter[trace_id]",
+                                    "value": "",
+                                    "disabled": true,
+                                    "description": "UUID; tanpa filter tanggal, tidak dibatasi rentang default"
+                                },
+                                {
+                                    "key": "filter[search]",
+                                    "value": "",
+                                    "disabled": true,
+                                    "description": "user, activity, menu, route, IP"
+                                },
+                                {
+                                    "key": "page[number]",
+                                    "value": "1",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "page[size]",
+                                    "value": "25",
+                                    "disabled": true
+                                }
+                            ]
+                        }
+                    },
+                    "response": [
+                        {
+                            "name": "Example",
+                            "originalRequest": {
+                                "method": "GET",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/vnd.api+json"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/v1/user-activity-logs"
+                                }
+                            },
+                            "status": "OK",
+                            "code": 200,
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/vnd.api+json"
+                                }
+                            ],
+                            "body": "{\n    \"jsonapi\": {\n        \"version\": \"1.1\"\n    },\n    \"data\": [\n        {\n            \"type\": \"user-activity-logs\",\n            \"id\": \"1\",\n            \"attributes\": {\n                \"user_id\": 2,\n                \"user_name\": \"Admin Satu\",\n                \"user_deleted\": false,\n                \"user_display_name\": \"Admin Satu\",\n                \"actor_type\": \"user\",\n                \"organization_unit_id\": null,\n                \"organization_unit_name\": null,\n                \"category\": \"page_view\",\n                \"category_label\": \"Akses Menu\",\n                \"activity\": \"page.viewed\",\n                \"activity_description\": \"Membuka menu Donatur\",\n                \"menu_key\": \"donatur.index\",\n                \"menu_label\": \"Donatur\",\n                \"route\": \"/donaturs\",\n                \"http_method\": \"GET\",\n                \"subject_type\": null,\n                \"subject_type_label\": null,\n                \"subject_id\": null,\n                \"subject_label\": null,\n                \"result\": \"success\",\n                \"result_label\": \"Berhasil\",\n                \"status_code\": 200,\n                \"channel\": \"web\",\n                \"metadata\": null,\n                \"ip_address\": \"10.1.2.3\",\n                \"user_agent\": \"Mozilla/5.0 Test\",\n                \"trace_id\": \"deb3d426-cef2-3ed2-a168-5a9878f97109\",\n                \"created_at\": \"2026-12-22 10:00:00\",\n                \"created_at_formatted\": \"22 Desember 2026, 18:00\"\n            }\n        }\n    ],\n    \"meta\": {\n        \"total\": 1\n    }\n}",
+                            "_postman_previewlanguage": "json"
+                        }
+                    ]
                 }
             ]
         },

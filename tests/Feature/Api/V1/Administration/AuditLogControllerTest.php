@@ -46,6 +46,8 @@ class AuditLogControllerTest extends TestCase
         $response->assertStatus(200)
             ->assertJsonPath('meta.total', 1)
             ->assertJsonPath('data.0.attributes.event', 'amil.created');
+
+        $this->recordApiExample('v1', 'Audit Logs', 'List Audit Logs', 'GET', '/api/v1/audit-logs', $response);
     }
 
     public function test_can_filter_by_event(): void
