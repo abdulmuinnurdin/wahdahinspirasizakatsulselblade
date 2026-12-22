@@ -4,6 +4,7 @@ namespace Tests\Unit\Services;
 
 use App\Http\Services\AmilAddressService;
 use App\Http\Services\AmilCertificationService;
+use App\Http\Services\AmilDocumentService;
 use App\Http\Services\AmilEducationService;
 use App\Http\Services\AmilFamilyMemberService;
 use App\Http\Services\AmilTrainingService;
@@ -11,10 +12,12 @@ use App\Models\Amil\Amil;
 use App\Models\AmilAddress\AmilAddress;
 use App\Models\AmilAssignment\AmilAssignment;
 use App\Models\AmilCertification\AmilCertification;
+use App\Models\AmilDocument\AmilDocument;
 use App\Models\AmilEducation\AmilEducation;
 use App\Models\AmilFamilyMember\AmilFamilyMember;
 use App\Models\AmilTraining\AmilTraining;
 use App\Models\AuditLog\AuditLog;
+use App\Models\Document\Document;
 use App\Models\OrganizationMember\OrganizationMember;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -124,6 +127,32 @@ class AmilSupportDataAuditTest extends TestCase
 
         $this->assertDatabaseMissing('amil_addresses', ['address' => 'Jl. Rollback']);
         $this->assertDatabaseCount('audit_logs', 0);
+    }
+
+    public function test_detaching_a_document_records_detached_event_on_the_amil(): void
+    {
+        $pivot = AmilDocument::factory()->create();
+        $amil = $pivot->amil;
+        $document = $pivot->document;
+
+        app(AmilDocumentService::class)->detach($amil, $document);
+
+        $this->assertModelMissing($pivot);
+        $this->assertModelExists($document);
+        $log = $this->latestLog('amil.document.detached', $amil);
+        $this->assertSame(['document_id' => $document->id, 'document_type_id' => $document->document_type_id], $log->old_values);
+        $this->assertNull($log->new_values);
+        $this->assertSame($amil->user_id, $log->subject_user_id);
+    }
+
+    public function test_detaching_a_document_not_owned_by_the_amil_records_nothing(): void
+    {
+        $amil = Amil::factory()->create();
+        $document = Document::factory()->create();
+
+        app(AmilDocumentService::class)->detach($amil, $document);
+
+        $this->assertDatabaseMissing('audit_logs', ['event' => 'amil.document.detached']);
     }
 
     private function latestLog(string $event, Model $record): AuditLog
