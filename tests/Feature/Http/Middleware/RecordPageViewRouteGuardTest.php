@@ -32,6 +32,9 @@ class RecordPageViewRouteGuardTest extends TestCase
         'verification.verify',
         // Unduhan PDF tutorial (file, bukan halaman HTML). Unduhan dicatat ticket 08.
         'tutorial.pdf',
+        // Export Excel Audit Trail (file xlsx, bukan halaman); dicatat sebagai `audit.exported` (§25 D-07).
+        'administration.audit-logs.export.activities',
+        'administration.audit-logs.export.changes',
     ];
 
     /** @return array<string, RoutingRoute> */
