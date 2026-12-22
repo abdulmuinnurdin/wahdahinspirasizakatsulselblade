@@ -192,7 +192,8 @@ class RolesAndPermissionsSeeder extends Seeder
     }
 
     /**
-     * Keuangan memverifikasi transaksi dan memutuskan Pengajuan Batal (PRD 22 BR-PHM-25/27).
+     * Keuangan memverifikasi transaksi dan memutuskan Pengajuan Batal (PRD 22 BR-PHM-25/27),
+     * serta mencairkan SPP yang sudah disetujui (PRD 16).
      * Permission hanya diisi saat role baru dibuat, supaya perubahan manual lewat halaman Role
      * tidak tertimpa saat seeder dijalankan ulang.
      */
@@ -206,6 +207,10 @@ class RolesAndPermissionsSeeder extends Seeder
                     'donation-transaction.view',
                     'donation-transaction.verify',
                     'donation-transaction.cancel-decide',
+                    'program.view',
+                    'program-campaign.view',
+                    'program-disbursement.view',
+                    'program-disbursement.disburse',
                 ]);
             }
         });

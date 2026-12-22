@@ -8,7 +8,7 @@ use Tests\Concerns\BuildsPenghimpunanScenario;
 use Tests\Concerns\BuildsRegionalScope;
 use Tests\TestCase;
 
-/** Role `keuangan` bawaan seeder dipakai di halaman sungguhan (FR-PHM-09, BR-PHM-25/27). */
+/** Role `keuangan` bawaan seeder dipakai di halaman sungguhan (FR-PHM-09, BR-PHM-25/27, pencairan SPP PRD 16). */
 class KeuanganRoleAccessTest extends TestCase
 {
     use BuildsPenghimpunanScenario, BuildsRegionalScope, RefreshDatabase;
@@ -25,6 +25,7 @@ class KeuanganRoleAccessTest extends TestCase
         $this->get(route('penghimpunan.program-transactions.index'))->assertOk();
         $this->get(route('penghimpunan.verifications.index'))->assertOk();
         $this->get(route('penghimpunan.cancellation-requests.index'))->assertOk();
+        $this->get(route('program.disbursements'))->assertOk();
         $this->get(route('penghimpunan.program-transactions.create'))->assertForbidden();
     }
 }
