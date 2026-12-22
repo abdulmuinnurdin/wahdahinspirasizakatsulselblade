@@ -2,29 +2,45 @@
 
 namespace Tests\Unit\Services\Concerns;
 
+use App\Http\Services\AsnafCategoryService;
 use App\Http\Services\AuditService;
+use App\Http\Services\BusinessFieldService;
 use App\Http\Services\CityService;
 use App\Http\Services\CountryService;
+use App\Http\Services\DistributionTypeService;
 use App\Http\Services\DocumentTypeService;
+use App\Http\Services\DonaturTypeService;
 use App\Http\Services\EducationLevelService;
 use App\Http\Services\EmploymentTypeService;
+use App\Http\Services\FundSourceService;
 use App\Http\Services\LeaveTypeService;
+use App\Http\Services\OccupationService;
 use App\Http\Services\OutletService;
 use App\Http\Services\PositionService;
+use App\Http\Services\ProgramClusterService;
+use App\Http\Services\ProgramFieldService;
 use App\Http\Services\ProvinceService;
 use App\Models\Amil\Amil;
 use App\Models\AmilAssignment\AmilAssignment;
+use App\Models\AsnafCategory\AsnafCategory;
 use App\Models\AuditLog\AuditLog;
+use App\Models\BusinessField\BusinessField;
 use App\Models\City\City;
 use App\Models\Country\Country;
+use App\Models\DistributionType\DistributionType;
 use App\Models\DocumentType\DocumentType;
+use App\Models\DonaturType\DonaturType;
 use App\Models\EducationLevel\EducationLevel;
 use App\Models\EmploymentType\EmploymentType;
+use App\Models\FundSource\FundSource;
 use App\Models\LeaveType\LeaveType;
+use App\Models\Occupation\Occupation;
 use App\Models\OrganizationMember\OrganizationMember;
 use App\Models\OrganizationUnit\OrganizationUnit;
 use App\Models\Outlet\Outlet;
 use App\Models\Position\Position;
+use App\Models\ProgramCluster\ProgramCluster;
+use App\Models\ProgramField\ProgramField;
 use App\Models\Province\Province;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
@@ -52,6 +68,14 @@ class AuditsMasterDataChangesTest extends TestCase
             'education_level' => ['education_level', EducationLevelService::class, EducationLevel::class],
             'document_type' => ['document_type', DocumentTypeService::class, DocumentType::class],
             'leave_type' => ['leave_type', LeaveTypeService::class, LeaveType::class],
+            'donatur_type' => ['donatur_type', DonaturTypeService::class, DonaturType::class],
+            'occupation' => ['occupation', OccupationService::class, Occupation::class],
+            'business_field' => ['business_field', BusinessFieldService::class, BusinessField::class],
+            'program_cluster' => ['program_cluster', ProgramClusterService::class, ProgramCluster::class],
+            'program_field' => ['program_field', ProgramFieldService::class, ProgramField::class],
+            'asnaf_category' => ['asnaf_category', AsnafCategoryService::class, AsnafCategory::class],
+            'fund_source' => ['fund_source', FundSourceService::class, FundSource::class],
+            'distribution_type' => ['distribution_type', DistributionTypeService::class, DistributionType::class],
         ];
     }
 
@@ -135,6 +159,18 @@ class AuditsMasterDataChangesTest extends TestCase
         $this->assertSame('master.position.updated', $logs[1]->event);
         $this->assertSame(['eligible_unit_types' => [OrganizationUnit::TYPE_OUTLET]], $logs[1]->old_values);
         $this->assertSame(['eligible_unit_types' => [OrganizationUnit::TYPE_CITY, OrganizationUnit::TYPE_OUTLET]], $logs[1]->new_values);
+    }
+
+    public function test_activating_a_fund_source_records_the_status_change(): void
+    {
+        $fundSource = FundSource::factory()->create(['is_active' => false]);
+
+        app(FundSourceService::class)->activate($fundSource);
+
+        $log = $this->latestLogFor($fundSource);
+        $this->assertSame('master.fund_source.activated', $log->event);
+        $this->assertSame(['is_active' => false], $log->old_values);
+        $this->assertSame(['is_active' => true], $log->new_values);
     }
 
     public function test_activating_an_active_record_writes_no_audit_row(): void

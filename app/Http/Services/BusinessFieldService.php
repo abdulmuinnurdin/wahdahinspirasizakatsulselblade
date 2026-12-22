@@ -2,6 +2,7 @@
 
 namespace App\Http\Services;
 
+use App\Http\Services\Concerns\AuditsMasterDataChanges;
 use App\Models\BusinessField\BusinessField;
 use App\Support\TraceId;
 use Illuminate\Pagination\LengthAwarePaginator;
@@ -9,9 +10,16 @@ use Illuminate\Support\Facades\Log;
 
 class BusinessFieldService
 {
+    use AuditsMasterDataChanges;
+
     protected $headerLog = '[BusinessFieldService] => ';
 
     protected $channelLog = 'frontend';
+
+    protected function masterDataAuditEntity(): string
+    {
+        return 'business_field';
+    }
 
     /** @param array{is_active?: bool|null, search?: string|null} $filters */
     public function list(array $filters, int $size, int $page): LengthAwarePaginator
@@ -38,7 +46,7 @@ class BusinessFieldService
     {
         $traceId = TraceId::current();
 
-        $businessField = BusinessField::query()->create($attributes);
+        $businessField = $this->createAudited(fn () => BusinessField::query()->create($attributes));
 
         Log::channel($this->channelLog)->info(
             $this->headerLog.'CREATE => '.$traceId.' => create : SUCCESS',
@@ -52,7 +60,7 @@ class BusinessFieldService
     {
         $traceId = TraceId::current();
 
-        $businessField->update($attributes);
+        $this->updateAudited($businessField, $attributes);
 
         Log::channel($this->channelLog)->info(
             $this->headerLog.'UPDATE => '.$traceId.' => update : SUCCESS',
@@ -76,7 +84,7 @@ class BusinessFieldService
     {
         $traceId = TraceId::current();
 
-        $businessField->update(['is_active' => $isActive]);
+        $this->setActiveAudited($businessField, $isActive);
 
         Log::channel($this->channelLog)->info(
             $this->headerLog.($isActive ? 'ACTIVATE' : 'DEACTIVATE').' => '.$traceId.' => setActive : SUCCESS',
