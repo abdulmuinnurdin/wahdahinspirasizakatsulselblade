@@ -63,7 +63,7 @@ class RegisterController extends Controller
 
         Log::channel($this->channelLog)->info(
             $this->headerLog.'REGISTER => '.$traceId.' => registered : SUCCESS',
-            ['trace_id' => $traceId, 'user_id' => $user->id, 'email' => $user->email]
+            ['trace_id' => $traceId, 'user_id' => $user->id]
         );
     }
 
