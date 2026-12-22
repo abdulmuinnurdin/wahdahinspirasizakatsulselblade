@@ -18,10 +18,11 @@ class AnnualGoalAuditTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_creating_annual_goal_logs_created_event_in_the_actor_unit(): void
+    /** §25 D-13: Goals Tahunan data global -> tanpa unit walau Pelaku punya assignment aktif. */
+    public function test_creating_annual_goal_logs_created_event_without_unit(): void
     {
         $amil = Amil::factory()->create();
-        $assignment = AmilAssignment::factory()->create([
+        AmilAssignment::factory()->create([
             'organization_member_id' => OrganizationMember::factory()->create(['amil_id' => $amil->id])->id,
             'is_primary' => true,
             'status' => AmilAssignment::STATUS_ACTIVE,
@@ -36,7 +37,7 @@ class AnnualGoalAuditTest extends TestCase
         $this->assertNull($log->old_values);
         $this->assertSame('Goals 2027', $log->new_values['name']);
         $this->assertSame(AnnualGoal::STATUS_DRAFT, $log->new_values['status']);
-        $this->assertSame($assignment->organization_unit_id, $log->organization_unit_id);
+        $this->assertNull($log->organization_unit_id);
     }
 
     public function test_updating_annual_goal_logs_only_changed_fields_with_values_before_change(): void
