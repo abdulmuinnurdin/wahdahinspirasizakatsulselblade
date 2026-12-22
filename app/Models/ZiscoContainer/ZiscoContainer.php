@@ -5,6 +5,7 @@ namespace App\Models\ZiscoContainer;
 use App\Models\Amil\Amil;
 use App\Models\Donatur\Donatur;
 use App\Models\OrganizationUnit\OrganizationUnit;
+use App\Models\PickupSchedule\PickupSchedule;
 use App\Models\User;
 use App\Traits\HasEncryptedRouteBinding;
 use Database\Factories\ZiscoContainer\ZiscoContainerFactory;
@@ -12,6 +13,8 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 /**
  * Pundi Sedekah dan Kotak Amal (GLOSSARY.md, .prd/feature/22-penghimpunan-transaksi.md §4.3).
@@ -78,5 +81,16 @@ class ZiscoContainer extends Model
     public function creator(): BelongsTo
     {
         return $this->belongsTo(User::class, 'created_by');
+    }
+
+    public function pickupSchedules(): HasMany
+    {
+        return $this->hasMany(PickupSchedule::class);
+    }
+
+    /** Jadwal terbuka (`scheduled`), paling banyak satu (BR-PHM-12). */
+    public function openPickupSchedule(): HasOne
+    {
+        return $this->hasOne(PickupSchedule::class)->where('status', PickupSchedule::STATUS_SCHEDULED);
     }
 }
