@@ -39,6 +39,16 @@ Catatan Jejak Audit **tidak bisa diubah atau dihapus** dari aplikasi.
 
 Hanya kolom yang **berubah** yang ditampilkan. Data sensitif tertentu disamarkan.
 
+## 4. Melihat Arsip
+
+Log yang lebih tua dari masa retensi (bawaan 365 hari) dipindah ke arsip setiap hari.
+
+1. Pada pilihan sumber data di atas filter, ganti **Data aktif** menjadi **Arsip**.
+2. Filter tanggal dikosongkan; isi **Dari Tanggal** dan **Sampai Tanggal** untuk mempersempit hasil.
+3. **Export Excel** ikut membaca arsip selama **Arsip** dipilih (rentang tanggal tetap maksimal 31 hari).
+
+Arsip memakai batas organisasi dan penyamaran data sensitif yang sama dengan data aktif.
+
 ## Contoh Penggunaan
 
 > Alamat seorang Donatur tiba-tiba berbeda dari biasanya.
