@@ -221,6 +221,30 @@ return [
         'status_changed' => 'Status berhasil diubah.',
         'inactive_readonly_hint' => 'Pundi/Kotak ini sudah tidak aktif sehingga tidak dapat diubah.',
         'status_changed_at_label' => 'Status diubah pada',
+        'total_collected_column' => 'Total Terhimpun',
+    ],
+
+    // Detail/History Pundi Sedekah & Kotak Amal (FR-PHM-03/04) dan Catat koreksi (BR-PHM-28).
+    'zisco_history' => [
+        'subtitle' => 'Identitas, riwayat jadwal penjemputan, dan Transaksi Zisco',
+        'info_title' => 'Informasi',
+        'type_label' => 'Jenis',
+        'total_collected_label' => 'Total Terhimpun',
+        'total_collected_hint' => 'Jumlah transaksi Berhasil, termasuk koreksi, tanpa transaksi yang Dibatalkan.',
+        'status_note_label' => 'Catatan status',
+        'schedules_title' => 'Riwayat Jadwal Penjemputan',
+        'collected_by_column' => 'Penjemput',
+        'transaction_count_column' => 'Transaksi',
+        'transactions_title' => 'Transaksi Zisco',
+        'correct_action' => 'Catat koreksi',
+        'correct_title' => 'Catat Koreksi Jadwal :date',
+        'correct_hint' => 'Koreksi dicatat sebagai transaksi pengganti pada jadwal yang sama, tanpa membuat jadwal baru. Transaksi lama harus sudah Dibatalkan lewat Pengajuan Batal.',
+        'correct_unavailable_hint' => 'Catat koreksi muncul pada jadwal Selesai yang tidak lagi punya transaksi Berhasil. Ajukan pembatalan transaksi yang salah terlebih dulu.',
+        'received_date_info' => 'Tanggal terima mengikuti tanggal penjemputan: :date.',
+        'amount_label' => 'Nominal yang benar (Rp)',
+        'reason_label' => 'Alasan koreksi',
+        'reason_placeholder' => 'Mis. salah hitung, seharusnya Rp175.000',
+        'corrected' => 'Koreksi dicatat sebagai transaksi :number.',
     ],
 
     // Modal Tambah Donatur cepat (FR-PHM-06), dipakai form Transaksi Program & Pundi/Kotak.

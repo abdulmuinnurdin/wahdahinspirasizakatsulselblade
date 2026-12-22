@@ -5,6 +5,7 @@
 
     $i18n = [
         'editLabel' => __('common.edit_label'),
+        'detailLabel' => __('common.detail_label'),
         'noData' => __('common.no_data'),
         'loadFailed' => __('common.load_failed'),
         'loadEntityFailed' => __('common.load_entity_failed', ['entity' => __($typeKey.'.entity')]),
@@ -87,16 +88,17 @@
                                     <th data-hide="phone,tablet"><i class="fa fa-refresh"></i> {{ __('penghimpunan.zisco.interval_column') }}</th>
                                     <th data-hide="phone,tablet"><i class="fa fa-calendar"></i> {{ __('penghimpunan.zisco.placed_at_column') }}</th>
                                     <th><i class="fa fa-truck"></i> {{ __('penghimpunan.zisco.next_pickup_column') }}</th>
+                                    <th data-hide="phone"><i class="fa fa-money"></i> {{ __('penghimpunan.zisco.total_collected_column') }}</th>
                                     <th><i class="fa fa-toggle-on"></i> {{ __('common.status_column') }}</th>
                                     <th data-hide="all"><i class="fa fa-cogs"></i> {{ __('common.actions_column') }}</th>
                                 </tr>
                             </thead>
                             <tbody id="md-table-body">
-                                <tr><td colspan="9">{{ __('common.loading') }}</td></tr>
+                                <tr><td colspan="10">{{ __('common.loading') }}</td></tr>
                             </tbody>
                             <tfoot>
                                 <tr>
-                                    <td colspan="9">
+                                    <td colspan="10">
                                         <ul class="pagination pull-right" id="md-pagination"></ul>
                                     </td>
                                 </tr>
@@ -129,6 +131,7 @@
             var CONTAINER_TYPE = @json($containerType);
             // msd-laravel-url §2.6: link halaman dibangun dari attributes.url_key, bukan resource.id.
             var EDIT_URL_TEMPLATE = '{{ route('penghimpunan.'.$routeSlug.'.edit', ['ziscoContainer' => '__KEY__']) }}';
+            var SHOW_URL_TEMPLATE = '{{ route('penghimpunan.'.$routeSlug.'.show', ['ziscoContainer' => '__KEY__']) }}';
             var csrfToken = $('meta[name="csrf-token"]').attr('content');
 
             var I18N = @json($i18n);
@@ -183,7 +186,7 @@
                 var map = includedMap(included);
 
                 if (items.length === 0) {
-                    $body.append('<tr><td colspan="9">' + I18N.noData + '</td></tr>');
+                    $body.append('<tr><td colspan="10">' + I18N.noData + '</td></tr>');
 
                     return;
                 }
@@ -207,9 +210,16 @@
                         $next.append(' ').append($('<span class="label label-danger">').text(I18N.overdue));
                     }
                     $row.append($next);
+                    $row.append($('<td class="text-right">').text(attrs.total_collected_formatted || '-'));
                     $row.append($('<td>').html(statusBadge(attrs.status)));
 
                     var $actions = $('<td>');
+                    // Detail/History (FR-PHM-03/04): riwayat jadwal, Transaksi Zisco, Catat koreksi.
+                    $actions.append(
+                        $('<a>').addClass('btn btn-xs btn-default m-r-5')
+                            .attr('href', SHOW_URL_TEMPLATE.replace('__KEY__', encodeURIComponent(attrs.url_key)))
+                            .html('<i class="fa fa-eye m-r-5"></i>' + I18N.detailLabel)
+                    );
                     $actions.append(
                         $('<a>').addClass('btn btn-xs btn-info')
                             .attr('href', EDIT_URL_TEMPLATE.replace('__KEY__', encodeURIComponent(attrs.url_key)))
@@ -253,11 +263,11 @@
                 if (filters.status) { url += '&filter[status]=' + filters.status; }
                 if (filters.search) { url += '&filter[search]=' + encodeURIComponent(filters.search); }
 
-                $('#md-table-body').html('<tr><td colspan="9"><i class="fa fa-spinner fa-spin m-r-5"></i>' + I18N.loading + '</td></tr>');
+                $('#md-table-body').html('<tr><td colspan="10"><i class="fa fa-spinner fa-spin m-r-5"></i>' + I18N.loading + '</td></tr>');
 
                 apiRequest('GET', url).then(function (result) {
                     if (!result.ok) {
-                        $('#md-table-body').html('<tr><td colspan="9">' + I18N.loadFailed + '</td></tr>');
+                        $('#md-table-body').html('<tr><td colspan="10">' + I18N.loadFailed + '</td></tr>');
                         toastr.error(I18N.loadEntityFailed);
 
                         return;
