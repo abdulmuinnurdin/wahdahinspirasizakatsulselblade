@@ -258,5 +258,25 @@ return [
         // Alasan penundaan oleh sistem (BR-PHM-07), disimpan sebagai key di postponed_reason.
         'system_reason_withdrawn' => 'Pundi/Kotak ditarik',
         'system_reason_lost_damaged' => 'Pundi/Kotak hilang/rusak',
+
+        // Catat hasil Penjemputan (FR-PHM-05, BR-PHM-14).
+        'record_action' => 'Catat Hasil',
+        'record_title' => 'Catat Hasil Penjemputan :code',
+        'outcome_label' => 'Hasil',
+        'outcome_completed' => 'Selesai dijemput',
+        'outcome_postponed' => 'Gagal dijemput (Ditunda)',
+        'collected_amount_label' => 'Nominal (Rp)',
+        'collected_amount_hint' => 'Isi 0 bila Pundi/Kotak kosong: jadwal tetap Selesai tanpa transaksi.',
+        'collected_date_label' => 'Tanggal penjemputan',
+        'collected_by_label' => 'Petugas penjemput',
+        'collected_by_hint' => 'Wajib dipilih bila jadwal belum punya petugas.',
+        'collector_from_schedule' => '-- Petugas jadwal --',
+        'notes_label' => 'Catatan transaksi',
+        'rescheduled_date_label' => 'Tanggal jadwal baru',
+        'rescheduled_hint' => 'Jadwal manual baru dibuat dengan petugas yang sama.',
+        'collected_summary' => 'Terkumpul :amount',
+        'recorded_completed' => 'Hasil penjemputan berhasil dicatat.',
+        'recorded_with_transaction' => 'Hasil penjemputan dicatat sebagai transaksi :number.',
+        'recorded_postponed' => 'Jadwal ditunda dan jadwal baru dibuat.',
     ],
 ];

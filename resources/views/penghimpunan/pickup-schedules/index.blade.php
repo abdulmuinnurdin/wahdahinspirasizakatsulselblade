@@ -1,6 +1,9 @@
 @php
     // Jadwal Penjemputan (FR-PHM-05). Status Terlambat dihitung API (attributes.is_overdue).
     $p = 'penghimpunan.pickup_schedules.';
+    // Catat hasil (BR-PHM-14): petugas jadwal sendiri, atau atas nama petugas.
+    $canRecord = $canRecordOwn || $canRecordOnBehalf;
+    $showActions = $canAssign || $canRecord;
 
     $i18n = [
         'noData' => __('common.no_data'),
@@ -41,6 +44,13 @@
         'containerSelectPlaceholder' => __($p.'container_select_placeholder'),
         'containerNotFound' => __($p.'container_not_found'),
         'postponedReasonLabel' => __($p.'postponed_reason_label'),
+        'recordAction' => __($p.'record_action'),
+        'recordTitle' => __($p.'record_title'),
+        'collectedSummary' => __($p.'collected_summary'),
+        'collectorFromSchedule' => __($p.'collector_from_schedule'),
+        'recordedCompleted' => __($p.'recorded_completed'),
+        'recordedWithTransaction' => __($p.'recorded_with_transaction'),
+        'recordedPostponed' => __($p.'recorded_postponed'),
     ];
 @endphp
 
@@ -142,7 +152,7 @@
                                     <th><i class="fa fa-user-circle"></i> {{ __($p.'collector_column') }}</th>
                                     <th data-hide="phone,tablet"><i class="fa fa-refresh"></i> {{ __($p.'origin_column') }}</th>
                                     <th><i class="fa fa-toggle-on"></i> {{ __('common.status_column') }}</th>
-                                    @if ($canAssign)
+                                    @if ($showActions)
                                         <th><i class="fa fa-cogs"></i> {{ __('common.actions_column') }}</th>
                                     @endif
                                 </tr>
@@ -259,6 +269,72 @@
             </div>
         </div>
     @endif
+
+    @if ($canRecord)
+        {{-- Catat hasil Penjemputan (FR-PHM-05, BR-PHM-14): Selesai (nominal ≥ 0) atau Ditunda. --}}
+        <div class="modal fade" id="record-modal" tabindex="-1" role="dialog" aria-labelledby="record-modal-title">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-label="{{ __('common.close') }}"><span aria-hidden="true">&times;</span></button>
+                        <h4 class="modal-title" id="record-modal-title"><i class="fa fa-check-square-o m-r-5"></i><span id="record-title"></span></h4>
+                    </div>
+                    <form id="record-form" novalidate autocomplete="off">
+                        <div class="modal-body">
+                            <div class="alert alert-danger hidden" id="record-alert"></div>
+
+                            <div class="form-group">
+                                <label>{{ __($p.'outcome_label') }} <span class="text-danger">*</span></label>
+                                <div class="radio">
+                                    <label><input type="radio" name="record-outcome" value="completed" checked> {{ __($p.'outcome_completed') }}</label>
+                                </div>
+                                <div class="radio">
+                                    <label><input type="radio" name="record-outcome" value="postponed"> {{ __($p.'outcome_postponed') }}</label>
+                                </div>
+                            </div>
+
+                            <div id="record-completed-fields">
+                                <div class="form-group">
+                                    <label for="record-amount">{{ __($p.'collected_amount_label') }} <span class="text-danger">*</span></label>
+                                    <input type="number" class="form-control" id="record-amount" min="0" step="1" inputmode="numeric">
+                                    <span class="help-block">{{ __($p.'collected_amount_hint') }}</span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="record-date">{{ __($p.'collected_date_label') }}</label>
+                                    <input type="date" class="form-control" id="record-date" max="{{ $today }}">
+                                </div>
+                                <div class="form-group hidden" id="record-collector-group">
+                                    <label for="record-collector">{{ __($p.'collected_by_label') }}</label>
+                                    <select class="form-control" id="record-collector"></select>
+                                    <span class="help-block">{{ __($p.'collected_by_hint') }}</span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="record-notes">{{ __($p.'notes_label') }}</label>
+                                    <textarea class="form-control" id="record-notes" rows="2" maxlength="1000"></textarea>
+                                </div>
+                            </div>
+
+                            <div id="record-postponed-fields" class="hidden">
+                                <div class="form-group">
+                                    <label for="record-reason">{{ __($p.'postponed_reason_label') }} <span class="text-danger">*</span></label>
+                                    <textarea class="form-control" id="record-reason" rows="2" maxlength="500"></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label for="record-reschedule-date">{{ __($p.'rescheduled_date_label') }} <span class="text-danger">*</span></label>
+                                    <input type="date" class="form-control" id="record-reschedule-date" min="{{ $today }}">
+                                    <span class="help-block">{{ __($p.'rescheduled_hint') }}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-default" data-dismiss="modal"><i class="fa fa-times m-r-5"></i>{{ __('common.close') }}</button>
+                            <button type="submit" class="btn btn-primary" id="record-submit"><i class="fa fa-floppy-o m-r-5"></i>{{ __('common.save') }}</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    @endif
 @endsection
 
 @push('scripts')
@@ -279,14 +355,19 @@
             var MEDIA_TYPE = 'application/vnd.api+json';
             var PAGE_SIZE = {{ (int) $pageSize }};
             var CAN_ASSIGN = @json($canAssign);
-            var COLSPAN = CAN_ASSIGN ? 9 : 7;
+            var CAN_RECORD_OWN = @json($canRecordOwn);
+            var CAN_RECORD_ON_BEHALF = @json($canRecordOnBehalf);
+            var MY_AMIL_ID = @json($myAmilId !== null ? (string) $myAmilId : null);
+            var SHOW_ACTIONS = @json($showActions);
+            var COLSPAN = 7 + (CAN_ASSIGN ? 1 : 0) + (SHOW_ACTIONS ? 1 : 0);
             var csrfToken = $('meta[name="csrf-token"]').attr('content');
 
             var I18N = @json($i18n);
 
             var state = { page: 1, totalPages: 1, selected: {}, editing: null, containers: {} };
-            // Diisi di blok CAN_ASSIGN; dipanggil tombol Ubah per baris.
+            // Diisi di blok CAN_ASSIGN / blok catat hasil; dipanggil tombol per baris.
             var openEdit = function () {};
+            var openRecord = function () {};
             var emptyFilters = { date_from: '', date_to: '', organization_unit_id: '', type: '', status: '', amil_id: '', unassigned: false, search: '' };
             var filters = $.extend({}, emptyFilters);
 
@@ -378,6 +459,10 @@
                 };
                 var html = map[attrs.display_status] || escapeHtml(attrs.display_status);
 
+                if (attrs.status === 'completed' && attrs.collected_amount_formatted) {
+                    html += '<br><small class="text-muted">' + escapeHtml(I18N.collectedSummary.replace(':amount', attrs.collected_amount_formatted)) + '</small>';
+                }
+
                 if (attrs.status === 'postponed' && attrs.postponed_reason) {
                     html += '<br><small class="text-muted" title="' + escapeHtml(I18N.postponedReasonLabel) + '">' + escapeHtml(attrs.postponed_reason) + '</small>';
                 }
@@ -447,9 +532,20 @@
                     $row.append($('<td>').text(attrs.origin === 'manual' ? I18N.originManual : I18N.originAuto));
                     $row.append($('<td>').html(statusBadge(attrs)));
 
-                    if (CAN_ASSIGN) {
+                    if (SHOW_ACTIONS) {
                         var $actions = $('<td>');
-                        if (isOpen) {
+                        var isOwn = !!amilId && amilId === MY_AMIL_ID;
+
+                        if (isOpen && (CAN_RECORD_ON_BEHALF || (CAN_RECORD_OWN && isOwn))) {
+                            $actions.append(
+                                $('<button type="button">').addClass('btn btn-xs btn-success m-r-5')
+                                    .html('<i class="fa fa-check-square-o m-r-5"></i>' + I18N.recordAction)
+                                    .on('click', function () {
+                                        openRecord(resource, code, amilId, CAN_RECORD_OWN && isOwn);
+                                    })
+                            );
+                        }
+                        if (CAN_ASSIGN && isOpen) {
                             $actions.append(
                                 $('<button type="button">').addClass('btn btn-xs btn-info')
                                     .html('<i class="fa fa-edit m-r-5"></i>' + I18N.editAction)
@@ -789,6 +885,106 @@
                 });
 
                 findContainers();
+            }
+
+            if (CAN_RECORD_OWN || CAN_RECORD_ON_BEHALF) {
+                // ---- Catat hasil Penjemputan (BR-PHM-14) ----
+                var RECORD_FIELDS = {
+                    collected_amount: '#record-amount',
+                    collected_date: '#record-date',
+                    collected_by_amil_id: '#record-collector',
+                    notes: '#record-notes',
+                    postponed_reason: '#record-reason',
+                    rescheduled_date: '#record-reschedule-date',
+                };
+
+                function recordOutcome() {
+                    return $('input[name="record-outcome"]:checked').val();
+                }
+
+                function toggleOutcome() {
+                    var postponed = recordOutcome() === 'postponed';
+                    $('#record-completed-fields').toggleClass('hidden', postponed);
+                    $('#record-postponed-fields').toggleClass('hidden', !postponed);
+                }
+
+                $('input[name="record-outcome"]').on('change', toggleOutcome);
+
+                openRecord = function (resource, code, amilId, isOwn) {
+                    state.recording = resource.id;
+                    hideAlert($('#record-alert'), $('#record-form'));
+                    $('#record-title').text(I18N.recordTitle.replace(':code', code));
+                    $('input[name="record-outcome"][value="completed"]').prop('checked', true);
+                    $('#record-amount, #record-date, #record-notes, #record-reason, #record-reschedule-date').val('');
+                    toggleOutcome();
+
+                    // Atas nama petugas: penjemput boleh dipilih (wajib bila jadwal belum punya petugas).
+                    var $group = $('#record-collector-group');
+                    if (isOwn) {
+                        $group.addClass('hidden');
+                        $('#record-collector').empty();
+                    } else {
+                        $group.removeClass('hidden');
+                        fillCollectors($('#record-collector'), 'filter[pickup_schedule_ids]=' + resource.id,
+                            amilId ? I18N.collectorFromSchedule : I18N.collectorPlaceholder);
+                    }
+
+                    $('#record-modal').modal('show');
+                };
+
+                $('#record-form').on('submit', function (e) {
+                    e.preventDefault();
+
+                    var $button = $('#record-submit');
+                    var outcome = recordOutcome();
+                    var attributes = { outcome: outcome };
+
+                    if (outcome === 'completed') {
+                        var amount = $.trim($('#record-amount').val());
+                        attributes.collected_amount = amount === '' ? null : amount;
+                        attributes.collected_date = $('#record-date').val() || null;
+                        attributes.notes = $.trim($('#record-notes').val()) || null;
+                        if (!$('#record-collector-group').hasClass('hidden') && $('#record-collector').val()) {
+                            attributes.collected_by_amil_id = parseInt($('#record-collector').val(), 10);
+                        }
+                    } else {
+                        attributes.postponed_reason = $.trim($('#record-reason').val()) || null;
+                        attributes.rescheduled_date = $('#record-reschedule-date').val() || null;
+                    }
+
+                    hideAlert($('#record-alert'), $('#record-form'));
+                    busy($button);
+
+                    apiRequest('POST', '/pickup-schedules/' + state.recording + '/result', { data: {
+                        type: 'pickup-results', attributes: attributes,
+                    } }).then(function (result) {
+                        restore($button);
+
+                        if (!result.ok) {
+                            applyFieldErrors($('#record-form'), RECORD_FIELDS, result);
+                            showAlert($('#record-alert'), errorMessage(result));
+                            toastr.error(errorMessage(result));
+
+                            return;
+                        }
+
+                        var transaction = (result.data.included || []).filter(function (item) {
+                            return item.type === 'donation-transactions';
+                        })[0];
+
+                        if (outcome === 'postponed') {
+                            toastr.success(I18N.recordedPostponed);
+                        } else if (transaction) {
+                            toastr.success(I18N.recordedWithTransaction.replace(':number', transaction.attributes.transaction_number));
+                        } else {
+                            toastr.success(I18N.recordedCompleted);
+                        }
+
+                        $('#record-modal').modal('hide');
+                        state.recording = null;
+                        loadTable(state.page);
+                    });
+                });
             }
 
             loadTable(1);
