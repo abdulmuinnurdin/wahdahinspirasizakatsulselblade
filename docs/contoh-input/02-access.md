@@ -19,7 +19,7 @@ Buat role, lalu klik **Edit Permission** dan centang permission berikut:
 | **Admin Gerai** | `donatur.*` (view, create, update, manage), `mustahik.*`, `amil.view`, `donatur-type.view`, `donatur-category.view`, `occupation.view`, `business-field.view`, `education-level.view`, `country.view`, `province.view`, `city.view`, `outlet.view`, `organization.view` |
 | **Staf Program** | `annual-goal.view`, `program.view`, `program.create`, `program.update`, `program-campaign.view`, `program-campaign.create`, `program-campaign.update`, `program-disbursement.view`, `program-disbursement.create`, `program-disbursement.update`, `program-cluster.view`, `program-field.view`, `donatur-category.view`, `asnaf-category.view`, `fund-source.view`, `distribution-type.view`, `organization.view` |
 | **Approver SPP** | `program-disbursement.view`, `program-disbursement.approve`, `program.view`, `program-campaign.view` |
-| **keuangan** (sudah ada dari seeder, cukup **Edit Permission**) | Bawaan: `donation-transaction.view`, `donation-transaction.verify`, `donation-transaction.cancel-decide`. Tambahkan: `program-disbursement.view`, `program-disbursement.disburse`, `program.view`, `program-campaign.view` |
+| **keuangan** (sudah ada dari seeder, tidak perlu dibuat) | `donation-transaction.view`, `donation-transaction.verify`, `donation-transaction.cancel-decide`, `program-disbursement.view`, `program-disbursement.disburse`, `program.view`, `program-campaign.view` |
 | **Admin HR** | `leave-type.*`, `leave.*`, `attendance.*`, `amil.view`, `assignment.view` |
 
 **Hasil yang diharapkan:** pesan *"Permission berhasil disimpan."* Kolom **Jumlah Permission**
