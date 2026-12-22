@@ -1,6 +1,6 @@
 {
     "version": "v1",
-    "generated_at": "2026-12-22T02:43:56+00:00",
+    "generated_at": "2026-12-22T03:31:58+00:00",
     "examples": {
         "Amils > Create Amil": {
             "group": "Amils",
@@ -6565,6 +6565,431 @@
             },
             "captured_by": "Tests\\Feature\\Api\\V1\\MasterData\\ProvinceControllerTest::test_authenticated_user_can_update_province",
             "captured_at": "2026-11-28T15:17:37+00:00"
+        },
+        "Receiving Accounts > Activate Receiving Account": {
+            "group": "Receiving Accounts",
+            "name": "Activate Receiving Account",
+            "method": "POST",
+            "uri": "/api/v1/receiving-accounts/{id}/activate",
+            "status": 200,
+            "request": null,
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": {
+                        "type": "receiving-accounts",
+                        "id": "1",
+                        "attributes": {
+                            "account_number": "[REDACTED]",
+                            "account_name": "LAZNAS Wahdah Inspirasi Zakat",
+                            "is_active": true
+                        },
+                        "relationships": {
+                            "payment-method": {
+                                "data": {
+                                    "type": "payment-methods",
+                                    "id": "1"
+                                }
+                            },
+                            "organization-unit": {
+                                "data": {
+                                    "type": "organization-units",
+                                    "id": "1"
+                                }
+                            }
+                        }
+                    },
+                    "included": [
+                        {
+                            "type": "payment-methods",
+                            "id": "1",
+                            "attributes": {
+                                "group": "bank_transfer",
+                                "name": "Russel, Hintz and McDermott",
+                                "is_active": true
+                            }
+                        },
+                        {
+                            "type": "organization-units",
+                            "id": "1",
+                            "attributes": {
+                                "name": "Wunsch, Bechtelar and Beer"
+                            }
+                        }
+                    ]
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\MasterData\\ReceivingAccountControllerTest::test_deactivate_and_activate",
+            "captured_at": "2026-12-22T03:31:58+00:00"
+        },
+        "Receiving Accounts > Create Receiving Account": {
+            "group": "Receiving Accounts",
+            "name": "Create Receiving Account",
+            "method": "POST",
+            "uri": "/api/v1/receiving-accounts",
+            "status": 201,
+            "request": {
+                "data": {
+                    "type": "receiving-accounts",
+                    "attributes": {
+                        "payment_method_id": 1,
+                        "account_number": "[REDACTED]",
+                        "account_name": "LAZNAS WIZ",
+                        "organization_unit_id": 1
+                    }
+                }
+            },
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": {
+                        "type": "receiving-accounts",
+                        "id": "1",
+                        "attributes": {
+                            "account_number": "[REDACTED]",
+                            "account_name": "LAZNAS WIZ",
+                            "is_active": true
+                        },
+                        "relationships": {
+                            "payment-method": {
+                                "data": {
+                                    "type": "payment-methods",
+                                    "id": "1"
+                                }
+                            },
+                            "organization-unit": {
+                                "data": {
+                                    "type": "organization-units",
+                                    "id": "1"
+                                }
+                            }
+                        }
+                    },
+                    "included": [
+                        {
+                            "type": "payment-methods",
+                            "id": "1",
+                            "attributes": {
+                                "group": "bank_transfer",
+                                "name": "BSI",
+                                "is_active": true
+                            }
+                        },
+                        {
+                            "type": "organization-units",
+                            "id": "1",
+                            "attributes": {
+                                "name": "WIZ Pusat"
+                            }
+                        }
+                    ]
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\MasterData\\ReceivingAccountControllerTest::test_create_receiving_account",
+            "captured_at": "2026-12-22T03:31:55+00:00"
+        },
+        "Receiving Accounts > Deactivate Receiving Account": {
+            "group": "Receiving Accounts",
+            "name": "Deactivate Receiving Account",
+            "method": "POST",
+            "uri": "/api/v1/receiving-accounts/{id}/deactivate",
+            "status": 200,
+            "request": null,
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": {
+                        "type": "receiving-accounts",
+                        "id": "1",
+                        "attributes": {
+                            "account_number": "[REDACTED]",
+                            "account_name": "LAZNAS Wahdah Inspirasi Zakat",
+                            "is_active": false
+                        },
+                        "relationships": {
+                            "payment-method": {
+                                "data": {
+                                    "type": "payment-methods",
+                                    "id": "1"
+                                }
+                            },
+                            "organization-unit": {
+                                "data": {
+                                    "type": "organization-units",
+                                    "id": "1"
+                                }
+                            }
+                        }
+                    },
+                    "included": [
+                        {
+                            "type": "payment-methods",
+                            "id": "1",
+                            "attributes": {
+                                "group": "bank_transfer",
+                                "name": "Russel, Hintz and McDermott",
+                                "is_active": true
+                            }
+                        },
+                        {
+                            "type": "organization-units",
+                            "id": "1",
+                            "attributes": {
+                                "name": "Wunsch, Bechtelar and Beer"
+                            }
+                        }
+                    ]
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\MasterData\\ReceivingAccountControllerTest::test_deactivate_and_activate",
+            "captured_at": "2026-12-22T03:31:58+00:00"
+        },
+        "Receiving Accounts > List Receiving Accounts": {
+            "group": "Receiving Accounts",
+            "name": "List Receiving Accounts",
+            "method": "GET",
+            "uri": "/api/v1/receiving-accounts",
+            "status": 200,
+            "request": null,
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": [
+                        {
+                            "type": "receiving-accounts",
+                            "id": "1",
+                            "attributes": {
+                                "account_number": "[REDACTED]",
+                                "account_name": "LAZNAS Wahdah Inspirasi Zakat",
+                                "is_active": true
+                            },
+                            "relationships": {
+                                "payment-method": {
+                                    "data": {
+                                        "type": "payment-methods",
+                                        "id": "1"
+                                    }
+                                },
+                                "organization-unit": {
+                                    "data": {
+                                        "type": "organization-units",
+                                        "id": "4"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "meta": {
+                        "total": 1
+                    },
+                    "included": [
+                        {
+                            "type": "payment-methods",
+                            "id": "1",
+                            "attributes": {
+                                "group": "bank_transfer",
+                                "name": "Stiedemann and Sons",
+                                "is_active": true
+                            }
+                        },
+                        {
+                            "type": "organization-units",
+                            "id": "4",
+                            "attributes": {
+                                "name": "Gerai 1"
+                            }
+                        }
+                    ]
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\MasterData\\ReceivingAccountControllerTest::test_list_only_shows_accounts_in_scope",
+            "captured_at": "2026-12-22T03:31:56+00:00"
+        },
+        "Receiving Accounts > List Usable Receiving Accounts for Unit": {
+            "group": "Receiving Accounts",
+            "name": "List Usable Receiving Accounts for Unit",
+            "method": "GET",
+            "uri": "/api/v1/receiving-accounts?filter[usable_for_unit]={unit_id}&filter[payment_method_id]={id}",
+            "status": 200,
+            "request": null,
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": [
+                        {
+                            "type": "receiving-accounts",
+                            "id": "1",
+                            "attributes": {
+                                "account_number": "[REDACTED]",
+                                "account_name": "LAZNAS Wahdah Inspirasi Zakat",
+                                "is_active": true
+                            },
+                            "relationships": {
+                                "payment-method": {
+                                    "data": {
+                                        "type": "payment-methods",
+                                        "id": "1"
+                                    }
+                                },
+                                "organization-unit": {
+                                    "data": {
+                                        "type": "organization-units",
+                                        "id": "1"
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "type": "receiving-accounts",
+                            "id": "2",
+                            "attributes": {
+                                "account_number": "[REDACTED]",
+                                "account_name": "LAZNAS Wahdah Inspirasi Zakat",
+                                "is_active": true
+                            },
+                            "relationships": {
+                                "payment-method": {
+                                    "data": {
+                                        "type": "payment-methods",
+                                        "id": "1"
+                                    }
+                                },
+                                "organization-unit": {
+                                    "data": {
+                                        "type": "organization-units",
+                                        "id": "4"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "meta": {
+                        "total": 2
+                    },
+                    "included": [
+                        {
+                            "type": "payment-methods",
+                            "id": "1",
+                            "attributes": {
+                                "group": "bank_transfer",
+                                "name": "Tremblay-Harvey",
+                                "is_active": true
+                            }
+                        },
+                        {
+                            "type": "organization-units",
+                            "id": "1",
+                            "attributes": {
+                                "name": "Negara 1"
+                            }
+                        },
+                        {
+                            "type": "organization-units",
+                            "id": "4",
+                            "attributes": {
+                                "name": "Gerai 1"
+                            }
+                        }
+                    ]
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\MasterData\\ReceivingAccountControllerTest::test_usable_for_unit_returns_own_and_ancestor_accounts_only",
+            "captured_at": "2026-12-22T03:31:57+00:00"
+        },
+        "Receiving Accounts > Update Receiving Account": {
+            "group": "Receiving Accounts",
+            "name": "Update Receiving Account",
+            "method": "PATCH",
+            "uri": "/api/v1/receiving-accounts/{id}",
+            "status": 200,
+            "request": {
+                "data": {
+                    "type": "receiving-accounts",
+                    "id": "1",
+                    "attributes": {
+                        "account_number": "[REDACTED]",
+                        "account_name": "WIZ Sulsel"
+                    }
+                }
+            },
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": {
+                        "type": "receiving-accounts",
+                        "id": "1",
+                        "attributes": {
+                            "account_number": "[REDACTED]",
+                            "account_name": "WIZ Sulsel",
+                            "is_active": true
+                        },
+                        "relationships": {
+                            "payment-method": {
+                                "data": {
+                                    "type": "payment-methods",
+                                    "id": "1"
+                                }
+                            },
+                            "organization-unit": {
+                                "data": {
+                                    "type": "organization-units",
+                                    "id": "1"
+                                }
+                            }
+                        }
+                    },
+                    "included": [
+                        {
+                            "type": "payment-methods",
+                            "id": "1",
+                            "attributes": {
+                                "group": "bank_transfer",
+                                "name": "Lakin-Rolfson",
+                                "is_active": true
+                            }
+                        },
+                        {
+                            "type": "organization-units",
+                            "id": "1",
+                            "attributes": {
+                                "name": "Harvey PLC"
+                            }
+                        }
+                    ]
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\MasterData\\ReceivingAccountControllerTest::test_update_changes_number_but_method_and_unit_are_locked",
+            "captured_at": "2026-12-22T03:31:58+00:00"
         }
     }
 }
