@@ -2,6 +2,7 @@
 
 namespace App\Models\Outlet;
 
+use App\Contracts\GlobalMasterData;
 use App\Models\City\City;
 use App\Models\Concerns\InvalidatesMasterDataCache;
 use Database\Factories\Outlet\OutletFactory;
@@ -11,7 +12,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 #[Fillable(['city_id', 'code', 'name', 'is_active'])]
-class Outlet extends Model
+class Outlet extends Model implements GlobalMasterData
 {
     /** @use HasFactory<OutletFactory> */
     use HasFactory;

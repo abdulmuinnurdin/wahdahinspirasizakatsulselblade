@@ -2,6 +2,7 @@
 
 namespace App\Models\Province;
 
+use App\Contracts\GlobalMasterData;
 use App\Models\City\City;
 use App\Models\Concerns\InvalidatesMasterDataCache;
 use App\Models\Country\Country;
@@ -13,7 +14,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 #[Fillable(['country_id', 'code', 'name', 'is_active'])]
-class Province extends Model
+class Province extends Model implements GlobalMasterData
 {
     /** @use HasFactory<ProvinceFactory> */
     use HasFactory;
