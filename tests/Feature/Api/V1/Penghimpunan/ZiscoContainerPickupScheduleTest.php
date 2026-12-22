@@ -179,4 +179,19 @@ class ZiscoContainerPickupScheduleTest extends TestCase
 
         $this->assertSame(PickupSchedule::SYSTEM_REASONS[ZiscoContainer::STATUS_LOST_DAMAGED], $open->fresh()->postponed_reason);
     }
+
+    public function test_container_list_shows_next_pickup_with_overdue_flag(): void
+    {
+        $user = $this->userWithPermissions(self::PERMISSIONS);
+        $container = ZiscoContainer::factory()->create();
+        $schedule = PickupSchedule::factory()->overdue()->create(['zisco_container_id' => $container->id]);
+        ZiscoContainer::factory()->create();
+
+        $response = $this->actingAs($user, 'sanctum')->getJson('/api/v1/zisco-containers', $this->headers())->assertOk();
+        $byId = collect($response->json('data'))->keyBy('id');
+
+        $this->assertSame($schedule->scheduled_date->toDateString(), $byId[(string) $container->id]['attributes']['next_pickup_date']);
+        $this->assertTrue($byId[(string) $container->id]['attributes']['next_pickup_overdue']);
+        $this->assertNull($byId->except((string) $container->id)->first()['attributes']['next_pickup_date']);
+    }
 }

@@ -113,6 +113,7 @@ return [
         'collector_column' => 'Regular Collector',
         'interval_column' => 'Interval',
         'interval_days' => ':days days',
+        'next_pickup_column' => 'Next Pickup',
         'placed_at_column' => 'Placement Date',
         'location_note_label' => 'Location Note',
         'location_note_placeholder' => 'E.g. on the cashier desk',

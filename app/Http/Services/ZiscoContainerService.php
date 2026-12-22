@@ -38,7 +38,7 @@ class ZiscoContainerService
      */
     protected $channelLog = 'frontend';
 
-    private const RELATIONS = ['donatur:id,donatur_code,name,donatur_type_id', 'organizationUnit:id,name', 'preferredAmil:id,code,full_name'];
+    private const RELATIONS = ['donatur:id,donatur_code,name,donatur_type_id', 'organizationUnit:id,name', 'preferredAmil:id,code,full_name', 'openPickupSchedule:id,zisco_container_id,scheduled_date,status'];
 
     public function __construct(
         private OrganizationUnitAccessService $accessService,

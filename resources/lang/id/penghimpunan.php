@@ -113,6 +113,7 @@ return [
         'collector_column' => 'Petugas Langganan',
         'interval_column' => 'Periode',
         'interval_days' => ':days hari',
+        'next_pickup_column' => 'Jadwal Berikutnya',
         'placed_at_column' => 'Tanggal Ditempatkan',
         'location_note_label' => 'Catatan Lokasi',
         'location_note_placeholder' => 'Mis. di meja kasir',
