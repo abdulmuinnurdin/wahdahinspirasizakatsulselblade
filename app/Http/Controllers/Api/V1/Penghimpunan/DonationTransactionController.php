@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api\V1\Penghimpunan;
 
+use App\Http\Controllers\Api\V1\Penghimpunan\Concerns\ParsesDonationTransactionFilters;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\StoreDonationTransactionProofRequest;
 use App\Http\Requests\Api\StoreDonationTransactionRequest;
@@ -11,7 +12,6 @@ use App\JsonApi\Serializers\DonationTransactionSerializer;
 use App\Models\DonationTransaction\DonationTransaction;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
-use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 
 /**
  * Transaksi Penghimpunan (.prd/feature/22-penghimpunan-transaksi.md FR-PHM-06/11).
@@ -19,7 +19,7 @@ use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
  */
 class DonationTransactionController extends Controller
 {
-    private const SOURCES = [DonationTransaction::SOURCE_PROGRAM, DonationTransaction::SOURCE_ZISCO];
+    use ParsesDonationTransactionFilters;
 
     public function index(Request $request, DonationTransactionService $service)
     {
@@ -31,13 +31,7 @@ class DonationTransactionController extends Controller
         );
         $page = max($request->integer('page.number', 1), 1);
 
-        $paginator = $service->list($request->user(), [
-            'source' => $this->whitelisted($request, 'source', self::SOURCES),
-            'status' => $this->whitelisted($request, 'status', DonationTransaction::STATUSES),
-            'donatur_id' => $request->integer('filter.donatur_id') ?: null,
-            'recorded_by' => $request->integer('filter.recorded_by') ?: null,
-            'search' => $request->string('filter.search')->toString() ?: null,
-        ], $size, $page);
+        $paginator = $service->list($request->user(), $this->filters($request), $size, $page);
 
         return JsonApi::response(JsonApi::document(
             DonationTransactionSerializer::collection($paginator->getCollection()),
@@ -46,6 +40,20 @@ class DonationTransactionController extends Controller
                 'included' => DonationTransactionSerializer::included($paginator->getCollection()),
             ],
         ));
+    }
+
+    /**
+     * Ringkasan total (FR-PHM-08) dengan filter yang sama persis dengan index, supaya halaman
+     * mana pun (Donasi Program, Verifikasi, History Pundi/Kotak/Donatur) cukup mengirim ulang
+     * query filter-nya. Dokumen meta-only: hasilnya agregat, bukan resource.
+     */
+    public function summary(Request $request, DonationTransactionService $service)
+    {
+        $this->authorize('viewAny', DonationTransaction::class);
+
+        return JsonApi::response(JsonApi::meta([
+            'summary' => $service->summary($request->user(), $this->filters($request)),
+        ]));
     }
 
     /**
@@ -114,21 +122,5 @@ class DonationTransactionController extends Controller
 
         return Storage::disk($donationTransaction->proof_disk)
             ->download($donationTransaction->proof_path, $donationTransaction->proof_original_name);
-    }
-
-    /** Nilai filter enum di luar whitelist ditolak 400 (msd-laravel-jsonapi), bukan diabaikan diam-diam. */
-    private function whitelisted(Request $request, string $filter, array $allowed): ?string
-    {
-        $value = $request->string("filter.{$filter}")->toString();
-
-        if ($value === '') {
-            return null;
-        }
-
-        if (! in_array($value, $allowed, true)) {
-            throw new BadRequestHttpException(__('errors.donation_transaction.invalid_filter', ['filter' => $filter]));
-        }
-
-        return $value;
     }
 }

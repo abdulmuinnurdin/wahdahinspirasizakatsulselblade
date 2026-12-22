@@ -83,6 +83,11 @@ return [
         'proof_already_attached' => 'A transfer proof is already attached and cannot be replaced.',  // BR-PHM-22, ADR 0003
         'proof_on_cancelled' => 'A cancelled transaction cannot receive a transfer proof.',  // BR-PHM-22
         'invalid_filter' => 'Unknown value for filter :filter.',
+        // Financial Verification (BR-PHM-25)
+        'verify_not_found' => 'Transaction not found or outside your verification scope.',
+        'verify_own_transaction' => 'You cannot verify a transaction you recorded yourself.',
+        'verify_cancelled' => 'A cancelled transaction cannot be verified.',
+        'verify_already_verified' => 'This transaction has already been verified.',
     ],
 
     'donation_transaction_cancellation' => [
@@ -108,6 +113,14 @@ return [
         'open_schedule_exists' => 'This container already has an open schedule. Change that schedule\'s date instead of creating a new one.',  // BR-PHM-12
         'not_open' => 'This schedule is already completed or postponed, so it cannot be changed.',  // BR-PHM-13
         'collector_not_in_unit' => 'The collector must be an Amil with an active assignment in the container\'s owning unit or a unit below it.',  // BR-PHM-13
+    ],
+
+    'pickup_result' => [
+        'already_recorded' => 'The result of this schedule has already been recorded. A schedule can only be completed once.',  // BR-PHM-15
+        'collector_changed' => 'The collector of this schedule has been changed, so you can no longer record its result.',  // BR-PHM-14
+        'collector_required' => 'This schedule has no collector yet. Choose the collector who did the pickup.',  // BR-PHM-14
+        'collector_not_in_unit' => 'The collector must be an Amil with an active assignment in the container\'s owning unit or a unit below it.',  // BR-PHM-13
+        'collector_self_only' => 'A collector can only record a result in their own name.',  // BR-PHM-14
     ],
 
     'assignment' => [

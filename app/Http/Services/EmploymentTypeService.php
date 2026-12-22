@@ -2,6 +2,7 @@
 
 namespace App\Http\Services;
 
+use App\Http\Services\Concerns\AuditsMasterDataChanges;
 use App\Models\EmploymentType\EmploymentType;
 use App\Support\TraceId;
 use Illuminate\Pagination\LengthAwarePaginator;
@@ -9,6 +10,8 @@ use Illuminate\Support\Facades\Log;
 
 class EmploymentTypeService
 {
+    use AuditsMasterDataChanges;
+
     /**
      * @var string
      */
@@ -18,6 +21,11 @@ class EmploymentTypeService
      * @var string
      */
     protected $channelLog = 'frontend';
+
+    protected function masterDataAuditEntity(): string
+    {
+        return 'employment_type';
+    }
 
     /** @param array{is_active?: bool|null, search?: string|null} $filters */
     public function list(array $filters, int $size, int $page): LengthAwarePaginator
@@ -55,7 +63,7 @@ class EmploymentTypeService
     {
         $traceId = TraceId::current();
 
-        $employmentType = EmploymentType::query()->create($attributes);
+        $employmentType = $this->createAudited(fn () => EmploymentType::query()->create($attributes));
 
         Log::channel($this->channelLog)->info(
             $this->headerLog.'CREATE => '.$traceId.' => create : SUCCESS',
@@ -69,7 +77,7 @@ class EmploymentTypeService
     {
         $traceId = TraceId::current();
 
-        $employmentType->update($attributes);
+        $this->updateAudited($employmentType, $attributes);
 
         Log::channel($this->channelLog)->info(
             $this->headerLog.'UPDATE => '.$traceId.' => update : SUCCESS',
@@ -93,7 +101,7 @@ class EmploymentTypeService
     {
         $traceId = TraceId::current();
 
-        $employmentType->update(['is_active' => $isActive]);
+        $this->setActiveAudited($employmentType, $isActive);
 
         Log::channel($this->channelLog)->info(
             $this->headerLog.($isActive ? 'ACTIVATE' : 'DEACTIVATE').' => '.$traceId.' => setActive : SUCCESS',

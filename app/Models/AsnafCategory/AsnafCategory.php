@@ -2,6 +2,7 @@
 
 namespace App\Models\AsnafCategory;
 
+use App\Contracts\GlobalMasterData;
 use App\Models\Concerns\InvalidatesMasterDataCache;
 use Database\Factories\AsnafCategory\AsnafCategoryFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -9,7 +10,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 #[Fillable(['name', 'is_active'])]
-class AsnafCategory extends Model
+class AsnafCategory extends Model implements GlobalMasterData
 {
     /** @use HasFactory<AsnafCategoryFactory> */
     use HasFactory;

@@ -5,10 +5,13 @@ namespace App\Http\Controllers\Api\V1\Penghimpunan;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\AssignPickupScheduleRequest;
 use App\Http\Requests\Api\BulkAssignPickupScheduleRequest;
+use App\Http\Requests\Api\RecordPickupResultRequest;
 use App\Http\Requests\Api\StorePickupScheduleRequest;
 use App\Http\Requests\Api\UpdatePickupScheduleRequest;
+use App\Http\Services\PickupResultService;
 use App\Http\Services\PickupScheduleService;
 use App\JsonApi\JsonApi;
+use App\JsonApi\Serializers\DonationTransactionSerializer;
 use App\JsonApi\Serializers\PickupScheduleSerializer;
 use App\JsonApi\Serializers\ZiscoContainerSerializer;
 use App\Models\PickupSchedule\PickupSchedule;
@@ -18,7 +21,7 @@ use Illuminate\Validation\Rule;
 
 /**
  * Jadwal Penjemputan (.prd/feature/22-penghimpunan-transaksi.md FR-PHM-05). Tanpa delete;
- * jadwal ditutup lewat catat hasil (ticket 10) atau saat Pundi/Kotak ditarik (BR-PHM-07).
+ * jadwal ditutup lewat catat hasil (recordResult) atau saat Pundi/Kotak ditarik (BR-PHM-07).
  */
 class PickupScheduleController extends Controller
 {
@@ -66,7 +69,7 @@ class PickupScheduleController extends Controller
      */
     public function collectorOptions(Request $request, PickupScheduleService $service)
     {
-        $this->authorize('assignAny', PickupSchedule::class);
+        $this->authorize('listCollectors', PickupSchedule::class);
 
         $request->validate([
             'filter.organization_unit_id' => ['required_without:filter.pickup_schedule_ids', 'nullable', 'integer'],
@@ -168,6 +171,37 @@ class PickupScheduleController extends Controller
                 'included' => PickupScheduleSerializer::included($assigned),
             ],
         ));
+    }
+
+    /**
+     * Catat hasil Penjemputan (BR-PHM-14/15). Respons: jadwal yang dicatat, dengan Transaksi
+     * Zisco (bila nominal > 0) dan jadwal berikutnya (otomatis atau hasil penundaan) di
+     * `included`; id keduanya juga di `meta`.
+     */
+    public function recordResult(RecordPickupResultRequest $request, PickupSchedule $pickupSchedule, PickupScheduleService $scheduleService, PickupResultService $resultService)
+    {
+        $this->authorize('record', $pickupSchedule);
+
+        $result = $resultService->record($request->user(), $pickupSchedule, $request->validated('data.attributes'));
+
+        $schedule = $scheduleService->show($result['schedule']);
+        $included = PickupScheduleSerializer::included([$schedule]);
+
+        if ($result['transaction'] !== null) {
+            $included[] = DonationTransactionSerializer::resource($result['transaction']);
+        }
+
+        if ($result['next_schedule'] !== null) {
+            $included[] = PickupScheduleSerializer::resource($result['next_schedule']);
+        }
+
+        return JsonApi::response(JsonApi::document(PickupScheduleSerializer::resource($schedule), [
+            'included' => $included,
+            'meta' => [
+                'donation_transaction_id' => $result['transaction'] ? (string) $result['transaction']->id : null,
+                'next_pickup_schedule_id' => $result['next_schedule'] ? (string) $result['next_schedule']->id : null,
+            ],
+        ]));
     }
 
     private function single(PickupSchedule $schedule, int $status = 200, array $headers = [])

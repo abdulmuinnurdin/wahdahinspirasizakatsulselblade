@@ -73,7 +73,8 @@ class WhatsappWebJsGatewayServiceTest extends TestCase
         $this->assertNothingLogged('urgent');
     }
 
-    public function test_success_log_masks_phone_number(): void
+    /** BR-ACT-05 revisi (§25 D-01): nomor telepon tidak masuk log, utuh maupun tersamar. */
+    public function test_success_log_contains_no_phone_number_in_any_form(): void
     {
         Http::fake([
             self::BASE_URL.'/status' => Http::response(['connected' => true]),
@@ -82,9 +83,48 @@ class WhatsappWebJsGatewayServiceTest extends TestCase
 
         $this->service()->send('6281234567890', 'Halo');
 
-        $encoded = json_encode(array_map(fn ($record) => $record->context, $this->logRecords('api')));
-        $this->assertStringNotContainsString('6281234567890', $encoded);
-        $this->assertStringContainsString('62812****7890', $encoded);
+        $this->assertApiLogHasNoPhone();
+    }
+
+    public function test_failed_send_log_contains_no_phone_number_in_any_form(): void
+    {
+        Http::fake([
+            self::BASE_URL.'/status' => Http::response(['connected' => true]),
+            self::BASE_URL.'/send-message' => Http::response(['error' => 'boom'], 500),
+        ]);
+
+        try {
+            $this->service()->send('6281234567890', 'Halo');
+            $this->fail('Expected WhatsappGatewayException.');
+        } catch (WhatsappGatewayException) {
+            $this->assertApiLogHasNoPhone();
+        }
+    }
+
+    public function test_invalid_number_log_contains_no_phone_number_in_any_form(): void
+    {
+        Http::fake();
+
+        try {
+            $this->service()->send('0812-3456-7890-12345', 'Halo');
+            $this->fail('Expected WhatsappGatewayException.');
+        } catch (WhatsappGatewayException) {
+            $this->assertLogged('api', 'warning', 'normalizeNumber : INVALID', $this->traceId);
+            $this->assertApiLogHasNoPhone('0812');
+        }
+    }
+
+    private function assertApiLogHasNoPhone(string $needle = '62812'): void
+    {
+        $records = $this->logRecords('api');
+        $this->assertNotEmpty($records);
+
+        foreach ($records as $record) {
+            $this->assertArrayNotHasKey('phone', $record->context);
+            $encoded = $record->message.json_encode($record->context);
+            $this->assertStringNotContainsString($needle, $encoded);
+            $this->assertStringNotContainsString('7890', $encoded);
+        }
     }
 
     public function test_failed_send_throws_and_logs_error_to_api_without_urgent(): void

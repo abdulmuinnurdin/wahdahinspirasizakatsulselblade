@@ -42,7 +42,7 @@ class WhatsappWebJsGatewayService implements WhatsappGatewayContract
         if ($normalized === null) {
             Log::channel($this->channelLog)->warning(
                 $this->headerLog.'SEND => '.$traceId.' => normalizeNumber : INVALID',
-                ['trace_id' => $traceId, 'phone' => WhatsappNumber::mask($phoneNumber)]
+                ['trace_id' => $traceId]
             );
 
             throw new WhatsappGatewayException('Invalid WhatsApp number.');
@@ -74,7 +74,6 @@ class WhatsappWebJsGatewayService implements WhatsappGatewayContract
             'endpoint' => $endpoint,
             'status' => $response->status(),
             'duration_ms' => $this->elapsedMs($startedAt),
-            'phone' => WhatsappNumber::mask($normalized),
         ];
 
         if ($response->failed()) {

@@ -115,6 +115,8 @@ class RolesAndPermissionsSeeder extends Seeder
             'zisco-container.manage',
             'pickup-schedule.view',
             'pickup-schedule.assign',
+            'pickup-schedule.record',
+            'pickup-schedule.record-on-behalf',
             'occupation.view',
             'occupation.create',
             'occupation.update',
@@ -174,6 +176,8 @@ class RolesAndPermissionsSeeder extends Seeder
             'donation-transaction.cancel-request',
             'donation-transaction.cancel-decide',
             'donation-transaction.create',
+            // Verifikasi Keuangan (FR-PHM-09, BR-PHM-25).
+            'donation-transaction.verify',
         ];
 
         foreach ($permissions as $permission) {

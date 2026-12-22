@@ -2,13 +2,14 @@
 
 namespace App\Models\DonaturType;
 
+use App\Contracts\GlobalMasterData;
 use Database\Factories\DonaturType\DonaturTypeFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 #[Fillable(['name', 'is_active'])]
-class DonaturType extends Model
+class DonaturType extends Model implements GlobalMasterData
 {
     /** @use HasFactory<DonaturTypeFactory> */
     use HasFactory;

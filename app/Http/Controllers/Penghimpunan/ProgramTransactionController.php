@@ -59,6 +59,8 @@ class ProgramTransactionController extends Controller
         return view('penghimpunan.program-transactions.show', [
             'transaction' => $donationTransaction,
             'canAttachProof' => Gate::forUser($request->user())->allows('attachProof', $donationTransaction),
+            // Verifikasi Keuangan (BR-PHM-25): tombol hanya untuk verifikator berhak, bukan pencatat.
+            'canVerify' => Gate::forUser($request->user())->allows('verify', $donationTransaction),
         ]);
     }
 }

@@ -83,6 +83,11 @@ return [
         'proof_already_attached' => 'Bukti transfer sudah dilampirkan dan tidak bisa diganti.',  // BR-PHM-22, ADR 0003
         'proof_on_cancelled' => 'Transaksi yang sudah dibatalkan tidak bisa diberi bukti transfer.',  // BR-PHM-22
         'invalid_filter' => 'Nilai filter :filter tidak dikenal.',
+        // Verifikasi Keuangan (BR-PHM-25)
+        'verify_not_found' => 'Transaksi tidak ditemukan atau di luar cakupan verifikasi Anda.',
+        'verify_own_transaction' => 'Anda tidak bisa memverifikasi transaksi yang Anda catat sendiri.',
+        'verify_cancelled' => 'Transaksi yang sudah dibatalkan tidak bisa diverifikasi.',
+        'verify_already_verified' => 'Transaksi ini sudah diverifikasi.',
     ],
 
     'donation_transaction_cancellation' => [
@@ -108,6 +113,14 @@ return [
         'open_schedule_exists' => 'Pundi/Kotak ini sudah punya jadwal terbuka. Ubah tanggal jadwal itu, bukan membuat jadwal baru.',  // BR-PHM-12
         'not_open' => 'Jadwal ini sudah selesai atau ditunda, sehingga tidak dapat diubah.',  // BR-PHM-13
         'collector_not_in_unit' => 'Petugas harus Amil dengan amanah aktif di unit pemilik Pundi/Kotak atau unit di bawahnya.',  // BR-PHM-13
+    ],
+
+    'pickup_result' => [
+        'already_recorded' => 'Hasil jadwal ini sudah dicatat. Satu jadwal hanya bisa diselesaikan sekali.',  // BR-PHM-15
+        'collector_changed' => 'Petugas jadwal ini sudah diganti, sehingga Anda tidak lagi bisa mencatat hasilnya.',  // BR-PHM-14
+        'collector_required' => 'Jadwal ini belum punya petugas. Pilih petugas yang menjemput.',  // BR-PHM-14
+        'collector_not_in_unit' => 'Petugas penjemput harus Amil dengan amanah aktif di unit pemilik Pundi/Kotak atau unit di bawahnya.',  // BR-PHM-13
+        'collector_self_only' => 'Petugas hanya bisa mencatat hasil atas namanya sendiri.',  // BR-PHM-14
     ],
 
     'assignment' => [

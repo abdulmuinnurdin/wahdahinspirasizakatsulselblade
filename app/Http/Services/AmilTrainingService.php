@@ -5,6 +5,7 @@ namespace App\Http\Services;
 use App\Models\Amil\Amil;
 use App\Models\AmilTraining\AmilTraining;
 use App\Support\TraceId;
+use App\Support\TransactionRetry;
 use Illuminate\Support\Facades\Log;
 
 class AmilTrainingService
@@ -19,11 +20,20 @@ class AmilTrainingService
      */
     protected $channelLog = 'frontend';
 
+    public function __construct(private readonly AuditService $auditService) {}
+
     public function create(Amil $amil, array $attributes): AmilTraining
     {
         $traceId = TraceId::current();
 
-        $training = $amil->trainings()->create($attributes);
+        // BR-AUD-03/04: audit ditulis di transaction yang sama dengan mutasinya.
+        $training = TransactionRetry::run(function () use ($amil, $attributes) {
+            $training = $amil->trainings()->create($attributes);
+
+            $this->auditService->log('amil.training.created', $training, null, $training->getAttributes(), null, $amil->user_id);
+
+            return $training;
+        });
 
         Log::channel($this->channelLog)->info(
             $this->headerLog.'CREATE => '.$traceId.' => create : SUCCESS',
@@ -37,7 +47,17 @@ class AmilTrainingService
     {
         $traceId = TraceId::current();
 
-        $training->update($attributes);
+        TransactionRetry::run(function () use ($training, $attributes) {
+            $training->update($attributes);
+            $changes = $training->getChanges();
+            unset($changes['updated_at']);
+
+            if (! empty($changes)) {
+                // BR-ACT-10: getPrevious() = nilai mentah SEBELUM update, hanya field yang berubah.
+                $old = array_intersect_key($training->getPrevious(), $changes);
+                $this->auditService->log('amil.training.updated', $training, $old, $changes, null, $training->amil?->user_id);
+            }
+        });
 
         Log::channel($this->channelLog)->info(
             $this->headerLog.'UPDATE => '.$traceId.' => update : SUCCESS',
@@ -52,7 +72,12 @@ class AmilTrainingService
         $traceId = TraceId::current();
         $trainingId = $training->id;
 
-        $training->delete();
+        TransactionRetry::run(function () use ($training) {
+            $old = $training->getAttributes();
+            $training->delete();
+
+            $this->auditService->log('amil.training.deleted', $training, $old, null, null, $training->amil?->user_id);
+        });
 
         Log::channel($this->channelLog)->info(
             $this->headerLog.'DELETE => '.$traceId.' => delete : SUCCESS',

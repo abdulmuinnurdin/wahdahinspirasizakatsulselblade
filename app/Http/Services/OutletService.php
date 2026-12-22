@@ -2,6 +2,7 @@
 
 namespace App\Http\Services;
 
+use App\Http\Services\Concerns\AuditsMasterDataChanges;
 use App\Http\Services\Concerns\CachesMasterDataList;
 use App\Models\City\City;
 use App\Models\Outlet\Outlet;
@@ -11,6 +12,7 @@ use Illuminate\Support\Facades\Log;
 
 class OutletService
 {
+    use AuditsMasterDataChanges;
     use CachesMasterDataList;
 
     /**
@@ -22,6 +24,11 @@ class OutletService
      * @var string
      */
     protected $channelLog = 'frontend';
+
+    protected function masterDataAuditEntity(): string
+    {
+        return 'outlet';
+    }
 
     protected function masterDataCacheModel(): string
     {
@@ -82,7 +89,7 @@ class OutletService
     {
         $traceId = TraceId::current();
 
-        $outlet = Outlet::query()->create($attributes);
+        $outlet = $this->createAudited(fn () => Outlet::query()->create($attributes));
 
         Log::channel($this->channelLog)->info(
             $this->headerLog.'CREATE => '.$traceId.' => create : SUCCESS',
@@ -96,7 +103,7 @@ class OutletService
     {
         $traceId = TraceId::current();
 
-        $outlet->update($attributes);
+        $this->updateAudited($outlet, $attributes);
 
         Log::channel($this->channelLog)->info(
             $this->headerLog.'UPDATE => '.$traceId.' => update : SUCCESS',
@@ -120,7 +127,7 @@ class OutletService
     {
         $traceId = TraceId::current();
 
-        $outlet->update(['is_active' => $isActive]);
+        $this->setActiveAudited($outlet, $isActive);
 
         Log::channel($this->channelLog)->info(
             $this->headerLog.($isActive ? 'ACTIVATE' : 'DEACTIVATE').' => '.$traceId.' => setActive : SUCCESS',

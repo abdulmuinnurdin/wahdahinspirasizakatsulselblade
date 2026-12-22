@@ -4,6 +4,7 @@ namespace App\Http\Services;
 
 use App\Models\AnnualGoal\AnnualGoal;
 use App\Support\TraceId;
+use App\Support\TransactionRetry;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Log;
 
@@ -19,6 +20,8 @@ class AnnualGoalService
     protected $headerLog = '[AnnualGoalService] => ';
 
     protected $channelLog = 'frontend';
+
+    public function __construct(private readonly AuditService $auditService) {}
 
     /** @param array{year?: int|string|null, status?: string|null, search?: string|null} $filters */
     public function list(array $filters, int $size, int $page): LengthAwarePaginator
@@ -51,7 +54,15 @@ class AnnualGoalService
 
         $attributes['status'] ??= AnnualGoal::STATUS_DRAFT;
 
-        $annualGoal = AnnualGoal::query()->create($attributes);
+        // BR-AUD-03/04: insert + audit satu transaction. Goals Tahunan tidak punya unit, jadi
+        // Unit Pemilik Log jatuh ke unit assignment aktif Pelaku (AuditOwnerUnitResolver).
+        $annualGoal = TransactionRetry::run(function () use ($attributes) {
+            $annualGoal = AnnualGoal::query()->create($attributes);
+
+            $this->auditService->log('annual_goal.created', $annualGoal, null, $annualGoal->getAttributes());
+
+            return $annualGoal;
+        });
 
         Log::channel($this->channelLog)->info(
             $this->headerLog.'CREATE => '.$traceId.' => create : SUCCESS',
@@ -65,7 +76,19 @@ class AnnualGoalService
     {
         $traceId = TraceId::current();
 
-        $annualGoal->update($attributes);
+        $annualGoal = TransactionRetry::run(function () use ($annualGoal, $attributes) {
+            $annualGoal->update($attributes);
+            $changes = $annualGoal->getChanges();
+            unset($changes['updated_at']);
+
+            if (! empty($changes)) {
+                // BR-ACT-10: getPrevious() = nilai sebelum update, hanya field yang berubah.
+                $old = array_intersect_key($annualGoal->getPrevious(), $changes);
+                $this->auditService->log('annual_goal.updated', $annualGoal, $old, $changes);
+            }
+
+            return $annualGoal;
+        });
 
         Log::channel($this->channelLog)->info(
             $this->headerLog.'UPDATE => '.$traceId.' => update : SUCCESS',

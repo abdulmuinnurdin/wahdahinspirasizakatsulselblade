@@ -37,7 +37,10 @@ class LeaveRequestService
 
     protected $channelLog = 'frontend';
 
-    public function __construct(private readonly OrganizationUnitAccessService $accessService) {}
+    public function __construct(
+        private readonly OrganizationUnitAccessService $accessService,
+        private readonly AuditService $auditService,
+    ) {}
 
     /** @param array{amil_id?: int|null, status?: string|null} $filters */
     public function list(User $viewer, array $filters, int $size, int $page): LengthAwarePaginator
@@ -69,14 +72,22 @@ class LeaveRequestService
             throw ValidationException::withMessages(['end_date' => __('errors.leave.end_before_start')]);
         }
 
-        $leaveRequest = LeaveRequest::query()->create([
-            'amil_id' => $amil->id,
-            'leave_type_id' => $attributes['leave_type_id'],
-            'start_date' => $attributes['start_date'],
-            'end_date' => $attributes['end_date'],
-            'status' => LeaveRequest::STATUS_PENDING,
-            'reason' => $attributes['reason'],
-        ]);
+        // BR-AUD-03/04: insert + audit satu transaction. Notifikasi di luar supaya tidak
+        // terkirim untuk pengajuan yang batal tersimpan.
+        $leaveRequest = TransactionRetry::run(function () use ($amil, $attributes) {
+            $leaveRequest = LeaveRequest::query()->create([
+                'amil_id' => $amil->id,
+                'leave_type_id' => $attributes['leave_type_id'],
+                'start_date' => $attributes['start_date'],
+                'end_date' => $attributes['end_date'],
+                'status' => LeaveRequest::STATUS_PENDING,
+                'reason' => $attributes['reason'],
+            ]);
+
+            $this->auditService->log('leave_request.created', $leaveRequest, null, $leaveRequest->getAttributes(), null, $amil->user_id);
+
+            return $leaveRequest;
+        });
 
         $recipients = $this->approverRecipients($leaveRequest);
         Notification::send($recipients, new LeaveRequestSubmittedNotification($leaveRequest, $actor?->id));
@@ -100,7 +111,14 @@ class LeaveRequestService
             ]], 409));
         }
 
-        $leaveRequest->delete();
+        // AC-LEAVE-05: menarik kembali pengajuan pending = event `leave_request.cancelled`.
+        TransactionRetry::run(function () use ($leaveRequest) {
+            $this->auditService->log(
+                'leave_request.cancelled', $leaveRequest, $leaveRequest->getAttributes(), null, null, $leaveRequest->amil?->user_id,
+            );
+
+            $leaveRequest->delete();
+        });
 
         Log::channel($this->channelLog)->info(
             $this->headerLog.'DELETE => '.$traceId.' => delete : SUCCESS',
@@ -134,6 +152,19 @@ class LeaveRequestService
                 'approver_user_id' => $approver->id,
                 'rejection_reason' => $rejectionReason,
             ]);
+
+            $changes = $leaveRequest->getChanges();
+            unset($changes['updated_at']);
+
+            // BR-ACT-10: getPrevious() = nilai sebelum update, hanya field yang berubah.
+            $this->auditService->log(
+                $status === LeaveRequest::STATUS_APPROVED ? 'leave_request.approved' : 'leave_request.rejected',
+                $leaveRequest,
+                array_intersect_key($leaveRequest->getPrevious(), $changes),
+                $changes,
+                $rejectionReason,
+                $leaveRequest->amil?->user_id,
+            );
         });
 
         $leaveRequest = $leaveRequest->fresh()->loadMissing('leaveType', 'amil.user', 'approver');

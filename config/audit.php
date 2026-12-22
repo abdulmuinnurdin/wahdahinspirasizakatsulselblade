@@ -38,6 +38,20 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Kunci HMAC Email (email_hash)
+    |--------------------------------------------------------------------------
+    |
+    | Kunci HMAC-SHA256 untuk email_hash di file log dan audit (BR-ACT-05, §25
+    | D-01), lewat App\Support\EmailHash. Sengaja terpisah dari APP_KEY. Kosong =
+    | email_hash tidak dicatat sama sekali (fail safe) + peringatan di channel urgent.
+    | Mengganti kunci memutus pengelompokan dengan hash lama.
+    |
+    */
+
+    'hash_key' => env('AUDIT_HASH_KEY', ''),
+
+    /*
+    |--------------------------------------------------------------------------
     | Aktivitas User (user_activity_logs) — kunci metadata yang diizinkan
     |--------------------------------------------------------------------------
     |

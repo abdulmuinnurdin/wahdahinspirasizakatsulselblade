@@ -45,25 +45,8 @@ $i18n = [
                 </div>
             </div>
             <div class="panel-body">
-                <div class="row">
-                    <div class="col-md-3">
-                        <select class="form-control" id="flt-status" title="{{ __('common.status_column') }}">
-                            <option value="">{{ __('penghimpunan.program_transactions.all_statuses') }}</option>
-                            <option value="success">{{ __('penghimpunan.program_transactions.status_success') }}</option>
-                            <option value="cancel_requested">{{ __('penghimpunan.program_transactions.status_cancel_requested') }}</option>
-                            <option value="cancelled">{{ __('penghimpunan.program_transactions.status_cancelled') }}</option>
-                        </select>
-                    </div>
-                    <div class="col-md-6">
-                        <div class="input-group">
-                            <span class="input-group-addon"><i class="fa fa-search"></i></span>
-                            <input type="text" class="form-control" id="flt-search" placeholder="{{ __('penghimpunan.program_transactions.search_placeholder') }}">
-                            <span class="input-group-btn">
-                                <button type="button" class="btn btn-default" id="flt-reset"><i class="fa fa-times m-r-5"></i>{{ __('common.reset_filter_label') }}</button>
-                            </span>
-                        </div>
-                    </div>
-                </div>
+                {{-- Filter + ringkasan bersama FR-PHM-08; halaman ini hanya Transaksi Program. --}}
+                <x-penghimpunan.transaction-filters prefix="trx" :fixed="['source' => 'program']" />
 
                 <hr>
 
@@ -126,8 +109,6 @@ $i18n = [
         var I18N = @json($i18n);
 
         var state = { page: 1, totalPages: 1 };
-        var filters = { status: '', search: '' };
-        var searchTimer = null;
 
         function apiRequest(method, url) {
             var deferred = $.Deferred();
@@ -243,9 +224,7 @@ $i18n = [
         function loadTable(page) {
             state.page = page || 1;
 
-            var url = '/donation-transactions?filter[source]=program&page[number]=' + state.page + '&page[size]=' + PAGE_SIZE;
-            if (filters.status) { url += '&filter[status]=' + filters.status; }
-            if (filters.search) { url += '&filter[search]=' + encodeURIComponent(filters.search); }
+            var url = '/donation-transactions?page[number]=' + state.page + '&page[size]=' + PAGE_SIZE + trxFilters.queryString();
 
             $('#md-table-body').html('<tr><td colspan="10"><i class="fa fa-spinner fa-spin m-r-5"></i>' + I18N.loading + '</td></tr>');
 
@@ -263,27 +242,10 @@ $i18n = [
             });
         }
 
-        $('#flt-status').on('change', function () {
-            filters.status = $(this).val();
-            loadTable(1);
-        });
+        // Filter multi-field + tombol Apply (msd-laravel-admin-ui §3.8); ringkasan ikut dimuat ulang.
+        var trxFilters = TransactionFilters.create('trx', { onApply: function () { loadTable(1); } });
 
-        // Search server-side dengan debounce 300ms (msd-laravel-admin-ui §3).
-        $('#flt-search').on('input', function () {
-            clearTimeout(searchTimer);
-            searchTimer = setTimeout(function () {
-                filters.search = $.trim($('#flt-search').val());
-                loadTable(1);
-            }, 300);
-        });
-
-        $('#flt-reset').on('click', function () {
-            filters = { status: '', search: '' };
-            $('#flt-status').val('');
-            $('#flt-search').val('');
-            loadTable(1);
-        });
-
+        trxFilters.refreshSummary();
         loadTable(1);
     })(jQuery);
 </script>

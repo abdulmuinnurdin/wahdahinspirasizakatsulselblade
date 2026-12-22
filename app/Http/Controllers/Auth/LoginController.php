@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Auth;
 use App\Actions\Auth\TwoFactor\StartTwoFactorChallengeAction;
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Support\EmailHash;
 use App\Support\TraceId;
 use Illuminate\Foundation\Auth\AuthenticatesUsers;
 use Illuminate\Http\Request;
@@ -111,7 +112,7 @@ class LoginController extends Controller
 
         Log::channel($this->channelLog)->info(
             $this->headerLog.'LOGIN => '.$traceId.' => authenticated : SUCCESS',
-            ['trace_id' => $traceId, 'user_id' => $user->id, 'email' => $user->email]
+            ['trace_id' => $traceId, 'user_id' => $user->id]
         );
     }
 
@@ -121,7 +122,7 @@ class LoginController extends Controller
 
         Log::channel($this->channelLog)->warning(
             $this->headerLog.'LOGIN => '.$traceId.' => sendFailedLoginResponse : FAILED',
-            ['trace_id' => $traceId, 'email' => $request->input($this->username())]
+            ['trace_id' => $traceId, 'email_hash' => EmailHash::make($request->input($this->username()))]
         );
 
         return $this->traitSendFailedLoginResponse($request);

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Support\EmailHash;
 use App\Support\TraceId;
 use Illuminate\Foundation\Auth\SendsPasswordResetEmails;
 use Illuminate\Http\Request;
@@ -52,7 +53,7 @@ class ForgotPasswordController extends Controller
 
         Log::channel($this->channelLog)->info(
             $this->headerLog.'SENDRESETLINKEMAIL => '.$traceId.' => sendResetLinkResponse : SUCCESS',
-            ['trace_id' => $traceId, 'email' => $request->input('email')]
+            ['trace_id' => $traceId, 'email_hash' => EmailHash::make($request->input('email'))]
         );
 
         return $this->traitSendResetLinkResponse($request, $response);
@@ -64,7 +65,7 @@ class ForgotPasswordController extends Controller
 
         Log::channel($this->channelLog)->warning(
             $this->headerLog.'SENDRESETLINKEMAIL => '.$traceId.' => sendResetLinkFailedResponse : FAILED',
-            ['trace_id' => $traceId, 'email' => $request->input('email')]
+            ['trace_id' => $traceId, 'email_hash' => EmailHash::make($request->input('email'))]
         );
 
         return $this->traitSendResetLinkFailedResponse($request, $response);

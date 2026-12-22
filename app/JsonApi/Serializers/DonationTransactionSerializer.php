@@ -41,6 +41,9 @@ final class DonationTransactionSerializer
             'relationships' => [
                 'organization-unit' => self::toOne('organization-units', $transaction->organization_unit_id),
                 'donatur' => self::toOne('donaturs', $transaction->donatur_id),
+                // Hanya Transaksi Zisco (§4.5): Pundi/Kotak sumber dan jadwal penjemputannya.
+                'zisco-container' => self::toOne('zisco-containers', $transaction->zisco_container_id),
+                'pickup-schedule' => self::toOne('pickup-schedules', $transaction->pickup_schedule_id),
                 'donatur-category' => self::toOne('donatur-categories', $transaction->donatur_category_id),
                 'campaign' => self::toOne('program-campaigns', $transaction->campaign_id),
                 'payment-method' => self::toOne('payment-methods', $transaction->payment_method_id),
@@ -101,6 +104,13 @@ final class DonationTransactionSerializer
                     'donatur_code' => $transaction->donatur->donatur_code,
                     'name' => $transaction->donatur->name,
                     'url_key' => $transaction->donatur->encryptedRouteKey(),
+                ]);
+            }
+
+            if ($transaction->relationLoaded('ziscoContainer') && $transaction->ziscoContainer) {
+                $included['zisco-containers:'.$transaction->zisco_container_id] = self::named('zisco-containers', $transaction->ziscoContainer->id, [
+                    'type' => $transaction->ziscoContainer->type,
+                    'code' => $transaction->ziscoContainer->code,
                 ]);
             }
 

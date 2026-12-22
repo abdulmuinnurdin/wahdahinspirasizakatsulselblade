@@ -2,6 +2,7 @@
 
 namespace App\Http\Services;
 
+use App\Http\Services\Concerns\AuditsMasterDataChanges;
 use App\Models\DocumentType\DocumentType;
 use App\Support\TraceId;
 use Illuminate\Pagination\LengthAwarePaginator;
@@ -9,6 +10,8 @@ use Illuminate\Support\Facades\Log;
 
 class DocumentTypeService
 {
+    use AuditsMasterDataChanges;
+
     /**
      * @var string
      */
@@ -18,6 +21,11 @@ class DocumentTypeService
      * @var string
      */
     protected $channelLog = 'frontend';
+
+    protected function masterDataAuditEntity(): string
+    {
+        return 'document_type';
+    }
 
     /** @param array{is_active?: bool|null, search?: string|null} $filters */
     public function list(array $filters, int $size, int $page): LengthAwarePaginator
@@ -55,7 +63,7 @@ class DocumentTypeService
     {
         $traceId = TraceId::current();
 
-        $documentType = DocumentType::query()->create($attributes);
+        $documentType = $this->createAudited(fn () => DocumentType::query()->create($attributes));
 
         Log::channel($this->channelLog)->info(
             $this->headerLog.'CREATE => '.$traceId.' => create : SUCCESS',
@@ -69,7 +77,7 @@ class DocumentTypeService
     {
         $traceId = TraceId::current();
 
-        $documentType->update($attributes);
+        $this->updateAudited($documentType, $attributes);
 
         Log::channel($this->channelLog)->info(
             $this->headerLog.'UPDATE => '.$traceId.' => update : SUCCESS',
@@ -93,7 +101,7 @@ class DocumentTypeService
     {
         $traceId = TraceId::current();
 
-        $documentType->update(['is_active' => $isActive]);
+        $this->setActiveAudited($documentType, $isActive);
 
         Log::channel($this->channelLog)->info(
             $this->headerLog.($isActive ? 'ACTIVATE' : 'DEACTIVATE').' => '.$traceId.' => setActive : SUCCESS',
