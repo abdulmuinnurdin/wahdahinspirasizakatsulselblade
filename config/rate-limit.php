@@ -18,6 +18,13 @@ return [
         'decay_minutes' => env('RATE_LIMIT_API_WRITE_DECAY', 1),
     ],
 
+    // Endpoint API Android (mis. GET /api/v1/donation-transactions/mine): dihitung untuk SEMUA
+    // method, karena client mobile bisa polling/refresh berulang. Key user_id, fallback IP.
+    'api_mobile' => [
+        'max_attempts' => env('RATE_LIMIT_API_MOBILE_MAX', 120),
+        'decay_minutes' => env('RATE_LIMIT_API_MOBILE_DECAY', 1),
+    ],
+
     // POST /api/v1/auth/login — tanpa ini, restart siklus login->challenge berulang
     // memberi penyerang budget max_verify_attempts (config/two-factor.php) baru tiap kali.
     'login' => [
