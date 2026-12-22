@@ -50,9 +50,9 @@ use App\Http\Controllers\Api\V1\Mustahik\MustahikController;
 use App\Http\Controllers\Api\V1\NotificationController;
 use App\Http\Controllers\Api\V1\Penghimpunan\DonationTransactionCancellationController;
 use App\Http\Controllers\Api\V1\Penghimpunan\DonationTransactionController;
-use App\Http\Controllers\Api\V1\Penghimpunan\PickupScheduleController;
 use App\Http\Controllers\Api\V1\Penghimpunan\DonationTransactionVerificationController;
 use App\Http\Controllers\Api\V1\Penghimpunan\MobileDonationTransactionController;
+use App\Http\Controllers\Api\V1\Penghimpunan\PickupScheduleController;
 use App\Http\Controllers\Api\V1\Penghimpunan\ZiscoContainerController;
 use App\Http\Controllers\Api\V1\Program\AnnualGoalController;
 use App\Http\Controllers\Api\V1\Program\ProgramCampaignController;
@@ -230,6 +230,8 @@ Route::middleware(EnforceJsonApi::class)
             Route::post('/pickup-schedules/{pickupSchedule}/assign', [PickupScheduleController::class, 'assign'])->whereNumber('pickupSchedule');
             // Catat hasil Penjemputan (BR-PHM-14/15): satu jadwal hanya bisa dicatat sekali.
             Route::post('/pickup-schedules/{pickupSchedule}/result', [PickupScheduleController::class, 'recordResult'])->whereNumber('pickupSchedule')->middleware('idempotent');
+            // Catat koreksi (BR-PHM-28): Transaksi Zisco pengganti untuk jadwal yang sudah selesai.
+            Route::post('/pickup-schedules/{pickupSchedule}/corrections', [PickupScheduleController::class, 'storeCorrection'])->whereNumber('pickupSchedule')->middleware('idempotent');
 
             // FR-DNT-10: store() juga dipakai inline-add dari form Donatur (autocomplete Pekerjaan).
             Route::get('/occupations', [OccupationController::class, 'index']);

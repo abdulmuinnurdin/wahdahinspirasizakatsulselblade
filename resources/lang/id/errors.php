@@ -123,6 +123,11 @@ return [
         'collector_self_only' => 'Petugas hanya bisa mencatat hasil atas namanya sendiri.',  // BR-PHM-14
     ],
 
+    'pickup_correction' => [
+        'not_completed' => 'Koreksi hanya bisa dicatat untuk jadwal yang sudah Selesai.',  // BR-PHM-28
+        'counted_transaction_exists' => 'Jadwal ini masih punya transaksi yang belum dibatalkan. Ajukan pembatalan transaksi lama dan tunggu disetujui sebelum mencatat koreksi.',  // BR-PHM-28
+    ],
+
     'assignment' => [
         'no_membership' => 'Amil belum punya keanggotaan aktif.',  // BR-MEM-06
         'position_not_eligible' => 'Jabatan ini tidak diizinkan untuk level unit organisasi tujuan.',  // BR-POS-04
