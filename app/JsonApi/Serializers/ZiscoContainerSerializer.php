@@ -26,6 +26,8 @@ final class ZiscoContainerSerializer
                 'placed_at' => $container->placed_at?->toDateString(),
                 'placed_at_formatted' => ApiFormat::date($container->placed_at),
                 'location_note' => $container->location_note,
+                // Jadwal berikutnya = jadwal terbuka (FR-PHM-03), bila relasinya di-eager-load.
+                ...self::nextPickup($container),
                 'created_at' => $container->created_at?->toIso8601String(),
                 'created_at_formatted' => ApiFormat::datetime($container->created_at),
             ],
@@ -90,6 +92,22 @@ final class ZiscoContainerSerializer
         }
 
         return array_values($included);
+    }
+
+    /** @return array<string, mixed> */
+    private static function nextPickup(ZiscoContainer $container): array
+    {
+        if (! $container->relationLoaded('openPickupSchedule')) {
+            return [];
+        }
+
+        $schedule = $container->openPickupSchedule;
+
+        return [
+            'next_pickup_date' => $schedule?->scheduled_date?->toDateString(),
+            'next_pickup_date_formatted' => ApiFormat::date($schedule?->scheduled_date),
+            'next_pickup_overdue' => (bool) $schedule?->isOverdue(),
+        ];
     }
 
     /** Resource ringkas Amil untuk included dan lookup Petugas Langganan. */

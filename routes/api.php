@@ -50,6 +50,7 @@ use App\Http\Controllers\Api\V1\Mustahik\MustahikController;
 use App\Http\Controllers\Api\V1\NotificationController;
 use App\Http\Controllers\Api\V1\Penghimpunan\DonationTransactionCancellationController;
 use App\Http\Controllers\Api\V1\Penghimpunan\DonationTransactionController;
+use App\Http\Controllers\Api\V1\Penghimpunan\PickupScheduleController;
 use App\Http\Controllers\Api\V1\Penghimpunan\ZiscoContainerController;
 use App\Http\Controllers\Api\V1\Program\AnnualGoalController;
 use App\Http\Controllers\Api\V1\Program\ProgramCampaignController;
@@ -214,6 +215,17 @@ Route::middleware(EnforceJsonApi::class)
             Route::patch('/zisco-containers/{ziscoContainer}', [ZiscoContainerController::class, 'update'])->whereNumber('ziscoContainer');
             Route::post('/zisco-containers/{ziscoContainer}/withdraw', [ZiscoContainerController::class, 'withdraw'])->whereNumber('ziscoContainer');
             Route::post('/zisco-containers/{ziscoContainer}/mark-lost', [ZiscoContainerController::class, 'markLost'])->whereNumber('ziscoContainer');
+
+            // Jadwal Penjemputan (.prd/feature/22-penghimpunan-transaksi.md FR-PHM-05): tanpa delete,
+            // scoped unit pemilik Pundi/Kotak. Lookup & bulk-assign didaftar SEBELUM /{pickupSchedule}.
+            Route::get('/pickup-schedules', [PickupScheduleController::class, 'index']);
+            Route::get('/pickup-schedules/collector-options', [PickupScheduleController::class, 'collectorOptions']);
+            Route::get('/pickup-schedules/container-options', [PickupScheduleController::class, 'containerOptions']);
+            Route::post('/pickup-schedules', [PickupScheduleController::class, 'store'])->middleware('idempotent');
+            Route::post('/pickup-schedules/bulk-assign', [PickupScheduleController::class, 'bulkAssign']);
+            Route::get('/pickup-schedules/{pickupSchedule}', [PickupScheduleController::class, 'show'])->whereNumber('pickupSchedule');
+            Route::patch('/pickup-schedules/{pickupSchedule}', [PickupScheduleController::class, 'update'])->whereNumber('pickupSchedule');
+            Route::post('/pickup-schedules/{pickupSchedule}/assign', [PickupScheduleController::class, 'assign'])->whereNumber('pickupSchedule');
 
             // FR-DNT-10: store() juga dipakai inline-add dari form Donatur (autocomplete Pekerjaan).
             Route::get('/occupations', [OccupationController::class, 'index']);

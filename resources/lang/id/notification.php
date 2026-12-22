@@ -54,4 +54,9 @@ return [
         'disbursed_body' => 'SPP :code sebesar :amount sudah dicairkan pada :date.',
     ],
 
+    'pickup_schedule' => [
+        'assigned_title' => 'Tugas Penjemputan baru',
+        'assigned_body' => 'Anda ditugaskan menjemput :container :code pada :date.',
+    ],
+
 ];
