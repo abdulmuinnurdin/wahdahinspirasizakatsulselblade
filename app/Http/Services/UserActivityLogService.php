@@ -5,6 +5,7 @@ namespace App\Http\Services;
 use App\Models\User;
 use App\Models\UserActivityLog\UserActivityLog;
 use App\Models\UserActivityLog\UserActivityLogCompleted;
+use App\Support\LocalDateRange;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Pagination\LengthAwarePaginator;
@@ -110,16 +111,7 @@ class UserActivityLogService
             $from = self::defaultDateRange()['date_from'];
         }
 
-        $timezone = config('api-format.timezone');
-        $storage = config('app.timezone');
-
-        if ($from !== null) {
-            $query->where('created_at', '>=', CarbonImmutable::parse($from, $timezone)->startOfDay()->setTimezone($storage));
-        }
-
-        if ($to !== null) {
-            $query->where('created_at', '<', CarbonImmutable::parse($to, $timezone)->addDay()->startOfDay()->setTimezone($storage));
-        }
+        LocalDateRange::apply($query, $from, $to);
     }
 
     /**

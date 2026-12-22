@@ -212,6 +212,25 @@ class AuditLogControllerTest extends TestCase
             ->assertJsonPath('data.0.attributes.event', 'amil.updated');
     }
 
+    /** §25 D-15: tanggal filter = tanggal WITA (bukan tanggal UTC), sama dengan tab Aktivitas User. */
+    public function test_date_filter_follows_wita_local_dates(): void
+    {
+        $user = $this->userWithPermissions(['audit-log.view']);
+        AuditLog::factory()->create(['event' => 'wita.morning', 'created_at' => '2026-12-19 23:30:00']);    // 20 Des 07:30 WITA
+        AuditLog::factory()->create(['event' => 'wita.late', 'created_at' => '2026-12-20 15:30:00']);       // 20 Des 23:30 WITA
+        AuditLog::factory()->create(['event' => 'wita.next_day', 'created_at' => '2026-12-20 16:30:00']);   // 21 Des 00:30 WITA
+        AuditLog::factory()->create(['event' => 'wita.day_before', 'created_at' => '2026-12-19 15:59:59']); // 19 Des 23:59 WITA
+
+        $response = $this->actingAs($user, 'sanctum')
+            ->getJson('/api/v1/audit-logs?filter[date_from]=2026-12-20&filter[date_to]=2026-12-20', ['Accept' => self::MEDIA_TYPE])
+            ->assertOk();
+
+        $this->assertEqualsCanonicalizing(
+            ['wita.morning', 'wita.late'],
+            array_column(array_column($response->json('data'), 'attributes'), 'event'),
+        );
+    }
+
     public function test_invalid_trace_id_filter_is_ignored(): void
     {
         $user = $this->userWithPermissions(['audit-log.view']);

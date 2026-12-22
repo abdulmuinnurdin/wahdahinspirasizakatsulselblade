@@ -5,6 +5,7 @@ namespace App\Http\Services;
 use App\Models\AuditLog\AuditLog;
 use App\Models\AuditLog\AuditLogCompleted;
 use App\Models\User;
+use App\Support\LocalDateRange;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Pagination\LengthAwarePaginator;
 
@@ -64,13 +65,8 @@ class AuditLogService
             $query->where('trace_id', $filters['trace_id']);
         }
 
-        if (filled($filters['date_from'] ?? null)) {
-            $query->whereDate('created_at', '>=', $filters['date_from']);
-        }
-
-        if (filled($filters['date_to'] ?? null)) {
-            $query->whereDate('created_at', '<=', $filters['date_to']);
-        }
+        // Tanggal lokal user (WITA), sama dengan tab Aktivitas User (§25 D-15).
+        LocalDateRange::apply($query, $filters['date_from'] ?? null, $filters['date_to'] ?? null);
 
         if (filled($filters['search'] ?? null)) {
             $search = $filters['search'];
