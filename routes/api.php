@@ -63,6 +63,7 @@ use App\Http\Controllers\Api\V1\Program\ProgramDisbursementController;
 use App\Http\Controllers\Api\V1\Program\ProgramMonitoringController;
 use App\Http\Controllers\Api\V1\TwoFactorController;
 use App\Http\Middleware\EnforceJsonApi;
+use App\Http\Middleware\RecordDetailView;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware(EnforceJsonApi::class)
@@ -373,7 +374,8 @@ Route::middleware(EnforceJsonApi::class)
             // Tambah Donatur cepat (PRD 22 FR-PHM-06/11.4) — sebelum {donatur} supaya tidak tertangkap binding.
             Route::post('/donaturs/quick', [DonaturController::class, 'quickStore'])->middleware('idempotent');
             Route::get('/donaturs/quick-outlet-options', [DonaturController::class, 'quickOutletOptions']);
-            Route::get('/donaturs/{donatur}', [DonaturController::class, 'show']);
+            // record.viewed (09-audit-trail §25 D-05) untuk client ber-token; panggilan dari halaman web tidak dobel.
+            Route::get('/donaturs/{donatur}', [DonaturController::class, 'show'])->middleware(RecordDetailView::class);
             Route::patch('/donaturs/{donatur}', [DonaturController::class, 'update']);
             Route::post('/donaturs/{donatur}/activate', [DonaturController::class, 'activate']);
             Route::post('/donaturs/{donatur}/deactivate', [DonaturController::class, 'deactivate']);
@@ -389,7 +391,7 @@ Route::middleware(EnforceJsonApi::class)
             // endpoint ini juga dipakai mobile app survey/verifikasi lapangan.
             Route::get('/mustahiks', [MustahikController::class, 'index']);
             Route::post('/mustahiks', [MustahikController::class, 'store'])->middleware('idempotent');
-            Route::get('/mustahiks/{mustahik}', [MustahikController::class, 'show']);
+            Route::get('/mustahiks/{mustahik}', [MustahikController::class, 'show'])->middleware(RecordDetailView::class);
             Route::patch('/mustahiks/{mustahik}', [MustahikController::class, 'update']);
             Route::post('/mustahiks/{mustahik}/activate', [MustahikController::class, 'activate']);
             Route::post('/mustahiks/{mustahik}/deactivate', [MustahikController::class, 'deactivate']);
@@ -433,7 +435,7 @@ Route::middleware(EnforceJsonApi::class)
             Route::get('/amils', [AmilController::class, 'index']);
             Route::post('/amils', [AmilController::class, 'store'])->middleware('idempotent');
             Route::get('/amils/next-code', [AmilController::class, 'nextCode']);
-            Route::get('/amils/{amil}', [AmilController::class, 'show']);
+            Route::get('/amils/{amil}', [AmilController::class, 'show'])->middleware(RecordDetailView::class);
             Route::patch('/amils/{amil}', [AmilController::class, 'update']);
 
             Route::post('/amils/{amil}/addresses', [AmilAddressController::class, 'store'])->middleware('idempotent');

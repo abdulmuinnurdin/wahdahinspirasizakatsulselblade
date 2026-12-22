@@ -2,6 +2,7 @@
 
 use App\Http\Middleware\AssignTraceId;
 use App\Http\Middleware\EnsureIdempotent;
+use App\Http\Middleware\RecordAccessDenied;
 use App\Http\Middleware\RecordPageView;
 use App\Http\Middleware\RecordWriteAction;
 use App\Http\Middleware\SetLocale;
@@ -24,6 +25,8 @@ return Application::configure(basePath: dirname(__DIR__))
         // bukan hanya Bearer token. Lihat 00PRD/features/01-master-organization.md.
         $middleware->statefulApi();
         $middleware->append(AssignTraceId::class);
+        // Audit Trail: 403 pada halaman/request baca -> `access.denied` (09-audit-trail §17.1).
+        $middleware->append(RecordAccessDenied::class);
         $middleware->alias([
             'idempotent' => EnsureIdempotent::class,
             // Audit Trail Aktivitas User (.prd/feature/09-audit-trail.md FR-ACT-03).

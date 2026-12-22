@@ -47,6 +47,7 @@ use App\Http\Controllers\Program\ProgramController;
 use App\Http\Controllers\Program\ProgramDisbursementController;
 use App\Http\Controllers\Program\ProgramMonitoringController;
 use App\Http\Controllers\TutorialController;
+use App\Http\Middleware\RecordDetailView;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -220,7 +221,8 @@ Route::middleware(['auth', 'verified', 'activity.page', 'activity.action'])->gro
         Route::get('/create', [DonaturController::class, 'create'])->name('create');
         // msd-laravel-url: ID di URL berupa token terenkripsi ({donatur:encrypted}).
         Route::get('/{donatur:encrypted}/edit', [DonaturController::class, 'edit'])->name('edit');
-        Route::get('/{donatur:encrypted}', [DonaturController::class, 'show'])->name('show');
+        // record.viewed (09-audit-trail §25 D-05): satu baris per buka detail.
+        Route::get('/{donatur:encrypted}', [DonaturController::class, 'show'])->middleware(RecordDetailView::class)->name('show');
     });
 
     // Mustahik (.prd/feature/15-master-mustahik.md) — submenu di grup sidebar yang sama
@@ -230,7 +232,7 @@ Route::middleware(['auth', 'verified', 'activity.page', 'activity.action'])->gro
         // /create didaftar SEBELUM /{mustahik:encrypted} supaya tidak tertangkap wildcard-nya.
         Route::get('/create', [MustahikController::class, 'create'])->name('create');
         // msd-laravel-url: ID di URL berupa token terenkripsi ({mustahik:encrypted}).
-        Route::get('/{mustahik:encrypted}', [MustahikController::class, 'show'])->name('show');
+        Route::get('/{mustahik:encrypted}', [MustahikController::class, 'show'])->middleware(RecordDetailView::class)->name('show');
         Route::get('/{mustahik:encrypted}/edit', [MustahikController::class, 'edit'])->name('edit');
     });
 
@@ -241,7 +243,7 @@ Route::middleware(['auth', 'verified', 'activity.page', 'activity.action'])->gro
         // /create didaftar SEBELUM /{amil:encrypted} supaya tidak tertangkap wildcard-nya.
         Route::get('/create', [AmilController::class, 'create'])->name('create');
         // msd-laravel-url: ID di URL berupa token terenkripsi ({amil:encrypted}).
-        Route::get('/{amil:encrypted}', [AmilController::class, 'show'])->name('show');
+        Route::get('/{amil:encrypted}', [AmilController::class, 'show'])->middleware(RecordDetailView::class)->name('show');
         Route::get('/{amil:encrypted}/edit', [AmilController::class, 'edit'])->name('edit');
     });
 
