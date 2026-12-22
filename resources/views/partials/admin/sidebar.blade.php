@@ -177,11 +177,22 @@
                             href="{{ route('program.monitoring') }}">{{ __('program.monitoring.menu') }}</a></li>
                 </ul>
             </li>
-            {{-- Penghimpunan (.prd/feature/22-penghimpunan-transaksi.md §2): Zisco menyusul di ticket 08-11. --}}
+            {{-- Penghimpunan (.prd/feature/22-penghimpunan-transaksi.md §2): menu top-level, grup Zisco dan CRM. --}}
             <li class="{{ request()->routeIs('penghimpunan.*') ? 'active' : '' }}">
                 <a href="#" class="material-ripple"><i class="material-icons">account_balance_wallet</i>
                     {{ __('penghimpunan.menu') }}<span class="fa arrow"></span></a>
                 <ul class="nav nav-second-level">
+                    <li class="{{ request()->routeIs(['penghimpunan.pundi.*', 'penghimpunan.kotak-amal.*']) ? 'active' : '' }}">
+                        <a href="#">{{ __('penghimpunan.zisco.menu') }} <span class="fa arrow"></span></a>
+                        <ul class="nav nav-third-level">
+                            <li class="{{ request()->routeIs('penghimpunan.pundi.*') ? 'active' : '' }}"><a
+                                    href="{{ route('penghimpunan.pundi.index') }}">{{ __('penghimpunan.zisco.pundi.entity') }}</a>
+                            </li>
+                            <li class="{{ request()->routeIs('penghimpunan.kotak-amal.*') ? 'active' : '' }}"><a
+                                    href="{{ route('penghimpunan.kotak-amal.index') }}">{{ __('penghimpunan.zisco.kotak_amal.entity') }}</a>
+                            </li>
+                        </ul>
+                    </li>
                     <li class="{{ request()->routeIs('penghimpunan.program-transactions.*') ? 'active' : '' }}">
                         <a href="#">{{ __('penghimpunan.crm_menu') }} <span class="fa arrow"></span></a>
                         <ul class="nav nav-third-level">

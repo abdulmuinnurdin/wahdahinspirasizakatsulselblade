@@ -203,6 +203,22 @@ class OrganizationUnitService
             ->values();
     }
 
+    /**
+     * ID unit itu sendiri beserta semua descendant-nya (closure depth 0..N), mis. untuk
+     * Petugas Langganan Pundi/Kotak: Amil ber-assignment aktif di unit pemilik atau unit di
+     * bawahnya (PRD 22 BR-PHM-11/13).
+     *
+     * @return SupportCollection<int, int>
+     */
+    public function descendantIdsWithSelf(int $unitId): SupportCollection
+    {
+        return OrganizationUnitClosure::query()
+            ->where('ancestor_id', $unitId)
+            ->pluck('descendant_id')
+            ->map(fn ($id) => (int) $id)
+            ->values();
+    }
+
     /** Urut dari ancestor terdekat ke terjauh (depth 1..N, self dikecualikan). */
     public function ancestorsOf(OrganizationUnit $unit): Collection
     {

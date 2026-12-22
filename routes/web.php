@@ -36,6 +36,7 @@ use App\Http\Controllers\MasterData\ReceivingAccountController;
 use App\Http\Controllers\Mustahik\MustahikController;
 use App\Http\Controllers\Notification\NotificationController;
 use App\Http\Controllers\Penghimpunan\ProgramTransactionController;
+use App\Http\Controllers\Penghimpunan\ZiscoContainerController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Program\AnnualGoalController;
 use App\Http\Controllers\Program\ProgramCampaignController;
@@ -170,7 +171,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
             ->name('monitoring');
     });
 
-    // Penghimpunan › CRM › Donasi Program (.prd/feature/22-penghimpunan-transaksi.md FR-PHM-06).
+    // Penghimpunan (.prd/feature/22-penghimpunan-transaksi.md): CRM › Donasi Program (FR-PHM-06) dan Zisco (FR-PHM-03/04).
     // Sengaja tanpa route edit/hapus: transaksi tidak pernah diedit atau dihapus (ADR 0003).
     Route::prefix('penghimpunan')->name('penghimpunan.')->group(function () {
         Route::prefix('program-transactions')->name('program-transactions.')->group(function () {
@@ -180,6 +181,16 @@ Route::middleware(['auth', 'verified'])->group(function () {
             // msd-laravel-url: ID di URL berupa token terenkripsi.
             Route::get('/{donationTransaction:encrypted}', [ProgramTransactionController::class, 'show'])->name('show');
         });
+        foreach (['pundi' => 'pundi', 'kotak-amal' => 'kotak_amal'] as $slug => $containerType) {
+            Route::prefix($slug)->name($slug.'.')->group(function () use ($containerType) {
+                Route::get('/', [ZiscoContainerController::class, 'index'])
+                    ->defaults('containerType', $containerType)->name('index');
+                Route::get('/create', [ZiscoContainerController::class, 'create'])
+                    ->defaults('containerType', $containerType)->name('create');
+                Route::get('/{ziscoContainer:encrypted}/edit', [ZiscoContainerController::class, 'edit'])
+                    ->defaults('containerType', $containerType)->name('edit');
+            });
+        }
     });
 
     // Donatur (.prd/feature/14-master-donatur.md) — sidebar sendiri "Donatur".

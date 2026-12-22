@@ -49,6 +49,7 @@ use App\Http\Controllers\Api\V1\MasterData\ReceivingAccountController;
 use App\Http\Controllers\Api\V1\Mustahik\MustahikController;
 use App\Http\Controllers\Api\V1\NotificationController;
 use App\Http\Controllers\Api\V1\Penghimpunan\DonationTransactionController;
+use App\Http\Controllers\Api\V1\Penghimpunan\ZiscoContainerController;
 use App\Http\Controllers\Api\V1\Program\AnnualGoalController;
 use App\Http\Controllers\Api\V1\Program\ProgramCampaignController;
 use App\Http\Controllers\Api\V1\Program\ProgramController;
@@ -202,6 +203,16 @@ Route::middleware(EnforceJsonApi::class)
             Route::patch('/receiving-accounts/{receivingAccount}', [ReceivingAccountController::class, 'update']);
             Route::post('/receiving-accounts/{receivingAccount}/activate', [ReceivingAccountController::class, 'activate']);
             Route::post('/receiving-accounts/{receivingAccount}/deactivate', [ReceivingAccountController::class, 'deactivate']);
+
+            // Pundi Sedekah & Kotak Amal (.prd/feature/22-penghimpunan-transaksi.md FR-PHM-03/04):
+            // tanpa delete, scoped unit. collector-options didaftar SEBELUM /{ziscoContainer}.
+            Route::get('/zisco-containers', [ZiscoContainerController::class, 'index']);
+            Route::get('/zisco-containers/collector-options', [ZiscoContainerController::class, 'collectorOptions']);
+            Route::post('/zisco-containers', [ZiscoContainerController::class, 'store'])->middleware('idempotent');
+            Route::get('/zisco-containers/{ziscoContainer}', [ZiscoContainerController::class, 'show'])->whereNumber('ziscoContainer');
+            Route::patch('/zisco-containers/{ziscoContainer}', [ZiscoContainerController::class, 'update'])->whereNumber('ziscoContainer');
+            Route::post('/zisco-containers/{ziscoContainer}/withdraw', [ZiscoContainerController::class, 'withdraw'])->whereNumber('ziscoContainer');
+            Route::post('/zisco-containers/{ziscoContainer}/mark-lost', [ZiscoContainerController::class, 'markLost'])->whereNumber('ziscoContainer');
 
             // FR-DNT-10: store() juga dipakai inline-add dari form Donatur (autocomplete Pekerjaan).
             Route::get('/occupations', [OccupationController::class, 'index']);

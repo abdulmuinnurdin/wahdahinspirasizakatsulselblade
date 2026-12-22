@@ -85,6 +85,15 @@ return [
         'invalid_filter' => 'Unknown value for filter :filter.',
     ],
 
+    'zisco_container' => [
+        'unit_out_of_scope' => 'This unit is outside your access scope.',  // BR-PHM-01
+        'unit_required' => 'You have no active assignment. Choose the owning unit.',  // BR-PHM-02
+        'donatur_out_of_scope' => 'The donor was not found or is outside your access scope.',  // BR-PHM-05
+        'kotak_amal_individual' => 'A Charity Box can only be placed with a donor whose type is not Individual.',  // BR-PHM-05
+        'collector_not_in_unit' => 'The regular collector must be an Amil with an active assignment in the owning unit or a unit below it.',  // BR-PHM-11/13
+        'not_active' => 'This container is no longer active, so it cannot be changed and its status cannot return to Active.',  // BR-PHM-07
+    ],
+
     'assignment' => [
         'no_membership' => 'The Amil does not have an active membership yet.',  // BR-MEM-06
         'position_not_eligible' => 'This position is not allowed for the target organization unit level.',  // BR-POS-04
