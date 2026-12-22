@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Api\V1\Access;
 
+use App\Models\Amil\Amil;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Spatie\Permission\Models\Permission;
@@ -126,7 +127,37 @@ class UserControllerTest extends TestCase
             ->deleteJson("/api/v1/users/{$target->id}", [], ['Accept' => self::MEDIA_TYPE]);
 
         $response->assertStatus(204)->assertNoContent();
-        $this->assertDatabaseMissing('users', ['id' => $target->id]);
+        // §25 D-03: soft delete, baris tetap ada.
+        $this->assertSoftDeleted($target);
+    }
+
+    public function test_deleted_user_is_not_listed_and_returns_404(): void
+    {
+        $admin = $this->userWithPermissions(self::PERMISSIONS);
+        $target = User::factory()->create(['name' => 'Zainal Terhapus']);
+        $target->delete();
+
+        $this->actingAs($admin, 'sanctum')
+            ->getJson('/api/v1/users', ['Accept' => self::MEDIA_TYPE])
+            ->assertStatus(200)
+            ->assertJsonMissing(['name' => 'Zainal Terhapus']);
+
+        $this->actingAs($admin, 'sanctum')
+            ->getJson("/api/v1/users/{$target->id}", ['Accept' => self::MEDIA_TYPE])
+            ->assertStatus(404);
+    }
+
+    public function test_user_linked_to_amil_cannot_be_deleted(): void
+    {
+        $admin = $this->userWithPermissions(self::PERMISSIONS);
+        $amil = Amil::factory()->create();
+
+        $this->actingAs($admin, 'sanctum')
+            ->deleteJson("/api/v1/users/{$amil->user_id}", [], ['Accept' => self::MEDIA_TYPE])
+            ->assertStatus(409)
+            ->assertJsonPath('errors.0.detail', __('errors.user.linked_to_amil'));
+
+        $this->assertNotSoftDeleted($amil->user);
     }
 
     public function test_user_cannot_delete_own_account(): void

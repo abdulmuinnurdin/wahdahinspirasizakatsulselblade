@@ -3,6 +3,7 @@
 namespace Tests\Feature\Auth;
 
 use App\Models\User;
+use Illuminate\Auth\SessionGuard;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
 use Tests\TestCase;
@@ -52,6 +53,27 @@ class LoginControllerTest extends TestCase
             ->assertRedirect('/dashboard');
 
         $this->assertAuthenticatedAs($user);
+    }
+
+    /** §25 D-03: Akun Terhapus tidak bisa login lewat web. */
+    public function test_soft_deleted_user_cannot_login(): void
+    {
+        $this->createUser()->delete();
+
+        $this->post('/login', ['email' => 'amil@example.test', 'password' => 'secret123'])
+            ->assertSessionHasErrors('email');
+
+        $this->assertGuest();
+    }
+
+    public function test_session_of_soft_deleted_user_is_no_longer_authenticated(): void
+    {
+        $user = $this->createUser();
+        $user->delete();
+
+        $this->withSession(['login_web_'.sha1(SessionGuard::class) => $user->id])
+            ->get('/dashboard')
+            ->assertRedirect('/login');
     }
 
     public function test_login_with_wrong_password_stays_guest_with_error(): void

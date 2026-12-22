@@ -77,6 +77,25 @@ class AuthControllerTest extends TestCase
             ->assertJsonPath('errors.0.source.pointer', '/data/attributes/email');
     }
 
+    /** §25 D-03: Akun Terhapus tidak bisa login lewat API. */
+    public function test_soft_deleted_user_cannot_login(): void
+    {
+        $user = User::factory()->create([
+            'email' => 'amil@example.test',
+            'password' => Hash::make('secret123'),
+        ]);
+        $user->delete();
+
+        $response = $this->postJsonApi('/api/v1/auth/login', $this->loginPayload([
+            'email' => 'amil@example.test',
+            'password' => 'secret123',
+            'device_name' => 'phpunit',
+        ]));
+
+        $response->assertStatus(422);
+        $this->assertDatabaseCount('personal_access_tokens', 0);
+    }
+
     public function test_login_requires_email_and_password(): void
     {
         $response = $this->postJsonApi('/api/v1/auth/login', $this->loginPayload([]));
