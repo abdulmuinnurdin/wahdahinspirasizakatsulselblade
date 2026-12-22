@@ -6,15 +6,26 @@ use App\Models\PaymentMethod\PaymentMethod;
 use App\Models\ReceivingAccount\ReceivingAccount;
 use App\Models\User;
 use App\Support\TraceId;
+use App\Support\TransactionRetry;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\ValidationException;
 
-/** Master Rekening Penerimaan (.prd/feature/22-penghimpunan-transaksi.md FR-PHM-02, BR-PHM-01/03/04). */
+/**
+ * Master Rekening Penerimaan (.prd/feature/22-penghimpunan-transaksi.md FR-PHM-02, BR-PHM-01/03/04).
+ *
+ * Audit (.prd/feature/09-audit-trail.md §25 D-11): event `receiving_account.created|updated|
+ * activated|deactivated`, ditulis di TransactionRetry::run() yang sama dengan mutasinya.
+ * Unit Pemilik Log = unit rekening (AuditOwnerUnitResolver, kolom organization_unit_id).
+ * Nomor rekening disamarkan 4 digit terakhir oleh AuditSensitiveData (config audit.last_four_fields).
+ */
 class ReceivingAccountService
 {
+    private const AUDIT_IGNORED_FIELDS = ['created_at', 'updated_at'];
+
     /**
      * @var string
      */
@@ -28,6 +39,7 @@ class ReceivingAccountService
     public function __construct(
         private OrganizationUnitAccessService $accessService,
         private OrganizationUnitService $organizationUnitService,
+        private AuditService $auditService,
     ) {}
 
     /**
@@ -105,7 +117,18 @@ class ReceivingAccountService
             ]);
         }
 
-        $account = ReceivingAccount::query()->create($attributes + ['is_active' => true]);
+        $account = TransactionRetry::run(function () use ($attributes) {
+            $account = ReceivingAccount::query()->create($attributes + ['is_active' => true]);
+
+            $this->auditService->log(
+                'receiving_account.created',
+                $account,
+                null,
+                Arr::except($account->getAttributes(), self::AUDIT_IGNORED_FIELDS),
+            );
+
+            return $account;
+        });
 
         Log::channel($this->channelLog)->info(
             $this->headerLog.'CREATE => '.$traceId.' => create : SUCCESS',
@@ -119,7 +142,21 @@ class ReceivingAccountService
     {
         $traceId = TraceId::current();
 
-        $account->update($attributes);
+        TransactionRetry::run(function () use ($account, $attributes) {
+            $account->update($attributes);
+
+            // BR-ACT-10: hanya field yang berubah; tanpa perubahan tidak ada baris.
+            $changes = Arr::except($account->getChanges(), self::AUDIT_IGNORED_FIELDS);
+
+            if ($changes !== []) {
+                $this->auditService->log(
+                    'receiving_account.updated',
+                    $account,
+                    array_intersect_key($account->getPrevious(), $changes),
+                    $changes,
+                );
+            }
+        });
 
         Log::channel($this->channelLog)->info(
             $this->headerLog.'UPDATE => '.$traceId.' => update : SUCCESS',
@@ -133,7 +170,19 @@ class ReceivingAccountService
     {
         $traceId = TraceId::current();
 
-        $account->update(['is_active' => $isActive]);
+        TransactionRetry::run(function () use ($account, $isActive) {
+            $account->update(['is_active' => $isActive]);
+
+            // Mengaktifkan rekening yang sudah aktif tidak menulis baris.
+            if ($account->wasChanged('is_active')) {
+                $this->auditService->log(
+                    $isActive ? 'receiving_account.activated' : 'receiving_account.deactivated',
+                    $account,
+                    ['is_active' => ! $isActive],
+                    ['is_active' => $isActive],
+                );
+            }
+        });
 
         Log::channel($this->channelLog)->info(
             $this->headerLog.($isActive ? 'ACTIVATE' : 'DEACTIVATE').' => '.$traceId.' => setActive : SUCCESS',
