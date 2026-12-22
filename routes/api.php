@@ -6,6 +6,7 @@ use App\Http\Controllers\Api\V1\Access\RoleController;
 use App\Http\Controllers\Api\V1\Access\UserAccessController;
 use App\Http\Controllers\Api\V1\Access\UserController;
 use App\Http\Controllers\Api\V1\Administration\AuditLogController;
+use App\Http\Controllers\Api\V1\Administration\UserActivityLogController;
 use App\Http\Controllers\Api\V1\Amil\AmilAddressController;
 use App\Http\Controllers\Api\V1\Amil\AmilAvatarController;
 use App\Http\Controllers\Api\V1\Amil\AmilCertificationController;
@@ -463,6 +464,8 @@ Route::middleware(EnforceJsonApi::class)
 
             // Audit Trail (.prd/feature/09-audit-trail.md). Read-only — FR-AUD-04.
             Route::get('/audit-logs', [AuditLogController::class, 'index']);
+            // Aktivitas user (FR-ACT-07). Read-only — tidak ada ubah/hapus (AC-ACT-10).
+            Route::get('/user-activity-logs', [UserActivityLogController::class, 'index']);
 
             // Leave Management (.prd/feature/10-leave-management.md).
             Route::get('/leave-types', [LeaveTypeController::class, 'index']);
