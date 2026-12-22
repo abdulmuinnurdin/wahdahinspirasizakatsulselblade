@@ -1,6 +1,6 @@
 {
     "version": "v1",
-    "generated_at": "2026-12-21T15:40:38+00:00",
+    "generated_at": "2026-12-22T02:25:51+00:00",
     "examples": {
         "Amils > Create Amil": {
             "group": "Amils",
@@ -1283,14 +1283,15 @@
                         "type": "donatur-categories",
                         "id": "1",
                         "attributes": {
-                            "name": "enim",
-                            "is_active": true
+                            "name": "eveniet",
+                            "is_active": true,
+                            "fund_type": null
                         }
                     }
                 }
             },
             "captured_by": "Tests\\Feature\\Api\\V1\\MasterData\\DonaturCategoryControllerTest::test_deactivate_and_activate_toggle_status",
-            "captured_at": "2026-12-21T14:01:09+00:00"
+            "captured_at": "2026-12-22T02:25:50+00:00"
         },
         "Donatur Categories > Create Donatur Category": {
             "group": "Donatur Categories",
@@ -1319,13 +1320,14 @@
                         "id": "1",
                         "attributes": {
                             "name": "Infaq Terikat",
-                            "is_active": null
+                            "is_active": null,
+                            "fund_type": null
                         }
                     }
                 }
             },
             "captured_by": "Tests\\Feature\\Api\\V1\\MasterData\\DonaturCategoryControllerTest::test_authenticated_user_can_create_donatur_category",
-            "captured_at": "2026-12-21T14:01:08+00:00"
+            "captured_at": "2026-12-22T02:25:48+00:00"
         },
         "Donatur Categories > Deactivate Donatur Category": {
             "group": "Donatur Categories",
@@ -1346,14 +1348,40 @@
                         "type": "donatur-categories",
                         "id": "1",
                         "attributes": {
-                            "name": "enim",
-                            "is_active": false
+                            "name": "eveniet",
+                            "is_active": false,
+                            "fund_type": null
                         }
                     }
                 }
             },
             "captured_by": "Tests\\Feature\\Api\\V1\\MasterData\\DonaturCategoryControllerTest::test_deactivate_and_activate_toggle_status",
-            "captured_at": "2026-12-21T14:01:09+00:00"
+            "captured_at": "2026-12-22T02:25:50+00:00"
+        },
+        "Donatur Categories > Deactivate Fund Type Donatur Category (409)": {
+            "group": "Donatur Categories",
+            "name": "Deactivate Fund Type Donatur Category (409)",
+            "method": "POST",
+            "uri": "/api/v1/donatur-categories/{id}/deactivate",
+            "status": 409,
+            "request": null,
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "errors": [
+                        {
+                            "status": "409",
+                            "code": "conflict",
+                            "title": "Conflict",
+                            "detail": "Kategori ini dipakai sebagai Jenis Dana transaksi penghimpunan, sehingga tidak dapat dinonaktifkan."
+                        }
+                    ]
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\MasterData\\DonaturCategoryControllerTest::test_fund_type_category_cannot_be_deactivated",
+            "captured_at": "2026-12-22T02:25:51+00:00"
         },
         "Donatur Categories > List Donatur Categories": {
             "group": "Donatur Categories",
@@ -1376,7 +1404,8 @@
                             "id": "1",
                             "attributes": {
                                 "name": "Infaq Terikat",
-                                "is_active": true
+                                "is_active": true,
+                                "fund_type": null
                             }
                         }
                     ],
@@ -1386,7 +1415,7 @@
                 }
             },
             "captured_by": "Tests\\Feature\\Api\\V1\\MasterData\\DonaturCategoryControllerTest::test_authenticated_user_can_list_donatur_categories",
-            "captured_at": "2026-12-21T14:01:08+00:00"
+            "captured_at": "2026-12-22T02:25:48+00:00"
         },
         "Donatur Categories > Show Donatur Category": {
             "group": "Donatur Categories",
@@ -1408,13 +1437,14 @@
                         "id": "1",
                         "attributes": {
                             "name": "Infaq Terikat",
-                            "is_active": true
+                            "is_active": true,
+                            "fund_type": null
                         }
                     }
                 }
             },
             "captured_by": "Tests\\Feature\\Api\\V1\\MasterData\\DonaturCategoryControllerTest::test_authenticated_user_can_show_donatur_category",
-            "captured_at": "2026-12-21T14:01:09+00:00"
+            "captured_at": "2026-12-22T02:25:49+00:00"
         },
         "Donatur Categories > Update Donatur Category": {
             "group": "Donatur Categories",
@@ -1443,13 +1473,14 @@
                         "id": "1",
                         "attributes": {
                             "name": "Wakaf",
-                            "is_active": true
+                            "is_active": true,
+                            "fund_type": null
                         }
                     }
                 }
             },
             "captured_by": "Tests\\Feature\\Api\\V1\\MasterData\\DonaturCategoryControllerTest::test_authenticated_user_can_update_donatur_category",
-            "captured_at": "2026-12-21T14:01:09+00:00"
+            "captured_at": "2026-12-22T02:25:49+00:00"
         },
         "Donaturs > Create Donatur with Categories": {
             "group": "Donaturs",

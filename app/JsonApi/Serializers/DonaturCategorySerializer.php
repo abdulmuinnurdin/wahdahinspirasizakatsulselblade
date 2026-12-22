@@ -14,6 +14,8 @@ final class DonaturCategorySerializer
             'attributes' => [
                 'name' => $donaturCategory->name,
                 'is_active' => $donaturCategory->is_active,
+                // Read-only (§17): kategori Jenis Dana tidak bisa dinonaktifkan (BR-DNT-24).
+                'fund_type' => $donaturCategory->fund_type,
             ],
         ];
     }

@@ -4121,7 +4121,8 @@
                                 "{{donatur_category_id}}",
                                 "deactivate"
                             ]
-                        }
+                        },
+                        "description": "Kategori Jenis Dana (attribute read-only `fund_type` terisi: zakat, infaq_restricted, infaq_unrestricted) tidak bisa dinonaktifkan: 409 Conflict (BR-DNT-24). Berlaku juga untuk PATCH dengan is_active=false."
                     },
                     "response": []
                 }

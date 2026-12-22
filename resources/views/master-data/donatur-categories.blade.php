@@ -196,6 +196,7 @@ $i18n = [
         function resetForm() {
             state.editingId = null;
             $('#md-form')[0].reset();
+            $('#md-is-active').prop('disabled', false);
             $('#md-id').val('');
             $('#md-form-title').html('<i class="fa fa-plus-circle m-r-5"></i>' + I18N.formTitleAdd);
             $('#md-submit').prop('disabled', false).html('<i class="fa fa-floppy-o m-r-5"></i>' + I18N.submitSave);
@@ -228,16 +229,20 @@ $i18n = [
                 $row.append($('<td>').text(resource.id));
                 $row.append($('<td>').text(attrs.name));
                 $row.append($('<td>').html(statusBadge(attrs.is_active)));
-                $row.append(
-                    $('<td>').append(
-                        $('<button>').addClass('btn btn-xs btn-info m-r-5')
-                        .html('<i class="fa fa-edit m-r-5"></i>' + I18N.editLabel)
-                        .on('click', function() { editRow(resource.id); }),
+                var $actions = $('<td>').append(
+                    $('<button>').addClass('btn btn-xs btn-info m-r-5')
+                    .html('<i class="fa fa-edit m-r-5"></i>' + I18N.editLabel)
+                    .on('click', function() { editRow(resource.id); })
+                );
+                // BR-DNT-24: kategori Jenis Dana yang aktif tidak punya tombol nonaktifkan.
+                if (!(attrs.fund_type && attrs.is_active)) {
+                    $actions.append(
                         $('<button>').addClass('btn btn-xs btn-warning')
                         .html('<i class="fa ' + toggleIcon + ' m-r-5"></i>' + toggleLabel)
                         .on('click', function() { toggleActive(resource.id, toggleAction, $(this)); })
-                    )
-                );
+                    );
+                }
+                $row.append($actions);
 
                 $body.append($row);
             });
@@ -300,6 +305,8 @@ $i18n = [
                 $('#md-id').val(id);
                 $('#md-name').val(attrs.name);
                 $('#md-is-active').prop('checked', !!attrs.is_active);
+                // BR-DNT-24: kategori Jenis Dana tidak bisa dinonaktifkan.
+                $('#md-is-active').prop('disabled', !!attrs.fund_type && !!attrs.is_active);
 
                 $('#md-form-title').html('<i class="fa fa-edit m-r-5"></i>' + I18N.formTitleEditPrefix + ' #' + id);
                 $('#md-submit').html('<i class="fa fa-check m-r-5"></i>' + I18N.submitUpdate);

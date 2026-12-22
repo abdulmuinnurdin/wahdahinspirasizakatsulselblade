@@ -188,6 +188,91 @@ class DonaturCategoryControllerTest extends TestCase
         $this->recordApiExample('v1', 'Donatur Categories', 'Activate Donatur Category', 'POST', '/api/v1/donatur-categories/{id}/activate', $activateResponse);
     }
 
+    public function test_seeder_fills_fund_type_for_initial_categories(): void
+    {
+        $this->seed(DonaturCategorySeeder::class);
+        $this->seed(DonaturCategorySeeder::class);
+
+        $this->assertSame(
+            ['Infaq Terikat' => 'infaq_restricted', 'Infaq Tidak Terikat' => 'infaq_unrestricted', 'Zakat' => 'zakat'],
+            DonaturCategory::query()->orderBy('name')->pluck('fund_type', 'name')->all(),
+        );
+    }
+
+    public function test_fund_type_category_cannot_be_deactivated(): void
+    {
+        $this->seed(DonaturCategorySeeder::class);
+        $user = $this->userWithPermissions(self::PERMISSIONS);
+        $zakat = DonaturCategory::query()->where('fund_type', DonaturCategory::FUND_TYPE_ZAKAT)->firstOrFail();
+
+        $response = $this->actingAs($user, 'sanctum')
+            ->postJson("/api/v1/donatur-categories/{$zakat->id}/deactivate", [], [
+                'Content-Type' => self::MEDIA_TYPE, 'Accept' => self::MEDIA_TYPE,
+            ]);
+
+        $response->assertStatus(409)
+            ->assertJsonPath('errors.0.status', '409')
+            ->assertJsonPath('errors.0.detail', __('errors.donatur.category_fund_type_cannot_deactivate'));
+        $this->assertTrue($zakat->fresh()->is_active);
+
+        $this->recordApiExample('v1', 'Donatur Categories', 'Deactivate Fund Type Donatur Category (409)', 'POST', '/api/v1/donatur-categories/{id}/deactivate', $response);
+    }
+
+    public function test_fund_type_category_cannot_be_deactivated_through_update(): void
+    {
+        $this->seed(DonaturCategorySeeder::class);
+        $user = $this->userWithPermissions(self::PERMISSIONS);
+        $zakat = DonaturCategory::query()->where('fund_type', DonaturCategory::FUND_TYPE_ZAKAT)->firstOrFail();
+
+        $response = $this->actingAs($user, 'sanctum')
+            ->patchJson("/api/v1/donatur-categories/{$zakat->id}", [
+                'data' => [
+                    'type' => 'donatur-categories',
+                    'id' => (string) $zakat->id,
+                    'attributes' => ['name' => 'Zakat', 'is_active' => false],
+                ],
+            ], ['Content-Type' => self::MEDIA_TYPE, 'Accept' => self::MEDIA_TYPE]);
+
+        $response->assertStatus(409);
+        $this->assertTrue($zakat->fresh()->is_active);
+    }
+
+    public function test_fund_type_category_can_still_be_renamed(): void
+    {
+        $this->seed(DonaturCategorySeeder::class);
+        $user = $this->userWithPermissions(self::PERMISSIONS);
+        $zakat = DonaturCategory::query()->where('fund_type', DonaturCategory::FUND_TYPE_ZAKAT)->firstOrFail();
+
+        $this->actingAs($user, 'sanctum')
+            ->patchJson("/api/v1/donatur-categories/{$zakat->id}", [
+                'data' => [
+                    'type' => 'donatur-categories',
+                    'id' => (string) $zakat->id,
+                    'attributes' => ['name' => 'Zakat Maal', 'is_active' => true],
+                ],
+            ], ['Content-Type' => self::MEDIA_TYPE, 'Accept' => self::MEDIA_TYPE])
+            ->assertStatus(200)
+            ->assertJsonPath('data.attributes.fund_type', 'zakat');
+
+        $this->assertDatabaseHas('donatur_categories', ['id' => $zakat->id, 'name' => 'Zakat Maal', 'fund_type' => 'zakat']);
+    }
+
+    public function test_fund_type_cannot_be_set_from_api(): void
+    {
+        $user = $this->userWithPermissions(self::PERMISSIONS);
+
+        $response = $this->actingAs($user, 'sanctum')
+            ->postJson('/api/v1/donatur-categories', [
+                'data' => [
+                    'type' => 'donatur-categories',
+                    'attributes' => ['name' => 'Wakaf', 'fund_type' => 'zakat'],
+                ],
+            ], ['Content-Type' => self::MEDIA_TYPE, 'Accept' => self::MEDIA_TYPE]);
+
+        $response->assertStatus(201)->assertJsonPath('data.attributes.fund_type', null);
+        $this->assertDatabaseHas('donatur_categories', ['name' => 'Wakaf', 'fund_type' => null]);
+    }
+
     public function test_seeder_creates_initial_categories_idempotently(): void
     {
         $this->seed(DonaturCategorySeeder::class);
