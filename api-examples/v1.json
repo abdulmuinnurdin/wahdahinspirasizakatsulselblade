@@ -1,6 +1,6 @@
 {
     "version": "v1",
-    "generated_at": "2026-12-22T03:31:58+00:00",
+    "generated_at": "2026-12-22T05:06:35+00:00",
     "examples": {
         "Amils > Create Amil": {
             "group": "Amils",
@@ -1263,6 +1263,536 @@
             },
             "captured_by": "Tests\\Feature\\Api\\V1\\DeviceTokenControllerTest::test_user_unregisters_own_device",
             "captured_at": "2026-12-21T15:40:38+00:00"
+        },
+        "Donation Transactions > Campaign Options": {
+            "group": "Donation Transactions",
+            "name": "Campaign Options",
+            "method": "GET",
+            "uri": "/api/v1/donation-transactions/campaign-options",
+            "status": 200,
+            "request": null,
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": [
+                        {
+                            "type": "program-campaigns",
+                            "id": "2",
+                            "attributes": {
+                                "name": "Ea in hic fugiat.",
+                                "status": "ongoing",
+                                "program_name": "Harum corrupti delectus.",
+                                "program_code": "PRG-866996",
+                                "locked_donatur_category_id": null,
+                                "locked_donatur_category_name": null,
+                                "locked_fund_type": null
+                            },
+                            "relationships": {
+                                "program": {
+                                    "data": {
+                                        "type": "programs",
+                                        "id": "2"
+                                    }
+                                },
+                                "donatur-category": {
+                                    "data": null
+                                }
+                            }
+                        },
+                        {
+                            "type": "program-campaigns",
+                            "id": "3",
+                            "attributes": {
+                                "name": "Earum natus suscipit minima porro.",
+                                "status": "ongoing",
+                                "program_name": "Voluptatem sed modi maiores et.",
+                                "program_code": "PRG-686833",
+                                "locked_donatur_category_id": null,
+                                "locked_donatur_category_name": null,
+                                "locked_fund_type": null
+                            },
+                            "relationships": {
+                                "program": {
+                                    "data": {
+                                        "type": "programs",
+                                        "id": "3"
+                                    }
+                                },
+                                "donatur-category": {
+                                    "data": null
+                                }
+                            }
+                        },
+                        {
+                            "type": "program-campaigns",
+                            "id": "1",
+                            "attributes": {
+                                "name": "Harum incidunt error.",
+                                "status": "ongoing",
+                                "program_name": "Pariatur ut.",
+                                "program_code": "PRG-688837",
+                                "locked_donatur_category_id": 1,
+                                "locked_donatur_category_name": "Zakat",
+                                "locked_fund_type": "zakat"
+                            },
+                            "relationships": {
+                                "program": {
+                                    "data": {
+                                        "type": "programs",
+                                        "id": "1"
+                                    }
+                                },
+                                "donatur-category": {
+                                    "data": {
+                                        "type": "donatur-categories",
+                                        "id": "1"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "meta": {
+                        "total": 3,
+                        "organization_unit_id": 4,
+                        "fund_types": [
+                            {
+                                "id": "3",
+                                "name": "Infaq Terikat",
+                                "fund_type": "infaq_restricted"
+                            },
+                            {
+                                "id": "2",
+                                "name": "Infaq Tidak Terikat",
+                                "fund_type": "infaq_unrestricted"
+                            },
+                            {
+                                "id": "1",
+                                "name": "Zakat",
+                                "fund_type": "zakat"
+                            }
+                        ]
+                    }
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\Penghimpunan\\DonationTransactionControllerTest::test_campaign_options_follow_unit_hierarchy",
+            "captured_at": "2026-12-22T05:06:04+00:00"
+        },
+        "Donation Transactions > Create Program Transaction": {
+            "group": "Donation Transactions",
+            "name": "Create Program Transaction",
+            "method": "POST",
+            "uri": "/api/v1/donation-transactions",
+            "status": 201,
+            "request": {
+                "data": {
+                    "type": "donation-transactions",
+                    "attributes": {
+                        "donatur_id": 1,
+                        "donatur_category_id": 3,
+                        "amount": 150000,
+                        "received_date": "2026-12-20",
+                        "payment_method_id": 1,
+                        "is_anonymous": true,
+                        "campaign_id": 1,
+                        "notes": "Titipan jamaah"
+                    }
+                }
+            },
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": {
+                        "type": "donation-transactions",
+                        "id": "1",
+                        "attributes": {
+                            "url_key": "eyJpdiI6Ik1ZNUVuT29wZmErRzhqdk5JenlzVFE9PSIsInZhbHVlIjoiYzVUYkY4VjNTcGppWUdhQ2J6eTZYZz09IiwibWFjIjoiYmFjNGU1YTc1MzRhZmNjNzc1YzAyODY4ZGIyMDcxYTAxNmVlNmIxZDJlODkwNWUwZDc3Mjc4ZTE0OThiZGNhZiIsInRhZyI6IiJ9",
+                            "transaction_number": "TRX-202612-000001",
+                            "source": "program",
+                            "amount": "150000.00",
+                            "amount_formatted": "Rp. 150.000,-",
+                            "received_date": "2026-12-20",
+                            "received_date_formatted": "20 Desember 2026",
+                            "recorded_at": "2026-12-22T10:00:00+00:00",
+                            "recorded_at_formatted": "22 Desember 2026, 18:00",
+                            "is_anonymous": true,
+                            "notes": "Titipan jamaah",
+                            "status": "success",
+                            "verified_at": null,
+                            "verified_at_formatted": null,
+                            "has_proof": false,
+                            "proof_original_name": null
+                        },
+                        "relationships": {
+                            "organization-unit": {
+                                "data": {
+                                    "type": "organization-units",
+                                    "id": "4"
+                                }
+                            },
+                            "donatur": {
+                                "data": {
+                                    "type": "donaturs",
+                                    "id": "1"
+                                }
+                            },
+                            "donatur-category": {
+                                "data": {
+                                    "type": "donatur-categories",
+                                    "id": "3"
+                                }
+                            },
+                            "campaign": {
+                                "data": {
+                                    "type": "program-campaigns",
+                                    "id": "1"
+                                }
+                            },
+                            "payment-method": {
+                                "data": {
+                                    "type": "payment-methods",
+                                    "id": "1"
+                                }
+                            },
+                            "receiving-account": {
+                                "data": null
+                            },
+                            "recorded-by": {
+                                "data": {
+                                    "type": "users",
+                                    "id": "1"
+                                }
+                            },
+                            "verified-by": {
+                                "data": null
+                            },
+                            "cancellations": {
+                                "data": []
+                            }
+                        }
+                    },
+                    "included": [
+                        {
+                            "type": "organization-units",
+                            "id": "4",
+                            "attributes": {
+                                "name": "Gerai 1"
+                            }
+                        },
+                        {
+                            "type": "donaturs",
+                            "id": "1",
+                            "attributes": {
+                                "donatur_code": "DNR-530655",
+                                "name": "Cordelia Leffler DDS",
+                                "url_key": "eyJpdiI6Im85RWMvaWJMcVRCa0l3L3loSDd2OXc9PSIsInZhbHVlIjoiSEpURkxqdEpCY0pneWhDUHFFQUhsdz09IiwibWFjIjoiNzYxZmFmYzkxODM5ZWMzMWZkYjQwNDQ3OTAyOGRlN2JkNzA0YmJlYjA2MjAxODg5NjM2ZWI1N2VlN2E2NmNkYSIsInRhZyI6IiJ9"
+                            }
+                        },
+                        {
+                            "type": "donatur-categories",
+                            "id": "3",
+                            "attributes": {
+                                "name": "Infaq Terikat",
+                                "fund_type": "infaq_restricted"
+                            }
+                        },
+                        {
+                            "type": "program-campaigns",
+                            "id": "1",
+                            "attributes": {
+                                "name": "Sequi commodi eveniet repudiandae velit in.",
+                                "program_name": "Consequatur qui mollitia.",
+                                "program_code": "PRG-247812"
+                            }
+                        },
+                        {
+                            "type": "payment-methods",
+                            "id": "1",
+                            "attributes": {
+                                "group": "cash",
+                                "name": "Tunai",
+                                "is_active": null
+                            }
+                        },
+                        {
+                            "type": "users",
+                            "id": "1",
+                            "attributes": {
+                                "name": "Ophelia Gaylord"
+                            }
+                        }
+                    ]
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\Penghimpunan\\DonationTransactionControllerTest::test_outlet_recorder_records_program_transaction_with_central_campaign",
+            "captured_at": "2026-12-22T05:05:57+00:00"
+        },
+        "Donation Transactions > List Donation Transactions": {
+            "group": "Donation Transactions",
+            "name": "List Donation Transactions",
+            "method": "GET",
+            "uri": "/api/v1/donation-transactions",
+            "status": 200,
+            "request": null,
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": [
+                        {
+                            "type": "donation-transactions",
+                            "id": "1",
+                            "attributes": {
+                                "url_key": "eyJpdiI6ImtmbWZRRXJXSmo2cjBDRFNNTUVoSWc9PSIsInZhbHVlIjoiclRLQ2NPUTJ1aVRoaFpkdlZ3QkVaZz09IiwibWFjIjoiNTJmMTg4MTFiYjBiNTNmOTFkYjBmNmJhYjY4YmRhNWFlODJkYzFjZGViNDYyNzE1MjdjYTUyMTMzNTJmMmVkNyIsInRhZyI6IiJ9",
+                                "transaction_number": "TRX-202612-490229",
+                                "source": "program",
+                                "amount": "100000.00",
+                                "amount_formatted": "Rp. 100.000,-",
+                                "received_date": "2026-12-22",
+                                "received_date_formatted": "22 Desember 2026",
+                                "recorded_at": "2026-12-22T10:00:00+00:00",
+                                "recorded_at_formatted": "22 Desember 2026, 18:00",
+                                "is_anonymous": false,
+                                "notes": null,
+                                "status": "success",
+                                "verified_at": null,
+                                "verified_at_formatted": null,
+                                "has_proof": false,
+                                "proof_original_name": null
+                            },
+                            "relationships": {
+                                "organization-unit": {
+                                    "data": {
+                                        "type": "organization-units",
+                                        "id": "4"
+                                    }
+                                },
+                                "donatur": {
+                                    "data": {
+                                        "type": "donaturs",
+                                        "id": "2"
+                                    }
+                                },
+                                "donatur-category": {
+                                    "data": {
+                                        "type": "donatur-categories",
+                                        "id": "1"
+                                    }
+                                },
+                                "campaign": {
+                                    "data": null
+                                },
+                                "payment-method": {
+                                    "data": {
+                                        "type": "payment-methods",
+                                        "id": "1"
+                                    }
+                                },
+                                "receiving-account": {
+                                    "data": null
+                                },
+                                "recorded-by": {
+                                    "data": {
+                                        "type": "users",
+                                        "id": "2"
+                                    }
+                                },
+                                "verified-by": {
+                                    "data": null
+                                }
+                            }
+                        }
+                    ],
+                    "meta": {
+                        "total": 1
+                    },
+                    "included": [
+                        {
+                            "type": "organization-units",
+                            "id": "4",
+                            "attributes": {
+                                "name": "Gerai 1"
+                            }
+                        },
+                        {
+                            "type": "donaturs",
+                            "id": "2",
+                            "attributes": {
+                                "donatur_code": "DNR-172780",
+                                "name": "Charles Schuster PhD",
+                                "url_key": "eyJpdiI6ImFEMkN2MFcrVUdvaUo2TWIyVzlreFE9PSIsInZhbHVlIjoibi8vNFI2RHFDeUNyYkZOSjhFSmNpZz09IiwibWFjIjoiNjNlZGFmMmNlYWQ2YTdjMjRlNzU2ZGE5MzhiMDQxMTY3YWQ4NGI2ODUyY2IwZGE1NjgzNDI1MTU5ZjM5NDBmNSIsInRhZyI6IiJ9"
+                            }
+                        },
+                        {
+                            "type": "donatur-categories",
+                            "id": "1",
+                            "attributes": {
+                                "name": "Zakat",
+                                "fund_type": "zakat"
+                            }
+                        },
+                        {
+                            "type": "payment-methods",
+                            "id": "1",
+                            "attributes": {
+                                "group": "cash",
+                                "name": "Tunai",
+                                "is_active": null
+                            }
+                        },
+                        {
+                            "type": "users",
+                            "id": "2",
+                            "attributes": {
+                                "name": "Ms. Betsy Beer"
+                            }
+                        }
+                    ]
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\Penghimpunan\\DonationTransactionControllerTest::test_outlet_user_lists_only_own_outlet_transactions",
+            "captured_at": "2026-12-22T05:06:16+00:00"
+        },
+        "Donation Transactions > Show Donation Transaction": {
+            "group": "Donation Transactions",
+            "name": "Show Donation Transaction",
+            "method": "GET",
+            "uri": "/api/v1/donation-transactions/1",
+            "status": 200,
+            "request": null,
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": {
+                        "type": "donation-transactions",
+                        "id": "1",
+                        "attributes": {
+                            "url_key": "eyJpdiI6Imd2VXhzOHR2RTMvV1JzeGg1eEFiTkE9PSIsInZhbHVlIjoiUTBhWjVqcFkxeUxSbzVNemJHZTA4dz09IiwibWFjIjoiOGQzNWUzZDlmYTgxZmEyNmRhMDljMWYzMzBkN2RjMmZkMjI1ZmYxOWQyNDI2NWUzODEwOTUyOGY2OWY2NDYyNCIsInRhZyI6IiJ9",
+                            "transaction_number": "TRX-202612-034015",
+                            "source": "program",
+                            "amount": "100000.00",
+                            "amount_formatted": "Rp. 100.000,-",
+                            "received_date": "2026-12-22",
+                            "received_date_formatted": "22 Desember 2026",
+                            "recorded_at": "2026-12-22T10:00:00+00:00",
+                            "recorded_at_formatted": "22 Desember 2026, 18:00",
+                            "is_anonymous": false,
+                            "notes": null,
+                            "status": "success",
+                            "verified_at": null,
+                            "verified_at_formatted": null,
+                            "has_proof": false,
+                            "proof_original_name": null
+                        },
+                        "relationships": {
+                            "organization-unit": {
+                                "data": {
+                                    "type": "organization-units",
+                                    "id": "4"
+                                }
+                            },
+                            "donatur": {
+                                "data": {
+                                    "type": "donaturs",
+                                    "id": "2"
+                                }
+                            },
+                            "donatur-category": {
+                                "data": {
+                                    "type": "donatur-categories",
+                                    "id": "1"
+                                }
+                            },
+                            "campaign": {
+                                "data": null
+                            },
+                            "payment-method": {
+                                "data": {
+                                    "type": "payment-methods",
+                                    "id": "1"
+                                }
+                            },
+                            "receiving-account": {
+                                "data": null
+                            },
+                            "recorded-by": {
+                                "data": {
+                                    "type": "users",
+                                    "id": "2"
+                                }
+                            },
+                            "verified-by": {
+                                "data": null
+                            },
+                            "cancellations": {
+                                "data": []
+                            }
+                        }
+                    },
+                    "included": [
+                        {
+                            "type": "organization-units",
+                            "id": "4",
+                            "attributes": {
+                                "name": "Gerai 1"
+                            }
+                        },
+                        {
+                            "type": "donaturs",
+                            "id": "2",
+                            "attributes": {
+                                "donatur_code": "DNR-960406",
+                                "name": "Morgan Kohler",
+                                "url_key": "eyJpdiI6IklrMWRzdDlqRVNZdzl1eEpha1QxYVE9PSIsInZhbHVlIjoieXZFTnpWU042bjhJSS9VamppRTBNdz09IiwibWFjIjoiZTYyOWZmMzAwMmNmOTRiNTVjNmI2OGM5YjNlMDM3MThhNzNlOWJlOGE4NTRjOTdjY2NlMjRlOGRiNzFkZWY0ZiIsInRhZyI6IiJ9"
+                            }
+                        },
+                        {
+                            "type": "donatur-categories",
+                            "id": "1",
+                            "attributes": {
+                                "name": "Zakat",
+                                "fund_type": "zakat"
+                            }
+                        },
+                        {
+                            "type": "payment-methods",
+                            "id": "1",
+                            "attributes": {
+                                "group": "cash",
+                                "name": "Tunai",
+                                "is_active": null
+                            }
+                        },
+                        {
+                            "type": "users",
+                            "id": "2",
+                            "attributes": {
+                                "name": "Etha Von"
+                            }
+                        }
+                    ]
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\Penghimpunan\\DonationTransactionControllerTest::test_show_transaction_in_scope_with_included_names",
+            "captured_at": "2026-12-22T05:06:18+00:00"
         },
         "Donatur Categories > Activate Donatur Category": {
             "group": "Donatur Categories",
@@ -6990,6 +7520,742 @@
             },
             "captured_by": "Tests\\Feature\\Api\\V1\\MasterData\\ReceivingAccountControllerTest::test_update_changes_number_but_method_and_unit_are_locked",
             "captured_at": "2026-12-22T03:31:58+00:00"
+        },
+        "Zisco Containers > Create Kotak Amal": {
+            "group": "Zisco Containers",
+            "name": "Create Kotak Amal",
+            "method": "POST",
+            "uri": "/api/v1/zisco-containers",
+            "status": 201,
+            "request": {
+                "data": {
+                    "type": "zisco-containers",
+                    "attributes": {
+                        "type": "kotak_amal",
+                        "donatur_id": 3,
+                        "organization_unit_id": 4,
+                        "placed_at": "2026-12-22",
+                        "pickup_interval_days": 14
+                    }
+                }
+            },
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": {
+                        "type": "zisco-containers",
+                        "id": "1",
+                        "attributes": {
+                            "url_key": "eyJpdiI6IisrNHRPdE1BK2NsMElwcHdoUThaekE9PSIsInZhbHVlIjoiRjJ2bVlzWklwWHBxQ3VPWit2OGwzdz09IiwibWFjIjoiYzg3OWRlZWViMTg4NDhjYWVjYTg4ZjE3MGVkYTUwMGU2ZTBiNmU3ODk0ZjZjNDk3NzJiMTdiNDk4NTA2MTVhZiIsInRhZyI6IiJ9",
+                            "type": "kotak_amal",
+                            "code": "KA-000001",
+                            "status": "active",
+                            "status_changed_at": null,
+                            "status_changed_at_formatted": null,
+                            "status_note": null,
+                            "pickup_interval_days": 14,
+                            "placed_at": "2026-12-22",
+                            "placed_at_formatted": "22 Desember 2026",
+                            "location_note": null,
+                            "created_at": "2026-12-22T05:06:29+00:00",
+                            "created_at_formatted": "22 Desember 2026, 13:06"
+                        },
+                        "relationships": {
+                            "donatur": {
+                                "data": {
+                                    "type": "donaturs",
+                                    "id": "3"
+                                }
+                            },
+                            "organization-unit": {
+                                "data": {
+                                    "type": "organization-units",
+                                    "id": "4"
+                                }
+                            },
+                            "preferred-amil": {
+                                "data": null
+                            }
+                        }
+                    },
+                    "included": [
+                        {
+                            "type": "donaturs",
+                            "id": "3",
+                            "attributes": {
+                                "donatur_code": "DNR-091226",
+                                "name": "Miss Stephany Franecki"
+                            },
+                            "relationships": {
+                                "donatur-type": {
+                                    "data": {
+                                        "type": "donatur-types",
+                                        "id": "2"
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "type": "organization-units",
+                            "id": "4",
+                            "attributes": {
+                                "name": "Gerai 1"
+                            }
+                        }
+                    ]
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\Penghimpunan\\ZiscoContainerControllerTest::test_create_kotak_amal_with_non_individual_donatur",
+            "captured_at": "2026-12-22T05:06:29+00:00"
+        },
+        "Zisco Containers > Create Pundi Sedekah": {
+            "group": "Zisco Containers",
+            "name": "Create Pundi Sedekah",
+            "method": "POST",
+            "uri": "/api/v1/zisco-containers",
+            "status": 201,
+            "request": {
+                "data": {
+                    "type": "zisco-containers",
+                    "attributes": {
+                        "type": "pundi",
+                        "donatur_id": 1,
+                        "organization_unit_id": 4,
+                        "placed_at": "2026-12-22",
+                        "preferred_amil_id": 1,
+                        "location_note": "Di meja kasir"
+                    }
+                }
+            },
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": {
+                        "type": "zisco-containers",
+                        "id": "1",
+                        "attributes": {
+                            "url_key": "eyJpdiI6Ik1NRzB5YmVmVzBGRnVycyt5Y1VSNFE9PSIsInZhbHVlIjoiNEl5S2h5TlpqNWo1RkNmWWkzdzVrZz09IiwibWFjIjoiNWQ2ZGQyZmVhYWJmYjI5YTU4NzI5OTY3YjVmZTEwMzlkNDk2NzAwYmVlZGE2YzBjZTQ4YzAyN2U4Nzc5NGJjYSIsInRhZyI6IiJ9",
+                            "type": "pundi",
+                            "code": "PS-000001",
+                            "status": "active",
+                            "status_changed_at": null,
+                            "status_changed_at_formatted": null,
+                            "status_note": null,
+                            "pickup_interval_days": 30,
+                            "placed_at": "2026-12-22",
+                            "placed_at_formatted": "22 Desember 2026",
+                            "location_note": "Di meja kasir",
+                            "created_at": "2026-12-22T05:06:28+00:00",
+                            "created_at_formatted": "22 Desember 2026, 13:06"
+                        },
+                        "relationships": {
+                            "donatur": {
+                                "data": {
+                                    "type": "donaturs",
+                                    "id": "1"
+                                }
+                            },
+                            "organization-unit": {
+                                "data": {
+                                    "type": "organization-units",
+                                    "id": "4"
+                                }
+                            },
+                            "preferred-amil": {
+                                "data": {
+                                    "type": "amils",
+                                    "id": "1"
+                                }
+                            }
+                        }
+                    },
+                    "included": [
+                        {
+                            "type": "donaturs",
+                            "id": "1",
+                            "attributes": {
+                                "donatur_code": "DNR-414034",
+                                "name": "Deion Jones"
+                            },
+                            "relationships": {
+                                "donatur-type": {
+                                    "data": {
+                                        "type": "donatur-types",
+                                        "id": "1"
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "type": "organization-units",
+                            "id": "4",
+                            "attributes": {
+                                "name": "Gerai 1"
+                            }
+                        },
+                        {
+                            "type": "amils",
+                            "id": "1",
+                            "attributes": {
+                                "code": "AMIL-hwhp",
+                                "full_name": "Prof. Jimmie Hoppe MD"
+                            }
+                        }
+                    ]
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\Penghimpunan\\ZiscoContainerControllerTest::test_create_pundi_with_defaults_and_audit",
+            "captured_at": "2026-12-22T05:06:28+00:00"
+        },
+        "Zisco Containers > List Collector Options": {
+            "group": "Zisco Containers",
+            "name": "List Collector Options",
+            "method": "GET",
+            "uri": "/api/v1/zisco-containers/collector-options?filter[organization_unit_id]={unit_id}",
+            "status": 200,
+            "request": null,
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": [
+                        {
+                            "type": "amils",
+                            "id": "2",
+                            "attributes": {
+                                "code": "AMIL-oumy",
+                                "full_name": "Esmeralda DuBuque III"
+                            }
+                        },
+                        {
+                            "type": "amils",
+                            "id": "1",
+                            "attributes": {
+                                "code": "AMIL-wzms",
+                                "full_name": "Glenna Dicki MD"
+                            }
+                        }
+                    ],
+                    "meta": {
+                        "total": 2
+                    }
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\Penghimpunan\\ZiscoContainerControllerTest::test_collector_options_lists_amils_in_unit_and_descendants",
+            "captured_at": "2026-12-22T05:06:32+00:00"
+        },
+        "Zisco Containers > List Zisco Containers": {
+            "group": "Zisco Containers",
+            "name": "List Zisco Containers",
+            "method": "GET",
+            "uri": "/api/v1/zisco-containers",
+            "status": 200,
+            "request": null,
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": [
+                        {
+                            "type": "zisco-containers",
+                            "id": "2",
+                            "attributes": {
+                                "url_key": "eyJpdiI6Ik80c1ZrOXFvRktMSEh2SXIxVjFnNHc9PSIsInZhbHVlIjoiS0didVF2UGF3MDJOMFdyM3lzK1l6dz09IiwibWFjIjoiZGY4MjQ5MzIyY2UxNTcwYzUzYzBjOGU1YTJiMzRjYjczYzc5Y2Y5YWIyNzk2MmY3M2E0N2FkYjNjMGRlM2Q5YiIsInRhZyI6IiJ9",
+                                "type": "kotak_amal",
+                                "code": "X-524579",
+                                "status": "active",
+                                "status_changed_at": null,
+                                "status_changed_at_formatted": null,
+                                "status_note": null,
+                                "pickup_interval_days": 30,
+                                "placed_at": "2026-12-22",
+                                "placed_at_formatted": "22 Desember 2026",
+                                "location_note": null,
+                                "created_at": "2026-12-22T05:06:33+00:00",
+                                "created_at_formatted": "22 Desember 2026, 13:06"
+                            },
+                            "relationships": {
+                                "donatur": {
+                                    "data": {
+                                        "type": "donaturs",
+                                        "id": "3"
+                                    }
+                                },
+                                "organization-unit": {
+                                    "data": {
+                                        "type": "organization-units",
+                                        "id": "4"
+                                    }
+                                },
+                                "preferred-amil": {
+                                    "data": null
+                                }
+                            }
+                        },
+                        {
+                            "type": "zisco-containers",
+                            "id": "1",
+                            "attributes": {
+                                "url_key": "eyJpdiI6InlkRDBsRGpIU0lLdm13SzJMV3BRSXc9PSIsInZhbHVlIjoicTZaUUl4S3dwbE9IR3BOZUZFb2dRUT09IiwibWFjIjoiYWZhY2I3ZmRjOTNjMjA0OTM5NTJiMjQ2NjQ0MjQ3NjVmYjQxNmEwMjA3OTZjYmI4MmExNGQ3NDNiZjQ5ZTc2MyIsInRhZyI6IiJ9",
+                                "type": "pundi",
+                                "code": "X-072771",
+                                "status": "active",
+                                "status_changed_at": null,
+                                "status_changed_at_formatted": null,
+                                "status_note": null,
+                                "pickup_interval_days": 30,
+                                "placed_at": "2026-12-22",
+                                "placed_at_formatted": "22 Desember 2026",
+                                "location_note": null,
+                                "created_at": "2026-12-22T05:06:33+00:00",
+                                "created_at_formatted": "22 Desember 2026, 13:06"
+                            },
+                            "relationships": {
+                                "donatur": {
+                                    "data": {
+                                        "type": "donaturs",
+                                        "id": "1"
+                                    }
+                                },
+                                "organization-unit": {
+                                    "data": {
+                                        "type": "organization-units",
+                                        "id": "4"
+                                    }
+                                },
+                                "preferred-amil": {
+                                    "data": null
+                                }
+                            }
+                        }
+                    ],
+                    "meta": {
+                        "total": 2
+                    },
+                    "included": [
+                        {
+                            "type": "donaturs",
+                            "id": "3",
+                            "attributes": {
+                                "donatur_code": "DNR-322734",
+                                "name": "Lowell Borer"
+                            },
+                            "relationships": {
+                                "donatur-type": {
+                                    "data": {
+                                        "type": "donatur-types",
+                                        "id": "2"
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "type": "organization-units",
+                            "id": "4",
+                            "attributes": {
+                                "name": "Gerai 1"
+                            }
+                        },
+                        {
+                            "type": "donaturs",
+                            "id": "1",
+                            "attributes": {
+                                "donatur_code": "DNR-134136",
+                                "name": "Willa Dickens"
+                            },
+                            "relationships": {
+                                "donatur-type": {
+                                    "data": {
+                                        "type": "donatur-types",
+                                        "id": "1"
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\Penghimpunan\\ZiscoContainerControllerTest::test_list_is_scoped_and_filterable",
+            "captured_at": "2026-12-22T05:06:33+00:00"
+        },
+        "Zisco Containers > Mark Zisco Container Lost or Damaged": {
+            "group": "Zisco Containers",
+            "name": "Mark Zisco Container Lost or Damaged",
+            "method": "POST",
+            "uri": "/api/v1/zisco-containers/{id}/mark-lost",
+            "status": 200,
+            "request": {
+                "data": {
+                    "type": "zisco-containers",
+                    "attributes": {
+                        "status_note": "Kotak rusak terkena banjir"
+                    },
+                    "id": "1"
+                }
+            },
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": {
+                        "type": "zisco-containers",
+                        "id": "1",
+                        "attributes": {
+                            "url_key": "eyJpdiI6Imo1QThDa2VDa2t3TG5hRkpwNzlQWmc9PSIsInZhbHVlIjoibWhobDZEdHFRcE1ZUDV4QjV4UWdiQT09IiwibWFjIjoiMmJkZjI2ODhjN2E5YTNhODllMmY5ZTAxODMyNWY4YTE4OGFlMzQ0NmFmN2MyMmIwOTkxM2Q1NjFkZTY4MzkzMSIsInRhZyI6IiJ9",
+                            "type": "kotak_amal",
+                            "code": "X-736516",
+                            "status": "lost_damaged",
+                            "status_changed_at": "2026-12-22T05:06:35+00:00",
+                            "status_changed_at_formatted": "22 Desember 2026, 13:06",
+                            "status_note": "Kotak rusak terkena banjir",
+                            "pickup_interval_days": 30,
+                            "placed_at": "2026-12-22",
+                            "placed_at_formatted": "22 Desember 2026",
+                            "location_note": null,
+                            "created_at": "2026-12-22T05:06:35+00:00",
+                            "created_at_formatted": "22 Desember 2026, 13:06"
+                        },
+                        "relationships": {
+                            "donatur": {
+                                "data": {
+                                    "type": "donaturs",
+                                    "id": "1"
+                                }
+                            },
+                            "organization-unit": {
+                                "data": {
+                                    "type": "organization-units",
+                                    "id": "1"
+                                }
+                            },
+                            "preferred-amil": {
+                                "data": null
+                            }
+                        }
+                    },
+                    "included": [
+                        {
+                            "type": "donaturs",
+                            "id": "1",
+                            "attributes": {
+                                "donatur_code": "DNR-827180",
+                                "name": "Davon Bosco Sr."
+                            },
+                            "relationships": {
+                                "donatur-type": {
+                                    "data": {
+                                        "type": "donatur-types",
+                                        "id": "1"
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "type": "organization-units",
+                            "id": "1",
+                            "attributes": {
+                                "name": "Mosciski LLC"
+                            }
+                        }
+                    ]
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\Penghimpunan\\ZiscoContainerControllerTest::test_mark_lost",
+            "captured_at": "2026-12-22T05:06:35+00:00"
+        },
+        "Zisco Containers > Show Zisco Container": {
+            "group": "Zisco Containers",
+            "name": "Show Zisco Container",
+            "method": "GET",
+            "uri": "/api/v1/zisco-containers/{id}",
+            "status": 200,
+            "request": null,
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": {
+                        "type": "zisco-containers",
+                        "id": "1",
+                        "attributes": {
+                            "url_key": "eyJpdiI6InNFbkpaQmcvdmovTXZvTHBEeFJpcGc9PSIsInZhbHVlIjoiQ0NVOHA0Q25vOUxhaGtvL3BHMFNXQT09IiwibWFjIjoiODAxYTQwYTkwMjBmNjNiOTA3NTE4ZWI1Zjk3YWNlOTcwYTM5ZDIyMTRkNzhlY2MxMGRkNzBlYmI3NjgzYmJlYiIsInRhZyI6IiJ9",
+                            "type": "pundi",
+                            "code": "X-819077",
+                            "status": "active",
+                            "status_changed_at": null,
+                            "status_changed_at_formatted": null,
+                            "status_note": null,
+                            "pickup_interval_days": 30,
+                            "placed_at": "2026-12-22",
+                            "placed_at_formatted": "22 Desember 2026",
+                            "location_note": null,
+                            "created_at": "2026-12-22T05:06:34+00:00",
+                            "created_at_formatted": "22 Desember 2026, 13:06"
+                        },
+                        "relationships": {
+                            "donatur": {
+                                "data": {
+                                    "type": "donaturs",
+                                    "id": "3"
+                                }
+                            },
+                            "organization-unit": {
+                                "data": {
+                                    "type": "organization-units",
+                                    "id": "4"
+                                }
+                            },
+                            "preferred-amil": {
+                                "data": null
+                            }
+                        }
+                    },
+                    "included": [
+                        {
+                            "type": "donaturs",
+                            "id": "3",
+                            "attributes": {
+                                "donatur_code": "DNR-420678",
+                                "name": "Fidel Oberbrunner"
+                            },
+                            "relationships": {
+                                "donatur-type": {
+                                    "data": {
+                                        "type": "donatur-types",
+                                        "id": "2"
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "type": "organization-units",
+                            "id": "4",
+                            "attributes": {
+                                "name": "Gerai 1"
+                            }
+                        }
+                    ]
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\Penghimpunan\\ZiscoContainerControllerTest::test_show_outside_scope_is_forbidden",
+            "captured_at": "2026-12-22T05:06:34+00:00"
+        },
+        "Zisco Containers > Update Zisco Container": {
+            "group": "Zisco Containers",
+            "name": "Update Zisco Container",
+            "method": "PATCH",
+            "uri": "/api/v1/zisco-containers/{id}",
+            "status": 200,
+            "request": {
+                "data": {
+                    "type": "zisco-containers",
+                    "attributes": {
+                        "pickup_interval_days": 15,
+                        "preferred_amil_id": 1,
+                        "location_note": "Teras rumah"
+                    },
+                    "id": "1"
+                }
+            },
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": {
+                        "type": "zisco-containers",
+                        "id": "1",
+                        "attributes": {
+                            "url_key": "eyJpdiI6ImlnTnFGaHFqbTZDeGdrcGkvaldVM0E9PSIsInZhbHVlIjoiRGhucTVvenFUY2ZDYUdTQXVueFp4UT09IiwibWFjIjoiNTFhNTQyNTBlZjU5NDY5MDZhN2Q3MzI5NjQ3OTgyZGNmMTlmZmZiNDMwOWM3ODkzZDYwYzA5NjNjMDc0MDFiNCIsInRhZyI6IiJ9",
+                            "type": "pundi",
+                            "code": "X-581301",
+                            "status": "active",
+                            "status_changed_at": null,
+                            "status_changed_at_formatted": null,
+                            "status_note": null,
+                            "pickup_interval_days": 15,
+                            "placed_at": "2026-12-22",
+                            "placed_at_formatted": "22 Desember 2026",
+                            "location_note": "Teras rumah",
+                            "created_at": "2026-12-22T05:06:34+00:00",
+                            "created_at_formatted": "22 Desember 2026, 13:06"
+                        },
+                        "relationships": {
+                            "donatur": {
+                                "data": {
+                                    "type": "donaturs",
+                                    "id": "3"
+                                }
+                            },
+                            "organization-unit": {
+                                "data": {
+                                    "type": "organization-units",
+                                    "id": "4"
+                                }
+                            },
+                            "preferred-amil": {
+                                "data": {
+                                    "type": "amils",
+                                    "id": "1"
+                                }
+                            }
+                        }
+                    },
+                    "included": [
+                        {
+                            "type": "donaturs",
+                            "id": "3",
+                            "attributes": {
+                                "donatur_code": "DNR-720384",
+                                "name": "Delta Franecki"
+                            },
+                            "relationships": {
+                                "donatur-type": {
+                                    "data": {
+                                        "type": "donatur-types",
+                                        "id": "2"
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "type": "organization-units",
+                            "id": "4",
+                            "attributes": {
+                                "name": "Gerai 1"
+                            }
+                        },
+                        {
+                            "type": "amils",
+                            "id": "1",
+                            "attributes": {
+                                "code": "AMIL-bpbc",
+                                "full_name": "Carroll Romaguera"
+                            }
+                        }
+                    ]
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\Penghimpunan\\ZiscoContainerControllerTest::test_update_only_changes_interval_collector_and_location_note",
+            "captured_at": "2026-12-22T05:06:34+00:00"
+        },
+        "Zisco Containers > Withdraw Zisco Container": {
+            "group": "Zisco Containers",
+            "name": "Withdraw Zisco Container",
+            "method": "POST",
+            "uri": "/api/v1/zisco-containers/{id}/withdraw",
+            "status": 200,
+            "request": {
+                "data": {
+                    "type": "zisco-containers",
+                    "attributes": {
+                        "status_note": "Donatur pindah rumah"
+                    },
+                    "id": "1"
+                }
+            },
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": {
+                        "type": "zisco-containers",
+                        "id": "1",
+                        "attributes": {
+                            "url_key": "eyJpdiI6IjdubXBmdTRVVGx5RVRQNlgvSFZGb3c9PSIsInZhbHVlIjoiUVdaQ3RVOHovK21BSkhpRzdaTWJndz09IiwibWFjIjoiMDAxMzdlYmJmYTY4ZmY5MTRjM2FkYmM4NGQ3Y2NlNjk3N2E5M2ZlZTRhNTVkNTcwYzlkYzQwYzk1ZGNkYjI1OCIsInRhZyI6IiJ9",
+                            "type": "pundi",
+                            "code": "X-876022",
+                            "status": "withdrawn",
+                            "status_changed_at": "2026-12-22T05:06:35+00:00",
+                            "status_changed_at_formatted": "22 Desember 2026, 13:06",
+                            "status_note": "Donatur pindah rumah",
+                            "pickup_interval_days": 30,
+                            "placed_at": "2026-12-22",
+                            "placed_at_formatted": "22 Desember 2026",
+                            "location_note": null,
+                            "created_at": "2026-12-22T05:06:35+00:00",
+                            "created_at_formatted": "22 Desember 2026, 13:06"
+                        },
+                        "relationships": {
+                            "donatur": {
+                                "data": {
+                                    "type": "donaturs",
+                                    "id": "1"
+                                }
+                            },
+                            "organization-unit": {
+                                "data": {
+                                    "type": "organization-units",
+                                    "id": "1"
+                                }
+                            },
+                            "preferred-amil": {
+                                "data": null
+                            }
+                        }
+                    },
+                    "included": [
+                        {
+                            "type": "donaturs",
+                            "id": "1",
+                            "attributes": {
+                                "donatur_code": "DNR-603936",
+                                "name": "Prof. Freddie Armstrong V"
+                            },
+                            "relationships": {
+                                "donatur-type": {
+                                    "data": {
+                                        "type": "donatur-types",
+                                        "id": "1"
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "type": "organization-units",
+                            "id": "1",
+                            "attributes": {
+                                "name": "Kunze, Block and Kling"
+                            }
+                        }
+                    ]
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\Penghimpunan\\ZiscoContainerControllerTest::test_withdraw_requires_note_and_cannot_return_to_active",
+            "captured_at": "2026-12-22T05:06:35+00:00"
         }
     }
 }
