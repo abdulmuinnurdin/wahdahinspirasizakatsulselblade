@@ -6,10 +6,13 @@ use App\JsonApi\JsonApi;
 use App\Models\DonationTransaction\DonationTransaction;
 use App\Models\Donatur\Donatur;
 use App\Models\DonaturCategory\DonaturCategory;
+use App\Models\OrganizationUnit\OrganizationUnit;
 use App\Models\PaymentMethod\PaymentMethod;
 use App\Models\Program\Program;
 use App\Models\ProgramCampaign\ProgramCampaign;
+use App\Models\ReceivingAccount\ReceivingAccount;
 use App\Models\User;
+use App\Support\ApiFormat;
 use App\Support\TraceId;
 use App\Support\TransactionRetry;
 use Illuminate\Database\Eloquent\Builder;
@@ -17,6 +20,7 @@ use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\Exceptions\HttpResponseException;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Collection as SupportCollection;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\ValidationException;
@@ -39,6 +43,16 @@ class DonationTransactionService
 
     /** Status Campaign yang masih menerima donasi (BR-PHM-18). */
     public const OPEN_CAMPAIGN_STATUSES = [ProgramCampaign::STATUS_PLANNED, ProgramCampaign::STATUS_ONGOING];
+
+    /** Nilai filter Verifikasi Keuangan (FR-PHM-08). */
+    public const VERIFICATION_VERIFIED = 'verified';
+
+    public const VERIFICATION_UNVERIFIED = 'unverified';
+
+    public const VERIFICATION_FILTERS = [self::VERIFICATION_VERIFIED, self::VERIFICATION_UNVERIFIED];
+
+    /** `filter[campaign_id]=none`: hanya Dana Tidak Terikat (tanpa Campaign). */
+    public const FILTER_NONE = 'none';
 
     public function __construct(
         private OrganizationUnitAccessService $accessService,
@@ -128,6 +142,90 @@ class DonationTransactionService
     {
         return DonationTransaction::query()
             ->whereIn('organization_unit_id', $this->accessService->accessibleUnitIds($user));
+    }
+
+    /**
+     * Ringkasan di atas tabel, mengikuti filter yang sama dengan list (FR-PHM-08):
+     * total Berhasil (`success` + `cancel_requested`, BR-PHM-31), total Terverifikasi (yang
+     * Berhasil dan sudah diverifikasi), total Dibatalkan, plus rincian Berhasil per Jenis
+     * Dana dan per Metode Pembayaran.
+     *
+     * @param  array<string, mixed>  $filters
+     * @return array<string, mixed>
+     */
+    public function summary(User $user, array $filters): array
+    {
+        $query = $this->scopedQuery($user);
+        $this->applyFilters($query, $filters);
+
+        $counted = DonationTransaction::COUNTED_STATUSES;
+        $countedIn = implode(', ', array_fill(0, count($counted), '?'));
+
+        $totals = (clone $query)->toBase()->selectRaw(
+            'COUNT(*) as transaction_count,'
+            ." SUM(CASE WHEN status IN ({$countedIn}) THEN 1 ELSE 0 END) as success_count,"
+            ." SUM(CASE WHEN status IN ({$countedIn}) THEN amount ELSE 0 END) as success_amount,"
+            ." SUM(CASE WHEN status IN ({$countedIn}) AND verified_at IS NOT NULL THEN 1 ELSE 0 END) as verified_count,"
+            ." SUM(CASE WHEN status IN ({$countedIn}) AND verified_at IS NOT NULL THEN amount ELSE 0 END) as verified_amount,"
+            .' SUM(CASE WHEN status = ? THEN 1 ELSE 0 END) as cancelled_count,'
+            .' SUM(CASE WHEN status = ? THEN amount ELSE 0 END) as cancelled_amount',
+            [...$counted, ...$counted, ...$counted, ...$counted, DonationTransaction::STATUS_CANCELLED, DonationTransaction::STATUS_CANCELLED],
+        )->first();
+
+        return [
+            'transaction_count' => (int) ($totals->transaction_count ?? 0),
+            'success' => $this->bucket($totals->success_count ?? 0, $totals->success_amount ?? 0),
+            'verified' => $this->bucket($totals->verified_count ?? 0, $totals->verified_amount ?? 0),
+            'cancelled' => $this->bucket($totals->cancelled_count ?? 0, $totals->cancelled_amount ?? 0),
+            'by_fund_type' => $this->countedBreakdown($query, 'donatur_category_id', fn (array $ids) => DonaturCategory::query()->whereIn('id', $ids)->pluck('name', 'id')),
+            'by_payment_method' => $this->countedBreakdown($query, 'payment_method_id', fn (array $ids) => PaymentMethod::query()->whereIn('id', $ids)->pluck('name', 'id')),
+        ];
+    }
+
+    /**
+     * Pilihan dropdown filter (FR-PHM-08), seluruhnya dibatasi scope user: unit dalam scope,
+     * dan Campaign/Rekening/Pencatat yang memang muncul di transaksi dalam scope.
+     *
+     * @return array<string, SupportCollection<int, array{id: int, name: string}>>
+     */
+    public function filterOptions(User $user): array
+    {
+        $option = fn (int $id, string $name) => ['id' => $id, 'name' => $name];
+
+        return [
+            'units' => OrganizationUnit::query()
+                ->whereIn('id', $this->accessService->accessibleUnitIds($user))
+                ->orderBy('name')
+                ->get(['id', 'name'])
+                ->map(fn (OrganizationUnit $unit) => $option($unit->id, $unit->name)),
+            'fund_types' => DonaturCategory::query()
+                ->where(fn (Builder $q) => $q->whereNotNull('fund_type')
+                    ->orWhereIn('id', $this->scopedQuery($user)->select('donatur_category_id')))
+                ->orderBy('name')
+                ->get(['id', 'name'])
+                ->map(fn (DonaturCategory $category) => $option($category->id, $category->name)),
+            'campaigns' => ProgramCampaign::query()
+                ->whereIn('id', $this->scopedQuery($user)->whereNotNull('campaign_id')->select('campaign_id'))
+                ->with('program:id,name')
+                ->orderBy('name')
+                ->get(['id', 'name', 'program_id'])
+                ->map(fn (ProgramCampaign $campaign) => $option($campaign->id, $campaign->name.($campaign->program ? ' - '.$campaign->program->name : ''))),
+            'payment_methods' => PaymentMethod::query()
+                ->orderBy('group')
+                ->orderBy('name')
+                ->get(['id', 'name'])
+                ->map(fn (PaymentMethod $method) => $option($method->id, $method->name)),
+            'receiving_accounts' => ReceivingAccount::query()
+                ->whereIn('id', $this->scopedQuery($user)->whereNotNull('receiving_account_id')->select('receiving_account_id'))
+                ->orderBy('account_name')
+                ->get(['id', 'account_name', 'account_number'])
+                ->map(fn (ReceivingAccount $account) => $option($account->id, $account->account_name.' - '.$account->account_number)),
+            'recorders' => User::query()
+                ->whereIn('id', $this->scopedQuery($user)->select('recorded_by'))
+                ->orderBy('name')
+                ->get(['id', 'name'])
+                ->map(fn (User $recorder) => $option($recorder->id, $recorder->name)),
+        ];
     }
 
     public function show(DonationTransaction $transaction): DonationTransaction
@@ -287,6 +385,42 @@ class DonationTransactionService
         ]], 409));
     }
 
+    /** @return array{count: int, amount: string, amount_formatted: string|null} */
+    private function bucket(mixed $count, mixed $amount): array
+    {
+        $amount = number_format((float) $amount, 2, '.', '');
+
+        return ['count' => (int) $count, 'amount' => $amount, 'amount_formatted' => ApiFormat::rupiah($amount)];
+    }
+
+    /**
+     * Rincian transaksi Berhasil (BR-PHM-31) per kolom FK, diurutkan nominal terbesar.
+     *
+     * @param  Builder<DonationTransaction>  $query  query yang sudah di-scope + difilter
+     * @param  \Closure(array<int, int>): SupportCollection<int, string>  $names
+     * @return array<int, array<string, mixed>>
+     */
+    private function countedBreakdown(Builder $query, string $column, \Closure $names): array
+    {
+        $rows = (clone $query)
+            ->whereIn('status', DonationTransaction::COUNTED_STATUSES)
+            ->toBase()
+            ->groupBy($column)
+            ->selectRaw("{$column} as group_id, COUNT(*) as aggregate_count, SUM(amount) as aggregate_amount")
+            ->get();
+
+        $labels = $names($rows->pluck('group_id')->filter()->map(fn ($id) => (int) $id)->all());
+
+        return $rows
+            ->sortByDesc(fn ($row) => (float) $row->aggregate_amount)
+            ->map(fn ($row) => [
+                'id' => $row->group_id !== null ? (string) $row->group_id : null,
+                'name' => $labels[(int) $row->group_id] ?? null,
+            ] + $this->bucket($row->aggregate_count, $row->aggregate_amount))
+            ->values()
+            ->all();
+    }
+
     /** @return array<int, string|\Closure> */
     private function listRelations(): array
     {
@@ -302,24 +436,53 @@ class DonationTransactionService
         ];
     }
 
-    /** @param  Builder<DonationTransaction>  $query */
+    /**
+     * Filter FR-PHM-08 (Q31) yang dipakai bersama oleh list, ringkasan, dan halaman lain
+     * (Verifikasi, History Pundi/Kotak/Donatur). Nilai sudah dinormalisasi controller.
+     *
+     * @param  Builder<DonationTransaction>  $query
+     * @param  array<string, mixed>  $filters
+     */
     private function applyFilters(Builder $query, array $filters): void
     {
-        if (filled($filters['source'] ?? null)) {
-            $query->where('source', $filters['source']);
+        foreach (['source', 'donatur_id', 'recorded_by', 'donatur_category_id', 'payment_method_id', 'receiving_account_id', 'zisco_container_id'] as $column) {
+            if (filled($filters[$column] ?? null)) {
+                $query->where($column, $filters[$column]);
+            }
         }
 
-        if (filled($filters['donatur_id'] ?? null)) {
-            $query->where('donatur_id', $filters['donatur_id']);
+        if (! empty($filters['status'])) {
+            $query->whereIn('status', (array) $filters['status']);
         }
 
-        if (filled($filters['recorded_by'] ?? null)) {
-            $query->where('recorded_by', $filters['recorded_by']);
+        if (filled($filters['date_from'] ?? null)) {
+            $query->whereDate('received_date', '>=', $filters['date_from']);
         }
 
-        if (filled($filters['status'] ?? null)) {
-            $query->where('status', $filters['status']);
+        if (filled($filters['date_to'] ?? null)) {
+            $query->whereDate('received_date', '<=', $filters['date_to']);
         }
+
+        // Unit + semua unit di bawahnya; tetap diiris dengan scope user oleh scopedQuery().
+        if (filled($filters['organization_unit_id'] ?? null)) {
+            $query->whereIn('organization_unit_id', $this->organizationUnitService->descendantIdsWithSelf((int) $filters['organization_unit_id']));
+        }
+
+        if (($filters['campaign_id'] ?? null) === self::FILTER_NONE) {
+            $query->whereNull('campaign_id');
+        } elseif (filled($filters['campaign_id'] ?? null)) {
+            $query->where('campaign_id', $filters['campaign_id']);
+        }
+
+        if (filled($filters['program_id'] ?? null)) {
+            $query->whereHas('campaign', fn (Builder $campaign) => $campaign->where('program_id', $filters['program_id']));
+        }
+
+        match ($filters['verification'] ?? null) {
+            self::VERIFICATION_VERIFIED => $query->whereNotNull('verified_at'),
+            self::VERIFICATION_UNVERIFIED => $query->whereNull('verified_at'),
+            default => null,
+        };
 
         if (filled($filters['search'] ?? null)) {
             $search = $filters['search'];

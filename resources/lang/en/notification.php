@@ -57,6 +57,8 @@ return [
     'pickup_schedule' => [
         'assigned_title' => 'New pickup assignment',
         'assigned_body' => 'You are assigned to collect :container :code on :date.',
+        'morning_digest_title' => "Today's pickup summary",
+        'morning_digest_body' => 'Today (:date) you have :today pickup schedule(s) and :overdue overdue schedule(s).',
     ],
 
 ];

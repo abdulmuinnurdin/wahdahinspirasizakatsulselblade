@@ -22,3 +22,9 @@ Schedule::command('cache:prune-expired')->hourly();
 
 // .prd/feature/21-notification-locale-web-android.md Q9: retensi Notifikasi 365 hari.
 Schedule::command('notifications:prune')->daily();
+
+// .prd/feature/22-penghimpunan-transaksi.md FR-PHM-10: ringkasan pagi Petugas Penjemputan.
+Schedule::command('penghimpunan:pickup-morning-digest')
+    ->dailyAt(config('pickup-digest.time'))
+    ->timezone(config('pickup-digest.timezone'))
+    ->withoutOverlapping();

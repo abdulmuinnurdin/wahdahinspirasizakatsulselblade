@@ -210,6 +210,17 @@
                             href="{{ route('penghimpunan.cancellation-requests.index') }}">{{ __('penghimpunan.cancellations.menu') }}</a>
                     </li>
                     @endcan
+                    @can('verifyAny', App\Models\DonationTransaction\DonationTransaction::class)
+                    {{-- Keuangan › Verifikasi Keuangan (FR-PHM-09). --}}
+                    <li class="{{ request()->routeIs('penghimpunan.verifications.*') ? 'active' : '' }}">
+                        <a href="#">{{ __('penghimpunan.finance_menu') }} <span class="fa arrow"></span></a>
+                        <ul class="nav nav-third-level">
+                            <li class="{{ request()->routeIs('penghimpunan.verifications.*') ? 'active' : '' }}"><a
+                                    href="{{ route('penghimpunan.verifications.index') }}">{{ __('penghimpunan.verifications.menu') }}</a>
+                            </li>
+                        </ul>
+                    </li>
+                    @endcan
                 </ul>
             </li>
             @can('viewAny', App\Models\AuditLog\AuditLog::class)
