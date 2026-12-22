@@ -23,7 +23,7 @@ class StoreAmilRequest extends JsonApiFormRequest
             // BR-AMIL-01/03: satu user maksimal satu amils. Salah satu WAJIB diisi:
             // user_id (link ke user existing) ATAU user.* (buat akun baru sekaligus,
             // lihat halaman amil.create + AmilService::create()).
-            'data.attributes.user_id' => ['required_without:data.attributes.user', 'nullable', 'integer', 'exists:users,id', 'unique:amils,user_id'],
+            'data.attributes.user_id' => ['required_without:data.attributes.user', 'nullable', 'integer', Rule::exists('users', 'id')->withoutTrashed(), 'unique:amils,user_id'],
             'data.attributes.user' => ['required_without:data.attributes.user_id', 'nullable', 'array'],
             'data.attributes.user.name' => ['required_with:data.attributes.user', 'string', 'max:150'],
             'data.attributes.user.email' => ['required_with:data.attributes.user', 'string', 'email', 'max:150', Rule::unique('users', 'email')],
@@ -48,6 +48,14 @@ class StoreAmilRequest extends JsonApiFormRequest
             ],
             'data.attributes.access_level_id' => ['sometimes', 'nullable', 'integer', 'exists:access_levels,id'],
             'data.attributes.organization_unit_id' => ['sometimes', 'nullable', 'integer', 'exists:organization_units,id'],
+        ];
+    }
+
+    /** §25 D-03: pesan generik, juga saat email milik Akun Terhapus. */
+    public function messages(): array
+    {
+        return [
+            'data.attributes.user.email.unique' => __('validation.email_taken'),
         ];
     }
 }

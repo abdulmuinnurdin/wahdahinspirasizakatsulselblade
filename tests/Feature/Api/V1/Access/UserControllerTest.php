@@ -170,4 +170,39 @@ class UserControllerTest extends TestCase
         $response->assertStatus(409);
         $this->assertDatabaseHas('users', ['id' => $admin->id]);
     }
+
+    /** §25 D-03 / ADR 0001: email Akun Terhapus tidak bisa dipakai lagi, pesan generik. */
+    public function test_create_user_rejects_email_of_soft_deleted_user(): void
+    {
+        $admin = $this->userWithPermissions(self::PERMISSIONS);
+        User::factory()->create(['email' => 'lama@example.test'])->delete();
+
+        $response = $this->actingAs($admin, 'sanctum')
+            ->postJson('/api/v1/users', [
+                'data' => ['type' => 'users', 'attributes' => [
+                    'name' => 'Pengganti', 'email' => 'lama@example.test', 'password' => 'password123',
+                ]],
+            ], ['Content-Type' => self::MEDIA_TYPE, 'Accept' => self::MEDIA_TYPE]);
+
+        $response->assertStatus(422)
+            ->assertJsonPath('errors.0.source.pointer', '/data/attributes/email')
+            ->assertJsonPath('errors.0.detail', 'Email sudah digunakan.');
+        $this->assertSame(1, User::withTrashed()->where('email', 'lama@example.test')->count());
+    }
+
+    public function test_update_user_rejects_email_of_soft_deleted_user_in_english(): void
+    {
+        $admin = $this->userWithPermissions(self::PERMISSIONS);
+        $admin->update(['language' => 'en']);
+        $target = User::factory()->create();
+        User::factory()->create(['email' => 'lama@example.test'])->delete();
+
+        $response = $this->actingAs($admin, 'sanctum')
+            ->patchJson("/api/v1/users/{$target->id}", [
+                'data' => ['type' => 'users', 'id' => (string) $target->id, 'attributes' => ['email' => 'lama@example.test']],
+            ], ['Content-Type' => self::MEDIA_TYPE, 'Accept' => self::MEDIA_TYPE]);
+
+        $response->assertStatus(422)
+            ->assertJsonPath('errors.0.detail', 'The email has already been taken.');
+    }
 }
