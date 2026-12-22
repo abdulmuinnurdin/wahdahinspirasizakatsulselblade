@@ -54,7 +54,10 @@ return new class extends Migration
 
         Schema::create('donation_transaction_cancellations', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('donation_transaction_id')->constrained('donation_transactions')->restrictOnDelete();
+            // Nama index/foreign key ditulis eksplisit: nama otomatisnya lebih dari 64 karakter (batas MySQL).
+            $table->foreignId('donation_transaction_id')
+                ->constrained('donation_transactions', indexName: 'donation_cancellations_transaction_id_foreign')
+                ->restrictOnDelete();
             $table->foreignId('requested_by')->constrained('users')->restrictOnDelete();
             $table->text('reason');
             $table->timestamp('requested_at');
@@ -64,7 +67,7 @@ return new class extends Migration
             $table->timestamp('decided_at')->nullable();
             $table->timestamps();
 
-            $table->index(['donation_transaction_id', 'decision']);
+            $table->index(['donation_transaction_id', 'decision'], 'donation_cancellations_transaction_id_decision_index');
         });
     }
 
