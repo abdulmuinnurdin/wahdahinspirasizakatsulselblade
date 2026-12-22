@@ -36,6 +36,7 @@ use App\Http\Controllers\MasterData\ReceivingAccountController;
 use App\Http\Controllers\Mustahik\MustahikController;
 use App\Http\Controllers\Notification\NotificationController;
 use App\Http\Controllers\Penghimpunan\CancellationRequestController;
+use App\Http\Controllers\Penghimpunan\PickupScheduleController;
 use App\Http\Controllers\Penghimpunan\ProgramTransactionController;
 use App\Http\Controllers\Penghimpunan\ZiscoContainerController;
 use App\Http\Controllers\ProfileController;
@@ -194,6 +195,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
                     ->defaults('containerType', $containerType)->name('edit');
             });
         }
+        // Zisco › Jadwal Penjemputan (FR-PHM-05).
+        Route::get('/pickup-schedules', [PickupScheduleController::class, 'index'])->name('pickup-schedules.index');
     });
 
     // Donatur (.prd/feature/14-master-donatur.md) — sidebar sendiri "Donatur".
