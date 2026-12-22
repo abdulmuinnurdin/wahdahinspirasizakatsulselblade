@@ -1,6 +1,6 @@
 {
     "version": "v1",
-    "generated_at": "2026-12-22T11:31:01+00:00",
+    "generated_at": "2026-12-22T11:52:01+00:00",
     "examples": {
         "Amils > Create Amil": {
             "group": "Amils",
@@ -6897,6 +6897,284 @@
             "captured_by": "Tests\\Feature\\Api\\V1\\Penghimpunan\\PickupScheduleControllerTest::test_create_manual_schedule",
             "captured_at": "2026-12-22T11:30:44+00:00"
         },
+        "Pickup Schedules > List My Schedules (Android)": {
+            "group": "Pickup Schedules",
+            "name": "List My Schedules (Android)",
+            "method": "GET",
+            "uri": "/api/v1/pickup-schedules/mine",
+            "status": 200,
+            "request": null,
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": [
+                        {
+                            "type": "pickup-schedules",
+                            "id": "1",
+                            "attributes": {
+                                "scheduled_date": "2026-12-22",
+                                "scheduled_date_formatted": "22 Desember 2026",
+                                "origin": "auto",
+                                "status": "scheduled",
+                                "is_overdue": false,
+                                "display_status": "scheduled",
+                                "completed_at": null,
+                                "completed_at_formatted": null,
+                                "collected_amount": null,
+                                "collected_amount_formatted": null,
+                                "postponed_reason": null,
+                                "is_system_postponed": false,
+                                "created_at": "2026-12-22T10:00:00+00:00",
+                                "created_at_formatted": "22 Desember 2026, 18:00"
+                            },
+                            "relationships": {
+                                "zisco-container": {
+                                    "data": {
+                                        "type": "zisco-containers",
+                                        "id": "1"
+                                    }
+                                },
+                                "amil": {
+                                    "data": {
+                                        "type": "amils",
+                                        "id": "1"
+                                    }
+                                },
+                                "collected-by-amil": {
+                                    "data": null
+                                },
+                                "donation-transaction": {
+                                    "data": null
+                                },
+                                "rescheduled-schedule": {
+                                    "data": null
+                                }
+                            }
+                        },
+                        {
+                            "type": "pickup-schedules",
+                            "id": "2",
+                            "attributes": {
+                                "scheduled_date": "2026-12-23",
+                                "scheduled_date_formatted": "23 Desember 2026",
+                                "origin": "auto",
+                                "status": "scheduled",
+                                "is_overdue": false,
+                                "display_status": "scheduled",
+                                "completed_at": null,
+                                "completed_at_formatted": null,
+                                "collected_amount": null,
+                                "collected_amount_formatted": null,
+                                "postponed_reason": null,
+                                "is_system_postponed": false,
+                                "created_at": "2026-12-22T10:00:00+00:00",
+                                "created_at_formatted": "22 Desember 2026, 18:00"
+                            },
+                            "relationships": {
+                                "zisco-container": {
+                                    "data": {
+                                        "type": "zisco-containers",
+                                        "id": "2"
+                                    }
+                                },
+                                "amil": {
+                                    "data": {
+                                        "type": "amils",
+                                        "id": "1"
+                                    }
+                                },
+                                "collected-by-amil": {
+                                    "data": null
+                                },
+                                "donation-transaction": {
+                                    "data": null
+                                },
+                                "rescheduled-schedule": {
+                                    "data": null
+                                }
+                            }
+                        },
+                        {
+                            "type": "pickup-schedules",
+                            "id": "3",
+                            "attributes": {
+                                "scheduled_date": "2026-12-24",
+                                "scheduled_date_formatted": "24 Desember 2026",
+                                "origin": "auto",
+                                "status": "scheduled",
+                                "is_overdue": false,
+                                "display_status": "scheduled",
+                                "completed_at": null,
+                                "completed_at_formatted": null,
+                                "collected_amount": null,
+                                "collected_amount_formatted": null,
+                                "postponed_reason": null,
+                                "is_system_postponed": false,
+                                "created_at": "2026-12-22T10:00:00+00:00",
+                                "created_at_formatted": "22 Desember 2026, 18:00"
+                            },
+                            "relationships": {
+                                "zisco-container": {
+                                    "data": {
+                                        "type": "zisco-containers",
+                                        "id": "3"
+                                    }
+                                },
+                                "amil": {
+                                    "data": {
+                                        "type": "amils",
+                                        "id": "1"
+                                    }
+                                },
+                                "collected-by-amil": {
+                                    "data": null
+                                },
+                                "donation-transaction": {
+                                    "data": null
+                                },
+                                "rescheduled-schedule": {
+                                    "data": null
+                                }
+                            }
+                        }
+                    ],
+                    "meta": {
+                        "total": 3
+                    },
+                    "included": [
+                        {
+                            "type": "zisco-containers",
+                            "id": "1",
+                            "attributes": {
+                                "type": "pundi",
+                                "code": "X-460413",
+                                "status": "active"
+                            },
+                            "relationships": {
+                                "donatur": {
+                                    "data": {
+                                        "type": "donaturs",
+                                        "id": "1"
+                                    }
+                                },
+                                "organization-unit": {
+                                    "data": {
+                                        "type": "organization-units",
+                                        "id": "2"
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "type": "donaturs",
+                            "id": "1",
+                            "attributes": {
+                                "donatur_code": "DNR-035935",
+                                "name": "Angelo Block"
+                            }
+                        },
+                        {
+                            "type": "organization-units",
+                            "id": "2",
+                            "attributes": {
+                                "name": "Provinsi 1"
+                            }
+                        },
+                        {
+                            "type": "amils",
+                            "id": "1",
+                            "attributes": {
+                                "code": "AMIL-adwb",
+                                "full_name": "Mrs. Lupe Rath"
+                            }
+                        },
+                        {
+                            "type": "zisco-containers",
+                            "id": "2",
+                            "attributes": {
+                                "type": "pundi",
+                                "code": "X-992575",
+                                "status": "active"
+                            },
+                            "relationships": {
+                                "donatur": {
+                                    "data": {
+                                        "type": "donaturs",
+                                        "id": "2"
+                                    }
+                                },
+                                "organization-unit": {
+                                    "data": {
+                                        "type": "organization-units",
+                                        "id": "6"
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "type": "donaturs",
+                            "id": "2",
+                            "attributes": {
+                                "donatur_code": "DNR-691307",
+                                "name": "Sid O'Reilly"
+                            }
+                        },
+                        {
+                            "type": "organization-units",
+                            "id": "6",
+                            "attributes": {
+                                "name": "Gerai 2"
+                            }
+                        },
+                        {
+                            "type": "zisco-containers",
+                            "id": "3",
+                            "attributes": {
+                                "type": "pundi",
+                                "code": "X-924917",
+                                "status": "active"
+                            },
+                            "relationships": {
+                                "donatur": {
+                                    "data": {
+                                        "type": "donaturs",
+                                        "id": "3"
+                                    }
+                                },
+                                "organization-unit": {
+                                    "data": {
+                                        "type": "organization-units",
+                                        "id": "4"
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "type": "donaturs",
+                            "id": "3",
+                            "attributes": {
+                                "donatur_code": "DNR-764285",
+                                "name": "Izabella Rosenbaum"
+                            }
+                        },
+                        {
+                            "type": "organization-units",
+                            "id": "4",
+                            "attributes": {
+                                "name": "Gerai 1"
+                            }
+                        }
+                    ]
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\Penghimpunan\\MobilePickupScheduleControllerTest::test_lists_only_schedules_assigned_to_my_amil_regardless_of_unit_scope",
+            "captured_at": "2026-12-22T11:51:56+00:00"
+        },
         "Pickup Schedules > List Pickup Schedules": {
             "group": "Pickup Schedules",
             "name": "List Pickup Schedules",
@@ -7154,6 +7432,235 @@
             },
             "captured_by": "Tests\\Feature\\Api\\V1\\Penghimpunan\\PickupScheduleControllerTest::test_list_is_scoped_and_filterable",
             "captured_at": "2026-12-22T11:30:43+00:00"
+        },
+        "Pickup Schedules > My Schedule Detail (Android)": {
+            "group": "Pickup Schedules",
+            "name": "My Schedule Detail (Android)",
+            "method": "GET",
+            "uri": "/api/v1/pickup-schedules/mine/2",
+            "status": 200,
+            "request": null,
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": {
+                        "type": "pickup-schedules",
+                        "id": "2",
+                        "attributes": {
+                            "scheduled_date": "2026-12-22",
+                            "scheduled_date_formatted": "22 Desember 2026",
+                            "origin": "auto",
+                            "status": "scheduled",
+                            "is_overdue": false,
+                            "display_status": "scheduled",
+                            "completed_at": null,
+                            "completed_at_formatted": null,
+                            "collected_amount": null,
+                            "collected_amount_formatted": null,
+                            "postponed_reason": null,
+                            "is_system_postponed": false,
+                            "created_at": "2026-12-22T10:00:00+00:00",
+                            "created_at_formatted": "22 Desember 2026, 18:00"
+                        },
+                        "relationships": {
+                            "zisco-container": {
+                                "data": {
+                                    "type": "zisco-containers",
+                                    "id": "1"
+                                }
+                            },
+                            "amil": {
+                                "data": {
+                                    "type": "amils",
+                                    "id": "1"
+                                }
+                            },
+                            "collected-by-amil": {
+                                "data": null
+                            },
+                            "donation-transaction": {
+                                "data": null
+                            },
+                            "rescheduled-schedule": {
+                                "data": null
+                            }
+                        },
+                        "meta": {
+                            "can_record": true
+                        }
+                    },
+                    "included": [
+                        {
+                            "type": "zisco-containers",
+                            "id": "1",
+                            "attributes": {
+                                "url_key": "eyJpdiI6ImYrYnp1MkZMdGJNTWVhN3VJaGtvSkE9PSIsInZhbHVlIjoibk9JUDR5akVtWnlVUVkxZi9FbDgyQT09IiwibWFjIjoiMDAwYjljMjBiZTVmM2RhNGYzZDNmZmUzZWQzNWE0NWQ2NjY2ZDg0Nzk3NTE3ZmYyZmU2ZTZkODAyZjE2NWZmNCIsInRhZyI6IiJ9",
+                                "type": "pundi",
+                                "code": "X-015593",
+                                "status": "active",
+                                "status_changed_at": null,
+                                "status_changed_at_formatted": null,
+                                "status_note": null,
+                                "pickup_interval_days": 30,
+                                "placed_at": "2026-12-22",
+                                "placed_at_formatted": "22 Desember 2026",
+                                "location_note": "Rumah pagar hijau, samping masjid",
+                                "created_at": "2026-12-22T10:00:00+00:00",
+                                "created_at_formatted": "22 Desember 2026, 18:00"
+                            },
+                            "relationships": {
+                                "donatur": {
+                                    "data": {
+                                        "type": "donaturs",
+                                        "id": "1"
+                                    }
+                                },
+                                "organization-unit": {
+                                    "data": {
+                                        "type": "organization-units",
+                                        "id": "2"
+                                    }
+                                },
+                                "preferred-amil": {
+                                    "data": null
+                                },
+                                "pickup-schedules": {
+                                    "data": [
+                                        {
+                                            "type": "pickup-schedules",
+                                            "id": "1"
+                                        }
+                                    ],
+                                    "meta": {
+                                        "total": 1
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "type": "donaturs",
+                            "id": "1",
+                            "attributes": {
+                                "donatur_code": "DNR-394627",
+                                "name": "Arlie Feil",
+                                "address": "Jl. Perintis No. 5",
+                                "city_name": "New Vernon",
+                                "phone": "081234567890",
+                                "latitude": "-5.1477000",
+                                "longitude": "119.4327000"
+                            },
+                            "relationships": {
+                                "donatur-type": {
+                                    "data": {
+                                        "type": "donatur-types",
+                                        "id": "1"
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "type": "pickup-schedules",
+                            "id": "1",
+                            "attributes": {
+                                "scheduled_date": "2026-11-22",
+                                "scheduled_date_formatted": "22 November 2026",
+                                "origin": "auto",
+                                "status": "completed",
+                                "is_overdue": false,
+                                "display_status": "completed",
+                                "completed_at": "2026-11-22T10:00:00+00:00",
+                                "completed_at_formatted": "22 November 2026, 18:00",
+                                "collected_amount": "75000.00",
+                                "collected_amount_formatted": "Rp. 75.000,-",
+                                "postponed_reason": null,
+                                "is_system_postponed": false,
+                                "transaction_count": 0,
+                                "counted_transaction_count": 0,
+                                "created_at": "2026-12-22T10:00:00+00:00",
+                                "created_at_formatted": "22 Desember 2026, 18:00"
+                            },
+                            "relationships": {
+                                "zisco-container": {
+                                    "data": {
+                                        "type": "zisco-containers",
+                                        "id": "1"
+                                    }
+                                },
+                                "amil": {
+                                    "data": {
+                                        "type": "amils",
+                                        "id": "1"
+                                    }
+                                },
+                                "collected-by-amil": {
+                                    "data": null
+                                },
+                                "donation-transaction": {
+                                    "data": null
+                                },
+                                "rescheduled-schedule": {
+                                    "data": null
+                                }
+                            }
+                        },
+                        {
+                            "type": "organization-units",
+                            "id": "2",
+                            "attributes": {
+                                "name": "Provinsi 1"
+                            }
+                        },
+                        {
+                            "type": "amils",
+                            "id": "1",
+                            "attributes": {
+                                "code": "AMIL-eegh",
+                                "full_name": "Dr. Damion Crist V"
+                            }
+                        }
+                    ]
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\Penghimpunan\\MobilePickupScheduleControllerTest::test_detail_shows_container_location_donatur_and_short_history",
+            "captured_at": "2026-12-22T11:52:01+00:00"
+        },
+        "Pickup Schedules > My Schedule Summary (Android)": {
+            "group": "Pickup Schedules",
+            "name": "My Schedule Summary (Android)",
+            "method": "GET",
+            "uri": "/api/v1/pickup-schedules/mine/summary",
+            "status": 200,
+            "request": null,
+            "response": {
+                "headers": {
+                    "Content-Type": "application/vnd.api+json"
+                },
+                "body": {
+                    "jsonapi": {
+                        "version": "1.1"
+                    },
+                    "data": {
+                        "type": "pickup-schedule-summaries",
+                        "id": "1",
+                        "attributes": {
+                            "today": 2,
+                            "overdue": 1,
+                            "upcoming": 1,
+                            "completed_today": 2,
+                            "collected_today": "150000.00",
+                            "collected_today_formatted": "Rp. 150.000,-",
+                            "date": "2026-12-22"
+                        }
+                    }
+                }
+            },
+            "captured_by": "Tests\\Feature\\Api\\V1\\Penghimpunan\\MobilePickupScheduleControllerTest::test_summary_counts_today_overdue_upcoming_and_completed_today",
+            "captured_at": "2026-12-22T11:52:00+00:00"
         },
         "Pickup Schedules > Record Pickup Correction": {
             "group": "Pickup Schedules",

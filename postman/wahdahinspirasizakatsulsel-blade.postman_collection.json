@@ -5585,6 +5585,35 @@
                     "response": []
                 },
                 {
+                    "name": "List My Schedules (Android)",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/vnd.api+json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/pickup-schedules/mine",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "pickup-schedules",
+                                "mine"
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
                     "name": "List Pickup Schedules",
                     "request": {
                         "method": "GET",
@@ -5607,6 +5636,66 @@
                                 "api",
                                 "v1",
                                 "pickup-schedules"
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "My Schedule Detail (Android)",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/vnd.api+json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/pickup-schedules/mine/{{pickup_schedule_id}}",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "pickup-schedules",
+                                "mine",
+                                "{{pickup_schedule_id}}"
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "My Schedule Summary (Android)",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/vnd.api+json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/pickup-schedules/mine/summary",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "pickup-schedules",
+                                "mine",
+                                "summary"
                             ]
                         }
                     },
