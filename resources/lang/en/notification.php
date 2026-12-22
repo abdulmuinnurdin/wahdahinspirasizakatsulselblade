@@ -54,4 +54,9 @@ return [
         'disbursed_body' => 'Disbursement request :code for :amount was paid out on :date.',
     ],
 
+    'pickup_schedule' => [
+        'assigned_title' => 'New pickup assignment',
+        'assigned_body' => 'You are assigned to collect :container :code on :date.',
+    ],
+
 ];

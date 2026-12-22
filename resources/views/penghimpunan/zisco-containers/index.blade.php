@@ -13,6 +13,7 @@
         'statusActive' => __('penghimpunan.zisco.status_active'),
         'statusWithdrawn' => __('penghimpunan.zisco.status_withdrawn'),
         'statusLostDamaged' => __('penghimpunan.zisco.status_lost_damaged'),
+        'overdue' => __('penghimpunan.pickup_schedules.status_overdue'),
     ];
 @endphp
 
@@ -85,16 +86,17 @@
                                     <th data-hide="phone,tablet"><i class="fa fa-user-circle"></i> {{ __('penghimpunan.zisco.collector_column') }}</th>
                                     <th data-hide="phone,tablet"><i class="fa fa-refresh"></i> {{ __('penghimpunan.zisco.interval_column') }}</th>
                                     <th data-hide="phone,tablet"><i class="fa fa-calendar"></i> {{ __('penghimpunan.zisco.placed_at_column') }}</th>
+                                    <th><i class="fa fa-truck"></i> {{ __('penghimpunan.zisco.next_pickup_column') }}</th>
                                     <th><i class="fa fa-toggle-on"></i> {{ __('common.status_column') }}</th>
                                     <th data-hide="all"><i class="fa fa-cogs"></i> {{ __('common.actions_column') }}</th>
                                 </tr>
                             </thead>
                             <tbody id="md-table-body">
-                                <tr><td colspan="8">{{ __('common.loading') }}</td></tr>
+                                <tr><td colspan="9">{{ __('common.loading') }}</td></tr>
                             </tbody>
                             <tfoot>
                                 <tr>
-                                    <td colspan="8">
+                                    <td colspan="9">
                                         <ul class="pagination pull-right" id="md-pagination"></ul>
                                     </td>
                                 </tr>
@@ -181,7 +183,7 @@
                 var map = includedMap(included);
 
                 if (items.length === 0) {
-                    $body.append('<tr><td colspan="8">' + I18N.noData + '</td></tr>');
+                    $body.append('<tr><td colspan="9">' + I18N.noData + '</td></tr>');
 
                     return;
                 }
@@ -200,6 +202,11 @@
                     $row.append($('<td>').text(amil ? amil.full_name : '-'));
                     $row.append($('<td>').text(I18N.intervalDays.replace(':days', attrs.pickup_interval_days)));
                     $row.append($('<td>').text(attrs.placed_at_formatted || '-'));
+                    var $next = $('<td>').text(attrs.next_pickup_date_formatted || '-');
+                    if (attrs.next_pickup_overdue) {
+                        $next.append(' ').append($('<span class="label label-danger">').text(I18N.overdue));
+                    }
+                    $row.append($next);
                     $row.append($('<td>').html(statusBadge(attrs.status)));
 
                     var $actions = $('<td>');
@@ -246,11 +253,11 @@
                 if (filters.status) { url += '&filter[status]=' + filters.status; }
                 if (filters.search) { url += '&filter[search]=' + encodeURIComponent(filters.search); }
 
-                $('#md-table-body').html('<tr><td colspan="8"><i class="fa fa-spinner fa-spin m-r-5"></i>' + I18N.loading + '</td></tr>');
+                $('#md-table-body').html('<tr><td colspan="9"><i class="fa fa-spinner fa-spin m-r-5"></i>' + I18N.loading + '</td></tr>');
 
                 apiRequest('GET', url).then(function (result) {
                     if (!result.ok) {
-                        $('#md-table-body').html('<tr><td colspan="8">' + I18N.loadFailed + '</td></tr>');
+                        $('#md-table-body').html('<tr><td colspan="9">' + I18N.loadFailed + '</td></tr>');
                         toastr.error(I18N.loadEntityFailed);
 
                         return;
