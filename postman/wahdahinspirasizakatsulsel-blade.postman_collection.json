@@ -4349,6 +4349,277 @@
             ]
         },
         {
+            "name": "Receiving Accounts",
+            "item": [
+                {
+                    "name": "List Receiving Accounts",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/vnd.api+json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/receiving-accounts",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "receiving-accounts"
+                            ],
+                            "query": [
+                                {
+                                    "key": "filter[payment_method_id]",
+                                    "value": "{{payment_method_id}}",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "filter[organization_unit_id]",
+                                    "value": "",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "filter[search]",
+                                    "value": "",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "filter[is_active]",
+                                    "value": "true",
+                                    "disabled": true
+                                }
+                            ]
+                        },
+                        "description": "Hanya rekening milik unit dalam scope user (BR-PHM-01). Nama metode dan unit ada di `included`."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "List Usable Receiving Accounts for Unit",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/vnd.api+json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/receiving-accounts",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "receiving-accounts"
+                            ],
+                            "query": [
+                                {
+                                    "key": "filter[usable_for_unit]",
+                                    "value": "{{organization_unit_id}}"
+                                },
+                                {
+                                    "key": "filter[payment_method_id]",
+                                    "value": "{{payment_method_id}}"
+                                }
+                            ]
+                        },
+                        "description": "Lookup form transaksi (BR-PHM-04): rekening AKTIF milik unit itu atau unit di atasnya. Unit wajib dalam scope user (422 bila tidak). Tanpa pagination."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Create Receiving Account",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/vnd.api+json"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/vnd.api+json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Idempotency-Key",
+                                "value": "{{$guid}}"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"data\": {\n    \"type\": \"receiving-accounts\",\n    \"attributes\": {\n      \"payment_method_id\": 2,\n      \"account_number\": \"7123456789\",\n      \"account_name\": \"LAZNAS Wahdah Inspirasi Zakat\",\n      \"organization_unit_id\": 1,\n      \"is_active\": true\n    }\n  }\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/receiving-accounts",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "receiving-accounts"
+                            ]
+                        },
+                        "description": "Metode wajib non-tunai dan aktif. Unit wajib dalam scope user. No rekening unik per metode."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Show Receiving Account",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/vnd.api+json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/receiving-accounts/{{receiving_account_id}}",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "receiving-accounts",
+                                "{{receiving_account_id}}"
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Update Receiving Account",
+                    "request": {
+                        "method": "PATCH",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/vnd.api+json"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/vnd.api+json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"data\": {\n    \"type\": \"receiving-accounts\",\n    \"id\": \"{{receiving_account_id}}\",\n    \"attributes\": {\n      \"account_number\": \"7123456789\",\n      \"account_name\": \"LAZNAS WIZ Sulsel\"\n    }\n  }\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/receiving-accounts/{{receiving_account_id}}",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "receiving-accounts",
+                                "{{receiving_account_id}}"
+                            ]
+                        },
+                        "description": "`payment_method_id` dan `organization_unit_id` tidak bisa diubah (422)."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Activate Receiving Account",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/vnd.api+json"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/vnd.api+json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/receiving-accounts/{{receiving_account_id}}/activate",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "receiving-accounts",
+                                "{{receiving_account_id}}",
+                                "activate"
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Deactivate Receiving Account",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/vnd.api+json"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/vnd.api+json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/receiving-accounts/{{receiving_account_id}}/deactivate",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "receiving-accounts",
+                                "{{receiving_account_id}}",
+                                "deactivate"
+                            ]
+                        }
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
             "name": "Occupations",
             "item": [
                 {

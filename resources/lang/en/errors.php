@@ -65,6 +65,11 @@ return [
         'cash_cannot_deactivate' => 'The Cash method is used by every Zisco transaction, so it cannot be deactivated.',  // BR-PHM-03
     ],
 
+    'receiving_account' => [
+        'unit_out_of_scope' => 'This unit is outside your access scope.',  // BR-PHM-01/03
+        'payment_method_invalid' => 'The payment method must be non-cash and active.',  // BR-PHM-01/03
+    ],
+
     'assignment' => [
         'no_membership' => 'The Amil does not have an active membership yet.',  // BR-MEM-06
         'position_not_eligible' => 'This position is not allowed for the target organization unit level.',  // BR-POS-04

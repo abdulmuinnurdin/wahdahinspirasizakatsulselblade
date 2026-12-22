@@ -32,6 +32,7 @@ deleted, only deactivated.
 | **Occupation** | Name, Entrepreneur?, Active | Donor and Mustahik forms |
 | **Business Field** | Name, Active | Donor and Mustahik forms |
 | **Payment Method** (Fundraising submenu) | Group, Name, Active | Fundraising transactions. Groups: Cash, E-Wallet/QRIS, Bank Transfer. The group cannot be changed after saving, and Cash can be neither added nor deactivated |
+| **Receiving Account** (Fundraising submenu) | Method, Account No./Merchant ID, Account Name, Owning Unit, Active | Non-cash transactions. Non-cash methods only. The list is limited to units in your scope. A unit's transactions may use accounts of that unit or the units above it. Method and unit cannot be changed after saving |
 
 Program-specific reference data (Program Cluster, Program Field, Asnaf Category, Fund Source,
 Distribution Type) is in the **Program** menu. See the **Program** chapter.

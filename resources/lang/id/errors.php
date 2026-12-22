@@ -65,6 +65,11 @@ return [
         'cash_cannot_deactivate' => 'Metode Tunai dipakai setiap transaksi Zisco, sehingga tidak dapat dinonaktifkan.',  // BR-PHM-03
     ],
 
+    'receiving_account' => [
+        'unit_out_of_scope' => 'Unit ini di luar cakupan akses Anda.',  // BR-PHM-01/03
+        'payment_method_invalid' => 'Metode pembayaran harus non-tunai dan aktif.',  // BR-PHM-01/03
+    ],
+
     'assignment' => [
         'no_membership' => 'Amil belum punya keanggotaan aktif.',  // BR-MEM-06
         'position_not_eligible' => 'Jabatan ini tidak diizinkan untuk level unit organisasi tujuan.',  // BR-POS-04

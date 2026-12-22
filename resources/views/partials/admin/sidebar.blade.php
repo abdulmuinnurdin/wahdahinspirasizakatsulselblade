@@ -51,6 +51,7 @@
                     'master-data.occupations',
                     'master-data.business-fields',
                     'master-data.payment-methods',
+                    'master-data.receiving-accounts',
                 ])
                     ? 'active'
                     : '' }}">
@@ -115,6 +116,9 @@
                         <ul class="nav nav-third-level">
                             <li class="{{ request()->routeIs('master-data.payment-methods') ? 'active' : '' }}"><a
                                     href="{{ route('master-data.payment-methods') }}">{{ __('master-data.payment_methods.entity') }}</a>
+                            </li>
+                            <li class="{{ request()->routeIs('master-data.receiving-accounts') ? 'active' : '' }}"><a
+                                    href="{{ route('master-data.receiving-accounts') }}">{{ __('master-data.receiving_accounts.entity') }}</a>
                             </li>
                         </ul>
                     </li>

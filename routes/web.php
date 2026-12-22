@@ -32,6 +32,7 @@ use App\Http\Controllers\MasterData\PositionController;
 use App\Http\Controllers\MasterData\ProgramClusterController;
 use App\Http\Controllers\MasterData\ProgramFieldController;
 use App\Http\Controllers\MasterData\ProvinceController;
+use App\Http\Controllers\MasterData\ReceivingAccountController;
 use App\Http\Controllers\Mustahik\MustahikController;
 use App\Http\Controllers\Notification\NotificationController;
 use App\Http\Controllers\ProfileController;
@@ -136,6 +137,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
             ->name('business-fields');
         Route::get('/payment-methods', [PaymentMethodController::class, 'index'])
             ->name('payment-methods');
+        Route::get('/receiving-accounts', [ReceivingAccountController::class, 'index'])
+            ->name('receiving-accounts');
         Route::get('/program-clusters', [ProgramClusterController::class, 'index'])
             ->name('program-clusters');
         Route::get('/program-fields', [ProgramFieldController::class, 'index'])

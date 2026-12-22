@@ -32,6 +32,7 @@ cukup dinonaktifkan.
 | **Pekerjaan** | Nama, Pengusaha?, Aktif | Form Donatur dan Mustahik |
 | **Bidang Usaha** | Nama, Aktif | Form Donatur dan Mustahik |
 | **Metode Pembayaran** (submenu Penghimpunan) | Grup, Nama, Aktif | Transaksi penghimpunan. Grup: Tunai, E-Wallet/QRIS, Transfer Bank. Grup tidak bisa diubah setelah disimpan, dan Tunai tidak bisa ditambah maupun dinonaktifkan |
+| **Rekening Penerimaan** (submenu Penghimpunan) | Metode, No. Rekening/ID Merchant, Atas Nama, Unit Pemilik, Aktif | Transaksi non-tunai. Hanya metode non-tunai. Daftar dibatasi unit dalam cakupan Anda. Transaksi sebuah unit boleh memakai rekening unit itu atau unit di atasnya. Metode dan unit tidak bisa diubah setelah disimpan |
 
 Data acuan khusus Program (Klaster Program, Bidang Program, Kategori Asnaf, Sumber Dana, Jenis
 Penyaluran) ada di menu **Program**. Lihat bab **Program**.
