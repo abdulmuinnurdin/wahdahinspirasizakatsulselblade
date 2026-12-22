@@ -19,6 +19,9 @@ use Symfony\Component\HttpKernel\Exception\ConflictHttpException;
  */
 class EnsureIdempotent
 {
+    /** Penanda response ulang; dibaca RecordWriteAction untuk metadata.replayed (BR-ACT-08). */
+    public const REPLAYED_HEADER = 'Idempotency-Replayed';
+
     private const MAX_KEY_LENGTH = 255;
 
     public function handle(Request $request, Closure $next): Response
@@ -89,7 +92,7 @@ class EnsureIdempotent
 
         return response($existing->response_body, $existing->response_status, array_filter([
             'Location' => $existing->response_location,
-            'Idempotency-Replayed' => 'true',
+            self::REPLAYED_HEADER => 'true',
         ]));
     }
 

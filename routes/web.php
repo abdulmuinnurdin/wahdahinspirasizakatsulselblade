@@ -74,11 +74,13 @@ Route::get('/home', [HomeController::class, 'index'])->middleware('activity.page
 // Language switcher (./.claude/skills/msd-laravel-i18n/SKILL.md). Diakses guest maupun
 // user login, jadi sengaja di luar middleware 'auth'.
 Route::post('/locale/{locale}', [LocaleController::class, 'switch'])
+    ->middleware('activity.action')
     ->name('locale.switch');
 
 // `verified`: user dengan email belum terverifikasi diarahkan ke verification.notice.
 // `activity.page`: akses menu dicatat ke Audit Trail (.prd/feature/09-audit-trail.md FR-ACT-03).
-Route::middleware(['auth', 'verified', 'activity.page'])->group(function () {
+// `activity.action`: aksi tulis (POST/PUT/PATCH/DELETE) dicatat ke Audit Trail (FR-ACT-04).
+Route::middleware(['auth', 'verified', 'activity.page', 'activity.action'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     // Tutorial penggunaan aplikasi (mode baca), dibuka di tab baru dari ikon navbar.
