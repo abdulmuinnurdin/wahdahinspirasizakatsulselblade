@@ -624,6 +624,64 @@ class ProgramDisbursementApprovalTest extends TestCase
         $this->recordApiExample('v1', 'Program Disbursements', 'Show SPP', 'GET', '/api/v1/program-disbursements/{id}', $response);
     }
 
+    // ------------------------------------------------------------------ Akun Terhapus (§25 D-10)
+
+    public function test_show_marks_deleted_submitter_name(): void
+    {
+        $disbursement = $this->submitted();
+        $viewer = $this->userAt($this->outletUnit, ['program-disbursement.view']);
+        $this->submitter->delete();
+
+        $this->actingAs($viewer, 'sanctum')
+            ->getJson("/api/v1/program-disbursements/{$disbursement->id}", ['Accept' => self::MEDIA_TYPE])
+            ->assertStatus(200)
+            ->assertJsonPath('data.relationships.submitted-by.data.id', (string) $this->submitter->id)
+            ->assertJsonPath('data.meta.labels.submitted_by', $this->submitter->name.' (dihapus)');
+    }
+
+    public function test_show_marks_deleted_approver_name(): void
+    {
+        $approver = $this->approverAt($this->outletUnit);
+        $disbursement = $this->submitted();
+        $this->approve($disbursement, $approver, 'Lengkap');
+        $approver->delete();
+
+        $this->actingAs($this->submitter, 'sanctum')
+            ->getJson("/api/v1/program-disbursements/{$disbursement->id}", ['Accept' => self::MEDIA_TYPE])
+            ->assertStatus(200)
+            ->assertJsonPath('included.0.relationships.approver.data.id', (string) $approver->id)
+            ->assertJsonPath('included.0.meta.labels.approver', $approver->name.' (dihapus)');
+    }
+
+    public function test_show_marks_deleted_disburser_name_in_english(): void
+    {
+        $disbursement = $this->submitted();
+        $finance = $this->userAt($this->countryUnit, ['program-disbursement.view', 'program-disbursement.disburse']);
+        $this->actingAs($finance, 'sanctum')->postJson(
+            "/api/v1/program-disbursements/{$disbursement->id}/disburse",
+            ['data' => ['type' => 'program-disbursements', 'attributes' => ['disbursed_at' => '2026-12-10']]],
+            $this->headers(),
+        )->assertStatus(200);
+        $finance->delete();
+        $this->submitter->update(['language' => 'en']);
+
+        $this->actingAs($this->submitter, 'sanctum')
+            ->getJson("/api/v1/program-disbursements/{$disbursement->id}", ['Accept' => self::MEDIA_TYPE])
+            ->assertStatus(200)
+            ->assertJsonPath('data.meta.labels.disbursed_by', $finance->name.' (deleted)');
+    }
+
+    public function test_show_keeps_active_user_names_without_marker(): void
+    {
+        $disbursement = $this->submitted();
+
+        $this->actingAs($this->submitter, 'sanctum')
+            ->getJson("/api/v1/program-disbursements/{$disbursement->id}", ['Accept' => self::MEDIA_TYPE])
+            ->assertStatus(200)
+            ->assertJsonPath('data.meta.labels.submitted_by', $this->submitter->name)
+            ->assertJsonPath('data.meta.labels.disbursed_by', null);
+    }
+
     public function test_guest_cannot_list(): void
     {
         $this->getJson('/api/v1/program-disbursements', ['Accept' => self::MEDIA_TYPE])->assertStatus(401);

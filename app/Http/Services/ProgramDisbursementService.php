@@ -75,9 +75,13 @@ class ProgramDisbursementService
         return $disbursement->load([
             'campaign:id,name', 'organizationUnit:id,name', 'currentTierOrganizationUnit:id,name',
             'asnafCategory:id,name', 'fundSource:id,name', 'distributionType:id,name',
-            'submittedBy:id,name', 'disbursedBy:id,name',
+            // withTrashed hanya untuk tampilan (§25 D-10): relasi di model sengaja tidak
+            // withTrashed supaya Notifikasi tidak terkirim ke Akun Terhapus.
+            'submittedBy' => fn ($query) => $query->withTrashed()->select('id', 'name', 'deleted_at'),
+            'disbursedBy' => fn ($query) => $query->withTrashed()->select('id', 'name', 'deleted_at'),
             'approvals' => fn ($query) => $query->orderBy('tier_order')->orderBy('id'),
-            'approvals.approver:id,name', 'approvals.organizationUnit:id,name',
+            'approvals.approver' => fn ($query) => $query->withTrashed()->select('id', 'name', 'deleted_at'),
+            'approvals.organizationUnit:id,name',
         ])->loadExists(['approvals as awaiting_current_user' => fn (Builder $query) => $this->awaitingUser($query, $user)]);
     }
 
