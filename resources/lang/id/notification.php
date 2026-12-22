@@ -32,6 +32,17 @@ return [
         'rejected_body' => 'Pengajuan :type Anda pada :start s.d. :end ditolak oleh :approver. Alasan: :reason',
     ],
 
+    // Pengajuan Batal transaksi (.prd/feature/22-penghimpunan-transaksi.md FR-PHM-10).
+    'donation_transaction_cancellation' => [
+        'requested_title' => 'Pengajuan Batal transaksi',
+        'requested_body' => 'Transaksi :number sebesar :amount diajukan batal. Alasan: :text',
+        'approved_title' => 'Pengajuan Batal disetujui',
+        'approved_body' => 'Pengajuan Batal transaksi :number sebesar :amount disetujui. Catatan: :text',
+        'approved_body_without_note' => 'Pengajuan Batal transaksi :number sebesar :amount disetujui.',
+        'rejected_title' => 'Pengajuan Batal ditolak',
+        'rejected_body' => 'Pengajuan Batal transaksi :number sebesar :amount ditolak. Catatan: :text',
+    ],
+
     'disbursement' => [
         'approval_requested_title' => 'SPP menunggu persetujuan',
         'approval_requested_body' => 'SPP :code sebesar :amount menunggu persetujuan Anda.',

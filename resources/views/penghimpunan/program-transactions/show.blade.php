@@ -127,6 +127,8 @@ $i18n = [
         </div>
     </div>
 </div>
+
+@include('penghimpunan.program-transactions.partials.cancellation-panel')
 @endsection
 
 @push('scripts')
@@ -291,6 +293,8 @@ $i18n = [
 
                 render(result.data);
                 $('#dt-content').show();
+                // Blok Pengajuan Batal (partial terpisah) ikut merender dari dokumen yang sama.
+                $(document).trigger('donation-transaction:loaded', [result.data]);
             });
         }
 
@@ -318,6 +322,8 @@ $i18n = [
                 render(result.data);
             });
         });
+
+        $(document).on('donation-transaction:reload', load);
 
         load();
     })(jQuery);

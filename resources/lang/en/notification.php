@@ -32,6 +32,17 @@ return [
         'rejected_body' => 'Your :type request from :start to :end was rejected by :approver. Reason: :reason',
     ],
 
+    // Transaction cancellation requests (.prd/feature/22-penghimpunan-transaksi.md FR-PHM-10).
+    'donation_transaction_cancellation' => [
+        'requested_title' => 'Transaction cancellation request',
+        'requested_body' => 'Cancellation requested for transaction :number of :amount. Reason: :text',
+        'approved_title' => 'Cancellation request approved',
+        'approved_body' => 'The cancellation request for transaction :number of :amount was approved. Note: :text',
+        'approved_body_without_note' => 'The cancellation request for transaction :number of :amount was approved.',
+        'rejected_title' => 'Cancellation request rejected',
+        'rejected_body' => 'The cancellation request for transaction :number of :amount was rejected. Note: :text',
+    ],
+
     'disbursement' => [
         'approval_requested_title' => 'Disbursement request awaiting approval',
         'approval_requested_body' => 'Disbursement request :code for :amount is awaiting your approval.',

@@ -35,6 +35,7 @@ use App\Http\Controllers\MasterData\ProvinceController;
 use App\Http\Controllers\MasterData\ReceivingAccountController;
 use App\Http\Controllers\Mustahik\MustahikController;
 use App\Http\Controllers\Notification\NotificationController;
+use App\Http\Controllers\Penghimpunan\CancellationRequestController;
 use App\Http\Controllers\Penghimpunan\ProgramTransactionController;
 use App\Http\Controllers\Penghimpunan\ZiscoContainerController;
 use App\Http\Controllers\ProfileController;
@@ -181,6 +182,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
             // msd-laravel-url: ID di URL berupa token terenkripsi.
             Route::get('/{donationTransaction:encrypted}', [ProgramTransactionController::class, 'show'])->name('show');
         });
+        // Pengajuan Batal (FR-PHM-09): antrean pengajuan terbuka untuk pemutus (BR-PHM-27).
+        Route::get('/cancellation-requests', [CancellationRequestController::class, 'index'])->name('cancellation-requests.index');
         foreach (['pundi' => 'pundi', 'kotak-amal' => 'kotak_amal'] as $slug => $containerType) {
             Route::prefix($slug)->name($slug.'.')->group(function () use ($containerType) {
                 Route::get('/', [ZiscoContainerController::class, 'index'])
