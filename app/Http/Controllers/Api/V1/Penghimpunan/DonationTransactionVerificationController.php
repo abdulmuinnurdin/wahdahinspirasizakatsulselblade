@@ -17,7 +17,7 @@ use Illuminate\Http\Request;
 class DonationTransactionVerificationController extends Controller
 {
     /** Verifikasi satu transaksi: 403 bila pencatat sendiri/di luar scope, 409 bila Dibatalkan/sudah terverifikasi. */
-    public function store(Request $request, DonationTransaction $donationTransaction, DonationTransactionVerificationService $service)
+    public function verify(Request $request, DonationTransaction $donationTransaction, DonationTransactionVerificationService $service)
     {
         $this->authorize('verify', $donationTransaction);
 

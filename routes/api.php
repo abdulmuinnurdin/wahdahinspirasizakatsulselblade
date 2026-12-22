@@ -322,7 +322,7 @@ Route::middleware(EnforceJsonApi::class)
             Route::get('/donation-transactions/{donationTransaction}/proof/download', [DonationTransactionController::class, 'downloadProof'])->whereNumber('donationTransaction');
             // Verifikasi Keuangan (FR-PHM-09, BR-PHM-25): tunggal + massal, tanpa endpoint pencabutan.
             Route::post('/donation-transactions/verifications', [DonationTransactionVerificationController::class, 'bulk']);
-            Route::post('/donation-transactions/{donationTransaction}/verification', [DonationTransactionVerificationController::class, 'store'])->whereNumber('donationTransaction');
+            Route::post('/donation-transactions/{donationTransaction}/verification', [DonationTransactionVerificationController::class, 'verify'])->whereNumber('donationTransaction');
 
             // Donatur (.prd/feature/14-master-donatur.md): tanpa delete, hanya transisi status
             // (BR-DNT-14). List di-scope per wilayah lewat OrganizationUnitAccessService (BR-DNT-13).
