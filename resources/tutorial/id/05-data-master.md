@@ -27,10 +27,11 @@ cukup dinonaktifkan.
 | **Jenis Hubungan Kerja** | Kode, Nama, Aktif | Kepegawaian Amil |
 | **Tingkat Pendidikan** | Kode, Nama, Urutan, Aktif | Pendidikan Amil, Donatur |
 | **Jenis Dokumen** | Kode, Nama, Aktif | Dokumen Amil |
-| **Jenis Donatur** | Nama, Aktif | Form Donatur (Individu/Institusi) |
-| **Kategori Donatur** | Nama, Aktif | Form Donatur (boleh lebih dari satu) dan Form Program. Isi awal: Zakat, Infaq Tidak Terikat, Infaq Terikat |
+| **Jenis Donatur** | Nama, Aktif | Form Donatur. Isi awal: Individu, Institusi, Masjid, Toko/Warung. Kotak Amal hanya bisa dititipkan ke jenis selain Individu |
+| **Kategori Donatur** | Nama, Aktif | Form Donatur (boleh lebih dari satu) dan Form Program. Isi awal: Zakat, Infaq Tidak Terikat, Infaq Terikat. Ketiganya dipakai sebagai Jenis Dana transaksi penghimpunan, jadi bisa diganti nama tetapi tidak bisa dinonaktifkan |
 | **Pekerjaan** | Nama, Pengusaha?, Aktif | Form Donatur dan Mustahik |
 | **Bidang Usaha** | Nama, Aktif | Form Donatur dan Mustahik |
+| **Metode Pembayaran** (submenu Penghimpunan) | Grup, Nama, Aktif | Transaksi penghimpunan. Grup: Tunai, E-Wallet/QRIS, Transfer Bank. Grup tidak bisa diubah setelah disimpan, dan Tunai tidak bisa ditambah maupun dinonaktifkan |
 
 Data acuan khusus Program (Klaster Program, Bidang Program, Kategori Asnaf, Sumber Dana, Jenis
 Penyaluran) ada di menu **Program**. Lihat bab **Program**.

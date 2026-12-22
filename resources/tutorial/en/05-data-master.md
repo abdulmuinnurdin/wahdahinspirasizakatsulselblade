@@ -27,10 +27,11 @@ deleted, only deactivated.
 | **Employment Type** | Code, Name, Active | Amil employment |
 | **Education Level** | Code, Name, Sort Order, Active | Amil education, Donor |
 | **Document Type** | Code, Name, Active | Amil documents |
-| **Donor Type** | Name, Active | Donor form (Individual/Institution) |
-| **Donor Category** | Name, Active | Donor form (more than one allowed) and Program form. Initial values: Zakat, Infaq Tidak Terikat, Infaq Terikat |
+| **Donor Type** | Name, Active | Donor form. Initial values: Individu, Institusi, Masjid, Toko/Warung. A charity box (Kotak Amal) can only be placed with a type other than Individu |
+| **Donor Category** | Name, Active | Donor form (more than one allowed) and Program form. Initial values: Zakat, Infaq Tidak Terikat, Infaq Terikat. These three are the fund types of fundraising transactions, so they can be renamed but not deactivated |
 | **Occupation** | Name, Entrepreneur?, Active | Donor and Mustahik forms |
 | **Business Field** | Name, Active | Donor and Mustahik forms |
+| **Payment Method** (Fundraising submenu) | Group, Name, Active | Fundraising transactions. Groups: Cash, E-Wallet/QRIS, Bank Transfer. The group cannot be changed after saving, and Cash can be neither added nor deactivated |
 
 Program-specific reference data (Program Cluster, Program Field, Asnaf Category, Fund Source,
 Distribution Type) is in the **Program** menu. See the **Program** chapter.
