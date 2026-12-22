@@ -214,6 +214,9 @@ Route::middleware(EnforceJsonApi::class)
             Route::get('/zisco-containers/collector-options', [ZiscoContainerController::class, 'collectorOptions']);
             Route::post('/zisco-containers', [ZiscoContainerController::class, 'store'])->middleware('idempotent');
             Route::get('/zisco-containers/{ziscoContainer}', [ZiscoContainerController::class, 'show'])->whereNumber('ziscoContainer');
+            // Detail/History Pundi/Kotak (FR-PHM-03/04/11): riwayat jadwal, dan History ringkas untuk Android.
+            Route::get('/zisco-containers/{ziscoContainer}/pickup-schedules', [ZiscoContainerController::class, 'pickupSchedules'])->whereNumber('ziscoContainer');
+            Route::get('/zisco-containers/{ziscoContainer}/history', [ZiscoContainerController::class, 'history'])->whereNumber('ziscoContainer')->middleware('throttle:api-mobile');
             Route::patch('/zisco-containers/{ziscoContainer}', [ZiscoContainerController::class, 'update'])->whereNumber('ziscoContainer');
             Route::post('/zisco-containers/{ziscoContainer}/withdraw', [ZiscoContainerController::class, 'withdraw'])->whereNumber('ziscoContainer');
             Route::post('/zisco-containers/{ziscoContainer}/mark-lost', [ZiscoContainerController::class, 'markLost'])->whereNumber('ziscoContainer');

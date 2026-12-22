@@ -3,6 +3,7 @@
 namespace App\Models\ZiscoContainer;
 
 use App\Models\Amil\Amil;
+use App\Models\DonationTransaction\DonationTransaction;
 use App\Models\Donatur\Donatur;
 use App\Models\OrganizationUnit\OrganizationUnit;
 use App\Models\PickupSchedule\PickupSchedule;
@@ -86,6 +87,12 @@ class ZiscoContainer extends Model
     public function pickupSchedules(): HasMany
     {
         return $this->hasMany(PickupSchedule::class);
+    }
+
+    /** Transaksi Zisco dari Pundi/Kotak ini (History Pundi/Kotak, FR-PHM-03/04). */
+    public function donationTransactions(): HasMany
+    {
+        return $this->hasMany(DonationTransaction::class);
     }
 
     /** Jadwal terbuka (`scheduled`), paling banyak satu (BR-PHM-12). */
