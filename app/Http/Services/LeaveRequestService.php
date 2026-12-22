@@ -105,19 +105,15 @@ class LeaveRequestService
     {
         $traceId = TraceId::current();
 
-        if ($leaveRequest->isProcessed()) {
-            throw new HttpResponseException(JsonApi::response(['errors' => [
-                JsonApi::error(409, 'Conflict', __('errors.leave.processed_cannot_delete')),
-            ]], 409));
-        }
-
         // AC-LEAVE-05: menarik kembali pengajuan pending = event `leave_request.cancelled`.
         TransactionRetry::run(function () use ($leaveRequest) {
+            $locked = $this->lockPending($leaveRequest, 'errors.leave.processed_cannot_delete');
+
             $this->auditService->log(
-                'leave_request.cancelled', $leaveRequest, $leaveRequest->getAttributes(), null, null, $leaveRequest->amil?->user_id,
+                'leave_request.cancelled', $locked, $locked->getAttributes(), null, null, $locked->amil?->user_id,
             );
 
-            $leaveRequest->delete();
+            $locked->delete();
         });
 
         Log::channel($this->channelLog)->info(
@@ -140,31 +136,29 @@ class LeaveRequestService
     {
         $traceId = TraceId::current();
 
-        if ($leaveRequest->isProcessed()) {
-            throw new HttpResponseException(JsonApi::response(['errors' => [
-                JsonApi::error(409, 'Conflict', __('errors.leave.already_processed')),
-            ]], 409));
-        }
+        $leaveRequest = TransactionRetry::run(function () use ($leaveRequest, $approver, $status, $rejectionReason) {
+            $locked = $this->lockPending($leaveRequest, 'errors.leave.already_processed');
 
-        TransactionRetry::run(function () use ($leaveRequest, $approver, $status, $rejectionReason) {
-            $leaveRequest->update([
+            $locked->update([
                 'status' => $status,
                 'approver_user_id' => $approver->id,
                 'rejection_reason' => $rejectionReason,
             ]);
 
-            $changes = $leaveRequest->getChanges();
+            $changes = $locked->getChanges();
             unset($changes['updated_at']);
 
             // BR-ACT-10: getPrevious() = nilai sebelum update, hanya field yang berubah.
             $this->auditService->log(
                 $status === LeaveRequest::STATUS_APPROVED ? 'leave_request.approved' : 'leave_request.rejected',
-                $leaveRequest,
-                array_intersect_key($leaveRequest->getPrevious(), $changes),
+                $locked,
+                array_intersect_key($locked->getPrevious(), $changes),
                 $changes,
                 $rejectionReason,
-                $leaveRequest->amil?->user_id,
+                $locked->amil?->user_id,
             );
+
+            return $locked;
         });
 
         $leaveRequest = $leaveRequest->fresh()->loadMissing('leaveType', 'amil.user', 'approver');
@@ -176,6 +170,25 @@ class LeaveRequestService
         );
 
         return $leaveRequest;
+    }
+
+    /**
+     * §25 D-14 (.prd/feature/09-audit-trail.md): status dibaca ulang dengan lockForUpdate()
+     * di dalam transaction, bukan dari model yang dimuat sebelumnya, supaya dua keputusan
+     * bersamaan menghasilkan satu proses dan satu baris audit; yang kedua mendapat 409.
+     * Wajib dipanggil di dalam TransactionRetry::run().
+     */
+    private function lockPending(LeaveRequest $leaveRequest, string $conflictMessageKey): LeaveRequest
+    {
+        $locked = LeaveRequest::query()->whereKey($leaveRequest->getKey())->lockForUpdate()->firstOrFail();
+
+        if ($locked->isProcessed()) {
+            throw new HttpResponseException(JsonApi::response(['errors' => [
+                JsonApi::error(409, 'Conflict', __($conflictMessageKey)),
+            ]], 409));
+        }
+
+        return $locked;
     }
 
     /** BR-LEAVE-02 + fallback (lihat docblock class). */

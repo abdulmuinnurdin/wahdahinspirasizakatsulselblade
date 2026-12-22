@@ -7,10 +7,16 @@ use Illuminate\Support\Arr;
 /**
  * BR-ACT-09 (.prd/feature/09-audit-trail.md): nilai field sensitif (config/audit.php) tidak
  * disimpan dan tidak ditampilkan di Audit Trail, cukup keterangan bahwa field itu berubah.
+ * Nomor rekening (§25 D-11) disimpan tersamar, hanya 4 digit terakhir (mis. `****1234`),
+ * supaya perubahannya tetap bisa dibaca tanpa nomor utuh.
  */
 final class AuditSensitiveData
 {
     public const MASK = '[HIDDEN]';
+
+    public const LAST_FOUR_PREFIX = '****';
+
+    private const LAST_FOUR_LENGTH = 4;
 
     /** Untuk disimpan: nilai diganti penanda; null dipertahankan sebagai tanda "kosong". */
     public static function mask(?array $values): ?array
@@ -25,7 +31,32 @@ final class AuditSensitiveData
             }
         }
 
+        foreach (self::lastFourFields() as $field) {
+            if (isset($values[$field])) {
+                $values[$field] = self::lastFour((string) $values[$field]);
+            }
+        }
+
         return $values;
+    }
+
+    /**
+     * `7123456789` → `****6789`. Nilai yang sudah tersamar tidak berubah (idempotent, aman
+     * untuk audit:scrub-sensitive). Nomor 4 karakter atau kurang disamarkan seluruhnya,
+     * karena 4 karakter terakhirnya sama dengan nomor utuh.
+     */
+    public static function lastFour(string $value): string
+    {
+        $compact = preg_replace('/[\s\-.]+/', '', $value) ?? $value;
+        $digits = str_starts_with($compact, self::LAST_FOUR_PREFIX)
+            ? substr($compact, strlen(self::LAST_FOUR_PREFIX))
+            : $compact;
+
+        if (mb_strlen($compact) <= self::LAST_FOUR_LENGTH || $digits === '') {
+            return self::LAST_FOUR_PREFIX;
+        }
+
+        return self::LAST_FOUR_PREFIX.mb_substr($digits, -self::LAST_FOUR_LENGTH);
     }
 
     /** Untuk ditampilkan: field sensitif dibuang, termasuk dari baris lama yang belum bertanda. */
@@ -66,5 +97,11 @@ final class AuditSensitiveData
     private static function fields(): array
     {
         return config('audit.sensitive_fields');
+    }
+
+    /** @return array<int, string> */
+    private static function lastFourFields(): array
+    {
+        return config('audit.last_four_fields', []);
     }
 }

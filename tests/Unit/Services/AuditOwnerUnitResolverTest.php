@@ -12,6 +12,7 @@ use App\Models\AmilCertification\AmilCertification;
 use App\Models\AmilEducation\AmilEducation;
 use App\Models\AmilFamilyMember\AmilFamilyMember;
 use App\Models\AmilTraining\AmilTraining;
+use App\Models\AnnualGoal\AnnualGoal;
 use App\Models\City\City;
 use App\Models\Donatur\Donatur;
 use App\Models\LeaveRequest\LeaveRequest;
@@ -165,6 +166,49 @@ class AuditOwnerUnitResolverTest extends TestCase
 
         $this->assertNull($this->resolver->resolve($globalRecord, $actor));
         $this->assertSame($actorUnit->id, $this->resolver->resolve($actor, $actor));
+    }
+
+    /** §25 D-13: Goals Tahunan data global, tidak jatuh ke unit Pelaku. */
+    public function test_annual_goal_does_not_fall_back_to_the_actor_unit(): void
+    {
+        $actor = $this->actorWithActiveAssignmentIn(OrganizationUnit::factory()->create());
+
+        $this->assertNull($this->resolver->resolve(AnnualGoal::factory()->create(), $actor));
+    }
+
+    /** §25 D-13: log `user.role.*` (Data Terkait = User) memakai unit Pelaku, bukan unit user target. */
+    public function test_user_record_falls_back_to_the_actor_unit_not_the_target_unit(): void
+    {
+        $actorUnit = OrganizationUnit::factory()->create();
+        $actor = $this->actorWithActiveAssignmentIn($actorUnit);
+        $target = $this->actorWithActiveAssignmentIn(OrganizationUnit::factory()->create());
+
+        $this->assertSame($actorUnit->id, $this->resolver->resolve($target, $actor));
+    }
+
+    /** §25 D-13: Pelaku tanpa assignment aktif yang valid -> log tanpa unit (scope ALL). */
+    public function test_actor_with_only_an_ended_assignment_gives_no_unit(): void
+    {
+        $actor = $this->actorWithActiveAssignmentIn(OrganizationUnit::factory()->create());
+        AmilAssignment::query()->update(['status' => AmilAssignment::STATUS_ENDED]);
+
+        $this->assertNull($this->resolver->resolve(User::factory()->create(), $actor));
+    }
+
+    public function test_actor_without_any_assignment_gives_no_unit(): void
+    {
+        $this->assertNull($this->resolver->resolve(User::factory()->create(), User::factory()->create()));
+    }
+
+    /** Assignment aktif tanpa primary dan tanpa last_active yang valid -> butuh pilih manual, jadi tanpa unit. */
+    public function test_actor_with_stale_last_active_and_no_primary_gives_no_unit(): void
+    {
+        $actor = $this->actorWithActiveAssignmentIn(OrganizationUnit::factory()->create());
+        AmilAssignment::query()->update(['is_primary' => false]);
+        $endedAssignment = AmilAssignment::factory()->create(['status' => AmilAssignment::STATUS_ENDED]);
+        $actor->forceFill(['last_active_assignment_id' => $endedAssignment->id])->save();
+
+        $this->assertNull($this->resolver->resolve(User::factory()->create(), $actor->fresh()));
     }
 
     /** Wilayah yang dipetakan ke unit tetap memakai unit itu walau ditandai master data global. */

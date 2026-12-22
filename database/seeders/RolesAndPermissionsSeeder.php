@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Support\TransactionRetry;
 use Illuminate\Database\Seeder;
 use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role;
@@ -186,5 +187,32 @@ class RolesAndPermissionsSeeder extends Seeder
 
         $superAdmin = Role::firstOrCreate(['name' => 'super-admin', 'guard_name' => 'web']);
         $superAdmin->syncPermissions($permissions);
+
+        $this->seedKeuanganRole();
+    }
+
+    /**
+     * Keuangan memverifikasi transaksi dan memutuskan Pengajuan Batal (PRD 22 BR-PHM-25/27),
+     * serta mencairkan SPP yang sudah disetujui (PRD 16).
+     * Permission hanya diisi saat role baru dibuat, supaya perubahan manual lewat halaman Role
+     * tidak tertimpa saat seeder dijalankan ulang.
+     */
+    private function seedKeuanganRole(): void
+    {
+        TransactionRetry::run(function () {
+            $keuangan = Role::firstOrCreate(['name' => 'keuangan', 'guard_name' => 'web']);
+
+            if ($keuangan->wasRecentlyCreated) {
+                $keuangan->syncPermissions([
+                    'donation-transaction.view',
+                    'donation-transaction.verify',
+                    'donation-transaction.cancel-decide',
+                    'program.view',
+                    'program-campaign.view',
+                    'program-disbursement.view',
+                    'program-disbursement.disburse',
+                ]);
+            }
+        });
     }
 }

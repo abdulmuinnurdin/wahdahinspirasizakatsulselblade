@@ -19,7 +19,7 @@ Buat role, lalu klik **Edit Permission** dan centang permission berikut:
 | **Admin Gerai** | `donatur.*` (view, create, update, manage), `mustahik.*`, `amil.view`, `donatur-type.view`, `donatur-category.view`, `occupation.view`, `business-field.view`, `education-level.view`, `country.view`, `province.view`, `city.view`, `outlet.view`, `organization.view` |
 | **Staf Program** | `annual-goal.view`, `program.view`, `program.create`, `program.update`, `program-campaign.view`, `program-campaign.create`, `program-campaign.update`, `program-disbursement.view`, `program-disbursement.create`, `program-disbursement.update`, `program-cluster.view`, `program-field.view`, `donatur-category.view`, `asnaf-category.view`, `fund-source.view`, `distribution-type.view`, `organization.view` |
 | **Approver SPP** | `program-disbursement.view`, `program-disbursement.approve`, `program.view`, `program-campaign.view` |
-| **Keuangan** | `program-disbursement.view`, `program-disbursement.disburse`, `program.view`, `program-campaign.view` |
+| **keuangan** (sudah ada dari seeder, tidak perlu dibuat) | `donation-transaction.view`, `donation-transaction.verify`, `donation-transaction.cancel-decide`, `program-disbursement.view`, `program-disbursement.disburse`, `program.view`, `program-campaign.view` |
 | **Admin HR** | `leave-type.*`, `leave.*`, `attendance.*`, `amil.view`, `assignment.view` |
 
 **Hasil yang diharapkan:** pesan *"Permission berhasil disimpan."* Kolom **Jumlah Permission**
@@ -65,7 +65,7 @@ bagian **Access Scope** pilih **Access Level** dan **Unit Organisasi**, lalu kli
 | Approver Kota Demo | Approver SPP | Local (City/Outlet) | Kota Demo Makassar | kosong |
 | Approver Wilayah Satu Demo | Approver SPP | Province | Wilayah Demo Sulsel | kosong |
 | Approver Wilayah Dua Demo | Approver SPP | Province | Wilayah Demo Sulsel | kosong |
-| Keuangan Demo | Keuangan | Province | Wilayah Demo Sulsel | kosong |
+| Keuangan Demo | keuangan | Province | Wilayah Demo Sulsel | kosong |
 | Admin HR Demo | Admin HR | Province | Wilayah Demo Sulsel | kosong |
 | Operator Sulbar Demo | Admin Gerai | Province | Wilayah Demo Sulbar | kosong |
 

@@ -26,6 +26,21 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Field Tersamar 4 Digit Terakhir
+    |--------------------------------------------------------------------------
+    |
+    | Nilai field ini disimpan di Audit Trail hanya 4 digit terakhirnya, mis.
+    | `****1234` (§25 D-11, nomor rekening). Berbeda dari sensitive_fields, nilai
+    | tersamar tetap tampil di UI, API, dan export supaya perubahannya terbaca.
+    |
+    */
+
+    'last_four_fields' => [
+        'account_number',
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | Pembersihan Baris Lama (audit:scrub-sensitive)
     |--------------------------------------------------------------------------
     |

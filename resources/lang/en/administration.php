@@ -154,6 +154,7 @@ return [
         'ZiscoContainer' => 'Pundi/Box',
         'PickupSchedule' => 'Pickup Schedule',
         'DonationTransaction' => 'Donation Transaction',
+        'ReceivingAccount' => 'Receiving Account',
     ],
 
 ];

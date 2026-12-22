@@ -84,6 +84,7 @@ return [
     'disbursements_reject_note_required' => 'A rejection reason is required.',
     'disbursements_disbursed_at' => 'Disbursement Date',
     'disbursements_submitted_by' => 'Submitted By',
+    'disbursements_disbursed_by' => 'Disbursed By',
     'disbursements_approval_history' => 'Approval History',
     'disbursements_tier' => 'Stage',
     'disbursements_approver' => 'Approver',
@@ -124,7 +125,6 @@ return [
     'monitoring_no_campaign' => 'This Program has no campaigns yet.',
     'monitoring_toggle_campaigns' => 'Show/hide campaigns',
     'monitoring_definition' => 'Submitted = all disbursement requests, including rejected ones. Approved = requests approved or disbursed. Disbursed = requests marked as disbursed. Goal progress = Disbursed compared to the Annual Goal target amount. Figures only cover Programs within your access scope.',
-
 
     // FR-PRG-11 (.prd/feature/16-program-management.md §14)
     'donatur_category_hint' => 'Donors who transact in this Program automatically get this category.',

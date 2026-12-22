@@ -98,6 +98,7 @@ use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
+use Laravel\Fortify\Fortify;
 use Spatie\Permission\Models\Role;
 
 class AppServiceProvider extends ServiceProvider
@@ -115,6 +116,11 @@ class AppServiceProvider extends ServiceProvider
 
         // PRD 21: driver Push dari config, supaya lokal/test tidak butuh kredensial FCM.
         $this->app->bind(PushGatewayContract::class, NullPushGatewayService::class);
+
+        // PRD 09 §25 D-12: login, logout, konfirmasi password, dan 2FA memakai route aplikasi
+        // sendiri (Auth::routes() + controller 2FA custom). Route bawaan Fortify (mis.
+        // `POST user/confirm-password`) tetap terdaftar walau `features => []`, jadi dimatikan.
+        Fortify::ignoreRoutes();
     }
 
     /**

@@ -85,7 +85,7 @@ Semua akun memakai password **`Demo12345!`**. Akun dibuat di file 02 (dan 03 unt
 | `approver.kota@example.com` | Approver Kota Demo | Approver SPP | Local → Kota Demo Makassar | Approval SPP tahap 2 |
 | `approver.wilayah1@example.com` | Approver Wilayah Satu Demo | Approver SPP | Province → Wilayah Demo Sulsel | Approval SPP tahap 3 |
 | `approver.wilayah2@example.com` | Approver Wilayah Dua Demo | Approver SPP | Province → Wilayah Demo Sulsel | Approval SPP tahap 3 (uji unanimous) |
-| `keuangan@example.com` | Keuangan Demo | Keuangan | Province → Wilayah Demo Sulsel | Menandai SPP dicairkan |
+| `keuangan@example.com` | Keuangan Demo | keuangan | Province → Wilayah Demo Sulsel | Menandai SPP dicairkan |
 | `admin.hr@example.com` | Admin HR Demo | Admin HR | Province → Wilayah Demo Sulsel | Jenis cuti, approval cuti, absensi |
 | `ahmad.demo@example.com` | Ahmad Demo | (Amil) Admin Gerai | Local → Outlet Demo Panakkukang | Amil contoh |
 

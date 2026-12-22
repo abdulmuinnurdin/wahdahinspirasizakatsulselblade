@@ -84,6 +84,7 @@ return [
     'disbursements_reject_note_required' => 'Alasan penolakan wajib diisi.',
     'disbursements_disbursed_at' => 'Tanggal Pencairan',
     'disbursements_submitted_by' => 'Diajukan Oleh',
+    'disbursements_disbursed_by' => 'Dicairkan Oleh',
     'disbursements_approval_history' => 'Riwayat Persetujuan',
     'disbursements_tier' => 'Tahap',
     'disbursements_approver' => 'Pemberi Persetujuan',
@@ -124,7 +125,6 @@ return [
     'monitoring_no_campaign' => 'Program ini belum punya kampanye.',
     'monitoring_toggle_campaigns' => 'Tampilkan/sembunyikan kampanye',
     'monitoring_definition' => 'Diajukan = semua SPP, termasuk yang ditolak. Disetujui = SPP disetujui dan dicairkan. Tersalurkan = SPP dicairkan. Capaian = Tersalurkan dibanding target dana Target Tahunan. Angka hanya mencakup Program dalam cakupan akses Anda.',
-
 
     // FR-PRG-11 (.prd/feature/16-program-management.md §14)
     'donatur_category_hint' => 'Donatur yang bertransaksi di Program ini otomatis mendapat kategori ini.',
