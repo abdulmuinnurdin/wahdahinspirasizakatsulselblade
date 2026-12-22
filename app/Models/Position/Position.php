@@ -2,6 +2,7 @@
 
 namespace App\Models\Position;
 
+use App\Contracts\GlobalMasterData;
 use App\Models\PositionEligibleUnitType\PositionEligibleUnitType;
 use Database\Factories\Position\PositionFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -10,7 +11,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 #[Fillable(['code', 'name', 'is_active'])]
-class Position extends Model
+class Position extends Model implements GlobalMasterData
 {
     /** @use HasFactory<PositionFactory> */
     use HasFactory;

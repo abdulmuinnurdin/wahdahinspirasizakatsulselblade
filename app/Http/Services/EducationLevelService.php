@@ -2,6 +2,7 @@
 
 namespace App\Http\Services;
 
+use App\Http\Services\Concerns\AuditsMasterDataChanges;
 use App\Models\EducationLevel\EducationLevel;
 use App\Support\TraceId;
 use Illuminate\Pagination\LengthAwarePaginator;
@@ -9,6 +10,8 @@ use Illuminate\Support\Facades\Log;
 
 class EducationLevelService
 {
+    use AuditsMasterDataChanges;
+
     /**
      * @var string
      */
@@ -18,6 +21,11 @@ class EducationLevelService
      * @var string
      */
     protected $channelLog = 'frontend';
+
+    protected function masterDataAuditEntity(): string
+    {
+        return 'education_level';
+    }
 
     /** @param array{is_active?: bool|null, search?: string|null} $filters */
     public function list(array $filters, int $size, int $page): LengthAwarePaginator
@@ -55,7 +63,7 @@ class EducationLevelService
     {
         $traceId = TraceId::current();
 
-        $educationLevel = EducationLevel::query()->create($attributes);
+        $educationLevel = $this->createAudited(fn () => EducationLevel::query()->create($attributes));
 
         Log::channel($this->channelLog)->info(
             $this->headerLog.'CREATE => '.$traceId.' => create : SUCCESS',
@@ -69,7 +77,7 @@ class EducationLevelService
     {
         $traceId = TraceId::current();
 
-        $educationLevel->update($attributes);
+        $this->updateAudited($educationLevel, $attributes);
 
         Log::channel($this->channelLog)->info(
             $this->headerLog.'UPDATE => '.$traceId.' => update : SUCCESS',
@@ -93,7 +101,7 @@ class EducationLevelService
     {
         $traceId = TraceId::current();
 
-        $educationLevel->update(['is_active' => $isActive]);
+        $this->setActiveAudited($educationLevel, $isActive);
 
         Log::channel($this->channelLog)->info(
             $this->headerLog.($isActive ? 'ACTIVATE' : 'DEACTIVATE').' => '.$traceId.' => setActive : SUCCESS',

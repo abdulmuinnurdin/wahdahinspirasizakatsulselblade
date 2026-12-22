@@ -2,6 +2,7 @@
 
 namespace App\Models\ProgramCluster;
 
+use App\Contracts\GlobalMasterData;
 use App\Models\Concerns\InvalidatesMasterDataCache;
 use Database\Factories\ProgramCluster\ProgramClusterFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -13,7 +14,7 @@ use Illuminate\Database\Eloquent\Model;
  * dikonfirmasi) — tidak ada lagi relasi `programFields()`, beda dari implementasi awal.
  */
 #[Fillable(['name', 'is_active'])]
-class ProgramCluster extends Model
+class ProgramCluster extends Model implements GlobalMasterData
 {
     /** @use HasFactory<ProgramClusterFactory> */
     use HasFactory;

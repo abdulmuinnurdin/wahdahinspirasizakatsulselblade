@@ -2,6 +2,7 @@
 
 namespace App\Models\PaymentMethod;
 
+use App\Contracts\GlobalMasterData;
 use App\Models\Concerns\InvalidatesMasterDataCache;
 use Database\Factories\PaymentMethod\PaymentMethodFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -10,7 +11,7 @@ use Illuminate\Database\Eloquent\Model;
 
 /** Metode Pembayaran (GLOSSARY.md, .prd/feature/22-penghimpunan-transaksi.md §4.1). */
 #[Fillable(['group', 'name', 'is_active'])]
-class PaymentMethod extends Model
+class PaymentMethod extends Model implements GlobalMasterData
 {
     /** @use HasFactory<PaymentMethodFactory> */
     use HasFactory;

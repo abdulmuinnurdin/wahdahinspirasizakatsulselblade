@@ -2,6 +2,7 @@
 
 namespace Tests\Unit\Services;
 
+use App\Contracts\GlobalMasterData;
 use App\Http\Services\AuditOwnerUnitResolver;
 use App\Models\Amil\Amil;
 use App\Models\AmilAddress\AmilAddress;
@@ -11,6 +12,7 @@ use App\Models\AmilCertification\AmilCertification;
 use App\Models\AmilEducation\AmilEducation;
 use App\Models\AmilFamilyMember\AmilFamilyMember;
 use App\Models\AmilTraining\AmilTraining;
+use App\Models\City\City;
 use App\Models\Donatur\Donatur;
 use App\Models\LeaveRequest\LeaveRequest;
 use App\Models\OrganizationMember\OrganizationMember;
@@ -130,5 +132,60 @@ class AuditOwnerUnitResolverTest extends TestCase
     public function test_user_record_has_no_unit_of_its_own(): void
     {
         $this->assertNull($this->resolver->forRecord(User::factory()->create()));
+    }
+
+    public function test_outlet_uses_the_outlet_unit_mapped_to_it(): void
+    {
+        $outlet = Outlet::factory()->create();
+        $outletUnit = OrganizationUnit::factory()->create(['unit_type' => OrganizationUnit::TYPE_OUTLET, 'outlet_id' => $outlet->id]);
+
+        $this->assertSame($outletUnit->id, $this->resolver->forRecord($outlet));
+    }
+
+    public function test_city_uses_the_city_unit_mapped_to_it(): void
+    {
+        $city = City::factory()->create();
+        OrganizationUnit::factory()->create(['unit_type' => OrganizationUnit::TYPE_OUTLET, 'city_id' => $city->id]);
+        $cityUnit = OrganizationUnit::factory()->create(['unit_type' => OrganizationUnit::TYPE_CITY, 'city_id' => $city->id]);
+
+        $this->assertSame($cityUnit->id, $this->resolver->forRecord($city));
+    }
+
+    public function test_region_without_mapped_unit_has_no_record_unit(): void
+    {
+        $this->assertNull($this->resolver->forRecord(City::factory()->create()));
+    }
+
+    /** BR-ACT-16: master data global tanpa unit tidak diberi unit Pelaku. */
+    public function test_global_master_data_does_not_fall_back_to_the_actor_unit(): void
+    {
+        $actorUnit = OrganizationUnit::factory()->create();
+        $actor = $this->actorWithActiveAssignmentIn($actorUnit);
+        $globalRecord = new class extends Model implements GlobalMasterData {};
+
+        $this->assertNull($this->resolver->resolve($globalRecord, $actor));
+        $this->assertSame($actorUnit->id, $this->resolver->resolve($actor, $actor));
+    }
+
+    /** Wilayah yang dipetakan ke unit tetap memakai unit itu walau ditandai master data global. */
+    public function test_global_region_keeps_its_mapped_unit(): void
+    {
+        $city = City::factory()->create();
+        $cityUnit = OrganizationUnit::factory()->create(['unit_type' => OrganizationUnit::TYPE_CITY, 'city_id' => $city->id]);
+
+        $this->assertSame($cityUnit->id, $this->resolver->resolve($city, null));
+    }
+
+    private function actorWithActiveAssignmentIn(OrganizationUnit $unit): User
+    {
+        $actor = User::factory()->create();
+        $amil = Amil::factory()->create(['user_id' => $actor->id]);
+        AmilAssignment::factory()->create([
+            'organization_member_id' => OrganizationMember::factory()->create(['amil_id' => $amil->id])->id,
+            'organization_unit_id' => $unit->id,
+            'is_primary' => true,
+        ]);
+
+        return $actor;
     }
 }

@@ -2,6 +2,7 @@
 
 namespace App\Http\Services;
 
+use App\Http\Services\Concerns\AuditsMasterDataChanges;
 use App\Models\Position\Position;
 use App\Support\TraceId;
 use App\Support\TransactionRetry;
@@ -10,6 +11,8 @@ use Illuminate\Support\Facades\Log;
 
 class PositionService
 {
+    use AuditsMasterDataChanges;
+
     /**
      * @var string
      */
@@ -19,6 +22,11 @@ class PositionService
      * @var string
      */
     protected $channelLog = 'frontend';
+
+    protected function masterDataAuditEntity(): string
+    {
+        return 'position';
+    }
 
     /** @param array{is_active?: bool|null, search?: string|null} $filters */
     public function list(array $filters, int $size, int $page): LengthAwarePaginator
@@ -67,6 +75,8 @@ class PositionService
                 );
             }
 
+            $this->auditMasterDataCreated($position, $eligibleUnitTypes !== null ? ['eligible_unit_types' => $eligibleUnitTypes] : []);
+
             return $position;
         });
 
@@ -86,13 +96,27 @@ class PositionService
 
         TransactionRetry::run(function () use ($position, $attributes, $eligibleUnitTypes) {
             $position->update($attributes);
+            $oldRelations = [];
+            $newRelations = [];
 
             if ($eligibleUnitTypes !== null) {
+                $previousUnitTypes = $this->eligibleUnitTypeValues($position);
+
                 $position->eligibleUnitTypes()->delete();
                 $position->eligibleUnitTypes()->createMany(
                     array_map(static fn (string $unitType) => ['unit_type' => $unitType], $eligibleUnitTypes)
                 );
+
+                // Relasi bukan kolom model, jadi perubahannya ikut dicatat manual (BR-ACT-10).
+                $currentUnitTypes = $this->sortedUnitTypes($eligibleUnitTypes);
+
+                if ($previousUnitTypes !== $currentUnitTypes) {
+                    $oldRelations = ['eligible_unit_types' => $previousUnitTypes];
+                    $newRelations = ['eligible_unit_types' => $currentUnitTypes];
+                }
             }
+
+            $this->auditMasterDataUpdated($position, $oldRelations, $newRelations);
         });
 
         Log::channel($this->channelLog)->info(
@@ -117,7 +141,7 @@ class PositionService
     {
         $traceId = TraceId::current();
 
-        $position->update(['is_active' => $isActive]);
+        $this->setActiveAudited($position, $isActive);
 
         Log::channel($this->channelLog)->info(
             $this->headerLog.($isActive ? 'ACTIVATE' : 'DEACTIVATE').' => '.$traceId.' => setActive : SUCCESS',
@@ -125,5 +149,25 @@ class PositionService
         );
 
         return $position->loadMissing('eligibleUnitTypes');
+    }
+
+    /** @return list<string> */
+    private function eligibleUnitTypeValues(Position $position): array
+    {
+        return $this->sortedUnitTypes($position->eligibleUnitTypes()->pluck('unit_type')->all());
+    }
+
+    /**
+     * Urutan tidak bermakna, jadi dibandingkan dan dicatat dalam urutan alfabet.
+     *
+     * @param  list<string>  $unitTypes
+     * @return list<string>
+     */
+    private function sortedUnitTypes(array $unitTypes): array
+    {
+        $unitTypes = array_values(array_unique($unitTypes));
+        sort($unitTypes);
+
+        return $unitTypes;
     }
 }

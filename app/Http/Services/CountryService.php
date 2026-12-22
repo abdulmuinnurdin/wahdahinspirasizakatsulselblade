@@ -2,6 +2,7 @@
 
 namespace App\Http\Services;
 
+use App\Http\Services\Concerns\AuditsMasterDataChanges;
 use App\Http\Services\Concerns\CachesMasterDataList;
 use App\Models\Country\Country;
 use App\Support\TraceId;
@@ -10,6 +11,7 @@ use Illuminate\Support\Facades\Log;
 
 class CountryService
 {
+    use AuditsMasterDataChanges;
     use CachesMasterDataList;
 
     /**
@@ -21,6 +23,11 @@ class CountryService
      * @var string
      */
     protected $channelLog = 'frontend';
+
+    protected function masterDataAuditEntity(): string
+    {
+        return 'country';
+    }
 
     protected function masterDataCacheModel(): string
     {
@@ -65,7 +72,7 @@ class CountryService
     {
         $traceId = TraceId::current();
 
-        $country = Country::query()->create($attributes);
+        $country = $this->createAudited(fn () => Country::query()->create($attributes));
 
         Log::channel($this->channelLog)->info(
             $this->headerLog.'CREATE => '.$traceId.' => create : SUCCESS',
@@ -79,7 +86,7 @@ class CountryService
     {
         $traceId = TraceId::current();
 
-        $country->update($attributes);
+        $this->updateAudited($country, $attributes);
 
         Log::channel($this->channelLog)->info(
             $this->headerLog.'UPDATE => '.$traceId.' => update : SUCCESS',
@@ -103,7 +110,7 @@ class CountryService
     {
         $traceId = TraceId::current();
 
-        $country->update(['is_active' => $isActive]);
+        $this->setActiveAudited($country, $isActive);
 
         Log::channel($this->channelLog)->info(
             $this->headerLog.($isActive ? 'ACTIVATE' : 'DEACTIVATE').' => '.$traceId.' => setActive : SUCCESS',

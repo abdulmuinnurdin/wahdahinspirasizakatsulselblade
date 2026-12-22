@@ -2,6 +2,7 @@
 
 namespace App\Http\Services;
 
+use App\Http\Services\Concerns\AuditsMasterDataChanges;
 use App\Models\Occupation\Occupation;
 use App\Support\TraceId;
 use Illuminate\Pagination\LengthAwarePaginator;
@@ -10,9 +11,16 @@ use Illuminate\Support\Facades\Log;
 /** FR-DNT-10: list() juga dipakai autocomplete field Pekerjaan di form Donatur (filter[search]). */
 class OccupationService
 {
+    use AuditsMasterDataChanges;
+
     protected $headerLog = '[OccupationService] => ';
 
     protected $channelLog = 'frontend';
+
+    protected function masterDataAuditEntity(): string
+    {
+        return 'occupation';
+    }
 
     /** @param array{is_active?: bool|null, search?: string|null} $filters */
     public function list(array $filters, int $size, int $page): LengthAwarePaginator
@@ -39,7 +47,7 @@ class OccupationService
     {
         $traceId = TraceId::current();
 
-        $occupation = Occupation::query()->create($attributes);
+        $occupation = $this->createAudited(fn () => Occupation::query()->create($attributes));
 
         Log::channel($this->channelLog)->info(
             $this->headerLog.'CREATE => '.$traceId.' => create : SUCCESS',
@@ -53,7 +61,7 @@ class OccupationService
     {
         $traceId = TraceId::current();
 
-        $occupation->update($attributes);
+        $this->updateAudited($occupation, $attributes);
 
         Log::channel($this->channelLog)->info(
             $this->headerLog.'UPDATE => '.$traceId.' => update : SUCCESS',
@@ -77,7 +85,7 @@ class OccupationService
     {
         $traceId = TraceId::current();
 
-        $occupation->update(['is_active' => $isActive]);
+        $this->setActiveAudited($occupation, $isActive);
 
         Log::channel($this->channelLog)->info(
             $this->headerLog.($isActive ? 'ACTIVATE' : 'DEACTIVATE').' => '.$traceId.' => setActive : SUCCESS',
