@@ -4,7 +4,6 @@ namespace App\Http\Services;
 
 use App\JsonApi\JsonApi;
 use App\Models\Amil\Amil;
-use App\Models\AmilAssignment\AmilAssignment;
 use App\Models\Donatur\Donatur;
 use App\Models\DonaturType\DonaturType;
 use App\Models\User;
@@ -24,7 +23,8 @@ use Illuminate\Validation\ValidationException;
 /**
  * Pundi Sedekah & Kotak Amal (.prd/feature/22-penghimpunan-transaksi.md §4.3, FR-PHM-03/04,
  * BR-PHM-01/05–08). Semua mutasi di dalam TransactionRetry + audit di transaction yang sama
- * (BR-PHM-29). Penutupan Jadwal Penjemputan saat ditarik dikerjakan ticket 09.
+ * (BR-PHM-29). Jadwal Penjemputan otomatis pertama dibuat saat Pundi/Kotak dibuat (BR-PHM-09),
+ * dan jadwal terbuka ditutup saat Ditarik/Hilang-Rusak (BR-PHM-07) — lewat PickupScheduleService.
  */
 class ZiscoContainerService
 {
@@ -38,13 +38,14 @@ class ZiscoContainerService
      */
     protected $channelLog = 'frontend';
 
-    private const RELATIONS = ['donatur:id,donatur_code,name,donatur_type_id', 'organizationUnit:id,name', 'preferredAmil:id,code,full_name'];
+    private const RELATIONS = ['donatur:id,donatur_code,name,donatur_type_id', 'organizationUnit:id,name', 'preferredAmil:id,code,full_name', 'openPickupSchedule:id,zisco_container_id,scheduled_date,status'];
 
     public function __construct(
         private OrganizationUnitAccessService $accessService,
         private OrganizationUnitService $organizationUnitService,
         private ContextSwitchingService $contextSwitchingService,
         private AuditService $auditService,
+        private PickupScheduleService $pickupScheduleService,
     ) {}
 
     /**
@@ -113,6 +114,9 @@ class ZiscoContainerService
             ]);
 
             $this->auditService->log('zisco_container.created', $container, null, $container->getAttributes(), organizationUnitId: $unitId);
+
+            // BR-PHM-09: jadwal otomatis pertama = tanggal ditempatkan + periode.
+            $this->pickupScheduleService->createAutoSchedule($container, $container->placed_at, $user->id);
 
             return $container;
         });
@@ -201,6 +205,9 @@ class ZiscoContainerService
                 organizationUnitId: $locked->organization_unit_id,
             );
 
+            // BR-PHM-07: jadwal terbuka ikut ditutup (postponed, alasan sistem).
+            $this->pickupScheduleService->closeOpenSchedules($locked, $status);
+
             return $locked;
         });
 
@@ -271,12 +278,7 @@ class ZiscoContainerService
     /** @return Builder<Amil> */
     private function collectorQuery(int $unitId): Builder
     {
-        $unitIds = $this->organizationUnitService->descendantIdsWithSelf($unitId);
-
-        // Qualify nama tabel: assignments() adalah hasManyThrough (organization_members ikut di-join).
-        return Amil::query()->whereHas('assignments', fn (Builder $query) => $query
-            ->where('amil_assignments.status', AmilAssignment::STATUS_ACTIVE)
-            ->whereIn('amil_assignments.organization_unit_id', $unitIds));
+        return $this->pickupScheduleService->eligibleCollectorQuery($unitId);
     }
 
     /**

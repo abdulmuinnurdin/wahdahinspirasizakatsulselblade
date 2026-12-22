@@ -101,6 +101,15 @@ return [
         'not_active' => 'This container is no longer active, so it cannot be changed and its status cannot return to Active.',  // BR-PHM-07
     ],
 
+    'pickup_schedule' => [
+        'unit_out_of_scope' => 'This unit is outside your access scope.',  // BR-PHM-01
+        'container_out_of_scope' => 'The container was not found or is outside your access scope.',  // BR-PHM-01
+        'container_not_active' => 'Only active containers can be scheduled.',  // BR-PHM-12
+        'open_schedule_exists' => 'This container already has an open schedule. Change that schedule\'s date instead of creating a new one.',  // BR-PHM-12
+        'not_open' => 'This schedule is already completed or postponed, so it cannot be changed.',  // BR-PHM-13
+        'collector_not_in_unit' => 'The collector must be an Amil with an active assignment in the container\'s owning unit or a unit below it.',  // BR-PHM-13
+    ],
+
     'assignment' => [
         'no_membership' => 'The Amil does not have an active membership yet.',  // BR-MEM-06
         'position_not_eligible' => 'This position is not allowed for the target organization unit level.',  // BR-POS-04
