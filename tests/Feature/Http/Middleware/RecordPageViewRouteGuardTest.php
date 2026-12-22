@@ -22,8 +22,6 @@ class RecordPageViewRouteGuardTest extends TestCase
      * `config('audit.menus')`.
      */
     private const NON_PAGE_ROUTES = [
-        // laravel/ui: status konfirmasi password berupa JSON untuk JS, bukan halaman.
-        'password.confirmation',
         // laravel/ui: layar alur autentikasi sebelum user masuk aplikasi; aktivitas
         // autentikasi dicatat tersendiri (ticket 05, FR-ACT-02).
         'password.confirm',

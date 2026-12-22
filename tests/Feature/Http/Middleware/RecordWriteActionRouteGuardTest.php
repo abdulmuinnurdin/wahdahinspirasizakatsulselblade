@@ -23,7 +23,7 @@ class RecordWriteActionRouteGuardTest extends TestCase
         foreach (Route::getRoutes() as $route) {
             $methods = array_intersect($route->methods(), RecordWriteAction::WRITE_METHODS);
 
-            // Route vendor (debugbar, log-viewer, Fortify, storage) bukan fitur aplikasi.
+            // Route vendor (debugbar, log-viewer, storage) bukan fitur aplikasi.
             if ($methods === [] || ! str_starts_with($route->getActionName(), 'App\\')) {
                 continue;
             }
@@ -83,6 +83,23 @@ class RecordWriteActionRouteGuardTest extends TestCase
         $this->assertTrue($this->recordsActions(Route::getRoutes()->getByName('locale.switch')));
         $this->assertTrue($this->recordsActions($routes['POST email/resend']));
         $this->assertTrue($this->recordsActions($routes['POST password/confirm']));
+    }
+
+    public function test_no_vendor_write_route_requires_authentication(): void
+    {
+        // Filter `App\` di atas hanya aman selama tidak ada route tulis vendor ber-auth
+        // (route Fortify dimatikan, PRD 09 §25 D-12).
+        $vendorRoutes = [];
+
+        foreach (Route::getRoutes() as $route) {
+            if (array_intersect($route->methods(), RecordWriteAction::WRITE_METHODS) !== []
+                && ! str_starts_with($route->getActionName(), 'App\\')
+                && $this->requiresAuth($route->gatherMiddleware())) {
+                $vendorRoutes[] = $route->uri();
+            }
+        }
+
+        $this->assertSame([], $vendorRoutes);
     }
 
     public function test_exclusion_list_only_names_existing_write_routes(): void

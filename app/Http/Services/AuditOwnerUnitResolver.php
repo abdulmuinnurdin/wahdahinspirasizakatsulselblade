@@ -12,6 +12,7 @@ use App\Models\AmilEducation\AmilEducation;
 use App\Models\AmilEmployment\AmilEmployment;
 use App\Models\AmilFamilyMember\AmilFamilyMember;
 use App\Models\AmilTraining\AmilTraining;
+use App\Models\AnnualGoal\AnnualGoal;
 use App\Models\City\City;
 use App\Models\Country\Country;
 use App\Models\Donatur\Donatur;
@@ -35,18 +36,29 @@ class AuditOwnerUnitResolver
     public function __construct(private ContextSwitchingService $contextSwitchingService) {}
 
     /**
-     * Master data global (GlobalMasterData) tidak jatuh ke unit Pelaku: tanpa unit dari
-     * datanya sendiri, baris tersimpan tanpa unit dan hanya terlihat scope ALL (BR-ACT-16).
+     * Data global tidak jatuh ke unit Pelaku: tanpa unit dari datanya sendiri, baris tersimpan
+     * tanpa unit dan hanya terlihat scope ALL (BR-ACT-16). Pelaku tanpa assignment aktif yang
+     * valid juga menghasilkan NULL (§25 D-13).
      */
     public function resolve(Model $record, ?User $actor): ?int
     {
         $unitId = $this->forRecord($record);
 
-        if ($unitId !== null || $record instanceof GlobalMasterData || $actor === null) {
+        if ($unitId !== null || $this->isGlobal($record) || $actor === null) {
             return $unitId;
         }
 
         return $this->forActor($actor);
+    }
+
+    /**
+     * Master data global (GlobalMasterData) dan Goals Tahunan (§25 D-13). AnnualGoal sengaja
+     * tidak ditandai GlobalMasterData: ia bukan master data (event `annual_goal.*`, bukan
+     * `master.*`, dan tidak lewat AuditsMasterDataChanges), hanya targetnya berlaku lintas unit.
+     */
+    private function isGlobal(Model $record): bool
+    {
+        return $record instanceof GlobalMasterData || $record instanceof AnnualGoal;
     }
 
     /**

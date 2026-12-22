@@ -10,9 +10,11 @@ use App\Http\Services\RoleService;
 use App\Http\Services\UserAccessService;
 use App\Models\AccessLevel\AccessLevel;
 use App\Models\Amil\Amil;
+use App\Models\AmilAssignment\AmilAssignment;
 use App\Models\AuditLog\AuditLog;
 use App\Models\Mustahik\Mustahik;
 use App\Models\OrganizationMember\OrganizationMember;
+use App\Models\OrganizationUnit\OrganizationUnit;
 use App\Models\User;
 use App\Models\UserAccess\UserAccess;
 use App\Support\AuditSensitiveData;
@@ -176,6 +178,29 @@ class AuditTrailIntegrationTest extends TestCase
         app(RoleService::class)->assignToUser($targetUser, 'ops-manager');
 
         $this->assertDatabaseHas('audit_logs', ['event' => 'user.role.created', 'subject_user_id' => $targetUser->id]);
+    }
+
+    /** §25 D-13: log `user.role.*` dimiliki unit Pelaku (assignment aktifnya), bukan unit user target. */
+    public function test_user_role_log_is_owned_by_the_actor_unit(): void
+    {
+        Role::create(['name' => 'ops-manager', 'guard_name' => 'web']);
+        $actorUnit = OrganizationUnit::factory()->create();
+        $actor = Amil::factory()->create();
+        AmilAssignment::factory()->create([
+            'organization_member_id' => OrganizationMember::factory()->create(['amil_id' => $actor->id])->id,
+            'organization_unit_id' => $actorUnit->id,
+            'is_primary' => true,
+        ]);
+        $target = Amil::factory()->create();
+        AmilAssignment::factory()->create([
+            'organization_member_id' => OrganizationMember::factory()->create(['amil_id' => $target->id])->id,
+            'is_primary' => true,
+        ]);
+        $this->actingAs($actor->user);
+
+        app(RoleService::class)->assignToUser($target->user, 'ops-manager');
+
+        $this->assertSame($actorUnit->id, AuditLog::query()->where('event', 'user.role.created')->sole()->organization_unit_id);
     }
 
     public function test_revoking_role_from_user_logs_user_role_revoked_event(): void
