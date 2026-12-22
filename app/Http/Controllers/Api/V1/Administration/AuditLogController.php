@@ -8,6 +8,7 @@ use App\JsonApi\JsonApi;
 use App\JsonApi\Serializers\AuditLogSerializer;
 use App\Models\AuditLog\AuditLog;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 
 /** FR-AUD-03/04 (.prd/feature/09-audit-trail.md): read-only, tidak ada store/update/destroy. */
 class AuditLogController extends Controller
@@ -30,6 +31,7 @@ class AuditLogController extends Controller
             'organization_unit_id' => $request->integer('filter.organization_unit_id') ?: null,
             'date_from' => $request->string('filter.date_from')->toString() ?: null,
             'date_to' => $request->string('filter.date_to')->toString() ?: null,
+            'trace_id' => Str::isUuid($traceId = $request->string('filter.trace_id')->toString()) ? $traceId : null,
             'search' => $request->string('filter.search')->toString() ?: null,
         ], $size, $page);
 
