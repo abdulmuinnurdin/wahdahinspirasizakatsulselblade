@@ -171,4 +171,45 @@ class DonaturPageTest extends TestCase
         $this->actingAs($user)->get($outside)->assertForbidden();
         $this->actingAs($user)->get($outside.'/edit')->assertForbidden();
     }
+
+    public function test_show_page_has_donation_tab_with_locked_donatur_filter_for_transaction_viewers(): void
+    {
+        $user = $this->userWithPermissions(['donatur.view', 'donation-transaction.view']);
+        $donatur = Donatur::factory()->forOutlet($this->createOutletWithOrganizationUnit())->create();
+
+        $this->actingAs($user)
+            ->get('/donatur/'.$donatur->encryptedRouteKey())
+            ->assertOk()
+            ->assertViewHas('canViewDonations', true)
+            ->assertSee('id="tab-donations"', false)
+            ->assertSee('id="dnt-filters"', false)
+            ->assertSee('data-fixed="'.e(json_encode(['donatur_id' => $donatur->id])).'"', false);
+    }
+
+    public function test_show_page_hides_donation_tab_without_transaction_permission(): void
+    {
+        $user = $this->userWithPermissions(['donatur.view']);
+        $donatur = Donatur::factory()->forOutlet($this->createOutletWithOrganizationUnit())->create();
+
+        $this->actingAs($user)
+            ->get('/donatur/'.$donatur->encryptedRouteKey())
+            ->assertOk()
+            ->assertViewHas('canViewDonations', false)
+            ->assertViewHas('canViewContainers', false)
+            ->assertDontSee('id="tab-donations"', false)
+            ->assertDontSee('id="dnt-filters"', false)
+            ->assertDontSee('id="tab-containers"', false);
+    }
+
+    public function test_show_page_has_container_tab_for_zisco_container_viewers(): void
+    {
+        $user = $this->userWithPermissions(['donatur.view', 'zisco-container.view']);
+        $donatur = Donatur::factory()->forOutlet($this->createOutletWithOrganizationUnit())->create();
+
+        $this->actingAs($user)
+            ->get('/donatur/'.$donatur->encryptedRouteKey())
+            ->assertOk()
+            ->assertSee('id="tab-containers"', false)
+            ->assertDontSee('id="tab-donations"', false);
+    }
 }

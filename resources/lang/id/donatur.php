@@ -86,4 +86,14 @@ return [
     'photo_uploaded' => 'Berkas berhasil diunggah.',
     'photo_upload_failed' => 'Gagal mengunggah berkas.',
 
+    // Tab Detail Donatur (.prd/feature/22-penghimpunan-transaksi.md FR-PHM-07).
+    'profile_tab' => 'Profil',
+    'donations_tab' => 'Donasi',
+    'donations_title' => 'Riwayat Donasi',
+    'donations_hint' => 'Transaksi Program dan Transaksi Zisco dari Pundi Sedekah milik Donatur ini, dalam cakupan unit Anda. Isi Kotak Amal yang dititipkan di Donatur ini tidak dihitung sebagai donasinya dan tidak tampil di sini (lihat History Kotak Amal).',
+    'donation_source_column' => 'Sumber',
+    'containers_tab' => 'Pundi & Kotak Amal',
+    'containers_title' => 'Pundi Sedekah & Kotak Amal',
+    'containers_hint' => 'Pundi Sedekah milik Donatur ini dan Kotak Amal yang dititipkan di lokasinya, dalam cakupan unit Anda.',
+
 ];

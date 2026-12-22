@@ -86,4 +86,14 @@ return [
     'photo_uploaded' => 'File uploaded successfully.',
     'photo_upload_failed' => 'Failed to upload file.',
 
+    // Donor Detail tabs (.prd/feature/22-penghimpunan-transaksi.md FR-PHM-07).
+    'profile_tab' => 'Profile',
+    'donations_tab' => 'Donations',
+    'donations_title' => 'Donation History',
+    'donations_hint' => 'Program Transactions and Zisco Transactions from Charity Jars owned by this donor, within your unit scope. Charity Box contents placed at this donor are not counted as their donations and are not shown here (see the Charity Box History).',
+    'donation_source_column' => 'Source',
+    'containers_tab' => 'Charity Jars & Charity Boxes',
+    'containers_title' => 'Charity Jars & Charity Boxes',
+    'containers_hint' => 'Charity Jars owned by this donor and Charity Boxes placed at their location, within your unit scope.',
+
 ];
