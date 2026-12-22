@@ -51,6 +51,7 @@ use App\Http\Controllers\Api\V1\NotificationController;
 use App\Http\Controllers\Api\V1\Penghimpunan\DonationTransactionCancellationController;
 use App\Http\Controllers\Api\V1\Penghimpunan\DonationTransactionController;
 use App\Http\Controllers\Api\V1\Penghimpunan\PickupScheduleController;
+use App\Http\Controllers\Api\V1\Penghimpunan\DonationTransactionVerificationController;
 use App\Http\Controllers\Api\V1\Penghimpunan\ZiscoContainerController;
 use App\Http\Controllers\Api\V1\Program\AnnualGoalController;
 use App\Http\Controllers\Api\V1\Program\ProgramCampaignController;
@@ -324,13 +325,17 @@ Route::middleware(EnforceJsonApi::class)
 
             // Transaksi Penghimpunan (.prd/feature/22-penghimpunan-transaksi.md FR-PHM-06/11).
             // SENGAJA tanpa PATCH/PUT/DELETE: transaksi tidak pernah diedit/dihapus (ADR 0003).
-            // /campaign-options didaftar SEBELUM /{donationTransaction} supaya tidak tertangkap wildcard.
+            // /campaign-options dan /summary didaftar SEBELUM /{donationTransaction} supaya tidak tertangkap wildcard.
             Route::get('/donation-transactions', [DonationTransactionController::class, 'index']);
             Route::post('/donation-transactions', [DonationTransactionController::class, 'store'])->middleware('idempotent');
             Route::get('/donation-transactions/campaign-options', [DonationTransactionController::class, 'campaignOptions']);
+            Route::get('/donation-transactions/summary', [DonationTransactionController::class, 'summary']);
             Route::get('/donation-transactions/{donationTransaction}', [DonationTransactionController::class, 'show'])->whereNumber('donationTransaction');
             Route::post('/donation-transactions/{donationTransaction}/proof', [DonationTransactionController::class, 'uploadProof'])->whereNumber('donationTransaction');
             Route::get('/donation-transactions/{donationTransaction}/proof/download', [DonationTransactionController::class, 'downloadProof'])->whereNumber('donationTransaction');
+            // Verifikasi Keuangan (FR-PHM-09, BR-PHM-25): tunggal + massal, tanpa endpoint pencabutan.
+            Route::post('/donation-transactions/verifications', [DonationTransactionVerificationController::class, 'bulk']);
+            Route::post('/donation-transactions/{donationTransaction}/verification', [DonationTransactionVerificationController::class, 'verify'])->whereNumber('donationTransaction');
 
             // Pengajuan Batal (.prd/feature/22-penghimpunan-transaksi.md BR-PHM-26/27, FR-PHM-09/11):
             // tanpa update/delete; keputusan lewat endpoint aksi (row-locked di service).
