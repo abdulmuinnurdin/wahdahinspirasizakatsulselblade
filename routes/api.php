@@ -51,9 +51,10 @@ use App\Http\Controllers\Api\V1\Mustahik\MustahikController;
 use App\Http\Controllers\Api\V1\NotificationController;
 use App\Http\Controllers\Api\V1\Penghimpunan\DonationTransactionCancellationController;
 use App\Http\Controllers\Api\V1\Penghimpunan\DonationTransactionController;
-use App\Http\Controllers\Api\V1\Penghimpunan\PickupScheduleController;
 use App\Http\Controllers\Api\V1\Penghimpunan\DonationTransactionVerificationController;
 use App\Http\Controllers\Api\V1\Penghimpunan\MobileDonationTransactionController;
+use App\Http\Controllers\Api\V1\Penghimpunan\MobilePickupScheduleController;
+use App\Http\Controllers\Api\V1\Penghimpunan\PickupScheduleController;
 use App\Http\Controllers\Api\V1\Penghimpunan\ZiscoContainerController;
 use App\Http\Controllers\Api\V1\Program\AnnualGoalController;
 use App\Http\Controllers\Api\V1\Program\ProgramCampaignController;
@@ -215,6 +216,9 @@ Route::middleware(EnforceJsonApi::class)
             Route::get('/zisco-containers/collector-options', [ZiscoContainerController::class, 'collectorOptions']);
             Route::post('/zisco-containers', [ZiscoContainerController::class, 'store'])->middleware('idempotent');
             Route::get('/zisco-containers/{ziscoContainer}', [ZiscoContainerController::class, 'show'])->whereNumber('ziscoContainer');
+            // Detail/History Pundi/Kotak (FR-PHM-03/04/11): riwayat jadwal, dan History ringkas untuk Android.
+            Route::get('/zisco-containers/{ziscoContainer}/pickup-schedules', [ZiscoContainerController::class, 'pickupSchedules'])->whereNumber('ziscoContainer');
+            Route::get('/zisco-containers/{ziscoContainer}/history', [ZiscoContainerController::class, 'history'])->whereNumber('ziscoContainer')->middleware('throttle:api-mobile');
             Route::patch('/zisco-containers/{ziscoContainer}', [ZiscoContainerController::class, 'update'])->whereNumber('ziscoContainer');
             Route::post('/zisco-containers/{ziscoContainer}/withdraw', [ZiscoContainerController::class, 'withdraw'])->whereNumber('ziscoContainer');
             Route::post('/zisco-containers/{ziscoContainer}/mark-lost', [ZiscoContainerController::class, 'markLost'])->whereNumber('ziscoContainer');
@@ -226,11 +230,19 @@ Route::middleware(EnforceJsonApi::class)
             Route::get('/pickup-schedules/container-options', [PickupScheduleController::class, 'containerOptions']);
             Route::post('/pickup-schedules', [PickupScheduleController::class, 'store'])->middleware('idempotent');
             Route::post('/pickup-schedules/bulk-assign', [PickupScheduleController::class, 'bulkAssign']);
+            // API Android Petugas Penjemputan (FR-PHM-11 butir 1–3): jadwal milik Amil user login,
+            // tanpa scope unit selain penugasan. GET juga di-throttle (polling client mobile).
+            Route::get('/pickup-schedules/mine', [MobilePickupScheduleController::class, 'mine'])->middleware('throttle:api-mobile');
+            Route::get('/pickup-schedules/mine/summary', [MobilePickupScheduleController::class, 'summary'])->middleware('throttle:api-mobile');
+            Route::get('/pickup-schedules/mine/{pickupSchedule}', [MobilePickupScheduleController::class, 'show'])->whereNumber('pickupSchedule')->middleware('throttle:api-mobile');
             Route::get('/pickup-schedules/{pickupSchedule}', [PickupScheduleController::class, 'show'])->whereNumber('pickupSchedule');
             Route::patch('/pickup-schedules/{pickupSchedule}', [PickupScheduleController::class, 'update'])->whereNumber('pickupSchedule');
             Route::post('/pickup-schedules/{pickupSchedule}/assign', [PickupScheduleController::class, 'assign'])->whereNumber('pickupSchedule');
-            // Catat hasil Penjemputan (BR-PHM-14/15): satu jadwal hanya bisa dicatat sekali.
-            Route::post('/pickup-schedules/{pickupSchedule}/result', [PickupScheduleController::class, 'recordResult'])->whereNumber('pickupSchedule')->middleware('idempotent');
+            // Catat hasil Penjemputan (BR-PHM-14/15): satu jadwal hanya bisa dicatat sekali. Dipakai
+            // juga oleh aplikasi Android (FR-PHM-11 butir 2), maka ikut throttle:api-mobile.
+            Route::post('/pickup-schedules/{pickupSchedule}/result', [PickupScheduleController::class, 'recordResult'])->whereNumber('pickupSchedule')->middleware(['throttle:api-mobile', 'idempotent']);
+            // Catat koreksi (BR-PHM-28): Transaksi Zisco pengganti untuk jadwal yang sudah selesai.
+            Route::post('/pickup-schedules/{pickupSchedule}/corrections', [PickupScheduleController::class, 'storeCorrection'])->whereNumber('pickupSchedule')->middleware('idempotent');
 
             // FR-DNT-10: store() juga dipakai inline-add dari form Donatur (autocomplete Pekerjaan).
             Route::get('/occupations', [OccupationController::class, 'index']);

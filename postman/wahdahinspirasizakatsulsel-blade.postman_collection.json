@@ -4623,12 +4623,16 @@
             "name": "Donation Transactions",
             "item": [
                 {
-                    "name": "List Donation Transactions",
+                    "name": "Approve Cancellation",
                     "request": {
-                        "method": "GET",
+                        "method": "POST",
                         "header": [
                             {
                                 "key": "Accept",
+                                "value": "application/vnd.api+json"
+                            },
+                            {
+                                "key": "Content-Type",
                                 "value": "application/vnd.api+json"
                             },
                             {
@@ -4637,39 +4641,51 @@
                             }
                         ],
                         "url": {
-                            "raw": "{{base_url}}/api/v1/donation-transactions",
+                            "raw": "{{base_url}}/api/v1/donation-transaction-cancellations/{{donation_transaction_cancellation_id}}/approve",
                             "host": [
                                 "{{base_url}}"
                             ],
                             "path": [
                                 "api",
                                 "v1",
-                                "donation-transactions"
-                            ],
-                            "query": [
-                                [
-                                    "filter[source]",
-                                    "program"
-                                ],
-                                [
-                                    "filter[status]",
-                                    "success"
-                                ],
-                                [
-                                    "filter[search]",
-                                    ""
-                                ],
-                                [
-                                    "page[number]",
-                                    "1"
-                                ],
-                                [
-                                    "page[size]",
-                                    "15"
-                                ]
+                                "donation-transaction-cancellations",
+                                "{{donation_transaction_cancellation_id}}",
+                                "approve"
                             ]
-                        },
-                        "description": "Transaksi Penghimpunan dalam scope unit user (BR-PHM-01). Filter: source, status, search, donatur_id, recorded_by."
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Bulk Verify Donation Transactions",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/vnd.api+json"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/vnd.api+json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/donation-transactions/verifications",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "donation-transactions",
+                                "verifications"
+                            ]
+                        }
                     },
                     "response": []
                 },
@@ -4697,15 +4713,8 @@
                                 "v1",
                                 "donation-transactions",
                                 "campaign-options"
-                            ],
-                            "query": [
-                                [
-                                    "filter[organization_unit_id]",
-                                    "{{organization_unit_id}}"
-                                ]
                             ]
-                        },
-                        "description": "Campaign aktif dari Program milik unit pencatat dan unit di atasnya (BR-PHM-18), beserta Jenis Dana terkunci bila Program berkategori. meta.fund_types = pilihan Jenis Dana manual."
+                        }
                     },
                     "response": []
                 },
@@ -4733,7 +4742,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\n  \"data\": {\n    \"type\": \"donation-transactions\",\n    \"attributes\": {\n      \"organization_unit_id\": \"{{organization_unit_id}}\",\n      \"donatur_id\": \"{{donatur_id}}\",\n      \"campaign_id\": null,\n      \"donatur_category_id\": \"{{donatur_category_id}}\",\n      \"amount\": \"150000\",\n      \"received_date\": \"2026-12-22\",\n      \"payment_method_id\": \"{{payment_method_id}}\",\n      \"receiving_account_id\": null,\n      \"is_anonymous\": false,\n      \"notes\": \"Infaq via kantor\"\n    }\n  }\n}"
+                            "raw": "{\n  \"data\": {\n    \"type\": \"donation-transactions\",\n    \"attributes\": {\n      \"donatur_id\": 1,\n      \"donatur_category_id\": 3,\n      \"amount\": 150000,\n      \"received_date\": \"2026-12-20\",\n      \"payment_method_id\": 1,\n      \"is_anonymous\": true,\n      \"campaign_id\": 1,\n      \"notes\": \"Titipan jamaah\"\n    }\n  }\n}"
                         },
                         "url": {
                             "raw": "{{base_url}}/api/v1/donation-transactions",
@@ -4745,8 +4754,226 @@
                                 "v1",
                                 "donation-transactions"
                             ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Donation Transaction Summary",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/vnd.api+json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/donation-transactions/summary",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "donation-transactions",
+                                "summary"
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "List Donation Transactions",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/vnd.api+json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/donation-transactions",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "donation-transactions"
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "List My Transactions (Android)",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/vnd.api+json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/donation-transactions/mine",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "donation-transactions",
+                                "mine"
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "List Open Cancellations",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/vnd.api+json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/donation-transaction-cancellations",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "donation-transaction-cancellations"
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Payment Options (Android)",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/vnd.api+json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/donation-transactions/payment-options",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "donation-transactions",
+                                "payment-options"
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Reject Cancellation",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/vnd.api+json"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/vnd.api+json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/donation-transaction-cancellations/{{donation_transaction_cancellation_id}}/reject",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "donation-transaction-cancellations",
+                                "{{donation_transaction_cancellation_id}}",
+                                "reject"
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Request Cancellation",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/vnd.api+json"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/vnd.api+json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Idempotency-Key",
+                                "value": "{{$guid}}"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"data\": {\n    \"type\": \"donation-transaction-cancellations\",\n    \"attributes\": {\n      \"reason\": \"Salah input nominal\"\n    }\n  }\n}"
                         },
-                        "description": "Catat Transaksi Program (FR-PHM-06). Tidak ada edit/hapus (ADR 0003). Non-tunai wajib receiving_account_id yang usable untuk unit."
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/donation-transactions/{{donation_transaction_id}}/cancellations",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "donation-transactions",
+                                "{{donation_transaction_id}}",
+                                "cancellations"
+                            ]
+                        }
                     },
                     "response": []
                 },
@@ -4775,8 +5002,41 @@
                                 "donation-transactions",
                                 "{{donation_transaction_id}}"
                             ]
-                        },
-                        "description": "Detail transaksi termasuk riwayat Pengajuan Batal di included."
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Verify Donation Transaction",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/vnd.api+json"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/vnd.api+json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/donation-transactions/{{donation_transaction_id}}/verification",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "donation-transactions",
+                                "{{donation_transaction_id}}",
+                                "verification"
+                            ]
+                        }
                     },
                     "response": []
                 },
@@ -4811,7 +5071,7 @@
                                 "proof"
                             ]
                         },
-                        "description": "multipart/form-data field `proof` (jpg/png/pdf). Hanya pencatat, sekali saja (409 bila sudah ada)."
+                        "description": "multipart/form-data, field `proof` (jpg/png/pdf). Hanya pencatat, sekali saja (409 bila sudah ada)."
                     },
                     "response": []
                 },
@@ -4842,8 +5102,7 @@
                                 "proof",
                                 "download"
                             ]
-                        },
-                        "description": "Unduh bukti transfer (disk privat)."
+                        }
                     },
                     "response": []
                 }
@@ -4853,7 +5112,7 @@
             "name": "Zisco Containers",
             "item": [
                 {
-                    "name": "List Zisco Containers",
+                    "name": "Container History",
                     "request": {
                         "method": "GET",
                         "header": [
@@ -4867,6 +5126,48 @@
                             }
                         ],
                         "url": {
+                            "raw": "{{base_url}}/api/v1/zisco-containers/{{zisco_container_id}}/history",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "zisco-containers",
+                                "{{zisco_container_id}}",
+                                "history"
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Create Kotak Amal",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/vnd.api+json"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/vnd.api+json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Idempotency-Key",
+                                "value": "{{$guid}}"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"data\": {\n    \"type\": \"zisco-containers\",\n    \"attributes\": {\n      \"type\": \"kotak_amal\",\n      \"donatur_id\": 3,\n      \"organization_unit_id\": 4,\n      \"placed_at\": \"2026-12-22\",\n      \"pickup_interval_days\": 14\n    }\n  }\n}"
+                        },
+                        "url": {
                             "raw": "{{base_url}}/api/v1/zisco-containers",
                             "host": [
                                 "{{base_url}}"
@@ -4875,31 +5176,48 @@
                                 "api",
                                 "v1",
                                 "zisco-containers"
-                            ],
-                            "query": [
-                                [
-                                    "filter[type]",
-                                    "pundi"
-                                ],
-                                [
-                                    "filter[status]",
-                                    "active"
-                                ],
-                                [
-                                    "filter[search]",
-                                    ""
-                                ],
-                                [
-                                    "page[number]",
-                                    "1"
-                                ],
-                                [
-                                    "page[size]",
-                                    "15"
-                                ]
                             ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Create Pundi Sedekah",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/vnd.api+json"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/vnd.api+json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Idempotency-Key",
+                                "value": "{{$guid}}"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"data\": {\n    \"type\": \"zisco-containers\",\n    \"attributes\": {\n      \"type\": \"pundi\",\n      \"donatur_id\": 1,\n      \"organization_unit_id\": 4,\n      \"placed_at\": \"2026-12-22\",\n      \"preferred_amil_id\": 1,\n      \"location_note\": \"Di meja kasir\"\n    }\n  }\n}"
                         },
-                        "description": "Pundi Sedekah & Kotak Amal dalam scope unit. Filter: type, status, donatur_id, organization_unit_id, preferred_amil_id, search."
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/zisco-containers",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "zisco-containers"
+                            ]
+                        }
                     },
                     "response": []
                 },
@@ -4929,18 +5247,75 @@
                                 "collector-options"
                             ],
                             "query": [
-                                [
-                                    "filter[organization_unit_id]",
-                                    "{{organization_unit_id}}"
-                                ]
+                                {
+                                    "key": "filter[organization_unit_id]",
+                                    "value": "{unit_id}"
+                                }
                             ]
-                        },
-                        "description": "Amil dengan amanah aktif di unit dan turunannya (calon Petugas Langganan)."
+                        }
                     },
                     "response": []
                 },
                 {
-                    "name": "Create Pundi Sedekah",
+                    "name": "List Container Pickup Schedules",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/vnd.api+json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/zisco-containers/{{zisco_container_id}}/pickup-schedules",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "zisco-containers",
+                                "{{zisco_container_id}}",
+                                "pickup-schedules"
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "List Zisco Containers",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/vnd.api+json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/zisco-containers",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "zisco-containers"
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Mark Zisco Container Lost or Damaged",
                     "request": {
                         "method": "POST",
                         "header": [
@@ -4963,20 +5338,21 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\n  \"data\": {\n    \"type\": \"zisco-containers\",\n    \"attributes\": {\n      \"type\": \"pundi\",\n      \"donatur_id\": \"{{donatur_id}}\",\n      \"organization_unit_id\": \"{{organization_unit_id}}\",\n      \"pickup_interval_days\": 30,\n      \"preferred_amil_id\": null,\n      \"placed_at\": \"2026-12-22\",\n      \"location_note\": \"Di ruang tamu\"\n    }\n  }\n}"
+                            "raw": "{\n  \"data\": {\n    \"type\": \"zisco-containers\",\n    \"attributes\": {\n      \"status_note\": \"Kotak rusak terkena banjir\"\n    },\n    \"id\": \"1\"\n  }\n}"
                         },
                         "url": {
-                            "raw": "{{base_url}}/api/v1/zisco-containers",
+                            "raw": "{{base_url}}/api/v1/zisco-containers/{{zisco_container_id}}/mark-lost",
                             "host": [
                                 "{{base_url}}"
                             ],
                             "path": [
                                 "api",
                                 "v1",
-                                "zisco-containers"
+                                "zisco-containers",
+                                "{{zisco_container_id}}",
+                                "mark-lost"
                             ]
-                        },
-                        "description": "Kode PS-000001 dibuat otomatis. Kotak Amal: type=kotak_amal, Donatur wajib bukan Individu."
+                        }
                     },
                     "response": []
                 },
@@ -5029,7 +5405,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\n  \"data\": {\n    \"type\": \"zisco-containers\",\n    \"id\": \"{{zisco_container_id}}\",\n    \"attributes\": {\n      \"pickup_interval_days\": 14,\n      \"preferred_amil_id\": \"{{amil_id}}\",\n      \"location_note\": \"Di meja kasir\"\n    }\n  }\n}"
+                            "raw": "{\n  \"data\": {\n    \"type\": \"zisco-containers\",\n    \"attributes\": {\n      \"pickup_interval_days\": 15,\n      \"preferred_amil_id\": 1,\n      \"location_note\": \"Teras rumah\"\n    },\n    \"id\": \"1\"\n  }\n}"
                         },
                         "url": {
                             "raw": "{{base_url}}/api/v1/zisco-containers/{{zisco_container_id}}",
@@ -5042,8 +5418,7 @@
                                 "zisco-containers",
                                 "{{zisco_container_id}}"
                             ]
-                        },
-                        "description": "Hanya pickup_interval_days, preferred_amil_id, location_note. 409 bila sudah tidak aktif."
+                        }
                     },
                     "response": []
                 },
@@ -5063,11 +5438,15 @@
                             {
                                 "key": "Authorization",
                                 "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Idempotency-Key",
+                                "value": "{{$guid}}"
                             }
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\n  \"data\": {\n    \"type\": \"zisco-containers\",\n    \"id\": \"{{zisco_container_id}}\",\n    \"attributes\": {\n      \"status_note\": \"Donatur pindah rumah\"\n    }\n  }\n}"
+                            "raw": "{\n  \"data\": {\n    \"type\": \"zisco-containers\",\n    \"attributes\": {\n      \"status_note\": \"Donatur pindah rumah\"\n    },\n    \"id\": \"1\"\n  }\n}"
                         },
                         "url": {
                             "raw": "{{base_url}}/api/v1/zisco-containers/{{zisco_container_id}}/withdraw",
@@ -5081,13 +5460,17 @@
                                 "{{zisco_container_id}}",
                                 "withdraw"
                             ]
-                        },
-                        "description": "Status Ditarik, tidak bisa kembali Aktif."
+                        }
                     },
                     "response": []
-                },
+                }
+            ]
+        },
+        {
+            "name": "Pickup Schedules",
+            "item": [
                 {
-                    "name": "Mark Zisco Container Lost or Damaged",
+                    "name": "Assign Pickup Collector",
                     "request": {
                         "method": "POST",
                         "header": [
@@ -5106,22 +5489,336 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\n  \"data\": {\n    \"type\": \"zisco-containers\",\n    \"id\": \"{{zisco_container_id}}\",\n    \"attributes\": {\n      \"status_note\": \"Kotak rusak\"\n    }\n  }\n}"
+                            "raw": "{\n  \"data\": {\n    \"type\": \"pickup-schedules\",\n    \"attributes\": {\n      \"amil_id\": 1\n    },\n    \"id\": \"1\"\n  }\n}"
                         },
                         "url": {
-                            "raw": "{{base_url}}/api/v1/zisco-containers/{{zisco_container_id}}/mark-lost",
+                            "raw": "{{base_url}}/api/v1/pickup-schedules/{{pickup_schedule_id}}/assign",
                             "host": [
                                 "{{base_url}}"
                             ],
                             "path": [
                                 "api",
                                 "v1",
-                                "zisco-containers",
-                                "{{zisco_container_id}}",
-                                "mark-lost"
+                                "pickup-schedules",
+                                "{{pickup_schedule_id}}",
+                                "assign"
                             ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Bulk Assign Pickup Collector",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/vnd.api+json"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/vnd.api+json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"data\": {\n    \"type\": \"pickup-schedule-assignments\",\n    \"attributes\": {\n      \"amil_id\": 1,\n      \"pickup_schedule_ids\": [\n        1,\n        2,\n        3,\n        4,\n        5\n      ]\n    }\n  }\n}"
                         },
-                        "description": "Status Hilang/Rusak, tidak bisa kembali Aktif."
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/pickup-schedules/bulk-assign",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "pickup-schedules",
+                                "bulk-assign"
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Create Manual Pickup Schedule",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/vnd.api+json"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/vnd.api+json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Idempotency-Key",
+                                "value": "{{$guid}}"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"data\": {\n    \"type\": \"pickup-schedules\",\n    \"attributes\": {\n      \"zisco_container_id\": 1,\n      \"scheduled_date\": \"2026-12-25\",\n      \"amil_id\": 1\n    }\n  }\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/pickup-schedules",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "pickup-schedules"
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "List My Schedules (Android)",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/vnd.api+json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/pickup-schedules/mine",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "pickup-schedules",
+                                "mine"
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "List Pickup Schedules",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/vnd.api+json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/pickup-schedules",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "pickup-schedules"
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "My Schedule Detail (Android)",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/vnd.api+json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/pickup-schedules/mine/{{pickup_schedule_id}}",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "pickup-schedules",
+                                "mine",
+                                "{{pickup_schedule_id}}"
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "My Schedule Summary (Android)",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/vnd.api+json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/pickup-schedules/mine/summary",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "pickup-schedules",
+                                "mine",
+                                "summary"
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Record Pickup Correction",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/vnd.api+json"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/vnd.api+json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Idempotency-Key",
+                                "value": "{{$guid}}"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"data\": {\n    \"type\": \"pickup-corrections\",\n    \"attributes\": {\n      \"amount\": 175000,\n      \"notes\": \"Salah hitung, seharusnya Rp175.000\"\n    }\n  }\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/pickup-schedules/{{pickup_schedule_id}}/corrections",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "pickup-schedules",
+                                "{{pickup_schedule_id}}",
+                                "corrections"
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Record Pickup Result",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/vnd.api+json"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/vnd.api+json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Idempotency-Key",
+                                "value": "{{$guid}}"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"data\": {\n    \"type\": \"pickup-results\",\n    \"attributes\": {\n      \"outcome\": \"completed\",\n      \"collected_amount\": 150000,\n      \"collected_date\": \"2026-12-22\"\n    }\n  }\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/pickup-schedules/{{pickup_schedule_id}}/result",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "pickup-schedules",
+                                "{{pickup_schedule_id}}",
+                                "result"
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Reschedule Pickup Schedule",
+                    "request": {
+                        "method": "PATCH",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/vnd.api+json"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/vnd.api+json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"data\": {\n    \"type\": \"pickup-schedules\",\n    \"attributes\": {\n      \"scheduled_date\": \"2026-12-24\"\n    },\n    \"id\": \"1\"\n  }\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/pickup-schedules/{{pickup_schedule_id}}",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "pickup-schedules",
+                                "{{pickup_schedule_id}}"
+                            ]
+                        }
                     },
                     "response": []
                 }
@@ -8232,6 +8929,84 @@
                                 "download"
                             ]
                         }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Quick Outlet Options",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/vnd.api+json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/donaturs/quick-outlet-options",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "donaturs",
+                                "quick-outlet-options"
+                            ],
+                            "query": [
+                                {
+                                    "key": "filter[organization_unit_id]",
+                                    "value": "{{organization_unit_id}}"
+                                }
+                            ]
+                        },
+                        "description": "Gerai aktif dalam scope user di bawah unit pencatat. meta.fixed=true bila unit pencatat adalah Gerai."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Quick Create Donatur",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/vnd.api+json"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/vnd.api+json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Idempotency-Key",
+                                "value": "{{$guid}}"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"data\": {\n    \"type\": \"donaturs\",\n    \"attributes\": {\n      \"name\": \"Toko Berkah\",\n      \"phone\": \"081234567890\",\n      \"donatur_type_id\": \"1\",\n      \"donatur_category_ids\": [\n        \"1\"\n      ],\n      \"outlet_id\": null,\n      \"organization_unit_id\": \"{{organization_unit_id}}\"\n    }\n  }\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/donaturs/quick",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "donaturs",
+                                "quick"
+                            ]
+                        },
+                        "description": "Tambah Donatur cepat dari form transaksi / Pundi-Kotak (FR-PHM-06). Field minimal; alamat dilengkapi nanti."
                     },
                     "response": []
                 }

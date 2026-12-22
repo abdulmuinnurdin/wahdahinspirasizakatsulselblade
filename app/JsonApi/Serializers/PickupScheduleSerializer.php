@@ -30,6 +30,8 @@ final class PickupScheduleSerializer
                 // Alasan sistem disimpan sebagai translation key (BR-PHM-07), dirender sesuai bahasa.
                 'postponed_reason' => $systemPostponed ? __($schedule->postponed_reason) : $schedule->postponed_reason,
                 'is_system_postponed' => $systemPostponed,
+                // History Pundi/Kotak: jumlah transaksi jadwal ini (hasil + koreksi, BR-PHM-28), bila di-load withCount.
+                ...self::transactionCounts($schedule),
                 'created_at' => $schedule->created_at?->toIso8601String(),
                 'created_at_formatted' => ApiFormat::datetime($schedule->created_at),
             ],
@@ -91,6 +93,10 @@ final class PickupScheduleSerializer
             if ($schedule->relationLoaded('amil') && $schedule->amil) {
                 $included['amils:'.$schedule->amil_id] = ZiscoContainerSerializer::amil($schedule->amil);
             }
+
+            if ($schedule->relationLoaded('collectedByAmil') && $schedule->collectedByAmil) {
+                $included['amils:'.$schedule->collected_by_amil_id] = ZiscoContainerSerializer::amil($schedule->collectedByAmil);
+            }
         }
 
         return array_values($included);
@@ -111,6 +117,21 @@ final class PickupScheduleSerializer
                 'donatur' => ['data' => ['type' => 'donaturs', 'id' => (string) $container->donatur_id]],
                 'organization-unit' => ['data' => ['type' => 'organization-units', 'id' => (string) $container->organization_unit_id]],
             ],
+        ];
+    }
+
+    /** @return array<string, int> */
+    private static function transactionCounts(PickupSchedule $schedule): array
+    {
+        $attributes = $schedule->getAttributes();
+
+        if (! array_key_exists('transaction_count', $attributes)) {
+            return [];
+        }
+
+        return [
+            'transaction_count' => (int) $attributes['transaction_count'],
+            'counted_transaction_count' => (int) ($attributes['counted_transaction_count'] ?? 0),
         ];
     }
 
