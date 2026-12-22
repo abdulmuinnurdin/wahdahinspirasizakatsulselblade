@@ -182,7 +182,7 @@
                 <a href="#" class="material-ripple"><i class="material-icons">account_balance_wallet</i>
                     {{ __('penghimpunan.menu') }}<span class="fa arrow"></span></a>
                 <ul class="nav nav-second-level">
-                    <li class="{{ request()->routeIs(['penghimpunan.pundi.*', 'penghimpunan.kotak-amal.*']) ? 'active' : '' }}">
+                    <li class="{{ request()->routeIs(['penghimpunan.pundi.*', 'penghimpunan.kotak-amal.*', 'penghimpunan.pickup-schedules.*']) ? 'active' : '' }}">
                         <a href="#">{{ __('penghimpunan.zisco.menu') }} <span class="fa arrow"></span></a>
                         <ul class="nav nav-third-level">
                             <li class="{{ request()->routeIs('penghimpunan.pundi.*') ? 'active' : '' }}"><a
@@ -190,6 +190,9 @@
                             </li>
                             <li class="{{ request()->routeIs('penghimpunan.kotak-amal.*') ? 'active' : '' }}"><a
                                     href="{{ route('penghimpunan.kotak-amal.index') }}">{{ __('penghimpunan.zisco.kotak_amal.entity') }}</a>
+                            </li>
+                            <li class="{{ request()->routeIs('penghimpunan.pickup-schedules.*') ? 'active' : '' }}"><a
+                                    href="{{ route('penghimpunan.pickup-schedules.index') }}">{{ __('penghimpunan.pickup_schedules.menu') }}</a>
                             </li>
                         </ul>
                     </li>
