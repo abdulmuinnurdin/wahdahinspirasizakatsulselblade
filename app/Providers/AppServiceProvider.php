@@ -87,8 +87,10 @@ use App\Policies\Role\RolePolicy;
 use App\Policies\User\UserPolicy;
 use App\Policies\UserAccess\UserAccessPolicy;
 use App\Policies\ZiscoContainer\ZiscoContainerPolicy;
+use Illuminate\Auth\Events\Lockout;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Http\Exceptions\ThrottleRequestsException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\RateLimiter;
@@ -178,7 +180,13 @@ class AppServiceProvider extends ServiceProvider
             return Limit::perMinutes(
                 config('rate-limit.login.decay_minutes'),
                 config('rate-limit.login.max_attempts'),
-            )->by($key);
+            )->by($key)->response(function (Request $request, array $headers) {
+                // Lockout login API dicatat lewat event yang sama dengan web (AC-ACT-01).
+                // Melempar exception bawaan supaya response 429 tidak berubah.
+                event(new Lockout($request));
+
+                throw new ThrottleRequestsException('Too Many Attempts.', null, $headers);
+            });
         });
 
         // Key by challenge token (bukan IP saja) — penyerang dengan password valid yang

@@ -8,6 +8,7 @@ use App\Actions\Auth\TwoFactor\VerifyTwoFactorChallengeAction;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\LoginRequest;
 use App\Http\Requests\Api\TwoFactorChallengeRequest;
+use App\Http\Services\AuthActivityRecorder;
 use App\JsonApi\JsonApi;
 use App\JsonApi\Serializers\UserSerializer;
 use App\Support\TraceId;
@@ -51,8 +52,11 @@ class AuthController extends Controller
         ));
     }
 
-    public function twoFactorChallenge(TwoFactorChallengeRequest $request, VerifyTwoFactorChallengeAction $verifyTwoFactorChallengeAction)
-    {
+    public function twoFactorChallenge(
+        TwoFactorChallengeRequest $request,
+        VerifyTwoFactorChallengeAction $verifyTwoFactorChallengeAction,
+        AuthActivityRecorder $authActivityRecorder,
+    ) {
         $result = $verifyTwoFactorChallengeAction->handle(
             $request->validated('data.attributes.challenge_token'),
             'api',
@@ -67,6 +71,9 @@ class AuthController extends Controller
         }
 
         $token = $result['user']->createToken($result['device_name'] ?? 'api')->plainTextToken;
+
+        // Satu-satunya auth.login.succeeded untuk login API ber-2FA, setelah kode benar (AC-ACT-02).
+        $authActivityRecorder->loginSucceeded($result['user'], AuthActivityRecorder::VIA_TWO_FACTOR);
 
         return JsonApi::response(JsonApi::document(
             UserSerializer::resource($result['user'], ['token' => $token, 'token_type' => 'Bearer']),
@@ -96,10 +103,13 @@ class AuthController extends Controller
         ));
     }
 
-    public function logout(Request $request)
+    public function logout(Request $request, AuthActivityRecorder $authActivityRecorder)
     {
         $traceId = TraceId::current();
         $userId = $request->user()->id;
+
+        // Dicatat sebelum token dihapus supaya identitas Pelaku tetap utuh (FR-ACT-02).
+        $authActivityRecorder->logout($request->user());
 
         $request->user()->currentAccessToken()->delete();
 
@@ -115,10 +125,12 @@ class AuthController extends Controller
      * OQ-LGN-04 (.prd/Fix/PRD-Login.md): cabut seluruh personal access token milik user,
      * termasuk token yang dipakai request ini — untuk kasus device hilang/dicuri.
      */
-    public function logoutAll(Request $request)
+    public function logoutAll(Request $request, AuthActivityRecorder $authActivityRecorder)
     {
         $traceId = TraceId::current();
         $user = $request->user();
+
+        $authActivityRecorder->logoutAll($user);
 
         $revokedCount = $user->tokens()->delete();
         // HP yang hilang/dicuri juga tidak boleh menerima Push lagi (PRD 21 Q8).
