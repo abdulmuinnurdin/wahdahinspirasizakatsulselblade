@@ -90,6 +90,28 @@ return [
         'decision_rejected' => 'Rejected',
     ],
 
+    // Shared filters & summary for every transaction list/history (FR-PHM-08, Q31).
+    'transaction_filters' => [
+        'date_from_label' => 'Received from',
+        'date_to_label' => 'Received until',
+        'unit_label' => 'Unit',
+        'unit_hint' => 'Includes every unit below it.',
+        'fund_type_label' => 'Fund Type',
+        'campaign_label' => 'Campaign',
+        'payment_method_label' => 'Payment Method',
+        'receiving_account_label' => 'Receiving Account',
+        'recorded_by_label' => 'Recorded by',
+        'source_label' => 'Source',
+        'source_program' => 'Program Transaction',
+        'source_zisco' => 'Zisco Transaction',
+        'summary_success' => 'Total Successful',
+        'summary_verified' => 'Total Verified',
+        'summary_cancelled' => 'Total Cancelled',
+        'summary_transactions' => 'transactions',
+        'summary_hint' => 'Follows the filters. Successful includes pending cancellation requests; Verified is part of Successful.',
+        'breakdown_toggle' => 'Breakdown by Fund Type and Method',
+        'summary_failed' => 'Failed to load the transaction summary.',
+    ],
 
     // Charity Jars & Charity Boxes (FR-PHM-03/04). For Charity Boxes, the donor is shown as "Location".
     'zisco' => [

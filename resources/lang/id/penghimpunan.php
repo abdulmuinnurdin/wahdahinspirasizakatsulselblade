@@ -90,6 +90,28 @@ return [
         'decision_rejected' => 'Ditolak',
     ],
 
+    // Filter & ringkasan bersama semua List/History transaksi (FR-PHM-08, Q31).
+    'transaction_filters' => [
+        'date_from_label' => 'Tanggal terima dari',
+        'date_to_label' => 'Tanggal terima sampai',
+        'unit_label' => 'Unit',
+        'unit_hint' => 'Termasuk semua unit di bawahnya.',
+        'fund_type_label' => 'Jenis Dana',
+        'campaign_label' => 'Campaign',
+        'payment_method_label' => 'Metode Pembayaran',
+        'receiving_account_label' => 'Rekening Penerimaan',
+        'recorded_by_label' => 'Pencatat',
+        'source_label' => 'Sumber',
+        'source_program' => 'Transaksi Program',
+        'source_zisco' => 'Transaksi Zisco',
+        'summary_success' => 'Total Berhasil',
+        'summary_verified' => 'Total Terverifikasi',
+        'summary_cancelled' => 'Total Dibatalkan',
+        'summary_transactions' => 'transaksi',
+        'summary_hint' => 'Mengikuti filter. Berhasil termasuk yang sedang Pengajuan Batal; Terverifikasi adalah bagian dari Berhasil.',
+        'breakdown_toggle' => 'Rincian per Jenis Dana dan Metode',
+        'summary_failed' => 'Gagal memuat ringkasan transaksi.',
+    ],
 
     // Pundi Sedekah & Kotak Amal (FR-PHM-03/04). Untuk Kotak Amal, Donatur tampil sebagai "Lokasi".
     'zisco' => [

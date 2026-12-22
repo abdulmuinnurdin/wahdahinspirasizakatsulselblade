@@ -31,13 +31,7 @@ class DonationTransactionController extends Controller
         );
         $page = max($request->integer('page.number', 1), 1);
 
-        $paginator = $service->list($request->user(), [
-            'source' => $this->whitelisted($request, 'source', self::SOURCES),
-            'status' => $this->whitelisted($request, 'status', DonationTransaction::STATUSES),
-            'donatur_id' => $request->integer('filter.donatur_id') ?: null,
-            'recorded_by' => $request->integer('filter.recorded_by') ?: null,
-            'search' => $request->string('filter.search')->toString() ?: null,
-        ], $size, $page);
+        $paginator = $service->list($request->user(), $this->filters($request), $size, $page);
 
         return JsonApi::response(JsonApi::document(
             DonationTransactionSerializer::collection($paginator->getCollection()),
@@ -46,6 +40,20 @@ class DonationTransactionController extends Controller
                 'included' => DonationTransactionSerializer::included($paginator->getCollection()),
             ],
         ));
+    }
+
+    /**
+     * Ringkasan total (FR-PHM-08) dengan filter yang sama persis dengan index, supaya halaman
+     * mana pun (Donasi Program, Verifikasi, History Pundi/Kotak/Donatur) cukup mengirim ulang
+     * query filter-nya. Dokumen meta-only: hasilnya agregat, bukan resource.
+     */
+    public function summary(Request $request, DonationTransactionService $service)
+    {
+        $this->authorize('viewAny', DonationTransaction::class);
+
+        return JsonApi::response(JsonApi::meta([
+            'summary' => $service->summary($request->user(), $this->filters($request)),
+        ]));
     }
 
     /**
@@ -114,6 +122,67 @@ class DonationTransactionController extends Controller
 
         return Storage::disk($donationTransaction->proof_disk)
             ->download($donationTransaction->proof_path, $donationTransaction->proof_original_name);
+    }
+
+    /**
+     * Filter FR-PHM-08 (Q31) bersama untuk index dan summary.
+     *
+     * @return array<string, mixed>
+     */
+    private function filters(Request $request): array
+    {
+        $campaign = $request->string('filter.campaign_id')->toString();
+
+        return [
+            'source' => $this->whitelisted($request, 'source', self::SOURCES),
+            'status' => $this->whitelistedList($request, 'status', DonationTransaction::STATUSES),
+            'verification' => $this->whitelisted($request, 'verification', DonationTransactionService::VERIFICATION_FILTERS),
+            'date_from' => $this->date($request, 'date_from'),
+            'date_to' => $this->date($request, 'date_to'),
+            'organization_unit_id' => $request->integer('filter.organization_unit_id') ?: null,
+            'donatur_id' => $request->integer('filter.donatur_id') ?: null,
+            'recorded_by' => $request->integer('filter.recorded_by') ?: null,
+            'donatur_category_id' => $request->integer('filter.donatur_category_id') ?: null,
+            'campaign_id' => $campaign === DonationTransactionService::FILTER_NONE
+                ? DonationTransactionService::FILTER_NONE
+                : ($request->integer('filter.campaign_id') ?: null),
+            'program_id' => $request->integer('filter.program_id') ?: null,
+            'payment_method_id' => $request->integer('filter.payment_method_id') ?: null,
+            'receiving_account_id' => $request->integer('filter.receiving_account_id') ?: null,
+            'zisco_container_id' => $request->integer('filter.zisco_container_id') ?: null,
+            'search' => $request->string('filter.search')->toString() ?: null,
+        ];
+    }
+
+    /** Daftar nilai dipisah koma, mis. `filter[status]=success,cancel_requested`. */
+    private function whitelistedList(Request $request, string $filter, array $allowed): array
+    {
+        $values = array_values(array_filter(array_map('trim', explode(',', $request->string("filter.{$filter}")->toString()))));
+
+        foreach ($values as $value) {
+            if (! in_array($value, $allowed, true)) {
+                throw new BadRequestHttpException(__('errors.donation_transaction.invalid_filter', ['filter' => $filter]));
+            }
+        }
+
+        return array_values(array_unique($values));
+    }
+
+    private function date(Request $request, string $filter): ?string
+    {
+        $value = $request->string("filter.{$filter}")->toString();
+
+        if ($value === '') {
+            return null;
+        }
+
+        $date = \DateTimeImmutable::createFromFormat('!Y-m-d', $value);
+
+        if (! $date || $date->format('Y-m-d') !== $value) {
+            throw new BadRequestHttpException(__('errors.donation_transaction.invalid_filter', ['filter' => $filter]));
+        }
+
+        return $value;
     }
 
     /** Nilai filter enum di luar whitelist ditolak 400 (msd-laravel-jsonapi), bukan diabaikan diam-diam. */

@@ -311,10 +311,11 @@ Route::middleware(EnforceJsonApi::class)
 
             // Transaksi Penghimpunan (.prd/feature/22-penghimpunan-transaksi.md FR-PHM-06/11).
             // SENGAJA tanpa PATCH/PUT/DELETE: transaksi tidak pernah diedit/dihapus (ADR 0003).
-            // /campaign-options didaftar SEBELUM /{donationTransaction} supaya tidak tertangkap wildcard.
+            // /campaign-options dan /summary didaftar SEBELUM /{donationTransaction} supaya tidak tertangkap wildcard.
             Route::get('/donation-transactions', [DonationTransactionController::class, 'index']);
             Route::post('/donation-transactions', [DonationTransactionController::class, 'store'])->middleware('idempotent');
             Route::get('/donation-transactions/campaign-options', [DonationTransactionController::class, 'campaignOptions']);
+            Route::get('/donation-transactions/summary', [DonationTransactionController::class, 'summary']);
             Route::get('/donation-transactions/{donationTransaction}', [DonationTransactionController::class, 'show'])->whereNumber('donationTransaction');
             Route::post('/donation-transactions/{donationTransaction}/proof', [DonationTransactionController::class, 'uploadProof'])->whereNumber('donationTransaction');
             Route::get('/donation-transactions/{donationTransaction}/proof/download', [DonationTransactionController::class, 'downloadProof'])->whereNumber('donationTransaction');
