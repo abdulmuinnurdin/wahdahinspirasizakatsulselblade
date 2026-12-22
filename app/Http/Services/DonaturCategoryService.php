@@ -3,12 +3,14 @@
 namespace App\Http\Services;
 
 use App\Http\Services\Concerns\CachesMasterDataList;
+use App\JsonApi\JsonApi;
 use App\Models\Donatur\Donatur;
 use App\Models\DonaturCategory\DonaturCategory;
 use App\Models\Program\Program;
 use App\Models\ProgramCampaign\ProgramCampaign;
 use App\Support\TraceId;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Http\Exceptions\HttpResponseException;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -75,6 +77,10 @@ class DonaturCategoryService
     {
         $traceId = TraceId::current();
 
+        if (array_key_exists('is_active', $attributes) && ! $attributes['is_active']) {
+            $this->ensureCanDeactivate($donaturCategory, 'UPDATE', 'update');
+        }
+
         $donaturCategory->update($attributes);
 
         Log::channel($this->channelLog)->info(
@@ -92,7 +98,28 @@ class DonaturCategoryService
 
     public function deactivate(DonaturCategory $donaturCategory): DonaturCategory
     {
+        $this->ensureCanDeactivate($donaturCategory, 'DEACTIVATE', 'deactivate');
+
         return $this->setActive($donaturCategory, false);
+    }
+
+    /** BR-DNT-24: kategori Jenis Dana (fund_type terisi) tidak boleh dinonaktifkan. */
+    private function ensureCanDeactivate(DonaturCategory $donaturCategory, string $action, string $function): void
+    {
+        if (! $donaturCategory->isFundType()) {
+            return;
+        }
+
+        $traceId = TraceId::current();
+
+        Log::channel($this->channelLog)->warning(
+            $this->headerLog.$action.' => '.$traceId.' => '.$function.' : REJECTED_FUND_TYPE',
+            ['trace_id' => $traceId, 'donatur_category_id' => $donaturCategory->id, 'fund_type' => $donaturCategory->fund_type]
+        );
+
+        throw new HttpResponseException(JsonApi::response(['errors' => [
+            JsonApi::error(409, 'Conflict', __('errors.donatur.category_fund_type_cannot_deactivate')),
+        ]], 409));
     }
 
     private function setActive(DonaturCategory $donaturCategory, bool $isActive): DonaturCategory

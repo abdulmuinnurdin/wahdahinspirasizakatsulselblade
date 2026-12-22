@@ -58,6 +58,7 @@ return [
         'type_inactive' => 'Donor type not found or inactive.',  // BR-DNT-01
         'business_field_required' => 'Business field is required for an entrepreneur occupation.',  // BR-DNT-09 / BR-MHK
         'category_inactive' => 'Donor category not found or inactive.',  // BR-DNT-16
+        'category_fund_type_cannot_deactivate' => 'This category is used as a fund type for fundraising transactions, so it cannot be deactivated.',  // BR-DNT-24
     ],
 
     'assignment' => [

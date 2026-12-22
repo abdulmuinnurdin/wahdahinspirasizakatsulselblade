@@ -7,11 +7,17 @@ use Illuminate\Database\Seeder;
 
 class DonaturCategorySeeder extends Seeder
 {
-    /** .prd/feature/14-master-donatur.md §16.3 — kategori awal. firstOrCreate supaya idempotent. */
+    /** .prd/feature/14-master-donatur.md §16.3 + §17 — kategori awal beserta fund_type. Idempotent. */
     public function run(): void
     {
-        foreach (['Zakat', 'Infaq Tidak Terikat', 'Infaq Terikat'] as $name) {
-            DonaturCategory::firstOrCreate(['name' => $name], ['is_active' => true]);
+        foreach (DonaturCategory::SEEDED as $name => $fundType) {
+            $category = DonaturCategory::firstOrCreate(['name' => $name], ['is_active' => true]);
+
+            // fund_type tidak fillable (§17); isi hanya kalau belum ada, tanpa menimpa.
+            if ($category->fund_type === null
+                && ! DonaturCategory::query()->where('fund_type', $fundType)->exists()) {
+                $category->forceFill(['fund_type' => $fundType])->save();
+            }
         }
 
         // DatabaseSeeder memakai WithoutModelEvents, jadi cache list tidak ter-forget otomatis.
