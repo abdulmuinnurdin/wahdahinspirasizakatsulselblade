@@ -27,6 +27,8 @@ Navbar icons, from left to right:
 
 ## 2. Sidebar Menu Order
 
+The menus you see depend on your role's permissions. If a menu is missing, ask an admin to add the permission.
+
 | Menu | Contents | Chapter |
 |---|---|---|
 | **Dashboard** | The first page after login | Dashboard and Profile |
