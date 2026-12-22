@@ -32,6 +32,25 @@ class PickupSchedulePolicy
             && $this->inScope($user, $schedule);
     }
 
+    /**
+     * "Jadwal saya" Android (FR-PHM-11 butir 1): user punya Amil dan permission petugas
+     * `pickup-schedule.record`. Tanpa syarat scope unit: datanya dibatasi pada penugasan.
+     */
+    public function viewAssignedAny(User $user): bool
+    {
+        return $user->amil?->id !== null
+            && $user->checkPermissionTo('pickup-schedule.record', self::GUARD);
+    }
+
+    /**
+     * Detail jadwal di Android: hanya jadwal yang petugasnya Amil milik user (sama dengan
+     * recordsOwn, tetapi juga untuk jadwal yang sudah selesai/ditunda).
+     */
+    public function viewAssigned(User $user, PickupSchedule $schedule): bool
+    {
+        return $this->viewAssignedAny($user) && $schedule->amil_id === $user->amil->id;
+    }
+
     /** Aksi tanpa jadwal tertentu: jadwal manual, bagi tugas massal, lookup petugas/Pundi-Kotak. */
     public function assignAny(User $user): bool
     {
