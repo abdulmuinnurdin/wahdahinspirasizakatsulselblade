@@ -3,6 +3,7 @@
 namespace App\Actions\Api\Auth;
 
 use App\Actions\Auth\TwoFactor\StartTwoFactorChallengeAction;
+use App\Http\Services\AuthActivityRecorder;
 use App\Models\User;
 use App\Support\EmailHash;
 use App\Support\TraceId;
@@ -26,7 +27,10 @@ final class AuthenticateUser
      */
     protected $channelLog = 'auth';
 
-    public function __construct(private readonly StartTwoFactorChallengeAction $startTwoFactorChallengeAction) {}
+    public function __construct(
+        private readonly StartTwoFactorChallengeAction $startTwoFactorChallengeAction,
+        private readonly AuthActivityRecorder $authActivityRecorder,
+    ) {}
 
     /**
      * @return array{two_factor_required: bool, user: ?User, token: ?string, method: ?string, challenge_token: ?string}
@@ -42,6 +46,9 @@ final class AuthenticateUser
                 $this->headerLog.'HANDLE => '.$traceId.' => handle : FAILED',
                 ['trace_id' => $traceId, 'user_id' => $user?->id, 'email_hash' => EmailHash::make($email), 'device_name' => $deviceName]
             );
+
+            // Login API tidak memicu event Laravel -> dicatat eksplisit (FR-ACT-02, BR-ACT-05).
+            $this->authActivityRecorder->loginFailed($user, $email);
 
             throw ValidationException::withMessages([
                 'data.attributes.email' => [__('errors.auth.invalid_credentials')],
@@ -71,6 +78,9 @@ final class AuthenticateUser
             $this->headerLog.'HANDLE => '.$traceId.' => handle : SUCCESS',
             ['trace_id' => $traceId, 'user_id' => $user->id, 'device_name' => $deviceName]
         );
+
+        // Hanya jalur tanpa 2FA; jalur 2FA dicatat di Api AuthController::twoFactorChallenge (AC-ACT-02).
+        $this->authActivityRecorder->loginSucceeded($user, AuthActivityRecorder::VIA_PASSWORD);
 
         return [
             'two_factor_required' => false,
