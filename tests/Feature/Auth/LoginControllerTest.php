@@ -37,6 +37,22 @@ class LoginControllerTest extends TestCase
             ->assertViewIs('auth.login');
     }
 
+    /** §25 D-06 (.prd/feature/09-audit-trail.md): pemberitahuan pencatatan aktivitas. */
+    public function test_login_page_shows_audit_notice_in_indonesian_by_default(): void
+    {
+        $this->get('/login')
+            ->assertOk()
+            ->assertSeeText('Aktivitas Anda di aplikasi ini dicatat untuk keperluan audit.');
+    }
+
+    public function test_login_page_shows_audit_notice_in_english_when_locale_is_en(): void
+    {
+        $this->withSession(['locale' => 'en'])
+            ->get('/login')
+            ->assertOk()
+            ->assertSeeText('Your activity in this application is recorded for audit purposes.');
+    }
+
     public function test_authenticated_user_is_redirected_away_from_login_page(): void
     {
         $this->actingAs($this->createUser())

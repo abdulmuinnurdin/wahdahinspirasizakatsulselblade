@@ -56,6 +56,10 @@
                         </div>
                     </div>
                 </form>
+
+                <p class="text-muted small m-t-10 m-b-0">
+                    <i class="fa fa-info-circle"></i> {{ __('Your activity in this application is recorded for audit purposes.') }}
+                </p>
             </div>
         </div>
         <div id="bottom_text">
