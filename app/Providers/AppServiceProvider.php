@@ -19,6 +19,7 @@ use App\Models\City\City;
 use App\Models\Country\Country;
 use App\Models\DistributionType\DistributionType;
 use App\Models\DocumentType\DocumentType;
+use App\Models\DonationTransaction\DonationTransaction;
 use App\Models\Donatur\Donatur;
 use App\Models\DonaturCategory\DonaturCategory;
 use App\Models\DonaturType\DonaturType;
@@ -55,6 +56,7 @@ use App\Policies\City\CityPolicy;
 use App\Policies\Country\CountryPolicy;
 use App\Policies\DistributionType\DistributionTypePolicy;
 use App\Policies\DocumentType\DocumentTypePolicy;
+use App\Policies\DonationTransaction\DonationTransactionPolicy;
 use App\Policies\Donatur\DonaturPolicy;
 use App\Policies\DonaturCategory\DonaturCategoryPolicy;
 use App\Policies\DonaturType\DonaturTypePolicy;
@@ -153,6 +155,7 @@ class AppServiceProvider extends ServiceProvider
         Gate::policy(Program::class, ProgramPolicy::class);
         Gate::policy(ProgramCampaign::class, ProgramCampaignPolicy::class);
         Gate::policy(ProgramDisbursement::class, ProgramDisbursementPolicy::class);
+        Gate::policy(DonationTransaction::class, DonationTransactionPolicy::class);
 
         Gate::define('log-viewer', function ($user) {
             return in_array($user->email, [

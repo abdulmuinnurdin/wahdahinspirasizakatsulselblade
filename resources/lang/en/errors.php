@@ -70,6 +70,21 @@ return [
         'payment_method_invalid' => 'The payment method must be non-cash and active.',  // BR-PHM-01/03
     ],
 
+    'donation_transaction' => [
+        'choose_unit' => 'Choose the owning unit, because you have no active assignment.',  // BR-PHM-02
+        'unit_out_of_scope' => 'This unit is outside your access scope.',  // BR-PHM-01
+        'donatur_invalid' => 'The donor was not found or is outside your access scope.',  // BR-PHM-17
+        'campaign_invalid' => 'The campaign is not active or does not belong to a Program of this unit or the units above it.',  // BR-PHM-18
+        'fund_type_locked' => 'The fund type follows the category of this campaign\'s Program and cannot be changed.',  // BR-PHM-19
+        'fund_type_invalid' => 'Invalid fund type. With a campaign choose Zakat or Restricted Infaq; without a campaign choose Zakat or Unrestricted Infaq.',  // BR-PHM-19
+        'payment_method_invalid' => 'The payment method was not found or is inactive.',  // BR-PHM-03
+        'cash_without_account' => 'The Cash method does not use a receiving account.',  // BR-PHM-03
+        'receiving_account_invalid' => 'Choose an active receiving account with the same method, owned by the transaction unit or a unit above it.',  // BR-PHM-04/22
+        'proof_already_attached' => 'A transfer proof is already attached and cannot be replaced.',  // BR-PHM-22, ADR 0003
+        'proof_on_cancelled' => 'A cancelled transaction cannot receive a transfer proof.',  // BR-PHM-22
+        'invalid_filter' => 'Unknown value for filter :filter.',
+    ],
+
     'assignment' => [
         'no_membership' => 'The Amil does not have an active membership yet.',  // BR-MEM-06
         'position_not_eligible' => 'This position is not allowed for the target organization unit level.',  // BR-POS-04
