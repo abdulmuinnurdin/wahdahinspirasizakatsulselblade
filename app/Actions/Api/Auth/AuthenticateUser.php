@@ -4,6 +4,7 @@ namespace App\Actions\Api\Auth;
 
 use App\Actions\Auth\TwoFactor\StartTwoFactorChallengeAction;
 use App\Models\User;
+use App\Support\EmailHash;
 use App\Support\TraceId;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
@@ -39,7 +40,7 @@ final class AuthenticateUser
         if (! $user || ! Hash::check($password, $user->password)) {
             Log::channel($this->channelLog)->warning(
                 $this->headerLog.'HANDLE => '.$traceId.' => handle : FAILED',
-                ['trace_id' => $traceId, 'email' => $email, 'device_name' => $deviceName]
+                ['trace_id' => $traceId, 'user_id' => $user?->id, 'email_hash' => EmailHash::make($email), 'device_name' => $deviceName]
             );
 
             throw ValidationException::withMessages([
