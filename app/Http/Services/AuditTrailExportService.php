@@ -85,11 +85,19 @@ class AuditTrailExportService
         return $response;
     }
 
-    /** @param  array<string, string|int|null>  $filters */
+    /**
+     * Nama file memuat rentang tanggal; export lewat trace ID tanpa tanggal (§25 D-15) memakai
+     * trace ID yang sudah tervalidasi UUID.
+     *
+     * @param  array<string, string|int|null>  $filters
+     */
     private function fileName(string $prefix, array $filters): string
     {
         $source = ($filters['source'] ?? null) === 'archive' ? '-archive' : '';
+        $scope = filled($filters['date_from'] ?? null)
+            ? "{$filters['date_from']}_{$filters['date_to']}"
+            : "trace-{$filters['trace_id']}";
 
-        return "{$prefix}{$source}_{$filters['date_from']}_{$filters['date_to']}.xlsx";
+        return "{$prefix}{$source}_{$scope}.xlsx";
     }
 }

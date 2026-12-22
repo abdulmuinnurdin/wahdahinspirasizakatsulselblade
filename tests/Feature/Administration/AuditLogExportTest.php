@@ -125,6 +125,67 @@ class AuditLogExportTest extends TestCase
         Excel::assertDownloaded('audit-changes_2026-11-01_2026-12-01.xlsx');
     }
 
+    /** §25 D-15: tautan trace mengosongkan tanggal di halaman; export dari keadaan itu tetap jalan. */
+    public function test_trace_export_without_date_range_contains_only_that_trace_on_both_tabs(): void
+    {
+        Excel::fake();
+        $traceId = '0d8a3b6e-7f21-4c55-9a0e-5b4c3d2e1f00';
+        UserActivityLog::factory()->create(['activity' => 'trace.old', 'trace_id' => $traceId, 'created_at' => '2026-06-01 02:00:00']);
+        UserActivityLog::factory()->create(['activity' => 'trace.other']);
+        AuditLog::factory()->create(['event' => 'trace.old', 'trace_id' => $traceId, 'created_at' => '2026-06-01 02:00:00']);
+        AuditLog::factory()->create(['event' => 'trace.other']);
+        $user = $this->exporter();
+
+        $this->exportActivities($user, 'filter[trace_id]='.$traceId)->assertOk();
+        $this->exportChanges($user, 'filter[trace_id]='.$traceId)->assertOk();
+
+        Excel::assertDownloaded("audit-activities_trace-{$traceId}.xlsx", function (UserActivityLogExport $export) {
+            $this->assertSame(['trace.old'], $export->query()->pluck('activity')->all());
+
+            return true;
+        });
+        Excel::assertDownloaded("audit-changes_trace-{$traceId}.xlsx", function (AuditLogExport $export) {
+            $this->assertSame(['trace.old'], $export->query()->pluck('event')->all());
+
+            return true;
+        });
+        $exports = UserActivityLog::query()->where('activity', 'audit.exported')->get();
+        $this->assertCount(2, $exports);
+        $this->assertSame([['trace_id'], ['trace_id']], $exports->pluck('metadata.filters')->all());
+        $this->assertSame([1, 1], $exports->pluck('metadata.export_rows')->all());
+    }
+
+    public function test_trace_export_with_dates_keeps_the_range_rules(): void
+    {
+        Excel::fake();
+        $trace = 'filter[trace_id]=0d8a3b6e-7f21-4c55-9a0e-5b4c3d2e1f00';
+        $user = $this->exporter('id');
+
+        $this->exportChanges($user, $trace.'&filter[date_from]=2026-12-01')
+            ->assertStatus(422)
+            ->assertJsonValidationErrors(['filter.date_to' => 'Isi Dari Tanggal dan Sampai Tanggal sebelum export (maksimal 31 hari).']);
+        $this->exportActivities($user, $trace.'&filter[date_to]=2026-12-01')
+            ->assertStatus(422)
+            ->assertJsonValidationErrors(['filter.date_from']);
+        $this->exportActivities($user, $trace.'&filter[date_from]=2026-11-01&filter[date_to]=2026-12-02')
+            ->assertStatus(422)
+            ->assertJsonValidationErrors(['filter.date_to' => 'Rentang tanggal export maksimal 31 hari.']);
+
+        $this->exportChanges($user, $trace.'&'.self::RANGE)->assertOk();
+        Excel::assertDownloaded(self::CHANGES_FILE);
+    }
+
+    public function test_trace_export_with_invalid_trace_id_is_rejected(): void
+    {
+        Excel::fake();
+
+        $this->exportChanges($this->exporter('id'), 'filter[trace_id]=not-a-uuid')
+            ->assertStatus(422)
+            ->assertJsonValidationErrors(['filter.trace_id']);
+
+        $this->assertSame(0, UserActivityLog::query()->where('activity', 'audit.exported')->count());
+    }
+
     public function test_activity_export_follows_unit_scope_and_active_filters(): void
     {
         Excel::fake();

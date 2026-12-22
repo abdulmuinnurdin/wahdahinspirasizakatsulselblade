@@ -10,7 +10,10 @@ use Illuminate\Validation\Validator;
 /**
  * Aturan bersama export Excel Audit Trail (.prd/feature/09-audit-trail.md §25 D-07): rentang
  * tanggal wajib dan maksimal `administration.audit_export_max_days` hari (termasuk tanggal
- * awal dan akhir), karena export diproses langsung tanpa queue. Hak akses dicek di
+ * awal dan akhir), karena export diproses langsung tanpa queue. Pengecualian §25 D-15: export
+ * lewat trace ID (`filter[trace_id]` terisi, dari tautan dua arah di halaman yang mengosongkan
+ * tanggal) boleh tanpa tanggal, karena satu trace hanya berisi baris satu request dan kolom
+ * `trace_id` ber-index; kalau tanggal tetap diisi, keduanya wajib dan batas hari tetap berlaku. Hak akses dicek di
  * authorize() turunan (sebelum validasi), supaya user tanpa `audit-log.export` selalu 403.
  * Halaman memanggil endpoint dengan `Accept: application/json`, jadi kegagalan validasi
  * menjadi 422 JSON yang pesannya ditampilkan sebagai toast. `filter[source]` = `archive`
@@ -34,8 +37,8 @@ abstract class ExportAuditTrailRequest extends FormRequest
             'filter' => ['sometimes', 'array'],
             'filter.source' => ['nullable', Rule::in(['live', 'archive'])],
             ...$this->filterRules(),
-            'filter.date_from' => ['required', 'date_format:Y-m-d'],
-            'filter.date_to' => ['required', 'date_format:Y-m-d', 'after_or_equal:filter.date_from'],
+            'filter.date_from' => ['nullable', 'required_without:filter.trace_id', 'required_with:filter.date_to', 'date_format:Y-m-d'],
+            'filter.date_to' => ['nullable', 'required_without:filter.trace_id', 'required_with:filter.date_from', 'date_format:Y-m-d', 'after_or_equal:filter.date_from'],
         ];
     }
 
@@ -45,8 +48,10 @@ abstract class ExportAuditTrailRequest extends FormRequest
         $required = __('administration.audit_logs.export_range_required', ['days' => self::maxDays()]);
 
         return [
-            'filter.date_from.required' => $required,
-            'filter.date_to.required' => $required,
+            'filter.date_from.required_without' => $required,
+            'filter.date_from.required_with' => $required,
+            'filter.date_to.required_without' => $required,
+            'filter.date_to.required_with' => $required,
         ];
     }
 
@@ -65,7 +70,8 @@ abstract class ExportAuditTrailRequest extends FormRequest
     {
         return [
             function (Validator $validator) {
-                if ($validator->errors()->hasAny(['filter', 'filter.date_from', 'filter.date_to'])) {
+                if ($validator->errors()->hasAny(['filter', 'filter.date_from', 'filter.date_to'])
+                    || blank($this->input('filter.date_from'))) {
                     return;
                 }
 
