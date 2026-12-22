@@ -26,6 +26,11 @@ return [
         'server_error' => 'A server error occurred.',
     ],
 
+    'activity' => [
+        // §25 D-04: private document downloads are refused when the audit record cannot be written.
+        'download_unavailable' => 'The download cannot be processed right now because audit recording failed. Please try again in a moment.',
+    ],
+
     'idempotency' => [
         'key_required' => 'The Idempotency-Key header is required (255 characters at most).',
         'key_reused' => 'This Idempotency-Key was already used for a different request.',

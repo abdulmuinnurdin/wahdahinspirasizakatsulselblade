@@ -10,6 +10,7 @@ use App\Http\Requests\Api\StoreDonaturKtpPhotoRequest;
 use App\Http\Requests\Api\StoreDonaturRequest;
 use App\Http\Requests\Api\UpdateDonaturRequest;
 use App\Http\Services\DonaturService;
+use App\Http\Services\FileDownloadRecorder;
 use App\JsonApi\JsonApi;
 use App\JsonApi\Serializers\DonaturSerializer;
 use App\JsonApi\Serializers\OutletSerializer;
@@ -186,20 +187,25 @@ class DonaturController extends Controller
         return JsonApi::response(DonaturSerializer::document($service->uploadKkPhoto($donatur, $request->file('kk_photo'))));
     }
 
-    /** File privat — lewat route+authorization, bukan URL publik (skill msd-laravel-upload §6). */
-    public function downloadKtpPhoto(Donatur $donatur)
+    /**
+     * File privat — lewat route+authorization, bukan URL publik (skill msd-laravel-upload §6).
+     * Unduhan wajib tercatat sebelum file dikirim (.prd/feature/09-audit-trail.md §25 D-04).
+     */
+    public function downloadKtpPhoto(Request $request, Donatur $donatur, FileDownloadRecorder $downloads)
     {
         $this->authorize('view', $donatur);
         abort_unless($donatur->ktp_photo_path, 404);
+        $downloads->recordPrivate($request, $donatur, 'ktp_photo');
 
         return Storage::disk($donatur->ktp_photo_disk)
             ->download($donatur->ktp_photo_path, $donatur->ktp_photo_original_name);
     }
 
-    public function downloadKkPhoto(Donatur $donatur)
+    public function downloadKkPhoto(Request $request, Donatur $donatur, FileDownloadRecorder $downloads)
     {
         $this->authorize('view', $donatur);
         abort_unless($donatur->kk_photo_path, 404);
+        $downloads->recordPrivate($request, $donatur, 'kk_photo');
 
         return Storage::disk($donatur->kk_photo_disk)
             ->download($donatur->kk_photo_path, $donatur->kk_photo_original_name);

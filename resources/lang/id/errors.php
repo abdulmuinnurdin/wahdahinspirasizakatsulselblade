@@ -26,6 +26,11 @@ return [
         'server_error' => 'Terjadi kesalahan pada server.',
     ],
 
+    'activity' => [
+        // §25 D-04: unduhan dokumen privat ditolak bila pencatatan Audit Trail gagal.
+        'download_unavailable' => 'Unduhan tidak dapat diproses saat ini karena pencatatan audit gagal. Silakan coba lagi beberapa saat lagi.',
+    ],
+
     'idempotency' => [
         'key_required' => 'Header Idempotency-Key wajib diisi (maksimal 255 karakter).',
         'key_reused' => 'Idempotency-Key sudah dipakai untuk request lain.',
