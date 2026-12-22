@@ -25,6 +25,7 @@ return [
         'sensitive_filled' => ':field pada ID :id telah diisi oleh :actor',
         'sensitive_changed' => ':field pada ID :id telah diubah oleh :actor',
         'system_actor' => 'Sistem',
+        'deleted_marker' => '(dihapus)',
         'sensitive_fields' => [
             'nik' => 'NIK',
             'npwp' => 'NPWP',

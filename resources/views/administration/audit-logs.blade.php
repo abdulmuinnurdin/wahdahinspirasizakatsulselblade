@@ -139,10 +139,10 @@ $i18n = [
 
                 var $row = $('<tr>');
                 $row.append($('<td>').text(attrs.created_at_formatted));
-                $row.append($('<td>').text(attrs.actor_name || '-'));
+                $row.append($('<td>').text(attrs.actor_display_name || '-'));
                 $row.append($('<td>').html('<span class="label label-info">' + attrs.event + '</span>'));
                 $row.append($('<td>').text((attrs.auditable_type || '').split('\\').pop()));
-                $row.append($('<td>').text(attrs.subject_user_name || '-'));
+                $row.append($('<td>').text(attrs.subject_user_display_name || '-'));
                 $row.append(
                     $('<td>').append(
                         $('<button>').addClass('btn btn-xs btn-info')

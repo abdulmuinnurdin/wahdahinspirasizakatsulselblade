@@ -114,4 +114,61 @@ class AuditLogControllerTest extends TestCase
 
         $response->assertStatus(405);
     }
+
+    /** §25 D-03: Pelaku/Subjek yang sudah Akun Terhapus tetap tampil, dengan penanda "(dihapus)". */
+    public function test_deleted_actor_and_subject_are_marked_in_list(): void
+    {
+        $viewer = $this->userWithPermissions(['audit-log.view']);
+        $actor = User::factory()->create(['name' => 'Admin Lama']);
+        $subject = User::factory()->create(['name' => 'Budi Lama']);
+        $this->actingAs($actor);
+        app(AuditService::class)->log('user.updated', $subject, ['name' => 'B'], ['name' => 'Budi Lama'], subjectUserId: $subject->id);
+        $actor->delete();
+        $subject->delete();
+
+        $response = $this->actingAs($viewer, 'sanctum')
+            ->getJson('/api/v1/audit-logs', ['Accept' => self::MEDIA_TYPE]);
+
+        $response->assertStatus(200)
+            ->assertJsonPath('data.0.attributes.actor_id', $actor->id)
+            ->assertJsonPath('data.0.attributes.actor_name', 'Admin Lama')
+            ->assertJsonPath('data.0.attributes.actor_deleted', true)
+            ->assertJsonPath('data.0.attributes.actor_display_name', 'Admin Lama (dihapus)')
+            ->assertJsonPath('data.0.attributes.subject_user_id', $subject->id)
+            ->assertJsonPath('data.0.attributes.subject_user_deleted', true)
+            ->assertJsonPath('data.0.attributes.subject_user_display_name', 'Budi Lama (dihapus)');
+    }
+
+    public function test_active_actor_is_not_marked_as_deleted(): void
+    {
+        $viewer = $this->userWithPermissions(['audit-log.view']);
+        $viewer->update(['name' => 'Admin Aktif']);
+        $amil = Amil::factory()->create();
+        $this->actingAs($viewer);
+        app(AuditService::class)->log('amil.created', $amil, null, []);
+
+        $response = $this->actingAs($viewer, 'sanctum')
+            ->getJson('/api/v1/audit-logs', ['Accept' => self::MEDIA_TYPE]);
+
+        $response->assertStatus(200)
+            ->assertJsonPath('data.0.attributes.actor_deleted', false)
+            ->assertJsonPath('data.0.attributes.actor_display_name', 'Admin Aktif')
+            ->assertJsonPath('data.0.attributes.subject_user_display_name', null);
+    }
+
+    public function test_deleted_marker_follows_english_locale(): void
+    {
+        $viewer = $this->userWithPermissions(['audit-log.view']);
+        $viewer->update(['language' => 'en']);
+        $actor = User::factory()->create(['name' => 'Old Admin']);
+        $amil = Amil::factory()->create();
+        $this->actingAs($actor);
+        app(AuditService::class)->log('amil.created', $amil, null, []);
+        $actor->delete();
+
+        $this->actingAs($viewer, 'sanctum')
+            ->getJson('/api/v1/audit-logs', ['Accept' => self::MEDIA_TYPE])
+            ->assertStatus(200)
+            ->assertJsonPath('data.0.attributes.actor_display_name', 'Old Admin (deleted)');
+    }
 }
