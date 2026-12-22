@@ -83,6 +83,11 @@ return [
         'proof_already_attached' => 'A transfer proof is already attached and cannot be replaced.',  // BR-PHM-22, ADR 0003
         'proof_on_cancelled' => 'A cancelled transaction cannot receive a transfer proof.',  // BR-PHM-22
         'invalid_filter' => 'Unknown value for filter :filter.',
+        // Financial Verification (BR-PHM-25)
+        'verify_not_found' => 'Transaction not found or outside your verification scope.',
+        'verify_own_transaction' => 'You cannot verify a transaction you recorded yourself.',
+        'verify_cancelled' => 'A cancelled transaction cannot be verified.',
+        'verify_already_verified' => 'This transaction has already been verified.',
     ],
 
     'zisco_container' => [

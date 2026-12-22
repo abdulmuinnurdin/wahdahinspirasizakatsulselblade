@@ -169,6 +169,8 @@ class RolesAndPermissionsSeeder extends Seeder
             // Tanpa update/delete (ADR 0003).
             'donation-transaction.view',
             'donation-transaction.create',
+            // Verifikasi Keuangan (FR-PHM-09, BR-PHM-25).
+            'donation-transaction.verify',
         ];
 
         foreach ($permissions as $permission) {

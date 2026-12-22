@@ -43,4 +43,22 @@ class DonationTransactionPolicy
             && (int) $transaction->recorded_by === (int) $user->id
             && $this->accessService->canAccessUnit($user, $transaction->organization_unit_id);
     }
+
+    /** Akses halaman/endpoint Verifikasi Keuangan (FR-PHM-09). */
+    public function verifyAny(User $user): bool
+    {
+        return $user->hasPermissionTo('donation-transaction.verify', self::GUARD);
+    }
+
+    /**
+     * BR-PHM-25: pemegang permission verifikasi di unit pemilik atau unit di atasnya (scope
+     * user mencakup unit pemilik), dan bukan pencatat transaksi itu sendiri. Status (bukan
+     * `cancelled`, belum terverifikasi) dicek di DonationTransactionVerificationService.
+     */
+    public function verify(User $user, DonationTransaction $transaction): bool
+    {
+        return $user->hasPermissionTo('donation-transaction.verify', self::GUARD)
+            && (int) $transaction->recorded_by !== (int) $user->id
+            && $this->accessService->canAccessUnit($user, $transaction->organization_unit_id);
+    }
 }

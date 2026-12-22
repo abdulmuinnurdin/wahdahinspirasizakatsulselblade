@@ -49,6 +49,7 @@ use App\Http\Controllers\Api\V1\MasterData\ReceivingAccountController;
 use App\Http\Controllers\Api\V1\Mustahik\MustahikController;
 use App\Http\Controllers\Api\V1\NotificationController;
 use App\Http\Controllers\Api\V1\Penghimpunan\DonationTransactionController;
+use App\Http\Controllers\Api\V1\Penghimpunan\DonationTransactionVerificationController;
 use App\Http\Controllers\Api\V1\Penghimpunan\ZiscoContainerController;
 use App\Http\Controllers\Api\V1\Program\AnnualGoalController;
 use App\Http\Controllers\Api\V1\Program\ProgramCampaignController;
@@ -319,6 +320,9 @@ Route::middleware(EnforceJsonApi::class)
             Route::get('/donation-transactions/{donationTransaction}', [DonationTransactionController::class, 'show'])->whereNumber('donationTransaction');
             Route::post('/donation-transactions/{donationTransaction}/proof', [DonationTransactionController::class, 'uploadProof'])->whereNumber('donationTransaction');
             Route::get('/donation-transactions/{donationTransaction}/proof/download', [DonationTransactionController::class, 'downloadProof'])->whereNumber('donationTransaction');
+            // Verifikasi Keuangan (FR-PHM-09, BR-PHM-25): tunggal + massal, tanpa endpoint pencabutan.
+            Route::post('/donation-transactions/verifications', [DonationTransactionVerificationController::class, 'bulk']);
+            Route::post('/donation-transactions/{donationTransaction}/verification', [DonationTransactionVerificationController::class, 'store'])->whereNumber('donationTransaction');
 
             // Donatur (.prd/feature/14-master-donatur.md): tanpa delete, hanya transisi status
             // (BR-DNT-14). List di-scope per wilayah lewat OrganizationUnitAccessService (BR-DNT-13).
