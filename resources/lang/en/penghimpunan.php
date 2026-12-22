@@ -90,7 +90,6 @@ return [
         'decision_rejected' => 'Rejected',
     ],
 
-
     // Charity Jars & Charity Boxes (FR-PHM-03/04). For Charity Boxes, the donor is shown as "Location".
     'zisco' => [
         'menu' => 'Zisco',
@@ -144,5 +143,17 @@ return [
         'status_changed' => 'Status changed successfully.',
         'inactive_readonly_hint' => 'This container is no longer active, so it cannot be changed.',
         'status_changed_at_label' => 'Status changed at',
+    ],
+
+    // Quick add donor modal (FR-PHM-06), used by the Program Transaction & Box/Charity Box forms.
+    'quick_donatur' => [
+        'open_action' => 'Quick add donor',
+        'title' => 'Quick add donor',
+        'hint' => 'Fill in the minimum data. Full data (address, identity, etc.) can be completed later in the Donor menu.',
+        'kotak_amal_type_hint' => 'Charity Boxes are only for non-Individual donors.',
+        'outlet_from_unit' => 'The outlet follows the recording unit.',
+        'outlet_empty' => 'No outlet within this unit\'s scope.',
+        'cancel' => 'Cancel',
+        'created' => 'Donor :name has been saved and selected.',
     ],
 ];

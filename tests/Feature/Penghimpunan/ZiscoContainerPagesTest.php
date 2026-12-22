@@ -6,6 +6,7 @@ use App\Models\User;
 use App\Models\ZiscoContainer\ZiscoContainer;
 use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Spatie\Permission\Models\Permission;
 use Tests\Concerns\GrantsFullAccess;
 use Tests\TestCase;
 
@@ -15,6 +16,14 @@ class ZiscoContainerPagesTest extends TestCase
     use GrantsFullAccess, RefreshDatabase;
 
     private const PERMISSIONS = ['zisco-container.view', 'zisco-container.create', 'zisco-container.update', 'zisco-container.manage'];
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        // Form tambah mengecek DonaturPolicy::create (tombol Tambah Donatur cepat).
+        Permission::findOrCreate('donatur.create', 'web');
+    }
 
     public function test_create_pages_render_with_type_specific_labels(): void
     {

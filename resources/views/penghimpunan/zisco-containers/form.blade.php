@@ -110,8 +110,12 @@
                                 </select>
                                 <span class="help-text text-muted small">
                                     {{ $containerType === 'kotak_amal' ? __('penghimpunan.zisco.kotak_amal_donatur_hint') : __('penghimpunan.zisco.donatur_search_hint') }}
-                                    <a href="{{ route('donatur.create') }}" target="_blank" rel="noopener"><i class="fa fa-plus-circle m-l-5 m-r-5"></i>{{ __('penghimpunan.zisco.add_donatur_link') }}</a>
                                 </span>
+                                @can('create', \App\Models\Donatur\Donatur::class)
+                                    <div class="m-t-5">
+                                        <button type="button" class="btn btn-default btn-sm" id="md-quick-donatur"><i class="fa fa-plus-circle m-r-5"></i>{{ __('penghimpunan.quick_donatur.open_action') }}</button>
+                                    </div>
+                                @endcan
                             </div>
 
                             <div class="form-group">
@@ -181,6 +185,12 @@
             </div>
         @endif
     </div>
+
+    @if (! $isEdit)
+        @can('create', \App\Models\Donatur\Donatur::class)
+            @include('penghimpunan.partials.quick-donatur-modal')
+        @endcan
+    @endif
 @endsection
 
 @push('scripts')
@@ -343,6 +353,22 @@
 
                 $.when(request).then(loadDonaturs);
                 loadCollectors(CONFIG.assignmentUnitId);
+
+                // FR-PHM-03/04: Tambah Donatur cepat — Donatur baru langsung terpilih tanpa reload.
+                // Kotak Amal: jenis Individu tidak ditawarkan (BR-PHM-05, tetap divalidasi server).
+                $('#md-quick-donatur').on('click', function () {
+                    window.QuickDonaturModal.open({
+                        unitId: $('#md-unit').val() || CONFIG.assignmentUnitId || null,
+                        excludeIndividual: CONFIG.containerType === 'kotak_amal',
+                        onCreated: function (resource) {
+                            $('#md-donatur').find('option[value="' + resource.id + '"]').remove();
+                            $('#md-donatur')
+                                .append($('<option>').val(resource.id).text(resource.attributes.name + ' (' + resource.attributes.donatur_code + ')'))
+                                .val(String(resource.id))
+                                .trigger('change');
+                        },
+                    });
+                });
 
                 $('#md-donatur-search-btn').on('click', loadDonaturs);
                 $('#md-donatur-search').on('keypress', function (e) {
