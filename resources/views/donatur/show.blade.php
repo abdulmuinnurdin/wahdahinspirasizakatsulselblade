@@ -29,6 +29,25 @@
         'categoryAuto' => __('donatur.category_auto'),
         'categoryAutoHint' => __('donatur.category_auto_hint'),
         'categoryInactiveSuffix' => __('donatur.category_inactive_suffix'),
+        'loading' => __('common.loading'),
+        'loadFailed' => __('common.load_failed'),
+        'detailLabel' => __('common.detail_label'),
+        'donationsLoadFailed' => __('common.load_entity_failed', ['entity' => __('donatur.donations_title')]),
+        'containersLoadFailed' => __('common.load_entity_failed', ['entity' => __('donatur.containers_title')]),
+        'trxStatusSuccess' => __('penghimpunan.program_transactions.status_success'),
+        'trxStatusCancelRequested' => __('penghimpunan.program_transactions.status_cancel_requested'),
+        'trxStatusCancelled' => __('penghimpunan.program_transactions.status_cancelled'),
+        'verifiedLabel' => __('penghimpunan.program_transactions.verified_label'),
+        'unverifiedLabel' => __('penghimpunan.program_transactions.unverified_label'),
+        'unrestrictedFund' => __('penghimpunan.program_transactions.unrestricted_fund'),
+        'anonymousLabel' => __('penghimpunan.program_transactions.anonymous_column'),
+        'sourceProgram' => __('penghimpunan.transaction_filters.source_program'),
+        'pundiLabel' => __('penghimpunan.zisco.pundi.entity'),
+        'kotakAmalLabel' => __('penghimpunan.zisco.kotak_amal.entity'),
+        'containerStatusActive' => __('penghimpunan.zisco.status_active'),
+        'containerStatusWithdrawn' => __('penghimpunan.zisco.status_withdrawn'),
+        'containerStatusLostDamaged' => __('penghimpunan.zisco.status_lost_damaged'),
+        'overdueLabel' => __('penghimpunan.pickup_schedules.status_overdue'),
     ];
 @endphp
 
@@ -50,6 +69,21 @@
 bawah — supaya seluruh data Donatur tampil dalam satu scroll tanpa perlu klik tab,
 konsisten dengan amil/show.blade.php. --}}
     <div id="dt-content" class="mailbox-body" style="display:none;">
+        {{-- Tab Donasi (FR-PHM-07) dan Pundi/Kotak hanya muncul bagi pemegang permission-nya
+(msd-laravel-admin-ui §3.7); tab Profil tetap memuat seluruh data Donatur dalam satu scroll. --}}
+        @if ($canViewDonations || $canViewContainers)
+        <ul class="nav nav-tabs" id="dt-tabs">
+            <li class="active"><a href="#tab-profile" data-toggle="tab"><i class="fa fa-user m-r-5"></i>{{ __('donatur.profile_tab') }}</a></li>
+            @if ($canViewDonations)
+            <li><a href="#tab-donations" data-toggle="tab"><i class="fa fa-money m-r-5"></i>{{ __('donatur.donations_tab') }}</a></li>
+            @endif
+            @if ($canViewContainers)
+            <li><a href="#tab-containers" data-toggle="tab"><i class="fa fa-archive m-r-5"></i>{{ __('donatur.containers_tab') }}</a></li>
+            @endif
+        </ul>
+        @endif
+        <div class="tab-content">
+        <div class="tab-pane fade in active" id="tab-profile">
         <div class="box">
             <div class="inbox-avatar p-20 border-btm">
                 <img id="dt-avatar" src="{{ asset('assets/dist/img/avatar.png') }}" class="border-green hidden-xs hidden-sm"
@@ -139,6 +173,84 @@ konsisten dengan amil/show.blade.php. --}}
                 </div>
             </div>
         </div>
+        </div>
+
+        @if ($canViewDonations)
+        <div class="tab-pane fade" id="tab-donations">
+            <div class="panel panel-bd">
+                <div class="panel-heading">
+                    <div class="panel-title">
+                        <h4><i class="fa fa-money m-r-5"></i>{{ __('donatur.donations_title') }}</h4>
+                    </div>
+                </div>
+                <div class="panel-body">
+                    <p class="text-muted small"><i class="fa fa-info-circle m-r-5"></i>{{ __('donatur.donations_hint') }}</p>
+
+                    {{-- Filter + ringkasan bersama FR-PHM-08 dengan Donatur terkunci. Transaksi Kotak
+Amal punya donatur_id kosong (BR-PHM-16), jadi otomatis tidak ikut. --}}
+                    <x-penghimpunan.transaction-filters prefix="dnt" :fixed="['donatur_id' => $donatur->id]" />
+
+                    <hr>
+
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-hover">
+                            <thead>
+                                <tr>
+                                    <th><i class="fa fa-tag"></i> {{ __('penghimpunan.program_transactions.transaction_number_column') }}</th>
+                                    <th><i class="fa fa-calendar"></i> {{ __('penghimpunan.program_transactions.received_date_column') }}</th>
+                                    <th><i class="fa fa-random"></i> {{ __('donatur.donation_source_column') }}</th>
+                                    <th><i class="fa fa-tags"></i> {{ __('penghimpunan.program_transactions.fund_type_column') }}</th>
+                                    <th><i class="fa fa-money"></i> {{ __('penghimpunan.program_transactions.amount_column') }}</th>
+                                    <th><i class="fa fa-credit-card"></i> {{ __('penghimpunan.program_transactions.payment_method_column') }}</th>
+                                    <th><i class="fa fa-building"></i> {{ __('penghimpunan.program_transactions.unit_column') }}</th>
+                                    <th><i class="fa fa-toggle-on"></i> {{ __('common.status_column') }}</th>
+                                    <th><i class="fa fa-cogs"></i> {{ __('common.actions_column') }}</th>
+                                </tr>
+                            </thead>
+                            <tbody id="dnt-table-body">
+                                <tr><td colspan="9">{{ __('common.loading') }}</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <ul class="pagination pull-right" id="dnt-pagination"></ul>
+                </div>
+            </div>
+        </div>
+        @endif
+
+        @if ($canViewContainers)
+        <div class="tab-pane fade" id="tab-containers">
+            <div class="panel panel-bd">
+                <div class="panel-heading">
+                    <div class="panel-title">
+                        <h4><i class="fa fa-archive m-r-5"></i>{{ __('donatur.containers_title') }}</h4>
+                    </div>
+                </div>
+                <div class="panel-body">
+                    <p class="text-muted small"><i class="fa fa-info-circle m-r-5"></i>{{ __('donatur.containers_hint') }}</p>
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-hover">
+                            <thead>
+                                <tr>
+                                    <th><i class="fa fa-tag"></i> {{ __('penghimpunan.zisco.code_column') }}</th>
+                                    <th><i class="fa fa-archive"></i> {{ __('penghimpunan.pickup_schedules.type_column') }}</th>
+                                    <th><i class="fa fa-building"></i> {{ __('penghimpunan.zisco.unit_column') }}</th>
+                                    <th><i class="fa fa-calendar"></i> {{ __('penghimpunan.zisco.placed_at_column') }}</th>
+                                    <th><i class="fa fa-truck"></i> {{ __('penghimpunan.zisco.next_pickup_column') }}</th>
+                                    <th><i class="fa fa-toggle-on"></i> {{ __('common.status_column') }}</th>
+                                </tr>
+                            </thead>
+                            <tbody id="dct-table-body">
+                                <tr><td colspan="6">{{ __('common.loading') }}</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <ul class="pagination pull-right" id="dct-pagination"></ul>
+                </div>
+            </div>
+        </div>
+        @endif
+        </div>
     </div>
 
     <div class="modal fade" id="dt-photo-modal" tabindex="-1" role="dialog">
@@ -178,6 +290,11 @@ konsisten dengan amil/show.blade.php. --}}
 
             var I18N = @json($i18n);
             var DONATUR_ID = {{ (int) $donatur->id }};
+            var CAN_VIEW_DONATIONS = @json($canViewDonations);
+            var CAN_VIEW_CONTAINERS = @json($canViewContainers);
+            var DONATION_PAGE_SIZE = {{ (int) $donationPageSize }};
+            // msd-laravel-url §2.6: link detail transaksi dibangun dari attributes.url_key.
+            var TRX_SHOW_URL_TEMPLATE = '{{ route('penghimpunan.program-transactions.show', ['donationTransaction' => '__KEY__']) }}';
 
             function apiRequest(method, url) {
                 var deferred = $.Deferred();
@@ -320,6 +437,234 @@ konsisten dengan amil/show.blade.php. --}}
                     }
 
                     $box.append($badge);
+                });
+            }
+
+            /* ---------- Tab Donasi & Pundi/Kotak (FR-PHM-07) ---------- */
+
+            function includedMap(included) {
+                var map = {};
+
+                (included || []).forEach(function(item) {
+                    map[item.type + ':' + item.id] = item.attributes || {};
+                });
+
+                return map;
+            }
+
+            function related(resource, relation, map) {
+                var rel = resource.relationships && resource.relationships[relation];
+
+                return rel && rel.data ? (map[rel.data.type + ':' + rel.data.id] || null) : null;
+            }
+
+            function renderPager($pagination, page, total, pageSize, onPage) {
+                var totalPages = Math.max(Math.ceil(total / pageSize), 1);
+
+                $pagination.empty();
+
+                if (totalPages <= 1) {
+                    return;
+                }
+
+                function item(label, target, disabled, active) {
+                    var $li = $('<li>').append($('<a href="#">').html(label));
+
+                    if (disabled) { $li.addClass('disabled'); }
+                    if (active) { $li.addClass('active'); }
+                    $li.on('click', function(e) {
+                        e.preventDefault();
+                        if (!disabled && !active) { onPage(target); }
+                    });
+
+                    return $li;
+                }
+
+                $pagination.append(item('&laquo;', page - 1, page <= 1, false));
+                for (var i = 1; i <= totalPages; i++) {
+                    $pagination.append(item(String(i), i, false, i === page));
+                }
+                $pagination.append(item('&raquo;', page + 1, page >= totalPages, false));
+            }
+
+            function trxStatusBadge(status) {
+                var badges = {
+                    success: '<span class="label label-success">' + I18N.trxStatusSuccess + '</span>',
+                    cancel_requested: '<span class="label label-warning">' + I18N.trxStatusCancelRequested + '</span>',
+                    cancelled: '<span class="label label-danger">' + I18N.trxStatusCancelled + '</span>'
+                };
+
+                return badges[status] || $('<span>').text(status).html();
+            }
+
+            function containerTypeLabel(type) {
+                return type === 'kotak_amal' ? I18N.kotakAmalLabel : I18N.pundiLabel;
+            }
+
+            // Sumber: Transaksi Program (Campaign atau Dana Tidak Terikat) atau Pundi asal Transaksi Zisco.
+            function donationSource(resource, attrs, map) {
+                if (attrs.source === 'zisco') {
+                    var container = related(resource, 'zisco-container', map);
+
+                    return container ? containerTypeLabel(container.type) + ' ' + container.code : '-';
+                }
+
+                var campaign = related(resource, 'campaign', map);
+
+                return I18N.sourceProgram + ' - ' + (campaign ? campaign.name : I18N.unrestrictedFund);
+            }
+
+            var donationState = { page: 1 };
+            var donationFilters = null;
+
+            function loadDonations(page) {
+                donationState.page = page || 1;
+
+                var $body = $('#dnt-table-body');
+                var url = '/donation-transactions?page[number]=' + donationState.page + '&page[size]=' +
+                    DONATION_PAGE_SIZE + donationFilters.queryString();
+
+                $body.html('<tr><td colspan="9"><i class="fa fa-spinner fa-spin m-r-5"></i>' + I18N.loading + '</td></tr>');
+
+                apiRequest('GET', url).then(function(result) {
+                    if (!result.ok) {
+                        $body.html('<tr><td colspan="9">' + I18N.loadFailed + '</td></tr>');
+                        toastr.error(I18N.donationsLoadFailed);
+
+                        return;
+                    }
+
+                    var items = result.data.data;
+                    var map = includedMap(result.data.included);
+
+                    $body.empty();
+
+                    if (items.length === 0) {
+                        $body.append($('<tr>').append($('<td colspan="9">').text(I18N.noData)));
+                    }
+
+                    items.forEach(function(resource) {
+                        var attrs = resource.attributes;
+                        var category = related(resource, 'donatur-category', map);
+                        var method = related(resource, 'payment-method', map);
+                        var unit = related(resource, 'organization-unit', map);
+
+                        // Hamba Allah (BR-PHM-23): di portal admin nama tetap tampil, hanya diberi penanda.
+                        var $number = $('<td>').text(attrs.transaction_number);
+                        if (attrs.is_anonymous) {
+                            $number.append(' ').append($('<span class="label label-default">')
+                                .html('<i class="fa fa-user-secret m-r-5"></i>').append(document.createTextNode(I18N.anonymousLabel)));
+                        }
+
+                        var $row = $('<tr>');
+                        $row.append($number);
+                        $row.append($('<td>').text(attrs.received_date_formatted || attrs.received_date));
+                        $row.append($('<td>').text(donationSource(resource, attrs, map)));
+                        $row.append($('<td>').text(category ? category.name : '-'));
+                        $row.append($('<td class="text-right">').text(attrs.amount_formatted));
+                        $row.append($('<td>').text(method ? method.name : '-'));
+                        $row.append($('<td>').text(unit ? unit.name : '-'));
+                        $row.append($('<td>').html(trxStatusBadge(attrs.status) + (attrs.verified_at
+                            ? ' <span class="label label-info">' + I18N.verifiedLabel + '</span>'
+                            : ' <span class="label label-default">' + I18N.unverifiedLabel + '</span>')));
+                        $row.append($('<td>').append(
+                            $('<a>').addClass('btn btn-xs btn-default')
+                                .attr('href', TRX_SHOW_URL_TEMPLATE.replace('__KEY__', encodeURIComponent(attrs.url_key)))
+                                .html('<i class="fa fa-eye m-r-5"></i>' + I18N.detailLabel)
+                        ));
+                        $body.append($row);
+                    });
+
+                    renderPager($('#dnt-pagination'), donationState.page,
+                        result.data.meta ? result.data.meta.total : items.length, DONATION_PAGE_SIZE, loadDonations);
+                });
+            }
+
+            function containerStatusBadge(status) {
+                var map = {
+                    active: '<span class="label label-success">' + I18N.containerStatusActive + '</span>',
+                    withdrawn: '<span class="label label-default">' + I18N.containerStatusWithdrawn + '</span>',
+                    lost_damaged: '<span class="label label-danger">' + I18N.containerStatusLostDamaged + '</span>'
+                };
+
+                return map[status] || $('<span>').text(status).html();
+            }
+
+            var containerState = { page: 1 };
+
+            function loadContainers(page) {
+                containerState.page = page || 1;
+
+                var $body = $('#dct-table-body');
+                var url = '/zisco-containers?page[number]=' + containerState.page + '&page[size]=' +
+                    DONATION_PAGE_SIZE + '&filter[donatur_id]=' + DONATUR_ID;
+
+                $body.html('<tr><td colspan="6"><i class="fa fa-spinner fa-spin m-r-5"></i>' + I18N.loading + '</td></tr>');
+
+                apiRequest('GET', url).then(function(result) {
+                    if (!result.ok) {
+                        $body.html('<tr><td colspan="6">' + I18N.loadFailed + '</td></tr>');
+                        toastr.error(I18N.containersLoadFailed);
+
+                        return;
+                    }
+
+                    var items = result.data.data;
+                    var map = includedMap(result.data.included);
+
+                    $body.empty();
+
+                    if (items.length === 0) {
+                        $body.append($('<tr>').append($('<td colspan="6">').text(I18N.noData)));
+                    }
+
+                    items.forEach(function(resource) {
+                        var attrs = resource.attributes;
+                        var unit = related(resource, 'organization-unit', map);
+                        var $next = $('<td>').text(attrs.next_pickup_date_formatted || I18N.none);
+
+                        if (attrs.next_pickup_overdue) {
+                            $next.append(' ').append($('<span class="label label-danger">').text(I18N.overdueLabel));
+                        }
+
+                        $body.append($('<tr>')
+                            .append($('<td>').text(attrs.code))
+                            .append($('<td>').text(containerTypeLabel(attrs.type)))
+                            .append($('<td>').text(unit ? unit.name : I18N.none))
+                            .append($('<td>').text(attrs.placed_at_formatted || I18N.none))
+                            .append($next)
+                            .append($('<td>').html(containerStatusBadge(attrs.status))));
+                    });
+
+                    renderPager($('#dct-pagination'), containerState.page,
+                        result.data.meta ? result.data.meta.total : items.length, DONATION_PAGE_SIZE, loadContainers);
+                });
+            }
+
+            // Data tab dimuat saat tab pertama kali dibuka, supaya halaman profil tidak menunggu.
+            var loadedTabs = {};
+
+            $('#dt-tabs a[data-toggle="tab"]').on('shown.bs.tab', function(e) {
+                var target = $(e.target).attr('href');
+
+                if (loadedTabs[target]) {
+                    return;
+                }
+                loadedTabs[target] = true;
+
+                if (target === '#tab-donations' && CAN_VIEW_DONATIONS) {
+                    donationFilters.refreshSummary();
+                    loadDonations(1);
+                }
+                if (target === '#tab-containers' && CAN_VIEW_CONTAINERS) {
+                    loadContainers(1);
+                }
+            });
+
+            if (CAN_VIEW_DONATIONS) {
+                // Filter multi-field + tombol Apply (msd-laravel-admin-ui §3.8); donatur_id terkunci.
+                donationFilters = TransactionFilters.create('dnt', {
+                    onApply: function() { loadDonations(1); }
                 });
             }
 
