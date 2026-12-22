@@ -19,6 +19,8 @@ class DonaturController extends Controller
 {
     public function index(): View
     {
+        $this->authorize('viewAny', Donatur::class);
+
         return view('donatur.index', [
             'pageSize' => config('masterdata.page_size.donaturs'),
         ]);

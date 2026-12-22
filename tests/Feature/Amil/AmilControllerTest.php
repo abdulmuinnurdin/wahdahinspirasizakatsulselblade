@@ -22,7 +22,7 @@ class AmilControllerTest extends TestCase
 
     public function test_index_page_renders_search_form_and_table_in_one_card(): void
     {
-        $user = User::factory()->create();
+        $user = $this->userWithPermissions(['amil.view', 'amil.create']);
 
         $this->actingAs($user)
             ->get(route('amil.index'))
@@ -107,7 +107,7 @@ class AmilControllerTest extends TestCase
 
     public function test_index_page_builds_links_from_url_key_placeholder(): void
     {
-        $user = User::factory()->create();
+        $user = $this->userWithPermissions(['amil.view']);
 
         $this->actingAs($user)
             ->get(route('amil.index'))
@@ -194,6 +194,6 @@ class AmilControllerTest extends TestCase
     /** User dengan permission Amil + scope ALL (halaman show/edit di-Policy, FR-SCP-03). */
     private function amilPageUser(): User
     {
-        return $this->userWithPermissions(['amil.view', 'amil.update']);
+        return $this->userWithPermissions(['amil.view', 'amil.create', 'amil.update']);
     }
 }

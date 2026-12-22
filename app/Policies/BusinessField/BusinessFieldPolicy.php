@@ -11,7 +11,7 @@ class BusinessFieldPolicy
 
     public function viewAny(User $user): bool
     {
-        return $user->hasPermissionTo('business-field.view', self::GUARD);
+        return $user->checkPermissionTo('business-field.view', self::GUARD);
     }
 
     public function view(User $user): bool

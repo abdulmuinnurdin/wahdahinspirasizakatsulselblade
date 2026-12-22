@@ -14,7 +14,7 @@ class FundSourcePolicy
 
     public function viewAny(User $user): bool
     {
-        return $user->hasPermissionTo('fund-source.view', self::GUARD);
+        return $user->checkPermissionTo('fund-source.view', self::GUARD);
     }
 
     public function view(User $user): bool

@@ -21,7 +21,15 @@ class AmilAttendancePolicy
 
     public function viewAny(User $user): bool
     {
-        return $user->hasPermissionTo('attendance.view', self::GUARD);
+        return $user->checkPermissionTo('attendance.view', self::GUARD);
+    }
+
+    /** Halaman Absensi: juga untuk Amil yang hanya boleh absen (BR-ATT-01) dan admin pencatat. */
+    public function openPage(User $user): bool
+    {
+        return $this->viewAny($user)
+            || $user->checkPermissionTo('attendance.create', self::GUARD)
+            || $user->checkPermissionTo('attendance.manage', self::GUARD);
     }
 
     public function view(User $user, AmilAttendance $attendance): bool

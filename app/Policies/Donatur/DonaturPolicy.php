@@ -21,7 +21,7 @@ class DonaturPolicy
 
     public function viewAny(User $user): bool
     {
-        return $user->hasPermissionTo('donatur.view', self::GUARD);
+        return $user->checkPermissionTo('donatur.view', self::GUARD);
     }
 
     public function view(User $user, Donatur $donatur): bool

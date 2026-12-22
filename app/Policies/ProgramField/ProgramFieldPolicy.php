@@ -14,7 +14,7 @@ class ProgramFieldPolicy
 
     public function viewAny(User $user): bool
     {
-        return $user->hasPermissionTo('program-field.view', self::GUARD);
+        return $user->checkPermissionTo('program-field.view', self::GUARD);
     }
 
     public function view(User $user): bool

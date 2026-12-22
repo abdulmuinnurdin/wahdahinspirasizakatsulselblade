@@ -14,7 +14,7 @@ class PaymentMethodPolicy
 
     public function viewAny(User $user): bool
     {
-        return $user->hasPermissionTo('payment-method.view', self::GUARD);
+        return $user->checkPermissionTo('payment-method.view', self::GUARD);
     }
 
     public function view(User $user): bool

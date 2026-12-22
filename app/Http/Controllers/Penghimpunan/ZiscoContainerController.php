@@ -28,6 +28,8 @@ class ZiscoContainerController extends Controller
 
     public function index(Request $request): View
     {
+        $this->authorize('viewAny', ZiscoContainer::class);
+
         return view('penghimpunan.zisco-containers.index', [
             'containerType' => $this->containerType($request),
             'units' => $this->scopedUnits($request),

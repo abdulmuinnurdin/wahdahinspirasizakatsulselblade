@@ -15,7 +15,7 @@ class AnnualGoalPolicy
 
     public function viewAny(User $user): bool
     {
-        return $user->hasPermissionTo('annual-goal.view', self::GUARD);
+        return $user->checkPermissionTo('annual-goal.view', self::GUARD);
     }
 
     public function view(User $user): bool

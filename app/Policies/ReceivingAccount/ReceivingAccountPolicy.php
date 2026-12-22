@@ -18,7 +18,7 @@ class ReceivingAccountPolicy
 
     public function viewAny(User $user): bool
     {
-        return $user->hasPermissionTo('receiving-account.view', self::GUARD);
+        return $user->checkPermissionTo('receiving-account.view', self::GUARD);
     }
 
     public function view(User $user, ReceivingAccount $account): bool

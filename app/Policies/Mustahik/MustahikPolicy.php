@@ -21,7 +21,7 @@ class MustahikPolicy
 
     public function viewAny(User $user): bool
     {
-        return $user->hasPermissionTo('mustahik.view', self::GUARD);
+        return $user->checkPermissionTo('mustahik.view', self::GUARD);
     }
 
     public function view(User $user, Mustahik $mustahik): bool

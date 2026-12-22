@@ -36,8 +36,10 @@
 @section('content')
     <div class="row m-b-15">
         <div class="col-sm-12 text-left">
+            @can('create', App\Models\Amil\Amil::class)
             <a href="{{ route('amil.create') }}" class="btn btn-success"><i
                     class="fa fa-plus-circle m-r-5"></i>{{ __('amil.add_button') }}</a>
+            @endcan
         </div>
     </div>
 

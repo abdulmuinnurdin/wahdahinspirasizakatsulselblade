@@ -10,6 +10,8 @@ class AmilController extends Controller
 {
     public function index(): View
     {
+        $this->authorize('viewAny', Amil::class);
+
         return view('amil.index', [
             'pageSize' => config('amil.page_size'),
         ]);
@@ -17,6 +19,8 @@ class AmilController extends Controller
 
     public function create(): View
     {
+        $this->authorize('create', Amil::class);
+
         return view('amil.create');
     }
 

@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\User;
+use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -17,7 +18,7 @@ class DashboardLanguageTest extends TestCase
 
     public function test_dashboard_renders_fully_in_indonesian_for_indonesian_user(): void
     {
-        $user = User::factory()->create(['language' => 'id']);
+        $user = $this->userSeeingAllMenus('id');
 
         $response = $this->actingAs($user)->get(route('dashboard'));
 
@@ -38,7 +39,7 @@ class DashboardLanguageTest extends TestCase
 
     public function test_dashboard_renders_fully_in_english_for_english_user(): void
     {
-        $user = User::factory()->create(['language' => 'en']);
+        $user = $this->userSeeingAllMenus('en');
 
         $response = $this->actingAs($user)->get(route('dashboard'));
 
@@ -54,5 +55,15 @@ class DashboardLanguageTest extends TestCase
             ->assertDontSeeText('Hak Akses Pengguna')
             ->assertDontSeeText('Profil Saya')
             ->assertDontSeeText('Selamat datang');
+    }
+
+    /** Label menu hanya tampil untuk pemegang izinnya, jadi dipakai super-admin. */
+    private function userSeeingAllMenus(string $language): User
+    {
+        $this->seed(RolesAndPermissionsSeeder::class);
+        $user = User::factory()->create(['language' => $language]);
+        $user->assignRole('super-admin');
+
+        return $user;
     }
 }

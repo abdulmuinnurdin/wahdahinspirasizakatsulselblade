@@ -16,7 +16,7 @@ class ProgramMonitoringPageTest extends TestCase
     {
         $provinceA = $this->createProvinceWithOutlets();
         $provinceB = $this->createProvinceWithOutlets();
-        $user = $this->userWithProvinceScope($provinceA['unit'], []);
+        $user = $this->userWithProvinceScope($provinceA['unit'], ['program.view', 'program-disbursement.view']);
 
         $units = $this->actingAs($user)->get(route('program.monitoring'))->assertOk()->viewData('units');
 
@@ -27,7 +27,7 @@ class ProgramMonitoringPageTest extends TestCase
     public function test_default_year_is_current_year_or_latest_goal(): void
     {
         $this->travelTo('2026-12-16');
-        $user = $this->userWithProvinceScope($this->createProvinceWithOutlets()['unit'], []);
+        $user = $this->userWithProvinceScope($this->createProvinceWithOutlets()['unit'], ['program.view', 'program-disbursement.view']);
         $this->actingAs($user);
 
         $this->get(route('program.monitoring'))->assertOk()->assertViewHas('defaultYear', null);

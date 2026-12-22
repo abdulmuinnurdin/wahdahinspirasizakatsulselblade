@@ -15,6 +15,8 @@ class MustahikController extends Controller
 {
     public function index(): View
     {
+        $this->authorize('viewAny', Mustahik::class);
+
         return view('mustahik.index', [
             'pageSize' => config('masterdata.page_size.mustahiks'),
         ]);

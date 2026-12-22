@@ -26,7 +26,13 @@ class LeaveRequestPolicy
 
     public function viewAny(User $user): bool
     {
-        return $user->hasPermissionTo('leave.view', self::GUARD);
+        return $user->checkPermissionTo('leave.view', self::GUARD);
+    }
+
+    /** Halaman Pengajuan Cuti: juga untuk Amil yang hanya boleh mengajukan cuti. */
+    public function openPage(User $user): bool
+    {
+        return $this->viewAny($user) || $user->checkPermissionTo('leave.create', self::GUARD);
     }
 
     public function view(User $user, LeaveRequest $leaveRequest): bool

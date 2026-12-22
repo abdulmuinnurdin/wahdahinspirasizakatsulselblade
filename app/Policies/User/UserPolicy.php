@@ -20,7 +20,7 @@ class UserPolicy
 
     public function viewAny(User $user): bool
     {
-        return $user->hasPermissionTo('user.view', self::GUARD);
+        return $user->checkPermissionTo('user.view', self::GUARD);
     }
 
     public function view(User $user, User $target): bool

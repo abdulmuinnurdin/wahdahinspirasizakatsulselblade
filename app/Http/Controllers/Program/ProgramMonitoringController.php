@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Services\OrganizationUnitAccessService;
 use App\Models\AnnualGoal\AnnualGoal;
 use App\Models\OrganizationUnit\OrganizationUnit;
+use App\Models\Program\Program;
 use App\Models\ProgramCluster\ProgramCluster;
 use App\Models\ProgramField\ProgramField;
 use Illuminate\Contracts\View\View;
@@ -19,6 +20,8 @@ class ProgramMonitoringController extends Controller
 {
     public function index(Request $request, OrganizationUnitAccessService $accessService): View
     {
+        $this->authorize('monitorAny', Program::class);
+
         $years = AnnualGoal::query()->orderByDesc('year')->pluck('year');
 
         return view('program.monitoring', [
