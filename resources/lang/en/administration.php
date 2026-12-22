@@ -25,6 +25,7 @@ return [
         'sensitive_filled' => ':field on ID :id was filled in by :actor',
         'sensitive_changed' => ':field on ID :id was changed by :actor',
         'system_actor' => 'System',
+        'deleted_marker' => '(deleted)',
         'sensitive_fields' => [
             'nik' => 'NIK',
             'npwp' => 'NPWP',

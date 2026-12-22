@@ -37,7 +37,8 @@ class AuditService
         ?int $organizationUnitId = null,
     ): AuditLog {
         $actor = Auth::user();
-        $subjectUser = $subjectUserId ? User::query()->find($subjectUserId) : null;
+        // withTrashed: Subjek boleh Akun Terhapus, mis. event `user.deleted` (§25 D-03).
+        $subjectUser = $subjectUserId ? User::withTrashed()->find($subjectUserId) : null;
 
         return AuditLog::query()->create([
             'actor_id' => $actor?->id,

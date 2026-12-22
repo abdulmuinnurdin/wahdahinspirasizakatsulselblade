@@ -152,6 +152,7 @@ return [
 
     'user' => [
         'cannot_delete_self' => 'Pengguna tidak dapat menghapus akun sendiri.',
+        'linked_to_amil' => 'Pengguna masih terhubung dengan data Amil sehingga tidak dapat dihapus.',
     ],
 
     'user_access' => [

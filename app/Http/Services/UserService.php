@@ -5,8 +5,11 @@ namespace App\Http\Services;
 use App\JsonApi\JsonApi;
 use App\Models\User;
 use App\Support\TraceId;
+use App\Support\TransactionRetry;
+use Illuminate\Database\QueryException;
 use Illuminate\Http\Exceptions\HttpResponseException;
 use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
 
@@ -26,7 +29,10 @@ class UserService
      */
     protected $channelLog = 'frontend';
 
-    public function __construct(private readonly OrganizationUnitAccessService $accessService) {}
+    public function __construct(
+        private readonly OrganizationUnitAccessService $accessService,
+        private readonly AuditService $auditService,
+    ) {}
 
     /**
      * Listing di-scope ke Organization Unit milik $viewer (.prd/feature/19 BR-SCP-02/03/04).
@@ -90,6 +96,12 @@ class UserService
         return $user->fresh();
     }
 
+    /**
+     * Soft delete (.prd/feature/09-audit-trail.md §25 D-03, ADR 0001): baris user tetap ada
+     * supaya Audit Trail tetap menunjuk ke Pelaku/Subjek yang jelas. Token Sanctum dan session
+     * database ikut dicabut, dan `user.deleted` dicatat, semuanya dalam satu transaction.
+     * Tidak ada restore.
+     */
     public function delete(User $user, User $actingUser): void
     {
         if ($user->is($actingUser)) {
@@ -98,15 +110,58 @@ class UserService
             ]], 409));
         }
 
-        $traceId = TraceId::current();
+        // Dulu FK amils.user_id (restrictOnDelete) menolak hard delete user yang masih punya
+        // data Amil. Soft delete tidak memicu FK, jadi aturan yang sama dijaga di sini.
+        if ($user->amil()->exists()) {
+            throw new HttpResponseException(JsonApi::response(['errors' => [
+                JsonApi::error(409, 'Conflict', __('errors.user.linked_to_amil')),
+            ]], 409));
+        }
 
+        $traceId = TraceId::current();
         $userId = $user->id;
-        $email = $user->email;
-        $user->delete();
+
+        try {
+            TransactionRetry::run(function () use ($user) {
+                $user->tokens()->delete();
+                $this->deleteDatabaseSessions($user);
+
+                $user->delete();
+
+                // BR-ACT-05 (§25 D-01): email/telepon tidak pernah masuk audit.
+                $this->auditService->log(
+                    'user.deleted',
+                    $user,
+                    ['name' => $user->name, 'deleted_at' => null],
+                    ['deleted_at' => $user->deleted_at?->toDateTimeString()],
+                    subjectUserId: $user->id,
+                );
+            });
+        } catch (QueryException $e) {
+            Log::channel('urgent')->error(
+                $this->headerLog.'DELETE => '.$traceId.' => delete : FAILED',
+                ['trace_id' => $traceId, 'source' => $this->channelLog, 'user_id' => $userId, 'error' => $e->getMessage()]
+            );
+
+            throw $e;
+        }
 
         Log::channel($this->channelLog)->info(
             $this->headerLog.'DELETE => '.$traceId.' => delete : SUCCESS',
-            ['trace_id' => $traceId, 'user_id' => $userId, 'email' => $email]
+            ['trace_id' => $traceId, 'user_id' => $userId]
         );
+    }
+
+    /** Session hanya bisa dicabut dari server kalau disimpan di database (SESSION_DRIVER=database). */
+    private function deleteDatabaseSessions(User $user): void
+    {
+        if (config('session.driver') !== 'database') {
+            return;
+        }
+
+        DB::connection(config('session.connection'))
+            ->table(config('session.table'))
+            ->where('user_id', $user->id)
+            ->delete();
     }
 }

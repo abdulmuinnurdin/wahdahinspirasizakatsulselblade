@@ -170,6 +170,9 @@ return [
     'uuid' => 'The :attribute field must be a valid UUID.',
     'whatsapp_number' => 'The :attribute format is invalid. Use an Indonesian mobile number starting with 08, 62, or +62 (e.g. 081234567890).',
 
+    // §25 D-03: generik, juga untuk email milik Akun Terhapus (tidak membocorkan akun lama).
+    'email_taken' => 'The email has already been taken.',
+
     /*
     |--------------------------------------------------------------------------
     | Custom Validation Language Lines

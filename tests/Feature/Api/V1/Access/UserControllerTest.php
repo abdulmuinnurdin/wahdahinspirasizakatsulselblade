@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Api\V1\Access;
 
+use App\Models\Amil\Amil;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Spatie\Permission\Models\Permission;
@@ -126,7 +127,37 @@ class UserControllerTest extends TestCase
             ->deleteJson("/api/v1/users/{$target->id}", [], ['Accept' => self::MEDIA_TYPE]);
 
         $response->assertStatus(204)->assertNoContent();
-        $this->assertDatabaseMissing('users', ['id' => $target->id]);
+        // §25 D-03: soft delete, baris tetap ada.
+        $this->assertSoftDeleted($target);
+    }
+
+    public function test_deleted_user_is_not_listed_and_returns_404(): void
+    {
+        $admin = $this->userWithPermissions(self::PERMISSIONS);
+        $target = User::factory()->create(['name' => 'Zainal Terhapus']);
+        $target->delete();
+
+        $this->actingAs($admin, 'sanctum')
+            ->getJson('/api/v1/users', ['Accept' => self::MEDIA_TYPE])
+            ->assertStatus(200)
+            ->assertJsonMissing(['name' => 'Zainal Terhapus']);
+
+        $this->actingAs($admin, 'sanctum')
+            ->getJson("/api/v1/users/{$target->id}", ['Accept' => self::MEDIA_TYPE])
+            ->assertStatus(404);
+    }
+
+    public function test_user_linked_to_amil_cannot_be_deleted(): void
+    {
+        $admin = $this->userWithPermissions(self::PERMISSIONS);
+        $amil = Amil::factory()->create();
+
+        $this->actingAs($admin, 'sanctum')
+            ->deleteJson("/api/v1/users/{$amil->user_id}", [], ['Accept' => self::MEDIA_TYPE])
+            ->assertStatus(409)
+            ->assertJsonPath('errors.0.detail', __('errors.user.linked_to_amil'));
+
+        $this->assertNotSoftDeleted($amil->user);
     }
 
     public function test_user_cannot_delete_own_account(): void
@@ -138,5 +169,40 @@ class UserControllerTest extends TestCase
 
         $response->assertStatus(409);
         $this->assertDatabaseHas('users', ['id' => $admin->id]);
+    }
+
+    /** §25 D-03 / ADR 0001: email Akun Terhapus tidak bisa dipakai lagi, pesan generik. */
+    public function test_create_user_rejects_email_of_soft_deleted_user(): void
+    {
+        $admin = $this->userWithPermissions(self::PERMISSIONS);
+        User::factory()->create(['email' => 'lama@example.test'])->delete();
+
+        $response = $this->actingAs($admin, 'sanctum')
+            ->postJson('/api/v1/users', [
+                'data' => ['type' => 'users', 'attributes' => [
+                    'name' => 'Pengganti', 'email' => 'lama@example.test', 'password' => 'password123',
+                ]],
+            ], ['Content-Type' => self::MEDIA_TYPE, 'Accept' => self::MEDIA_TYPE]);
+
+        $response->assertStatus(422)
+            ->assertJsonPath('errors.0.source.pointer', '/data/attributes/email')
+            ->assertJsonPath('errors.0.detail', 'Email sudah digunakan.');
+        $this->assertSame(1, User::withTrashed()->where('email', 'lama@example.test')->count());
+    }
+
+    public function test_update_user_rejects_email_of_soft_deleted_user_in_english(): void
+    {
+        $admin = $this->userWithPermissions(self::PERMISSIONS);
+        $admin->update(['language' => 'en']);
+        $target = User::factory()->create();
+        User::factory()->create(['email' => 'lama@example.test'])->delete();
+
+        $response = $this->actingAs($admin, 'sanctum')
+            ->patchJson("/api/v1/users/{$target->id}", [
+                'data' => ['type' => 'users', 'id' => (string) $target->id, 'attributes' => ['email' => 'lama@example.test']],
+            ], ['Content-Type' => self::MEDIA_TYPE, 'Accept' => self::MEDIA_TYPE]);
+
+        $response->assertStatus(422)
+            ->assertJsonPath('errors.0.detail', 'The email has already been taken.');
     }
 }

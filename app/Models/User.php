@@ -18,9 +18,11 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Facades\App;
+use Illuminate\Support\Facades\DB;
 use Laravel\Sanctum\HasApiTokens;
 use Spatie\Permission\Traits\HasRoles;
 
@@ -29,11 +31,12 @@ use Spatie\Permission\Traits\HasRoles;
 class User extends Authenticatable implements HasLocalePreference, MustVerifyEmail
 {
     /** @use HasFactory<UserFactory> */
-    use HasApiTokens, HasFactory, HasRoles, Notifiable;
+    use HasApiTokens, HasFactory, HasRoles, Notifiable, SoftDeletes;
 
     /**
      * Hapus file avatar fisik saat user dihapus, supaya tidak jadi orphan di disk
-     * (./.claude/skills/msd-laravel-upload/SKILL.md bagian 7).
+     * (./.claude/skills/msd-laravel-upload/SKILL.md bagian 7). User hanya di-soft delete
+     * (§25 D-03, ADR 0001) dan tidak bisa di-restore, jadi avatar tidak dibutuhkan lagi.
      */
     protected static function booted(): void
     {
@@ -63,9 +66,13 @@ class User extends Authenticatable implements HasLocalePreference, MustVerifyEma
             // Akun Terhapus tidak menerima Push lagi (PRD 21 Q6); berlaku juga untuk soft delete.
             $user->deviceTokens()->delete();
 
+            // File fisik baru dihapus setelah transaction commit (msd-laravel-db-transaction §5),
+            // supaya rollback UserService::delete() tidak meninggalkan user tanpa avatar.
             if ($user->avatar_path) {
-                App::make(FileUploadService::class)
-                    ->delete(config('upload.categories.image.disk'), $user->avatar_path);
+                $avatarPath = $user->avatar_path;
+
+                DB::afterCommit(fn () => App::make(FileUploadService::class)
+                    ->delete(config('upload.categories.image.disk'), $avatarPath));
             }
         });
     }

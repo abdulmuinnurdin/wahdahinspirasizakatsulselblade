@@ -152,6 +152,7 @@ return [
 
     'user' => [
         'cannot_delete_self' => 'Users cannot delete their own account.',
+        'linked_to_amil' => 'This user is still linked to an Amil record and cannot be deleted.',
     ],
 
     'user_access' => [

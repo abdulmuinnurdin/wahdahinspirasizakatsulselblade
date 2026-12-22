@@ -81,6 +81,31 @@ class TwoFactorLoginChallengeApiTest extends TestCase
             ->assertJsonStructure(['data' => ['meta' => ['token', 'token_type']]]);
     }
 
+    /** §25 D-03: challenge yang pending tidak bisa diselesaikan setelah akun dihapus. */
+    public function test_challenge_fails_after_user_is_soft_deleted(): void
+    {
+        [$user, $secret] = $this->createUserWithTotp();
+
+        $challengeToken = $this->postJsonApi('/api/v1/auth/login', [
+            'data' => [
+                'type' => 'logins',
+                'attributes' => ['email' => $user->email, 'password' => 'secret123'],
+            ],
+        ])->json('meta.challenge_token');
+
+        $user->delete();
+
+        $response = $this->postJsonApi('/api/v1/auth/two-factor-challenge', [
+            'data' => [
+                'type' => 'two-factor-challenges',
+                'attributes' => ['challenge_token' => $challengeToken, 'code' => (new Google2FA)->getCurrentOtp($secret)],
+            ],
+        ]);
+
+        $response->assertStatus(422);
+        $this->assertDatabaseCount('personal_access_tokens', 0);
+    }
+
     public function test_challenge_with_invalid_code_returns_422(): void
     {
         [$user] = $this->createUserWithTotp();

@@ -38,14 +38,16 @@ class AuditLog extends Model
         return $this->morphTo();
     }
 
+    /** withTrashed: Pelaku tetap terbaca walau sudah menjadi Akun Terhapus (§25 D-03). */
     public function actor(): BelongsTo
     {
-        return $this->belongsTo(User::class, 'actor_id');
+        return $this->belongsTo(User::class, 'actor_id')->withTrashed();
     }
 
+    /** withTrashed: Subjek tetap terbaca walau sudah menjadi Akun Terhapus (§25 D-03). */
     public function subjectUser(): BelongsTo
     {
-        return $this->belongsTo(User::class, 'subject_user_id');
+        return $this->belongsTo(User::class, 'subject_user_id')->withTrashed();
     }
 
     public function organizationUnit(): BelongsTo

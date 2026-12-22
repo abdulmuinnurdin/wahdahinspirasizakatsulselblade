@@ -170,6 +170,9 @@ return [
     'uuid' => ':attribute harus berupa UUID yang valid.',
     'whatsapp_number' => 'Format :attribute tidak valid. Gunakan nomor HP Indonesia diawali 08, 62, atau +62 (contoh 081234567890).',
 
+    // §25 D-03: generik, juga untuk email milik Akun Terhapus (tidak membocorkan akun lama).
+    'email_taken' => 'Email sudah digunakan.',
+
     /*
     |--------------------------------------------------------------------------
     | Custom Validation Language Lines
