@@ -13,7 +13,9 @@ use App\Models\OrganizationMember\OrganizationMember;
 use App\Models\OrganizationUnit\OrganizationUnit;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\Exceptions\HttpResponseException;
 use Illuminate\Support\Facades\Notification;
+use PHPUnit\Framework\Attributes\DataProvider;
 use RuntimeException;
 use Tests\TestCase;
 
@@ -157,5 +159,92 @@ class LeaveRequestAuditTest extends TestCase
         }
 
         $this->assertSame(LeaveRequest::STATUS_PENDING, $leaveRequest->fresh()->status);
+    }
+
+    /**
+     * Simulasi race §25 D-14: model dimuat saat masih pending, lalu request lain memproses
+     * baris yang sama sebelum service dipanggil.
+     */
+    private function leaveProcessedAfterLoading(): LeaveRequest
+    {
+        $leaveRequest = $this->pendingLeave();
+
+        LeaveRequest::query()->whereKey($leaveRequest->id)->update([
+            'status' => LeaveRequest::STATUS_APPROVED,
+            'approver_user_id' => $this->approver->id,
+        ]);
+
+        return $leaveRequest;
+    }
+
+    private function assertConflict(callable $call, string $messageKey): void
+    {
+        try {
+            $call();
+            $this->fail('Expected a 409 Conflict.');
+        } catch (HttpResponseException $e) {
+            $response = $e->getResponse();
+            $this->assertSame(409, $response->getStatusCode());
+            $this->assertSame(__($messageKey), json_decode($response->getContent(), true)['errors'][0]['detail']);
+        }
+    }
+
+    /** @return array<string, array{string}> */
+    public static function decisions(): array
+    {
+        return ['approve' => ['approve'], 'reject' => ['reject']];
+    }
+
+    /** §25 D-14: keputusan kedua ditolak walaupun model yang dipegang masih pending. */
+    #[DataProvider('decisions')]
+    public function test_decision_on_request_processed_after_loading_is_rejected_without_second_audit(string $decision): void
+    {
+        $leaveRequest = $this->leaveProcessedAfterLoading();
+        $otherApprover = User::factory()->create();
+        $service = app(LeaveRequestService::class);
+
+        $this->assertConflict(
+            fn () => $decision === 'approve'
+                ? $service->approve($leaveRequest, $otherApprover)
+                : $service->reject($leaveRequest, $otherApprover, 'Terlambat'),
+            'errors.leave.already_processed',
+        );
+
+        $this->assertDatabaseHas('leave_requests', [
+            'id' => $leaveRequest->id,
+            'status' => LeaveRequest::STATUS_APPROVED,
+            'approver_user_id' => $this->approver->id,
+            'rejection_reason' => null,
+        ]);
+        $this->assertSame(0, AuditLog::query()->where('auditable_id', $leaveRequest->id)
+            ->whereIn('event', ['leave_request.approved', 'leave_request.rejected'])->count());
+        Notification::assertNothingSent();
+    }
+
+    /** §25 D-14: penarikan kembali ditolak kalau baris sudah diproses setelah model dimuat. */
+    public function test_withdrawal_of_request_processed_after_loading_is_rejected_without_audit(): void
+    {
+        $leaveRequest = $this->leaveProcessedAfterLoading();
+
+        $this->assertConflict(
+            fn () => app(LeaveRequestService::class)->delete($leaveRequest),
+            'errors.leave.processed_cannot_delete',
+        );
+
+        $this->assertDatabaseHas('leave_requests', ['id' => $leaveRequest->id, 'status' => LeaveRequest::STATUS_APPROVED]);
+        $this->assertDatabaseMissing('audit_logs', ['event' => 'leave_request.cancelled']);
+    }
+
+    /** Proses ulang request yang sudah disetujui tetap satu baris audit. */
+    public function test_approving_twice_keeps_a_single_audit_row(): void
+    {
+        $leaveRequest = $this->pendingLeave();
+        $service = app(LeaveRequestService::class);
+
+        $service->approve($leaveRequest, $this->approver);
+
+        $this->assertConflict(fn () => $service->approve($leaveRequest, $this->approver), 'errors.leave.already_processed');
+
+        $this->auditFor('leave_request.approved', $leaveRequest);
     }
 }
