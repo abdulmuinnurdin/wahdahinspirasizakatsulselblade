@@ -9,6 +9,7 @@ use App\Support\TraceId;
 use App\Support\TransactionRetry;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Collection as SupportCollection;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\ValidationException;
 
@@ -185,6 +186,21 @@ class OrganizationUnitService
     public function deactivate(OrganizationUnit $unit): OrganizationUnit
     {
         return $this->setActive($unit, false);
+    }
+
+    /**
+     * ID unit itu sendiri beserta semua ancestor-nya (closure depth 0..N), mis. untuk
+     * Rekening Penerimaan / Campaign milik unit pencatat atau unit di atasnya (PRD 22 BR-PHM-04/18).
+     *
+     * @return SupportCollection<int, int>
+     */
+    public function ancestorIdsWithSelf(int $unitId): SupportCollection
+    {
+        return OrganizationUnitClosure::query()
+            ->where('descendant_id', $unitId)
+            ->pluck('ancestor_id')
+            ->map(fn ($id) => (int) $id)
+            ->values();
     }
 
     /** Urut dari ancestor terdekat ke terjauh (depth 1..N, self dikecualikan). */
