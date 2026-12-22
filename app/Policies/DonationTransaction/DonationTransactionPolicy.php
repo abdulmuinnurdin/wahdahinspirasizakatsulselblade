@@ -34,6 +34,45 @@ class DonationTransactionPolicy
     }
 
     /**
+     * Pengajuan Batal (BR-PHM-26): pencatat transaksi itu (yang masih punya permission create)
+     * atau pemegang `donation-transaction.cancel-request`, keduanya wajib punya akses ke unit
+     * pemilik. Syarat status (hanya `success`) dicek di service di bawah lock baris.
+     *
+     * checkPermissionTo() (bukan hasPermissionTo()) supaya permission yang belum di-seed
+     * dianggap tidak dimiliki, bukan exception.
+     */
+    public function requestCancel(User $user, DonationTransaction $transaction): bool
+    {
+        if (! $this->accessService->canAccessUnit($user, $transaction->organization_unit_id)) {
+            return false;
+        }
+
+        if ($user->checkPermissionTo('donation-transaction.cancel-request', self::GUARD)) {
+            return true;
+        }
+
+        return (int) $transaction->recorded_by === (int) $user->id
+            && $user->checkPermissionTo('donation-transaction.create', self::GUARD);
+    }
+
+    /**
+     * Keputusan Pengajuan Batal (BR-PHM-27): pemegang `donation-transaction.cancel-decide` di
+     * unit pemilik atau unit di atasnya (= unit pemilik dalam scope user). Larangan memutuskan
+     * pengajuan sendiri dicek di service, di bawah lock baris.
+     */
+    public function decideCancel(User $user, DonationTransaction $transaction): bool
+    {
+        return $user->checkPermissionTo('donation-transaction.cancel-decide', self::GUARD)
+            && $this->accessService->canAccessUnit($user, $transaction->organization_unit_id);
+    }
+
+    /** Antrean Pengajuan Batal terbuka (FR-PHM-09), isinya di-scope per unit di service. */
+    public function viewAnyCancellation(User $user): bool
+    {
+        return $user->checkPermissionTo('donation-transaction.cancel-decide', self::GUARD);
+    }
+
+    /**
      * Bukti transfer (BR-PHM-22) hanya dilampirkan oleh pencatat transaksi itu sendiri,
      * yang masih punya permission create dan akses ke unit pemilik.
      */

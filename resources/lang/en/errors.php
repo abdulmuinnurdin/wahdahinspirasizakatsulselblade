@@ -85,6 +85,13 @@ return [
         'invalid_filter' => 'Unknown value for filter :filter.',
     ],
 
+    'donation_transaction_cancellation' => [
+        'already_requested' => 'This transaction still has an undecided cancellation request.',  // §4.6
+        'already_cancelled' => 'This transaction has already been cancelled.',  // BR-PHM-26
+        'already_decided' => 'This cancellation request has already been decided.',  // BR-PHM-27
+        'own_request' => 'You cannot decide a cancellation request you submitted yourself.',  // BR-PHM-27
+    ],
+
     'zisco_container' => [
         'unit_out_of_scope' => 'This unit is outside your access scope.',  // BR-PHM-01
         'unit_required' => 'You have no active assignment. Choose the owning unit.',  // BR-PHM-02

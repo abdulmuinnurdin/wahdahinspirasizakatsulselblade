@@ -168,6 +168,9 @@ class RolesAndPermissionsSeeder extends Seeder
             // Transaksi Penghimpunan (.prd/feature/22-penghimpunan-transaksi.md FR-PHM-12).
             // Tanpa update/delete (ADR 0003).
             'donation-transaction.view',
+            // Pengajuan Batal & keputusannya (BR-PHM-26/27).
+            'donation-transaction.cancel-request',
+            'donation-transaction.cancel-decide',
             'donation-transaction.create',
         ];
 

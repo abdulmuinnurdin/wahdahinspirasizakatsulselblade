@@ -85,6 +85,13 @@ return [
         'invalid_filter' => 'Nilai filter :filter tidak dikenal.',
     ],
 
+    'donation_transaction_cancellation' => [
+        'already_requested' => 'Transaksi ini masih punya Pengajuan Batal yang belum diputuskan.',  // §4.6
+        'already_cancelled' => 'Transaksi ini sudah dibatalkan.',  // BR-PHM-26
+        'already_decided' => 'Pengajuan Batal ini sudah diputuskan.',  // BR-PHM-27
+        'own_request' => 'Anda tidak bisa memutuskan Pengajuan Batal yang Anda ajukan sendiri.',  // BR-PHM-27
+    ],
+
     'zisco_container' => [
         'unit_out_of_scope' => 'Unit ini di luar cakupan akses Anda.',  // BR-PHM-01
         'unit_required' => 'Anda belum punya amanah aktif. Pilih unit pemilik.',  // BR-PHM-02

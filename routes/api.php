@@ -48,6 +48,7 @@ use App\Http\Controllers\Api\V1\MasterData\ProvinceController;
 use App\Http\Controllers\Api\V1\MasterData\ReceivingAccountController;
 use App\Http\Controllers\Api\V1\Mustahik\MustahikController;
 use App\Http\Controllers\Api\V1\NotificationController;
+use App\Http\Controllers\Api\V1\Penghimpunan\DonationTransactionCancellationController;
 use App\Http\Controllers\Api\V1\Penghimpunan\DonationTransactionController;
 use App\Http\Controllers\Api\V1\Penghimpunan\ZiscoContainerController;
 use App\Http\Controllers\Api\V1\Program\AnnualGoalController;
@@ -318,6 +319,14 @@ Route::middleware(EnforceJsonApi::class)
             Route::get('/donation-transactions/{donationTransaction}', [DonationTransactionController::class, 'show'])->whereNumber('donationTransaction');
             Route::post('/donation-transactions/{donationTransaction}/proof', [DonationTransactionController::class, 'uploadProof'])->whereNumber('donationTransaction');
             Route::get('/donation-transactions/{donationTransaction}/proof/download', [DonationTransactionController::class, 'downloadProof'])->whereNumber('donationTransaction');
+
+            // Pengajuan Batal (.prd/feature/22-penghimpunan-transaksi.md BR-PHM-26/27, FR-PHM-09/11):
+            // tanpa update/delete; keputusan lewat endpoint aksi (row-locked di service).
+            Route::post('/donation-transactions/{donationTransaction}/cancellations', [DonationTransactionCancellationController::class, 'store'])->whereNumber('donationTransaction')->middleware('idempotent');
+            Route::get('/donation-transaction-cancellations', [DonationTransactionCancellationController::class, 'index']);
+            Route::get('/donation-transaction-cancellations/{donationTransactionCancellation}', [DonationTransactionCancellationController::class, 'show'])->whereNumber('donationTransactionCancellation');
+            Route::post('/donation-transaction-cancellations/{donationTransactionCancellation}/approve', [DonationTransactionCancellationController::class, 'approve'])->whereNumber('donationTransactionCancellation');
+            Route::post('/donation-transaction-cancellations/{donationTransactionCancellation}/reject', [DonationTransactionCancellationController::class, 'reject'])->whereNumber('donationTransactionCancellation');
 
             // Donatur (.prd/feature/14-master-donatur.md): tanpa delete, hanya transisi status
             // (BR-DNT-14). List di-scope per wilayah lewat OrganizationUnitAccessService (BR-DNT-13).
