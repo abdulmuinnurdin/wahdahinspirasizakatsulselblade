@@ -102,6 +102,21 @@ return [
         'subtitle' => 'Data master bidang usaha donatur',
     ],
 
+    'payment_methods' => [
+        'entity' => 'Metode Pembayaran',
+        'subtitle' => 'Data master cara dana diterima: Tunai, E-Wallet/QRIS, dan Transfer Bank',
+        'group_column' => 'Grup',
+        'group_placeholder' => 'Pilih grup',
+        'group_locked_hint' => 'Grup tidak dapat diubah setelah disimpan.',
+        'cash_locked_hint' => 'Tunai dipakai setiap transaksi Zisco, sehingga tidak dapat dinonaktifkan.',
+        'filter_all_groups' => 'Semua grup',
+        'groups' => [
+            'cash' => 'Tunai',
+            'ewallet_qris' => 'E-Wallet/QRIS',
+            'bank_transfer' => 'Transfer Bank',
+        ],
+    ],
+
     'program_clusters' => [
         'entity' => 'Klaster Program',
         'subtitle' => 'Data master klaster program',

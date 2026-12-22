@@ -59,6 +59,7 @@ return [
     'password_update_hint' => 'Leave blank to keep the current password.',
     'code_placeholder' => ':entity code',
     'search_by_name_or_code' => 'Search by name or code...',
+    'search_by_name' => 'Search by name...',
     'search_this_page' => 'Search this page',
     'select_placeholder' => '-- select :entity --',
     'select_loading' => '-- loading --',

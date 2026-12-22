@@ -60,6 +60,7 @@ return [
     'password_update_hint' => 'Kosongkan jika tidak ingin mengubah kata sandi.',
     'code_placeholder' => 'Kode :entity',
     'search_by_name_or_code' => 'Cari nama atau kode...',
+    'search_by_name' => 'Cari nama...',
     'search_this_page' => 'Cari di halaman ini',
     'select_placeholder' => '-- pilih :entity --',
     'select_loading' => '-- memuat --',

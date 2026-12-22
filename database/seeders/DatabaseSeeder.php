@@ -25,6 +25,7 @@ class DatabaseSeeder extends Seeder
         $this->call(AsnafCategorySeeder::class);
         $this->call(DonaturTypeSeeder::class);
         $this->call(DonaturCategorySeeder::class);
+        $this->call(PaymentMethodSeeder::class);
 
         // User::factory(10)->create();
 

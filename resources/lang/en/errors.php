@@ -61,6 +61,10 @@ return [
         'category_fund_type_cannot_deactivate' => 'This category is used as a fund type for fundraising transactions, so it cannot be deactivated.',  // BR-DNT-24
     ],
 
+    'payment_method' => [
+        'cash_cannot_deactivate' => 'The Cash method is used by every Zisco transaction, so it cannot be deactivated.',  // BR-PHM-03
+    ],
+
     'assignment' => [
         'no_membership' => 'The Amil does not have an active membership yet.',  // BR-MEM-06
         'position_not_eligible' => 'This position is not allowed for the target organization unit level.',  // BR-POS-04

@@ -40,6 +40,7 @@ use App\Http\Controllers\Api\V1\MasterData\OccupationController;
 use App\Http\Controllers\Api\V1\MasterData\OrganizationUnitController;
 use App\Http\Controllers\Api\V1\MasterData\OrganizationUnitLogoController;
 use App\Http\Controllers\Api\V1\MasterData\OutletController;
+use App\Http\Controllers\Api\V1\MasterData\PaymentMethodController;
 use App\Http\Controllers\Api\V1\MasterData\PositionController;
 use App\Http\Controllers\Api\V1\MasterData\ProgramClusterController;
 use App\Http\Controllers\Api\V1\MasterData\ProgramFieldController;
@@ -183,6 +184,14 @@ Route::middleware(EnforceJsonApi::class)
             Route::patch('/donatur-categories/{donaturCategory}', [DonaturCategoryController::class, 'update']);
             Route::post('/donatur-categories/{donaturCategory}/activate', [DonaturCategoryController::class, 'activate']);
             Route::post('/donatur-categories/{donaturCategory}/deactivate', [DonaturCategoryController::class, 'deactivate']);
+
+            // Metode Pembayaran (.prd/feature/22-penghimpunan-transaksi.md FR-PHM-01): tanpa delete.
+            Route::get('/payment-methods', [PaymentMethodController::class, 'index']);
+            Route::post('/payment-methods', [PaymentMethodController::class, 'store'])->middleware('idempotent');
+            Route::get('/payment-methods/{paymentMethod}', [PaymentMethodController::class, 'show']);
+            Route::patch('/payment-methods/{paymentMethod}', [PaymentMethodController::class, 'update']);
+            Route::post('/payment-methods/{paymentMethod}/activate', [PaymentMethodController::class, 'activate']);
+            Route::post('/payment-methods/{paymentMethod}/deactivate', [PaymentMethodController::class, 'deactivate']);
 
             // FR-DNT-10: store() juga dipakai inline-add dari form Donatur (autocomplete Pekerjaan).
             Route::get('/occupations', [OccupationController::class, 'index']);

@@ -27,6 +27,7 @@ use App\Http\Controllers\MasterData\FundSourceController;
 use App\Http\Controllers\MasterData\OccupationController;
 use App\Http\Controllers\MasterData\OrganizationUnitController;
 use App\Http\Controllers\MasterData\OutletController;
+use App\Http\Controllers\MasterData\PaymentMethodController;
 use App\Http\Controllers\MasterData\PositionController;
 use App\Http\Controllers\MasterData\ProgramClusterController;
 use App\Http\Controllers\MasterData\ProgramFieldController;
@@ -133,6 +134,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
             ->name('occupations');
         Route::get('/business-fields', [BusinessFieldController::class, 'index'])
             ->name('business-fields');
+        Route::get('/payment-methods', [PaymentMethodController::class, 'index'])
+            ->name('payment-methods');
         Route::get('/program-clusters', [ProgramClusterController::class, 'index'])
             ->name('program-clusters');
         Route::get('/program-fields', [ProgramFieldController::class, 'index'])
