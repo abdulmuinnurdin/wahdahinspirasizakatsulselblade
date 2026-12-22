@@ -2,6 +2,7 @@
 
 namespace App\Actions\Auth\TwoFactor;
 
+use App\Http\Services\AuthActivityRecorder;
 use App\Models\User;
 use App\Notifications\TwoFactorCodeNotification;
 use App\Support\TraceId;
@@ -21,6 +22,8 @@ final class StartTwoFactorChallengeAction
     protected $headerLog = '[StartTwoFactorChallengeAction] => ';
 
     protected $channelLog = 'auth';
+
+    public function __construct(private readonly AuthActivityRecorder $authActivityRecorder) {}
 
     public function handle(User $user, string $context, bool $remember = false, ?string $deviceName = null): string
     {
@@ -56,6 +59,9 @@ final class StartTwoFactorChallengeAction
             $this->headerLog.'HANDLE => '.$traceId.' => startChallenge : SUCCESS',
             ['trace_id' => $traceId, 'user_id' => $user->id, 'context' => $context, 'method' => $user->two_factor_method]
         );
+
+        // Web dan API sama-sama lewat sini; ini BUKAN login sukses (§17.1 catatan, AC-ACT-02).
+        $this->authActivityRecorder->twoFactorChallenged($user);
 
         return $token;
     }

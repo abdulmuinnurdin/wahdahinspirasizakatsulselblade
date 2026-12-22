@@ -54,6 +54,8 @@ return [
         'file_type',
         'export_rows',
         'filters',
+        // Kategori `auth`: jalur login / cara verifikasi 2FA (password, two_factor, remember, totp, ...).
+        'via',
     ],
 
     /*
