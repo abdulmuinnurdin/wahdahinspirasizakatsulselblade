@@ -5,6 +5,7 @@ namespace App\Providers;
 use App\Contracts\CampaignDonationSource;
 use App\Contracts\PushGatewayContract;
 use App\Contracts\WhatsappGatewayContract;
+use App\Http\Services\DonationTransactionCampaignDonationSource;
 use App\Http\Services\NullPushGatewayService;
 use App\Http\Services\WhatsappWebJsGatewayService;
 use App\Models\Amil\Amil;
@@ -19,6 +20,7 @@ use App\Models\City\City;
 use App\Models\Country\Country;
 use App\Models\DistributionType\DistributionType;
 use App\Models\DocumentType\DocumentType;
+use App\Models\DonationTransaction\DonationTransaction;
 use App\Models\Donatur\Donatur;
 use App\Models\DonaturCategory\DonaturCategory;
 use App\Models\DonaturType\DonaturType;
@@ -55,6 +57,7 @@ use App\Policies\City\CityPolicy;
 use App\Policies\Country\CountryPolicy;
 use App\Policies\DistributionType\DistributionTypePolicy;
 use App\Policies\DocumentType\DocumentTypePolicy;
+use App\Policies\DonationTransaction\DonationTransactionPolicy;
 use App\Policies\Donatur\DonaturPolicy;
 use App\Policies\DonaturCategory\DonaturCategoryPolicy;
 use App\Policies\DonaturType\DonaturTypePolicy;
@@ -80,7 +83,6 @@ use App\Policies\ReceivingAccount\ReceivingAccountPolicy;
 use App\Policies\Role\RolePolicy;
 use App\Policies\User\UserPolicy;
 use App\Policies\UserAccess\UserAccessPolicy;
-use App\Support\UnavailableCampaignDonationSource;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
@@ -97,8 +99,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        // Ganti ke implementasi nyata saat modul Transaksi Donasi ada (PRD 16 §2.3).
-        $this->app->bind(CampaignDonationSource::class, UnavailableCampaignDonationSource::class);
+        // Total donasi per Campaign dari Transaksi Penghimpunan (PRD 16 §2.3, PRD 22 BR-PHM-31).
+        $this->app->bind(CampaignDonationSource::class, DonationTransactionCampaignDonationSource::class);
 
         // PRD 13 FR-WA-01: provider WA (whatsapp-web.js self-hosted) di belakang Contract.
         $this->app->bind(WhatsappGatewayContract::class, WhatsappWebJsGatewayService::class);
@@ -153,6 +155,7 @@ class AppServiceProvider extends ServiceProvider
         Gate::policy(Program::class, ProgramPolicy::class);
         Gate::policy(ProgramCampaign::class, ProgramCampaignPolicy::class);
         Gate::policy(ProgramDisbursement::class, ProgramDisbursementPolicy::class);
+        Gate::policy(DonationTransaction::class, DonationTransactionPolicy::class);
 
         Gate::define('log-viewer', function ($user) {
             return in_array($user->email, [

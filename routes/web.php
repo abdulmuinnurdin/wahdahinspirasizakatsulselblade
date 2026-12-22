@@ -35,6 +35,7 @@ use App\Http\Controllers\MasterData\ProvinceController;
 use App\Http\Controllers\MasterData\ReceivingAccountController;
 use App\Http\Controllers\Mustahik\MustahikController;
 use App\Http\Controllers\Notification\NotificationController;
+use App\Http\Controllers\Penghimpunan\ProgramTransactionController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Program\AnnualGoalController;
 use App\Http\Controllers\Program\ProgramCampaignController;
@@ -167,6 +168,18 @@ Route::middleware(['auth', 'verified'])->group(function () {
             ->name('disbursements');
         Route::get('/monitoring', [ProgramMonitoringController::class, 'index'])
             ->name('monitoring');
+    });
+
+    // Penghimpunan › CRM › Donasi Program (.prd/feature/22-penghimpunan-transaksi.md FR-PHM-06).
+    // Sengaja tanpa route edit/hapus: transaksi tidak pernah diedit atau dihapus (ADR 0003).
+    Route::prefix('penghimpunan')->name('penghimpunan.')->group(function () {
+        Route::prefix('program-transactions')->name('program-transactions.')->group(function () {
+            Route::get('/', [ProgramTransactionController::class, 'index'])->name('index');
+            // /create didaftar SEBELUM /{donationTransaction:encrypted} supaya tidak tertangkap wildcard-nya.
+            Route::get('/create', [ProgramTransactionController::class, 'create'])->name('create');
+            // msd-laravel-url: ID di URL berupa token terenkripsi.
+            Route::get('/{donationTransaction:encrypted}', [ProgramTransactionController::class, 'show'])->name('show');
+        });
     });
 
     // Donatur (.prd/feature/14-master-donatur.md) — sidebar sendiri "Donatur".

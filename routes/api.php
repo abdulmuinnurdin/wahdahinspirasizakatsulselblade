@@ -48,6 +48,7 @@ use App\Http\Controllers\Api\V1\MasterData\ProvinceController;
 use App\Http\Controllers\Api\V1\MasterData\ReceivingAccountController;
 use App\Http\Controllers\Api\V1\Mustahik\MustahikController;
 use App\Http\Controllers\Api\V1\NotificationController;
+use App\Http\Controllers\Api\V1\Penghimpunan\DonationTransactionController;
 use App\Http\Controllers\Api\V1\Program\AnnualGoalController;
 use App\Http\Controllers\Api\V1\Program\ProgramCampaignController;
 use App\Http\Controllers\Api\V1\Program\ProgramController;
@@ -296,6 +297,16 @@ Route::middleware(EnforceJsonApi::class)
             // Dashboard Monitoring Program (.prd/feature/16-program-management.md FR-PRG-10). Hanya baca.
             Route::get('/program-monitoring', [ProgramMonitoringController::class, 'index']);
             Route::get('/program-monitoring/{program}/campaigns', [ProgramMonitoringController::class, 'campaigns']);
+
+            // Transaksi Penghimpunan (.prd/feature/22-penghimpunan-transaksi.md FR-PHM-06/11).
+            // SENGAJA tanpa PATCH/PUT/DELETE: transaksi tidak pernah diedit/dihapus (ADR 0003).
+            // /campaign-options didaftar SEBELUM /{donationTransaction} supaya tidak tertangkap wildcard.
+            Route::get('/donation-transactions', [DonationTransactionController::class, 'index']);
+            Route::post('/donation-transactions', [DonationTransactionController::class, 'store'])->middleware('idempotent');
+            Route::get('/donation-transactions/campaign-options', [DonationTransactionController::class, 'campaignOptions']);
+            Route::get('/donation-transactions/{donationTransaction}', [DonationTransactionController::class, 'show'])->whereNumber('donationTransaction');
+            Route::post('/donation-transactions/{donationTransaction}/proof', [DonationTransactionController::class, 'uploadProof'])->whereNumber('donationTransaction');
+            Route::get('/donation-transactions/{donationTransaction}/proof/download', [DonationTransactionController::class, 'downloadProof'])->whereNumber('donationTransaction');
 
             // Donatur (.prd/feature/14-master-donatur.md): tanpa delete, hanya transisi status
             // (BR-DNT-14). List di-scope per wilayah lewat OrganizationUnitAccessService (BR-DNT-13).

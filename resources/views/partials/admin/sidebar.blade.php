@@ -177,6 +177,21 @@
                             href="{{ route('program.monitoring') }}">{{ __('program.monitoring.menu') }}</a></li>
                 </ul>
             </li>
+            {{-- Penghimpunan (.prd/feature/22-penghimpunan-transaksi.md §2): Zisco menyusul di ticket 08-11. --}}
+            <li class="{{ request()->routeIs('penghimpunan.*') ? 'active' : '' }}">
+                <a href="#" class="material-ripple"><i class="material-icons">account_balance_wallet</i>
+                    {{ __('penghimpunan.menu') }}<span class="fa arrow"></span></a>
+                <ul class="nav nav-second-level">
+                    <li class="{{ request()->routeIs('penghimpunan.program-transactions.*') ? 'active' : '' }}">
+                        <a href="#">{{ __('penghimpunan.crm_menu') }} <span class="fa arrow"></span></a>
+                        <ul class="nav nav-third-level">
+                            <li class="{{ request()->routeIs('penghimpunan.program-transactions.*') ? 'active' : '' }}"><a
+                                    href="{{ route('penghimpunan.program-transactions.index') }}">{{ __('penghimpunan.program_transactions.menu') }}</a>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
             <li class="{{ request()->routeIs(['administration.audit-logs']) ? 'active' : '' }}">
                 <a href="#" class="material-ripple"><i class="material-icons">verified_user</i>
                     {{ __('administration.menu') }}<span class="fa arrow"></span></a>
