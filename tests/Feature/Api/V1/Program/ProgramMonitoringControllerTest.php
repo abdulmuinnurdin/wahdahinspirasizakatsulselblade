@@ -4,6 +4,7 @@ namespace Tests\Feature\Api\V1\Program;
 
 use App\Contracts\CampaignDonationSource;
 use App\Models\AnnualGoal\AnnualGoal;
+use App\Models\DonationTransaction\DonationTransaction;
 use App\Models\OrganizationUnit\OrganizationUnit;
 use App\Models\Program\Program;
 use App\Models\ProgramCampaign\ProgramCampaign;
@@ -113,18 +114,34 @@ class ProgramMonitoringControllerTest extends TestCase
         $this->recordApiExample('v1', 'Program Monitoring', 'List Program Monitoring', 'GET', '/api/v1/program-monitoring?filter[year]=2026', $response);
     }
 
-    public function test_donation_is_zero_placeholder_while_donation_module_is_missing(): void
+    public function test_donation_is_zero_when_campaign_has_no_transactions(): void
     {
         $this->disbursements($this->campaign($this->program()), ['disbursed' => 100]);
 
         $this->fetch('/api/v1/program-monitoring')
             ->assertOk()
-            ->assertJsonPath('meta.donation_available', false)
+            ->assertJsonPath('meta.donation_available', true)
             ->assertJsonPath('data.0.attributes.donation_amount', '0.00')
             ->assertJsonPath('data.0.attributes.distribution_percentage', null)
             ->assertJsonPath('meta.summary.donation_amount', '0.00')
             ->assertJsonPath('meta.summary.distribution_percentage', null)
             ->assertJsonPath('meta.summary.goal_achievement_percentage', null);
+    }
+
+    public function test_donation_amount_comes_from_donation_transactions(): void
+    {
+        $campaign = $this->campaign($this->program());
+        $this->disbursements($campaign, ['disbursed' => 50]);
+        DonationTransaction::factory()->create(['campaign_id' => $campaign->id, 'amount' => 150, 'status' => DonationTransaction::STATUS_SUCCESS]);
+        DonationTransaction::factory()->create(['campaign_id' => $campaign->id, 'amount' => 50, 'status' => DonationTransaction::STATUS_CANCEL_REQUESTED]);
+        DonationTransaction::factory()->create(['campaign_id' => $campaign->id, 'amount' => 1000, 'status' => DonationTransaction::STATUS_CANCELLED]);
+
+        $response = $this->fetch('/api/v1/program-monitoring')
+            ->assertOk()
+            ->assertJsonPath('meta.donation_available', true)
+            ->assertJsonPath('data.0.attributes.donation_amount', '200.00')
+            ->assertJsonPath('meta.summary.donation_amount', '200.00');
+        $this->assertEquals(25, $response->json('data.0.attributes.distribution_percentage'));
     }
 
     public function test_program_without_campaign_returns_zero_totals(): void

@@ -6,8 +6,8 @@ namespace App\Contracts;
  * Sumber "Total Donasi Diterima" per Campaign untuk dashboard Program
  * (.prd/feature/16-program-management.md §2.3, FR-PRG-10).
  *
- * Modul Transaksi Donasi belum ada. Saat modul itu dibuat, cukup buat implementasi baru
- * yang membaca `donation_transactions.campaign_id` lalu ganti binding di
+ * Implementasi: App\Http\Services\DonationTransactionCampaignDonationSource (membaca
+ * `donation_transactions.campaign_id`, PRD 22 BR-PHM-31), di-bind di
  * AppServiceProvider::register(). Dana tidak terikat (campaign_id null) tidak dihitung.
  */
 interface CampaignDonationSource

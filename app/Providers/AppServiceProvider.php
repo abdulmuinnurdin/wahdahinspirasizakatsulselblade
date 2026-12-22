@@ -5,6 +5,7 @@ namespace App\Providers;
 use App\Contracts\CampaignDonationSource;
 use App\Contracts\PushGatewayContract;
 use App\Contracts\WhatsappGatewayContract;
+use App\Http\Services\DonationTransactionCampaignDonationSource;
 use App\Http\Services\NullPushGatewayService;
 use App\Http\Services\WhatsappWebJsGatewayService;
 use App\Models\Amil\Amil;
@@ -82,7 +83,6 @@ use App\Policies\ReceivingAccount\ReceivingAccountPolicy;
 use App\Policies\Role\RolePolicy;
 use App\Policies\User\UserPolicy;
 use App\Policies\UserAccess\UserAccessPolicy;
-use App\Support\UnavailableCampaignDonationSource;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
@@ -99,8 +99,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        // Ganti ke implementasi nyata saat modul Transaksi Donasi ada (PRD 16 §2.3).
-        $this->app->bind(CampaignDonationSource::class, UnavailableCampaignDonationSource::class);
+        // Total donasi per Campaign dari Transaksi Penghimpunan (PRD 16 §2.3, PRD 22 BR-PHM-31).
+        $this->app->bind(CampaignDonationSource::class, DonationTransactionCampaignDonationSource::class);
 
         // PRD 13 FR-WA-01: provider WA (whatsapp-web.js self-hosted) di belakang Contract.
         $this->app->bind(WhatsappGatewayContract::class, WhatsappWebJsGatewayService::class);
