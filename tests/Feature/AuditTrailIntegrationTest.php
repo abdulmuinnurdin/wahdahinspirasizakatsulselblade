@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Http\Services\AmilService;
+use App\Http\Services\AuditService;
 use App\Http\Services\MembershipService;
 use App\Http\Services\MustahikService;
 use App\Http\Services\RoleService;
@@ -17,6 +18,7 @@ use App\Models\UserAccess\UserAccess;
 use App\Support\AuditSensitiveData;
 use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use RuntimeException;
 use Spatie\Permission\Models\Role;
 use Tests\TestCase;
 
@@ -108,6 +110,52 @@ class AuditTrailIntegrationTest extends TestCase
         app(RoleService::class)->update($role, ['name' => 'ops-lead']);
 
         $this->assertDatabaseHas('audit_logs', ['event' => 'role.updated', 'auditable_type' => Role::class, 'auditable_id' => $role->id]);
+    }
+
+    public function test_syncing_role_permissions_logs_only_added_and_removed_permissions(): void
+    {
+        $this->seed(RolesAndPermissionsSeeder::class);
+        $actor = User::factory()->create();
+        $role = Role::create(['name' => 'ops-manager', 'guard_name' => 'web']);
+        $role->givePermissionTo(['amil.view', 'donatur.view']);
+
+        $this->actingAs($actor);
+        app(RoleService::class)->syncPermissions($role, ['donatur.view', 'user.view', 'role.view']);
+
+        $log = AuditLog::query()->where('event', 'role.permissions.updated')->sole();
+        $this->assertSame(Role::class, $log->auditable_type);
+        $this->assertSame($role->id, $log->auditable_id);
+        $this->assertSame($actor->id, $log->actor_id);
+        $this->assertEquals(['permissions_removed' => ['amil.view']], $log->old_values);
+        $this->assertEquals(['permissions_added' => ['role.view', 'user.view']], $log->new_values);
+    }
+
+    public function test_syncing_unchanged_role_permissions_writes_no_audit_log(): void
+    {
+        $this->seed(RolesAndPermissionsSeeder::class);
+        $role = Role::create(['name' => 'ops-manager', 'guard_name' => 'web']);
+        $role->givePermissionTo(['amil.view', 'donatur.view']);
+
+        app(RoleService::class)->syncPermissions($role, ['donatur.view', 'amil.view']);
+
+        $this->assertDatabaseMissing('audit_logs', ['event' => 'role.permissions.updated']);
+    }
+
+    public function test_role_permissions_are_rolled_back_when_audit_log_fails(): void
+    {
+        $this->seed(RolesAndPermissionsSeeder::class);
+        $role = Role::create(['name' => 'ops-manager', 'guard_name' => 'web']);
+        $role->givePermissionTo('amil.view');
+        $this->mock(AuditService::class)->shouldReceive('log')->once()->andThrow(new RuntimeException('audit failed'));
+
+        try {
+            app(RoleService::class)->syncPermissions($role, ['user.view']);
+            $this->fail('Expected the audit failure to bubble up.');
+        } catch (RuntimeException $e) {
+            $this->assertSame('audit failed', $e->getMessage());
+        }
+
+        $this->assertSame(['amil.view'], $role->fresh()->permissions->pluck('name')->all());
     }
 
     public function test_deleting_role_logs_role_deleted_event(): void
