@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api\V1\Penghimpunan;
 
+use App\Http\Controllers\Api\V1\Penghimpunan\Concerns\ParsesZiscoContainerFilters;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\ChangeZiscoContainerStatusRequest;
 use App\Http\Requests\Api\StoreZiscoContainerRequest;
@@ -17,7 +18,6 @@ use App\Models\PickupSchedule\PickupSchedule;
 use App\Models\ZiscoContainer\ZiscoContainer;
 use Illuminate\Http\Request;
 use Illuminate\Pagination\LengthAwarePaginator;
-use Illuminate\Validation\Rule;
 
 /**
  * Pundi Sedekah & Kotak Amal (.prd/feature/22-penghimpunan-transaksi.md FR-PHM-03/04).
@@ -25,14 +25,12 @@ use Illuminate\Validation\Rule;
  */
 class ZiscoContainerController extends Controller
 {
+    use ParsesZiscoContainerFilters;
+
     public function index(Request $request, ZiscoContainerService $service)
     {
         $this->authorize('viewAny', ZiscoContainer::class);
-
-        $request->validate([
-            'filter.type' => ['nullable', Rule::in(ZiscoContainer::TYPES)],
-            'filter.status' => ['nullable', Rule::in(ZiscoContainer::STATUSES)],
-        ]);
+        $filters = $this->containerFilters($request);
 
         $size = min(
             $request->integer('page.size', config('masterdata.page_size.zisco_containers')),
@@ -40,14 +38,7 @@ class ZiscoContainerController extends Controller
         );
         $page = max($request->integer('page.number', 1), 1);
 
-        $paginator = $service->list($request->user(), [
-            'type' => $request->string('filter.type')->toString() ?: null,
-            'status' => $request->string('filter.status')->toString() ?: null,
-            'donatur_id' => $request->integer('filter.donatur_id') ?: null,
-            'organization_unit_id' => $request->integer('filter.organization_unit_id') ?: null,
-            'preferred_amil_id' => $request->integer('filter.preferred_amil_id') ?: null,
-            'search' => $request->string('filter.search')->toString() ?: null,
-        ], $size, $page);
+        $paginator = $service->list($request->user(), $filters, $size, $page);
 
         return JsonApi::response(JsonApi::document(
             ZiscoContainerSerializer::collection($paginator->getCollection()),

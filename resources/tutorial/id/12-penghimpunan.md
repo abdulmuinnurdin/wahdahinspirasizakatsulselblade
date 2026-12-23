@@ -188,6 +188,22 @@ Pundi Sedekah milik Donatur tersebut, lengkap dengan filter dan ringkasan (butuh
 (butuh `zisco-container.view`). Transaksi Kotak Amal tidak dihitung sebagai donasi pribadi pemilik
 lokasi; lihat History Kotak Amal-nya.
 
+## 8. Export Excel
+
+Tombol **Export Excel** ada di **Donasi Program**, **Pundi Sedekah**, **Kotak Amal**, **Jadwal
+Penjemputan**, riwayat transaksi di Detail Pundi/Kotak, dan tab **Donasi** di Detail Donatur.
+
+1. Atur filter, lalu klik **Cari** supaya tabel menampilkan data yang Anda inginkan.
+2. Klik **Export Excel**. File `.xlsx` berisi semua baris yang cocok dengan filter, bukan hanya
+   halaman tabel yang sedang tampil.
+
+- Butuh hak `donation-transaction.export` (diberikan ke Admin dan Keuangan) dan hak melihat daftar
+  itu. Tanpa hak ini tombolnya tidak tampil.
+- Isi file mengikuti unit yang boleh Anda lihat, sama seperti tabel.
+- Kolom nominal berupa angka, jadi bisa langsung dijumlahkan di Excel.
+- Export dibatasi beberapa kali per menit untuk setiap user.
+- Setiap export tercatat di Jejak Audit beserta jumlah baris dan nama filter yang dipakai.
+
 ## Jika Muncul Pesan Error
 
 | Pesan | Penyebab dan solusi |
@@ -200,3 +216,4 @@ lokasi; lihat History Kotak Amal-nya.
 | Kotak Amal hanya dapat dititipkan ke Donatur yang jenisnya bukan Individu | Pilih Donatur berjenis Institusi/Masjid/Toko |
 | Transaksi yang Anda catat sendiri tidak bisa Anda verifikasi | Minta pemegang hak lain memverifikasi |
 | Transaksi yang sudah dibatalkan tidak bisa dicetak kwitansinya | Kwitansi hanya untuk transaksi yang tidak Dibatalkan. Catat ulang transaksi yang benar bila perlu |
+| Terlalu banyak permintaan export. Coba lagi dalam satu menit. | Tunggu satu menit, lalu klik **Export Excel** lagi |

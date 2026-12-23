@@ -128,6 +128,8 @@
                                 <span class="input-group-btn">
                                     <button type="button" class="btn btn-primary" id="flt-apply"><i class="fa fa-search m-r-5"></i>{{ __('common.search_label') }}</button>
                                     <button type="button" class="btn btn-default" id="flt-reset"><i class="fa fa-times m-r-5"></i>{{ __('common.reset_filter_label') }}</button>
+                                    {{-- Export Excel (PRD 22 §15 CR-E-01): filter yang sedang aktif di tabel. --}}
+                                    <x-penghimpunan.export-button id="flt-export" route="penghimpunan.export.pickup-schedules" :model="App\Models\PickupSchedule\PickupSchedule::class" size="" />
                                 </span>
                             </div>
                         </div>
@@ -586,15 +588,22 @@
                 $pagination.append($next);
             }
 
+            /** Filter yang sudah diterapkan, dipakai bersama oleh tabel dan Export Excel. */
+            function filterQuery() {
+                var query = '';
+                ['date_from', 'date_to', 'organization_unit_id', 'type', 'status', 'amil_id'].forEach(function (key) {
+                    if (filters[key]) { query += '&filter[' + key + ']=' + encodeURIComponent(filters[key]); }
+                });
+                if (filters.unassigned) { query += '&filter[unassigned]=1'; }
+                if (filters.search) { query += '&filter[search]=' + encodeURIComponent(filters.search); }
+
+                return query;
+            }
+
             function loadTable(page) {
                 state.page = page || 1;
 
-                var url = '/pickup-schedules?page[number]=' + state.page + '&page[size]=' + PAGE_SIZE;
-                ['date_from', 'date_to', 'organization_unit_id', 'type', 'status', 'amil_id'].forEach(function (key) {
-                    if (filters[key]) { url += '&filter[' + key + ']=' + encodeURIComponent(filters[key]); }
-                });
-                if (filters.unassigned) { url += '&filter[unassigned]=1'; }
-                if (filters.search) { url += '&filter[search]=' + encodeURIComponent(filters.search); }
+                var url = '/pickup-schedules?page[number]=' + state.page + '&page[size]=' + PAGE_SIZE + filterQuery();
 
                 $('#md-table-body').html('<tr><td colspan="' + COLSPAN + '"><i class="fa fa-spinner fa-spin m-r-5"></i>' + I18N.loading + '</td></tr>');
 
@@ -648,6 +657,7 @@
             });
 
             $('#flt-apply').on('click', applyFilters);
+            PenghimpunanExport.bind('flt-export', filterQuery);
             $('#flt-search').on('keypress', function (e) {
                 if (e.which === 13) { applyFilters(); }
             });

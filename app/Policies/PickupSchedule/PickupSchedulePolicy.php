@@ -26,6 +26,13 @@ class PickupSchedulePolicy
         return $user->checkPermissionTo('pickup-schedule.view', self::GUARD);
     }
 
+    /** Export Excel list Jadwal Penjemputan (PRD 22 §15 CR-E-01/02); isi tetap dibatasi scope unit. */
+    public function export(User $user): bool
+    {
+        return $this->viewAny($user)
+            && $user->checkPermissionTo('donation-transaction.export', self::GUARD);
+    }
+
     public function view(User $user, PickupSchedule $schedule): bool
     {
         return $user->hasPermissionTo('pickup-schedule.view', self::GUARD)

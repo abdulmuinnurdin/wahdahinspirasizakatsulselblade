@@ -69,11 +69,25 @@ class PickupScheduleService
      */
     public function list(User $user, array $filters, int $size, int $page): LengthAwarePaginator
     {
-        $query = $this->scopedQuery($user)->with(self::RELATIONS);
+        return $this->filteredQuery($user, $filters)
+            ->orderBy('scheduled_date')
+            ->orderBy('id')
+            ->paginate($size, ['*'], 'page', $page);
+    }
 
+    /**
+     * Scope unit pemilik Pundi/Kotak + filter FR-PHM-05: satu sumber untuk list dan export
+     * Excel (msd-laravel-export §3).
+     *
+     * @param  array<string, mixed>  $filters
+     * @return Builder<PickupSchedule>
+     */
+    public function filteredQuery(User $user, array $filters): Builder
+    {
+        $query = $this->scopedQuery($user)->with(self::RELATIONS);
         $this->applyFilters($query, $filters);
 
-        return $query->orderBy('scheduled_date')->orderBy('id')->paginate($size, ['*'], 'page', $page);
+        return $query;
     }
 
     public function show(PickupSchedule $schedule): PickupSchedule

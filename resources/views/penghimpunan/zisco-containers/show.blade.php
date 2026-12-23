@@ -191,7 +191,8 @@
                             prefix="hst"
                             :fixed="['zisco_container_id' => $container->id]"
                             :hide="['source', 'organization_unit_id', 'donatur_category_id', 'campaign_id', 'payment_method_id', 'receiving_account_id']"
-                            :show-summary="true" />
+                            :show-summary="true"
+                            :exportable="true" />
 
                         <hr>
 

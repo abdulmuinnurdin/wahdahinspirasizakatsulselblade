@@ -65,4 +65,11 @@ return [
         'decay_minutes' => env('RATE_LIMIT_AUDIT_EXPORT_DECAY', 1),
     ],
 
+    // GET /penghimpunan/export/* — export Excel List/History Penghimpunan dibuat sinkron
+    // (PRD 22 §15 CR-E-02), jadi dibatasi per user. Key user_id, fallback IP.
+    'penghimpunan_export' => [
+        'max_attempts' => env('RATE_LIMIT_PENGHIMPUNAN_EXPORT_MAX', 5),
+        'decay_minutes' => env('RATE_LIMIT_PENGHIMPUNAN_EXPORT_DECAY', 1),
+    ],
+
 ];

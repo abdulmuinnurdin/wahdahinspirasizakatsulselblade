@@ -27,6 +27,13 @@ class ZiscoContainerPolicy
         return $user->checkPermissionTo('zisco-container.view', self::GUARD);
     }
 
+    /** Export Excel list Pundi/Kotak (PRD 22 §15 CR-E-01/02); isi tetap dibatasi scope unit. */
+    public function export(User $user): bool
+    {
+        return $this->viewAny($user)
+            && $user->checkPermissionTo('donation-transaction.export', self::GUARD);
+    }
+
     public function view(User $user, ZiscoContainer $container): bool
     {
         return $user->hasPermissionTo('zisco-container.view', self::GUARD)

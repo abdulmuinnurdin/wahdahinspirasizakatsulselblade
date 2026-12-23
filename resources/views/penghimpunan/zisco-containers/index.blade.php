@@ -35,6 +35,8 @@
     <div class="row m-b-15">
         <div class="col-sm-12 text-left">
             <a href="{{ route('penghimpunan.'.$routeSlug.'.create') }}" class="btn btn-primary"><i class="fa fa-plus-circle m-r-5"></i>{{ __($typeKey.'.add_label') }}</a>
+            {{-- Export Excel (PRD 22 §15 CR-E-01): filter yang sedang aktif di tabel. --}}
+            <x-penghimpunan.export-button id="flt-export" :route="'penghimpunan.export.'.$routeSlug" :model="App\Models\ZiscoContainer\ZiscoContainer::class" size="" class="m-l-5" />
         </div>
     </div>
 
@@ -255,13 +257,20 @@
                 $pagination.append($next);
             }
 
+            /** Filter yang sudah diterapkan, dipakai bersama oleh tabel dan Export Excel. */
+            function filterQuery() {
+                var query = '';
+                if (filters.organization_unit_id) { query += '&filter[organization_unit_id]=' + filters.organization_unit_id; }
+                if (filters.status) { query += '&filter[status]=' + filters.status; }
+                if (filters.search) { query += '&filter[search]=' + encodeURIComponent(filters.search); }
+
+                return query;
+            }
+
             function loadTable(page) {
                 state.page = page || 1;
 
-                var url = '/zisco-containers?filter[type]=' + CONTAINER_TYPE + '&page[number]=' + state.page + '&page[size]=' + PAGE_SIZE;
-                if (filters.organization_unit_id) { url += '&filter[organization_unit_id]=' + filters.organization_unit_id; }
-                if (filters.status) { url += '&filter[status]=' + filters.status; }
-                if (filters.search) { url += '&filter[search]=' + encodeURIComponent(filters.search); }
+                var url = '/zisco-containers?filter[type]=' + CONTAINER_TYPE + '&page[number]=' + state.page + '&page[size]=' + PAGE_SIZE + filterQuery();
 
                 $('#md-table-body').html('<tr><td colspan="10"><i class="fa fa-spinner fa-spin m-r-5"></i>' + I18N.loading + '</td></tr>');
 
@@ -287,6 +296,7 @@
             }
 
             $('#flt-apply').on('click', applyFilters);
+            PenghimpunanExport.bind('flt-export', filterQuery);
             $('#flt-search').on('keypress', function (e) {
                 if (e.which === 13) { applyFilters(); }
             });

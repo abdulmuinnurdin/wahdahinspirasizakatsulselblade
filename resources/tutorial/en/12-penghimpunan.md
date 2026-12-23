@@ -187,6 +187,22 @@ The **Charity Jars & Charity Boxes** tab lists the jars/boxes entrusted to them 
 Kotak Amal transactions are not counted as the location owner's personal donations; see the Kotak Amal
 history instead.
 
+## 8. Export Excel
+
+The **Export Excel** button is on **Program Donations**, **Charity Jars**, **Charity Boxes**, **Pickup
+Schedule**, the transaction history on the Jar/Box detail, and the **Donations** tab on the Donatur detail.
+
+1. Set the filters, then click **Search** so the table shows the data you want.
+2. Click **Export Excel**. The `.xlsx` file holds every row that matches the filters, not only the
+   table page on screen.
+
+- Requires the `donation-transaction.export` permission (given to Admin and Keuangan) and permission
+  to view that list. Without it the button is hidden.
+- The file follows the units you may view, the same as the table.
+- Amount columns are numbers, so you can sum them in Excel straight away.
+- Exports are limited to a few per minute for each user.
+- Every export is recorded in the Audit Trail with the row count and the names of the filters used.
+
 ## If an Error Appears
 
 | Message | Cause and solution |
@@ -199,3 +215,4 @@ history instead.
 | Kotak Amal can only be entrusted to a non-Individual Donatur | Pick an Institution/Mosque/Shop Donatur |
 | You cannot verify a transaction you recorded | Ask another authorised user to verify it |
 | A receipt cannot be printed for a cancelled transaction | Receipts are only for transactions that are not Cancelled. Record the correct transaction again if needed |
+| Too many export requests. Try again in a minute. | Wait a minute, then click **Export Excel** again |

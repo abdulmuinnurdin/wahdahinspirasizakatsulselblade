@@ -27,6 +27,17 @@ class DonationTransactionPolicy
         return $user->checkPermissionTo('donation-transaction.view', self::GUARD);
     }
 
+    /**
+     * Export Excel List/History transaksi (.prd/feature/22-penghimpunan-transaksi.md §15 CR-E-02).
+     * Isi file tetap dibatasi scope unit lewat DonationTransactionService::filteredQuery().
+     * checkPermissionTo: dipakai juga untuk menampilkan tombol di halaman.
+     */
+    public function export(User $user): bool
+    {
+        return $this->viewAny($user)
+            && $user->checkPermissionTo('donation-transaction.export', self::GUARD);
+    }
+
     public function view(User $user, DonationTransaction $transaction): bool
     {
         return $user->hasPermissionTo('donation-transaction.view', self::GUARD)

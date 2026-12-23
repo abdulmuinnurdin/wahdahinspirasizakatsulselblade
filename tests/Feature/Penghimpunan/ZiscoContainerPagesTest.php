@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Penghimpunan;
 
+use App\Models\OrganizationUnit\OrganizationUnit;
 use App\Models\User;
 use App\Models\ZiscoContainer\ZiscoContainer;
 use Database\Seeders\RolesAndPermissionsSeeder;
@@ -81,6 +82,24 @@ class ZiscoContainerPagesTest extends TestCase
 
         $this->actingAs($user)->get(route('penghimpunan.pundi.show', ['ziscoContainer' => $kotak->encryptedRouteKey()]))->assertNotFound();
         $this->actingAs($user)->get("/penghimpunan/pundi/{$pundi->id}")->assertNotFound();
+    }
+
+    public function test_show_page_links_donatur_for_users_who_can_view_donatur(): void
+    {
+        $this->seed(RolesAndPermissionsSeeder::class);
+        $user = $this->userWithPermissions(['zisco-container.view', 'donatur.view']);
+        $pundi = ZiscoContainer::factory()->create();
+        // DonaturPolicy menilai scope lewat Organization Unit milik outlet Donatur.
+        OrganizationUnit::factory()->create([
+            'unit_type' => OrganizationUnit::TYPE_OUTLET,
+            'outlet_id' => $pundi->donatur->outlet_id,
+        ]);
+
+        $this->actingAs($user)->get(route('penghimpunan.pundi.show', ['ziscoContainer' => $pundi->encryptedRouteKey()]))
+            ->assertOk()
+            // Token ID terenkripsi berbeda tiap render (msd-laravel-url), jadi cukup cek tautannya.
+            ->assertSee('href="'.url('/donatur').'/', false)
+            ->assertSee($pundi->donatur->name);
     }
 
     public function test_show_page_hides_transactions_without_transaction_permission(): void

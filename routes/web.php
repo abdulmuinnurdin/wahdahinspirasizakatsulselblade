@@ -37,6 +37,7 @@ use App\Http\Controllers\MasterData\ReceivingAccountController;
 use App\Http\Controllers\Mustahik\MustahikController;
 use App\Http\Controllers\Notification\NotificationController;
 use App\Http\Controllers\Penghimpunan\CancellationRequestController;
+use App\Http\Controllers\Penghimpunan\PenghimpunanExportController;
 use App\Http\Controllers\Penghimpunan\PickupScheduleController;
 use App\Http\Controllers\Penghimpunan\ProgramTransactionController;
 use App\Http\Controllers\Penghimpunan\VerificationController;
@@ -213,6 +214,15 @@ Route::middleware(['auth', 'verified', 'activity.page', 'activity.action'])->gro
         }
         // Zisco › Jadwal Penjemputan (FR-PHM-05).
         Route::get('/pickup-schedules', [PickupScheduleController::class, 'index'])->name('pickup-schedules.index');
+        // Export Excel (§15 CR-E-01..05): sinkron, dibatasi per user (rate-limit.penghimpunan_export).
+        Route::prefix('export')->name('export.')->middleware('throttle:penghimpunan-export')->group(function () {
+            Route::get('/transactions', [PenghimpunanExportController::class, 'transactions'])->name('transactions');
+            Route::get('/pundi', [PenghimpunanExportController::class, 'containers'])
+                ->defaults('containerType', 'pundi')->name('pundi');
+            Route::get('/kotak-amal', [PenghimpunanExportController::class, 'containers'])
+                ->defaults('containerType', 'kotak_amal')->name('kotak-amal');
+            Route::get('/pickup-schedules', [PenghimpunanExportController::class, 'schedules'])->name('pickup-schedules');
+        });
     });
 
     // Donatur (.prd/feature/14-master-donatur.md) — sidebar sendiri "Donatur".

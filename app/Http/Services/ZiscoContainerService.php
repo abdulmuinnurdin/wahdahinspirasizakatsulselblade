@@ -40,7 +40,7 @@ class ZiscoContainerService
      */
     protected $channelLog = 'frontend';
 
-    private const RELATIONS = ['donatur:id,donatur_code,name,donatur_type_id', 'organizationUnit:id,name', 'preferredAmil:id,code,full_name', 'openPickupSchedule:id,zisco_container_id,scheduled_date,status'];
+    private const RELATIONS = ['donatur:id,donatur_code,name,donatur_type_id,outlet_id', 'organizationUnit:id,name', 'preferredAmil:id,code,full_name', 'openPickupSchedule:id,zisco_container_id,scheduled_date,status'];
 
     public function __construct(
         private OrganizationUnitAccessService $accessService,
@@ -57,6 +57,18 @@ class ZiscoContainerService
      */
     public function list(User $user, array $filters, int $size, int $page): LengthAwarePaginator
     {
+        return $this->filteredQuery($user, $filters)->latest('id')->paginate($size, ['*'], 'page', $page);
+    }
+
+    /**
+     * Scope unit + filter list Pundi/Kotak beserta Total Terhimpun: satu sumber untuk list dan
+     * export Excel (msd-laravel-export §3).
+     *
+     * @param  array{type?: ?string, status?: ?string, donatur_id?: ?int, organization_unit_id?: ?int, preferred_amil_id?: ?int, search?: ?string}  $filters
+     * @return Builder<ZiscoContainer>
+     */
+    public function filteredQuery(User $user, array $filters): Builder
+    {
         $query = ZiscoContainer::query()
             ->with(self::RELATIONS)
             ->withSum($this->totalCollected(), 'amount')
@@ -64,7 +76,7 @@ class ZiscoContainerService
 
         $this->applyFilters($query, $filters);
 
-        return $query->latest('id')->paginate($size, ['*'], 'page', $page);
+        return $query;
     }
 
     public function show(ZiscoContainer $container): ZiscoContainer
