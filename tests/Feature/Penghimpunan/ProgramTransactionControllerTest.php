@@ -92,6 +92,18 @@ class ProgramTransactionControllerTest extends TestCase
             ->assertNotFound();
     }
 
+    public function test_show_page_offers_receipt_download(): void
+    {
+        $transaction = $this->transactionIn('outletA');
+
+        $this->actingAs($this->recorder)
+            ->get(route('penghimpunan.program-transactions.show', ['donationTransaction' => $transaction->encryptedRouteKey()]))
+            ->assertOk()
+            ->assertSee('id="dt-receipt"', false)
+            ->assertSee(__('penghimpunan.receipt.download_label'))
+            ->assertSee("'/receipt'", false);
+    }
+
     public function test_show_page_of_sibling_outlet_is_forbidden(): void
     {
         $transaction = $this->transactionIn('outletB');
