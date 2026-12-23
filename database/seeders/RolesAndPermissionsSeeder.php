@@ -10,6 +10,15 @@ use Spatie\Permission\Models\Role;
 class RolesAndPermissionsSeeder extends Seeder
 {
     /**
+     * Permission Keuangan yang ditambahkan setelah role `keuangan` mungkin sudah ada di server.
+     * Diberikan ke role yang sudah ada hanya pada run saat permission itu pertama kali dibuat.
+     */
+    private const KEUANGAN_LATER_PERMISSIONS = [
+        // Export Excel Penghimpunan (PRD 22 §15 CR-E-02).
+        'donation-transaction.export',
+    ];
+
+    /**
      * Catalog permission dibangun bertahap per modul (BR-RBAC-02, PRD fitur 03) —
      * daftar di bawah BUKAN final, baru modul Organization Unit. Role tetap GLOBAL,
      * tidak di-scope ke organization_unit (BR-RBAC-03) — scoping data sepenuhnya dari
@@ -179,27 +188,37 @@ class RolesAndPermissionsSeeder extends Seeder
             'donation-transaction.create',
             // Verifikasi Keuangan (FR-PHM-09, BR-PHM-25).
             'donation-transaction.verify',
+            // Export Excel semua List/History Penghimpunan (PRD 22 §15 CR-E-02).
+            'donation-transaction.export',
         ];
 
+        $created = [];
+
         foreach ($permissions as $permission) {
-            Permission::firstOrCreate(['name' => $permission, 'guard_name' => 'web']);
+            if (Permission::firstOrCreate(['name' => $permission, 'guard_name' => 'web'])->wasRecentlyCreated) {
+                $created[] = $permission;
+            }
         }
 
         $superAdmin = Role::firstOrCreate(['name' => 'super-admin', 'guard_name' => 'web']);
         $superAdmin->syncPermissions($permissions);
 
-        $this->seedKeuanganRole();
+        $this->seedKeuanganRole($created);
     }
 
     /**
      * Keuangan memverifikasi transaksi dan memutuskan Pengajuan Batal (PRD 22 BR-PHM-25/27),
      * serta mencairkan SPP yang sudah disetujui (PRD 16).
      * Permission hanya diisi saat role baru dibuat, supaya perubahan manual lewat halaman Role
-     * tidak tertimpa saat seeder dijalankan ulang.
+     * tidak tertimpa saat seeder dijalankan ulang. Pengecualian: permission yang baru pertama kali
+     * dibuat dan memang milik Keuangan (KEUANGAN_LATER_PERMISSIONS) ikut diberikan ke role yang
+     * sudah ada, sekali saja, karena belum mungkin pernah dicabut manual.
+     *
+     * @param  array<int, string>  $createdPermissions  permission yang baru dibuat pada run ini
      */
-    private function seedKeuanganRole(): void
+    private function seedKeuanganRole(array $createdPermissions): void
     {
-        TransactionRetry::run(function () {
+        TransactionRetry::run(function () use ($createdPermissions) {
             $keuangan = Role::firstOrCreate(['name' => 'keuangan', 'guard_name' => 'web']);
 
             if ($keuangan->wasRecentlyCreated) {
@@ -211,7 +230,16 @@ class RolesAndPermissionsSeeder extends Seeder
                     'program-campaign.view',
                     'program-disbursement.view',
                     'program-disbursement.disburse',
+                    ...self::KEUANGAN_LATER_PERMISSIONS,
                 ]);
+
+                return;
+            }
+
+            $newForKeuangan = array_values(array_intersect(self::KEUANGAN_LATER_PERMISSIONS, $createdPermissions));
+
+            if ($newForKeuangan !== []) {
+                $keuangan->givePermissionTo($newForKeuangan);
             }
         });
     }
