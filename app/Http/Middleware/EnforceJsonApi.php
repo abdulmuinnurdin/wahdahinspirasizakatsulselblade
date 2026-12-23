@@ -20,7 +20,13 @@ class EnforceJsonApi
         }
 
         $response = $next($request);
-        $response->headers->set('Content-Type', JsonApi::MEDIA_TYPE);
+
+        // Unduhan file (bukti transfer, KTP/KK, dokumen Amil, kwitansi PDF) membawa
+        // Content-Disposition dan Content-Type aslinya; menimpanya dengan media type JSON:API
+        // membuat client (browser, Android) salah membaca file.
+        if (! $response->headers->has('Content-Disposition')) {
+            $response->headers->set('Content-Type', JsonApi::MEDIA_TYPE);
+        }
 
         return $response;
     }
