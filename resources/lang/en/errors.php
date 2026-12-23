@@ -87,6 +87,7 @@ return [
         'receiving_account_invalid' => 'Choose an active receiving account with the same method, owned by the transaction unit or a unit above it.',  // BR-PHM-04/22
         'proof_already_attached' => 'A transfer proof is already attached and cannot be replaced.',  // BR-PHM-22, ADR 0003
         'proof_on_cancelled' => 'A cancelled transaction cannot receive a transfer proof.',  // BR-PHM-22
+        'receipt_on_cancelled' => 'A receipt cannot be printed for a cancelled transaction.',  // §15 CR-C-02
         'invalid_filter' => 'Unknown value for filter :filter.',
         // Financial Verification (BR-PHM-25)
         'verify_not_found' => 'Transaction not found or outside your verification scope.',

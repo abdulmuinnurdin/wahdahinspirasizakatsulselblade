@@ -355,6 +355,8 @@ Route::middleware(EnforceJsonApi::class)
             Route::get('/donation-transactions/{donationTransaction}', [DonationTransactionController::class, 'show'])->whereNumber('donationTransaction');
             Route::post('/donation-transactions/{donationTransaction}/proof', [DonationTransactionController::class, 'uploadProof'])->whereNumber('donationTransaction');
             Route::get('/donation-transactions/{donationTransaction}/proof/download', [DonationTransactionController::class, 'downloadProof'])->whereNumber('donationTransaction');
+            // Kwitansi PDF (§15 CR-C-01..09): web + Android, dibuat on-demand, dibatasi per user.
+            Route::get('/donation-transactions/{donationTransaction}/receipt', [DonationTransactionController::class, 'downloadReceipt'])->whereNumber('donationTransaction')->middleware('throttle:api-mobile');
             // Verifikasi Keuangan (FR-PHM-09, BR-PHM-25): tunggal + massal, tanpa endpoint pencabutan.
             Route::post('/donation-transactions/verifications', [DonationTransactionVerificationController::class, 'bulk']);
             Route::post('/donation-transactions/{donationTransaction}/verification', [DonationTransactionVerificationController::class, 'verify'])->whereNumber('donationTransaction');

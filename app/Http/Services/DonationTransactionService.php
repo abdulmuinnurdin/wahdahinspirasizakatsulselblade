@@ -238,6 +238,29 @@ class DonationTransactionService
     }
 
     /**
+     * Syarat cetak kwitansi (.prd/feature/22-penghimpunan-transaksi.md §15 CR-C-02): `success` dan
+     * `cancel_requested` boleh, terverifikasi atau belum; `cancelled` ditolak 409. Tidak perlu lock:
+     * cetak tidak mengubah data, dan status yang berubah sesudahnya tidak membuat kwitansi salah isi.
+     */
+    public function ensureReceiptPrintable(DonationTransaction $transaction): void
+    {
+        if ($transaction->status !== DonationTransaction::STATUS_CANCELLED) {
+            return;
+        }
+
+        $traceId = TraceId::current();
+
+        Log::channel($this->channelLog)->warning(
+            $this->headerLog.'ENSURE_RECEIPT_PRINTABLE => '.$traceId.' => ensureReceiptPrintable : REJECTED_RECEIPT_ON_CANCELLED',
+            ['trace_id' => $traceId, 'donation_transaction_id' => $transaction->id]
+        );
+
+        throw new HttpResponseException(JsonApi::response(['errors' => [
+            JsonApi::error(409, 'Conflict', __('errors.donation_transaction.receipt_on_cancelled')),
+        ]], 409));
+    }
+
+    /**
      * Catat Transaksi Program (FR-PHM-06): satu Donatur, satu Jenis Dana, Campaign opsional.
      *
      * @param  array<string, mixed>  $attributes  data.attributes tervalidasi

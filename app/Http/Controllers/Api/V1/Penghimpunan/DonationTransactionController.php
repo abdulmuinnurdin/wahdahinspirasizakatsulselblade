@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api\V1\Penghimpunan;
 
+use App\Actions\Penghimpunan\GenerateDonationReceiptPdfAction;
 use App\Http\Controllers\Api\V1\Penghimpunan\Concerns\ParsesDonationTransactionFilters;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\StoreDonationTransactionProofRequest;
@@ -127,5 +128,27 @@ class DonationTransactionController extends Controller
 
         return Storage::disk($donationTransaction->proof_disk)
             ->download($donationTransaction->proof_path, $donationTransaction->proof_original_name);
+    }
+
+    /**
+     * Kwitansi PDF (.prd/feature/22-penghimpunan-transaksi.md §15): siapa pun yang boleh melihat
+     * transaksi (CR-C-01), kecuali transaksi Dibatalkan (CR-C-02). Dipakai web dan Android (CR-C-04).
+     * Berisi nama Donatur, jadi unduhan wajib tercatat sebelum dikirim (CR-C-08, PRD 09 §25 D-04).
+     */
+    public function downloadReceipt(
+        Request $request,
+        DonationTransaction $donationTransaction,
+        DonationTransactionService $service,
+        GenerateDonationReceiptPdfAction $action,
+        FileDownloadRecorder $downloads,
+    ) {
+        $this->authorize('view', $donationTransaction);
+        $service->ensureReceiptPrintable($donationTransaction);
+        $downloads->recordPrivate($request, $donationTransaction, 'donation_receipt');
+
+        return response($action->execute($donationTransaction), 200, [
+            'Content-Type' => 'application/pdf',
+            'Content-Disposition' => 'attachment; filename="'.$action->filename($donationTransaction).'"',
+        ]);
     }
 }

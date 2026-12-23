@@ -347,4 +347,26 @@ return [
         'recorded_with_transaction' => 'Pickup result recorded as transaction :number.',
         'recorded_postponed' => 'Schedule postponed and a new schedule created.',
     ],
+    // Receipt PDF (.prd/feature/22-penghimpunan-transaksi.md §15 CR-C-06/09). The template always
+    // renders with the `id` locale (official document); these keys only keep id/en 1:1.
+    'receipt' => [
+        'title' => 'RECEIPT',
+        'subtitle' => 'Proof of Zakat, Infaq, and Sadaqah Receipt',
+        'number' => 'Receipt No.',
+        'received_date' => 'Date Received',
+        'received_from' => 'Received from',
+        'anonymous_name' => 'Hamba Allah',
+        'amount' => 'Amount',
+        'amount_in_words' => 'In words',
+        'fund_type' => 'Fund Type',
+        'campaign' => 'Campaign',
+        'unrestricted_fund' => 'No Campaign',
+        'payment_method' => 'Payment Method',
+        'receiving_account' => 'Destination Account',
+        'received_by' => 'Received by',
+        'issued_at' => 'Printed :date',
+        'thanks' => 'Jazakumullahu khairan. May Allah reward you for what you have given, bless what remains, and make it a purification for you.',
+        'filename' => 'receipt-:number.pdf',
+        'download_label' => 'Download Receipt',
+    ],
 ];

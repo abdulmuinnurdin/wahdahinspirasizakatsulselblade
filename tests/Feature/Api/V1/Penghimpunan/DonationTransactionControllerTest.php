@@ -582,4 +582,77 @@ class DonationTransactionControllerTest extends TestCase
 
         $this->fetch("/api/v1/donation-transactions/{$transaction->id}/proof/download", $outsider)->assertStatus(403);
     }
+
+    /* ---------- Kwitansi PDF (§15 CR-C-01..09) ---------- */
+
+    public function test_receipt_is_downloaded_as_pdf_named_after_transaction_number(): void
+    {
+        $transaction = $this->transactionIn('outletA', ['transaction_number' => 'TRX-202612-000042']);
+
+        $response = $this->actingAs($this->recorder, 'sanctum')
+            ->get("/api/v1/donation-transactions/{$transaction->id}/receipt")
+            ->assertOk()
+            ->assertHeader('Content-Type', 'application/pdf')
+            ->assertDownload('kwitansi-TRX-202612-000042.pdf');
+
+        $this->assertStringStartsWith('%PDF', $response->getContent());
+        $this->assertDatabaseHas('user_activity_logs', [
+            'category' => 'download',
+            'activity' => 'file.downloaded',
+            'subject_type' => DonationTransaction::class,
+            'subject_id' => $transaction->id,
+        ]);
+    }
+
+    public function test_receipt_filename_stays_indonesian_for_english_user(): void
+    {
+        $this->recorder->forceFill(['language' => 'en'])->save();
+        $transaction = $this->transactionIn('outletA', ['transaction_number' => 'TRX-202612-000043']);
+
+        $this->actingAs($this->recorder, 'sanctum')
+            ->get("/api/v1/donation-transactions/{$transaction->id}/receipt")
+            ->assertOk()
+            ->assertDownload('kwitansi-TRX-202612-000043.pdf');
+    }
+
+    public function test_receipt_is_allowed_while_cancellation_is_pending(): void
+    {
+        $transaction = $this->transactionIn('outletA', ['status' => DonationTransaction::STATUS_CANCEL_REQUESTED]);
+
+        $this->actingAs($this->recorder, 'sanctum')
+            ->get("/api/v1/donation-transactions/{$transaction->id}/receipt")
+            ->assertOk();
+    }
+
+    public function test_receipt_of_cancelled_transaction_is_rejected_without_download_log(): void
+    {
+        $transaction = $this->transactionIn('outletA', ['status' => DonationTransaction::STATUS_CANCELLED]);
+
+        $this->fetch("/api/v1/donation-transactions/{$transaction->id}/receipt")
+            ->assertStatus(409)
+            ->assertJsonPath('errors.0.detail', __('errors.donation_transaction.receipt_on_cancelled'));
+
+        $this->assertDatabaseMissing('user_activity_logs', ['category' => 'download']);
+    }
+
+    public function test_receipt_requires_view_access_to_owner_unit(): void
+    {
+        $outsider = $this->unitUser($this->units['outletB'], self::PERMISSIONS);
+        $withoutPermission = $this->unitUser($this->units['outletA'], ['donatur.view']);
+        $transaction = $this->transactionIn('outletA');
+
+        $this->getJson("/api/v1/donation-transactions/{$transaction->id}/receipt", ['Accept' => self::MEDIA_TYPE])->assertStatus(401);
+        $this->fetch("/api/v1/donation-transactions/{$transaction->id}/receipt", $outsider)->assertStatus(403);
+        $this->fetch("/api/v1/donation-transactions/{$transaction->id}/receipt", $withoutPermission)->assertStatus(403);
+    }
+
+    public function test_province_user_can_print_receipt_of_outlet_below(): void
+    {
+        $provinceUser = $this->unitUser($this->units['province'], self::PERMISSIONS);
+        $transaction = $this->transactionIn('outletA');
+
+        $this->actingAs($provinceUser, 'sanctum')
+            ->get("/api/v1/donation-transactions/{$transaction->id}/receipt")
+            ->assertOk();
+    }
 }

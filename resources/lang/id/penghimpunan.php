@@ -347,4 +347,26 @@ return [
         'recorded_with_transaction' => 'Hasil penjemputan dicatat sebagai transaksi :number.',
         'recorded_postponed' => 'Jadwal ditunda dan jadwal baru dibuat.',
     ],
+    // Kwitansi PDF (.prd/feature/22-penghimpunan-transaksi.md §15 CR-C-06/09). Template selalu
+    // memakai locale `id` (dokumen resmi); versi en hanya menjaga key tetap 1:1.
+    'receipt' => [
+        'title' => 'KWITANSI',
+        'subtitle' => 'Bukti Penerimaan Dana Zakat, Infaq, dan Sedekah',
+        'number' => 'No. Kwitansi',
+        'received_date' => 'Tanggal Terima',
+        'received_from' => 'Telah terima dari',
+        'anonymous_name' => 'Hamba Allah',
+        'amount' => 'Sejumlah',
+        'amount_in_words' => 'Terbilang',
+        'fund_type' => 'Jenis Dana',
+        'campaign' => 'Kampanye',
+        'unrestricted_fund' => 'Tanpa Kampanye',
+        'payment_method' => 'Metode Pembayaran',
+        'receiving_account' => 'Rekening Tujuan',
+        'received_by' => 'Penerima',
+        'issued_at' => 'Dicetak :date',
+        'thanks' => 'Jazakumullahu khairan. Semoga Allah memberi pahala atas apa yang Anda berikan, memberkahi harta yang tersisa, dan menjadikannya penyuci bagi Anda.',
+        'filename' => 'kwitansi-:number.pdf',
+        'download_label' => 'Unduh Kwitansi',
+    ],
 ];

@@ -87,6 +87,7 @@ return [
         'receiving_account_invalid' => 'Pilih rekening penerimaan aktif dengan metode yang sama, milik unit transaksi atau unit di atasnya.',  // BR-PHM-04/22
         'proof_already_attached' => 'Bukti transfer sudah dilampirkan dan tidak bisa diganti.',  // BR-PHM-22, ADR 0003
         'proof_on_cancelled' => 'Transaksi yang sudah dibatalkan tidak bisa diberi bukti transfer.',  // BR-PHM-22
+        'receipt_on_cancelled' => 'Transaksi yang sudah dibatalkan tidak bisa dicetak kwitansinya.',  // §15 CR-C-02
         'invalid_filter' => 'Nilai filter :filter tidak dikenal.',
         // Verifikasi Keuangan (BR-PHM-25)
         'verify_not_found' => 'Transaksi tidak ditemukan atau di luar cakupan verifikasi Anda.',
