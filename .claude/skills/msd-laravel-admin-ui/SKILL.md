@@ -31,7 +31,7 @@ Untuk **sidebar menu** (bukan tombol form/tabel), icon memakai set **Pe-7s** (`p
 
 Tambahan icon kontekstual untuk header kolom tabel (boleh disesuaikan nama kolom, prinsip sama): ID → `fa-hashtag`, nama entitas → sesuai makna domain (misal `fa-globe` untuk negara, `fa-building` untuk organisasi), kode → `fa-tag`, status aktif/nonaktif → `fa-toggle-on`, kolom aksi → `fa-cogs`.
 
-Icon aksi tambahan yang sudah dipakai di luar CRUD master data (lihat bagian 3.6–3.11): Upload file → `fa-upload`, Lihat detail/view-only → `fa-eye`, Ganti foto/avatar → `fa-camera`, Approve (workflow) → `fa-check`, Reject (workflow) → `fa-times`, Export Excel → `fa-file-excel-o` (tombol `btn-success`, lihat `administration/audit-logs.blade.php`).
+Icon aksi tambahan yang sudah dipakai di luar CRUD master data (lihat bagian 3.6–3.11): Upload file → `fa-upload`, Lihat detail/view-only → `fa-eye`, Ganti foto/avatar → `fa-camera`, Approve (workflow) → `fa-check`, Reject (workflow) → `fa-times`, Export Excel → `fa-file-excel-o` (tombol `btn-success`, lihat `administration/audit-logs.blade.php`), Unduh kwitansi/dokumen PDF → `fa-file-pdf-o` (tombol `btn-default`, lihat `penghimpunan/program-transactions/show.blade.php`).
 
 Untuk **tree branch indicator** (lihat bagian 3.5): cabang terbuka → `fa-minus-square-o`, cabang tertutup → `fa-plus-square-o`. Toggle class ini saat klik, jangan pakai icon lain untuk expand/collapse.
 
