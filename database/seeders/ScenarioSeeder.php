@@ -899,9 +899,12 @@ class ScenarioSeeder extends Seeder
 
     private function findSuperAdmin(): User
     {
-        return User::query()->role(Role::findByName('super-admin', 'web'))->orderBy('id')->get()
-            ->first(fn (User $user) => app(OrganizationUnitAccessService::class)->hasAllScope($user))
+        $id = User::query()->role(Role::findByName('super-admin', 'web'))->orderBy('id')->get()
+            ->first(fn (User $user) => app(OrganizationUnitAccessService::class)->hasAllScope($user))?->id
             ?? throw new RuntimeException('ScenarioSeeder butuh satu user super-admin dengan akses ALL.');
+
+        // Dimuat ulang sendiri: model dari hasil banyak baris tidak boleh lazy load relasi (`amil`).
+        return User::query()->findOrFail($id);
     }
 
     private function report(): void

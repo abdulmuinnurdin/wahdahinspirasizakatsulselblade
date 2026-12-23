@@ -109,6 +109,18 @@ class ScenarioSeederTest extends TestCase
         $this->assertCount(3, Role::findByName('ketua-unit', 'web')->permissions);
     }
 
+    public function test_runs_when_there_are_several_super_admins(): void
+    {
+        $first = User::query()->where('email', 'test@example.com')->firstOrFail();
+        $second = User::factory()->create();
+        $second->assignRole(Role::findByName('super-admin', 'web'));
+        $second->userAccesses()->create($first->userAccesses()->firstOrFail()->only(['access_level_id', 'organization_unit_id', 'is_active']));
+
+        $this->seed(ScenarioSeeder::class);
+
+        $this->assertDatabaseCount('donation_transactions', 15);
+    }
+
     public function test_no_mail_is_sent_and_runtime_state_is_restored(): void
     {
         Mail::fake();
