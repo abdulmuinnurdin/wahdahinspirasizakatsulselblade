@@ -127,14 +127,26 @@ class DonationTransactionService
      */
     public function list(User $user, array $filters, int $size, int $page): LengthAwarePaginator
     {
-        $query = $this->scopedQuery($user)
+        return $this->filteredQuery($user, $filters)
             ->with($this->listRelations())
             ->orderByDesc('received_date')
-            ->orderByDesc('id');
+            ->orderByDesc('id')
+            ->paginate($size, ['*'], 'page', $page);
+    }
 
+    /**
+     * Scope unit + filter FR-PHM-08: satu sumber untuk list, ringkasan, dan export Excel
+     * (msd-laravel-export §3), supaya export tidak pernah memuat baris di luar scope user.
+     *
+     * @param  array<string, mixed>  $filters
+     * @return Builder<DonationTransaction>
+     */
+    public function filteredQuery(User $user, array $filters): Builder
+    {
+        $query = $this->scopedQuery($user);
         $this->applyFilters($query, $filters);
 
-        return $query->paginate($size, ['*'], 'page', $page);
+        return $query;
     }
 
     /** @return Builder<DonationTransaction> */
@@ -155,8 +167,7 @@ class DonationTransactionService
      */
     public function summary(User $user, array $filters): array
     {
-        $query = $this->scopedQuery($user);
-        $this->applyFilters($query, $filters);
+        $query = $this->filteredQuery($user, $filters);
 
         $counted = DonationTransaction::COUNTED_STATUSES;
         $countedIn = implode(', ', array_fill(0, count($counted), '?'));

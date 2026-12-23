@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api\V1\Penghimpunan;
 
+use App\Http\Controllers\Api\V1\Penghimpunan\Concerns\ParsesPickupScheduleFilters;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\AssignPickupScheduleRequest;
 use App\Http\Requests\Api\BulkAssignPickupScheduleRequest;
@@ -17,9 +18,7 @@ use App\JsonApi\Serializers\DonationTransactionSerializer;
 use App\JsonApi\Serializers\PickupScheduleSerializer;
 use App\JsonApi\Serializers\ZiscoContainerSerializer;
 use App\Models\PickupSchedule\PickupSchedule;
-use App\Models\ZiscoContainer\ZiscoContainer;
 use Illuminate\Http\Request;
-use Illuminate\Validation\Rule;
 
 /**
  * Jadwal Penjemputan (.prd/feature/22-penghimpunan-transaksi.md FR-PHM-05). Tanpa delete;
@@ -27,19 +26,14 @@ use Illuminate\Validation\Rule;
  */
 class PickupScheduleController extends Controller
 {
+    use ParsesPickupScheduleFilters;
+
     private const CONTAINER_OPTIONS_LIMIT = 20;
 
     public function index(Request $request, PickupScheduleService $service)
     {
         $this->authorize('viewAny', PickupSchedule::class);
-
-        $request->validate([
-            'filter.date_from' => ['nullable', 'date_format:Y-m-d'],
-            'filter.date_to' => ['nullable', 'date_format:Y-m-d'],
-            'filter.type' => ['nullable', Rule::in(ZiscoContainer::TYPES)],
-            'filter.status' => ['nullable', Rule::in(PickupSchedule::FILTER_STATUSES)],
-            'filter.unassigned' => ['nullable', 'boolean'],
-        ]);
+        $filters = $this->scheduleFilters($request);
 
         $size = min(
             $request->integer('page.size', config('masterdata.page_size.pickup_schedules')),
@@ -47,17 +41,7 @@ class PickupScheduleController extends Controller
         );
         $page = max($request->integer('page.number', 1), 1);
 
-        $paginator = $service->list($request->user(), [
-            'date_from' => $request->string('filter.date_from')->toString() ?: null,
-            'date_to' => $request->string('filter.date_to')->toString() ?: null,
-            'organization_unit_id' => $request->integer('filter.organization_unit_id') ?: null,
-            'type' => $request->string('filter.type')->toString() ?: null,
-            'status' => $request->string('filter.status')->toString() ?: null,
-            'amil_id' => $request->integer('filter.amil_id') ?: null,
-            'unassigned' => $request->boolean('filter.unassigned'),
-            'zisco_container_id' => $request->integer('filter.zisco_container_id') ?: null,
-            'search' => $request->string('filter.search')->toString() ?: null,
-        ], $size, $page);
+        $paginator = $service->list($request->user(), $filters, $size, $page);
 
         return JsonApi::response(JsonApi::document(
             PickupScheduleSerializer::collection($paginator->getCollection()),
