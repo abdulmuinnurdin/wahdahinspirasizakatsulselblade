@@ -5105,6 +5105,37 @@
                         }
                     },
                     "response": []
+                },
+                {
+                    "name": "Download Receipt",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/pdf"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/donation-transactions/{{donation_transaction_id}}/receipt",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "donation-transactions",
+                                "{{donation_transaction_id}}",
+                                "receipt"
+                            ]
+                        },
+                        "description": "Kwitansi PDF A5 (PRD 22 §15). 200 application/pdf (attachment kwitansi-{nomor}.pdf); 409 untuk transaksi Dibatalkan; 403 di luar scope unit. Hamba Allah mencetak \"Hamba Allah\"."
+                    },
+                    "response": []
                 }
             ]
         },

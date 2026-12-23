@@ -72,6 +72,20 @@ Ringkasan di atas tabel mengikuti filter:
 Klik **Detail** untuk melihat transaksi lengkap, bukti transfer (**Unduh**), status verifikasi, dan
 **Riwayat Pengajuan Batal**.
 
+### Kwitansi PDF
+
+Di halaman **Detail**, klik **Unduh Kwitansi** untuk mengunduh kwitansi A5. Nomor kwitansi sama
+dengan nomor transaksi. Kwitansi berisi unit pemilik, tanggal terima, nama Donatur, Jenis Dana,
+Kampanye, Metode Pembayaran (dan rekening tujuan untuk non-tunai), nominal beserta terbilang, dan
+nama pencatat sebagai penerima.
+
+- Bisa dicetak oleh siapa pun yang boleh melihat transaksi itu, baik yang sudah maupun belum
+  diverifikasi, termasuk yang sedang Pengajuan Batal.
+- Transaksi **Dibatalkan** tidak bisa dicetak kwitansinya, dan tombolnya disembunyikan.
+- Transaksi bertanda **Hamba Allah** selalu mencetak "Hamba Allah", tanpa nama Donatur.
+- Kwitansi selalu berbahasa Indonesia, apa pun bahasa yang Anda pilih.
+- Setiap unduhan kwitansi tercatat di Audit Trail.
+
 ## 3. Pengajuan Batal
 
 > **Izin:** pencatat transaksi atau pemegang `donation-transaction.cancel-request` (mengajukan),
@@ -185,3 +199,4 @@ lokasi; lihat History Kotak Amal-nya.
 | Bukti transfer sudah dilampirkan... | Bukti hanya bisa diunggah sekali |
 | Kotak Amal hanya dapat dititipkan ke Donatur yang jenisnya bukan Individu | Pilih Donatur berjenis Institusi/Masjid/Toko |
 | Transaksi yang Anda catat sendiri tidak bisa Anda verifikasi | Minta pemegang hak lain memverifikasi |
+| Transaksi yang sudah dibatalkan tidak bisa dicetak kwitansinya | Kwitansi hanya untuk transaksi yang tidak Dibatalkan. Catat ulang transaksi yang benar bila perlu |

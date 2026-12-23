@@ -72,6 +72,20 @@ above the table follows the filters:
 Click **Detail** to see the full transaction, the transfer proof (**Download**), the verification status
 and the **Cancellation Request history**.
 
+### Receipt PDF
+
+On the **Detail** page, click **Download Receipt** to download an A5 receipt. The receipt number is the
+transaction number. The receipt shows the owning unit, received date, Donatur name, Fund Type,
+Campaign, Payment Method (and the destination account for non-cash), the amount with the amount in
+words, and the recorder's name as the receiver.
+
+- Anyone who can view the transaction can print it, whether verified or not, including transactions
+  with a pending Cancellation Request.
+- **Cancelled** transactions cannot be printed, and the button is hidden.
+- **Hamba Allah** transactions always print "Hamba Allah", never the Donatur's name.
+- The receipt is always in Indonesian, whatever language you choose.
+- Every receipt download is recorded in the Audit Trail.
+
 ## 3. Cancellation Requests
 
 > **Permission:** the recorder of the transaction or holders of `donation-transaction.cancel-request`
@@ -184,3 +198,4 @@ history instead.
 | Transfer proof is already attached... | Proof can only be uploaded once |
 | Kotak Amal can only be entrusted to a non-Individual Donatur | Pick an Institution/Mosque/Shop Donatur |
 | You cannot verify a transaction you recorded | Ask another authorised user to verify it |
+| A receipt cannot be printed for a cancelled transaction | Receipts are only for transactions that are not Cancelled. Record the correct transaction again if needed |
