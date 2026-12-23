@@ -24,7 +24,7 @@ class UserController extends Controller
         );
         $page = max($request->integer('page.number', 1), 1);
 
-        $paginator = $service->list([
+        $paginator = $service->list($request->user(), [
             'search' => $request->string('filter.search')->toString() ?: null,
         ], $size, $page);
 
@@ -36,7 +36,7 @@ class UserController extends Controller
 
     public function show(User $user, UserService $service)
     {
-        $this->authorize('view', User::class);
+        $this->authorize('view', $user);
 
         return JsonApi::response(JsonApi::document(
             UserSerializer::resource($service->show($user)),
@@ -58,7 +58,7 @@ class UserController extends Controller
 
     public function update(UpdateUserRequest $request, User $user, UserService $service)
     {
-        $this->authorize('update', User::class);
+        $this->authorize('update', $user);
 
         $user = $service->update($user, $request->validated('data.attributes', []));
 
@@ -69,7 +69,7 @@ class UserController extends Controller
 
     public function destroy(Request $request, User $user, UserService $service)
     {
-        $this->authorize('manage', User::class);
+        $this->authorize('manage', $user);
 
         $service->delete($user, $request->user());
 

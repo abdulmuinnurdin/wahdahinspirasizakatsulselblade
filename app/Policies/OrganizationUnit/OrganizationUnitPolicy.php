@@ -29,7 +29,7 @@ class OrganizationUnitPolicy
 
     public function viewAny(User $user): bool
     {
-        return $user->hasPermissionTo('organization.view', self::GUARD);
+        return $user->checkPermissionTo('organization.view', self::GUARD);
     }
 
     public function view(User $user, OrganizationUnit $organizationUnit): bool

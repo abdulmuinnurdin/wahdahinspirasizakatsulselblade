@@ -18,6 +18,13 @@ return [
         'decay_minutes' => env('RATE_LIMIT_API_WRITE_DECAY', 1),
     ],
 
+    // Endpoint API Android (mis. GET /api/v1/donation-transactions/mine): dihitung untuk SEMUA
+    // method, karena client mobile bisa polling/refresh berulang. Key user_id, fallback IP.
+    'api_mobile' => [
+        'max_attempts' => env('RATE_LIMIT_API_MOBILE_MAX', 120),
+        'decay_minutes' => env('RATE_LIMIT_API_MOBILE_DECAY', 1),
+    ],
+
     // POST /api/v1/auth/login — tanpa ini, restart siklus login->challenge berulang
     // memberi penyerang budget max_verify_attempts (config/two-factor.php) baru tiap kali.
     'login' => [
@@ -49,6 +56,13 @@ return [
     'two_factor_verify' => [
         'max_attempts' => env('RATE_LIMIT_TWO_FACTOR_VERIFY_MAX', 5),
         'decay_minutes' => env('RATE_LIMIT_TWO_FACTOR_VERIFY_DECAY', 1),
+    ],
+
+    // GET /administration/audit-logs/export/* — export Excel Audit Trail dibuat sinkron
+    // (§25 D-07), jadi dibatasi per user supaya tidak diulang-ulang. Key user_id, fallback IP.
+    'audit_export' => [
+        'max_attempts' => env('RATE_LIMIT_AUDIT_EXPORT_MAX', 5),
+        'decay_minutes' => env('RATE_LIMIT_AUDIT_EXPORT_DECAY', 1),
     ],
 
 ];

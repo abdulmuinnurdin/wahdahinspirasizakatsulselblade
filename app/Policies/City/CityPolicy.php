@@ -14,7 +14,7 @@ class CityPolicy
 
     public function viewAny(User $user): bool
     {
-        return $user->hasPermissionTo('city.view', self::GUARD);
+        return $user->checkPermissionTo('city.view', self::GUARD);
     }
 
     public function view(User $user): bool

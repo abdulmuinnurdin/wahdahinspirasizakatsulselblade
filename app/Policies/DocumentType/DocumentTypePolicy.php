@@ -14,7 +14,7 @@ class DocumentTypePolicy
 
     public function viewAny(User $user): bool
     {
-        return $user->hasPermissionTo('document-type.view', self::GUARD);
+        return $user->checkPermissionTo('document-type.view', self::GUARD);
     }
 
     public function view(User $user): bool

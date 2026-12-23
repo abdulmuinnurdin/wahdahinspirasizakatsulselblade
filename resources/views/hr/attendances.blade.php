@@ -41,7 +41,7 @@ $i18n = [
                 <div id="md-form-alert" class="alert alert-danger" style="display:none;"></div>
 
                 <div class="form-group">
-                    <label for="md-assignment-id">{{ __('hr.attendances.assignment_column') }} ID</label>
+                    <label for="md-assignment-id">{{ __('hr.attendances.assignment_id_label') }}</label>
                     <input type="number" min="1" class="form-control" id="md-assignment-id" placeholder="{{ __('hr.attendances.assignment_select_placeholder') }}" required>
                 </div>
 
@@ -159,7 +159,7 @@ $i18n = [
                 var $row = $('<tr>');
                 $row.append($('<td>').text(resource.id));
                 $row.append($('<td>').text(attrs.amil_assignment_id));
-                $row.append($('<td>').text(attrs.tanggal));
+                $row.append($('<td>').text(attrs.tanggal_formatted));
                 $row.append($('<td>').text(attrs.jam_masuk || '-'));
                 $row.append($('<td>').text(attrs.jam_pulang || '-'));
                 $row.append($('<td>').text(statusLabel(attrs.status)));

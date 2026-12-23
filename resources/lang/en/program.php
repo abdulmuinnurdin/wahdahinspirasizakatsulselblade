@@ -84,6 +84,7 @@ return [
     'disbursements_reject_note_required' => 'A rejection reason is required.',
     'disbursements_disbursed_at' => 'Disbursement Date',
     'disbursements_submitted_by' => 'Submitted By',
+    'disbursements_disbursed_by' => 'Disbursed By',
     'disbursements_approval_history' => 'Approval History',
     'disbursements_tier' => 'Stage',
     'disbursements_approver' => 'Approver',
@@ -98,4 +99,33 @@ return [
     'disbursements_disbursed_toast' => 'Request marked as disbursed.',
     'disbursements_action_failed' => 'Action failed.',
 
+    'monitoring' => [
+        'entity' => 'Program Dashboard',
+        'subtitle' => 'Monitor submitted, approved and disbursed funds per Program and Campaign',
+        'menu' => 'Program Dashboard',
+    ],
+
+    'monitoring_all' => 'All',
+    'monitoring_unit_hint' => 'Includes all units below it.',
+    'monitoring_per_program' => 'Breakdown per Program',
+    'monitoring_program_campaign' => 'Program / Campaign',
+    'monitoring_donation' => 'Total Donations Received',
+    'monitoring_submitted' => 'Total Funds Submitted',
+    'monitoring_approved' => 'Total Funds Approved',
+    'monitoring_disbursed' => 'Total Funds Disbursed',
+    'monitoring_distribution' => '% Distributed',
+    'monitoring_goal_achievement' => '% of Annual Goal',
+    'monitoring_program_count' => 'Across :count Programs',
+    'monitoring_goal_target' => 'Of target :amount',
+    'monitoring_goal_not_selected' => 'Select a year to see goal progress.',
+    'monitoring_goal_no_target' => 'This Annual Goal has no target amount.',
+    'monitoring_distribution_note' => 'Disbursed compared to donations received',
+    'monitoring_donation_pending' => 'Waiting for the Donation Transaction module',
+    'monitoring_donation_notice' => 'The Donation Transaction module is not available yet, so Total Donations Received is still 0 and % Distributed cannot be calculated.',
+    'monitoring_no_campaign' => 'This Program has no campaigns yet.',
+    'monitoring_toggle_campaigns' => 'Show/hide campaigns',
+    'monitoring_definition' => 'Submitted = all disbursement requests, including rejected ones. Approved = requests approved or disbursed. Disbursed = requests marked as disbursed. Goal progress = Disbursed compared to the Annual Goal target amount. Figures only cover Programs within your access scope.',
+
+    // FR-PRG-11 (.prd/feature/16-program-management.md §14)
+    'donatur_category_hint' => 'Donors who transact in this Program automatically get this category.',
 ];

@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Program;
 use App\Http\Controllers\Controller;
 use App\Http\Services\ProgramDisbursementService;
 use App\Models\OrganizationUnit\OrganizationUnit;
+use App\Models\ProgramDisbursement\ProgramDisbursement;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
 
@@ -13,6 +14,8 @@ class ProgramDisbursementController extends Controller
 {
     public function index(Request $request, ProgramDisbursementService $service): View
     {
+        $this->authorize('viewAny', ProgramDisbursement::class);
+
         // Unit pengaju ditentukan dari user_access user login (BR-PRG-06): 1 unit tampil
         // read-only, >1 unit dipilih dari unit milik user sendiri.
         $submitterUnits = OrganizationUnit::query()

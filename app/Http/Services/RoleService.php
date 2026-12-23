@@ -10,6 +10,7 @@ use Illuminate\Http\Exceptions\HttpResponseException;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Log;
 use Spatie\Permission\Models\Role;
+use Spatie\Permission\PermissionRegistrar;
 
 /**
  * Manajemen Role (PRD fitur 03 FR-RBAC-01, BR-RBAC-03: role selalu GLOBAL, tidak
@@ -82,7 +83,7 @@ class RoleService
 
     public function update(Role $role, array $attributes): Role
     {
-        $this->guardProtectedRole($role, 'Role super-admin tidak dapat diubah.');
+        $this->guardProtectedRole($role, __('errors.role.super_admin_update'));
 
         $traceId = TraceId::current();
         $oldName = $role->name;
@@ -105,11 +106,11 @@ class RoleService
 
     public function delete(Role $role): void
     {
-        $this->guardProtectedRole($role, 'Role super-admin tidak dapat dihapus.');
+        $this->guardProtectedRole($role, __('errors.role.super_admin_delete'));
 
         if ($role->users()->count() > 0) {
             throw new HttpResponseException(JsonApi::response(['errors' => [
-                JsonApi::error(409, 'Conflict', 'Role masih dipakai oleh user lain, cabut semua assignment terlebih dahulu.'),
+                JsonApi::error(409, 'Conflict', __('errors.role.in_use')),
             ]], 409));
         }
 
@@ -135,7 +136,30 @@ class RoleService
     {
         $traceId = TraceId::current();
 
-        $role->syncPermissions($permissionNames);
+        TransactionRetry::run(function () use ($role, $permissionNames) {
+            $before = $role->permissions()->pluck('name')->sort()->values();
+
+            $role->syncPermissions($permissionNames);
+
+            $after = $role->permissions()->pluck('name')->sort()->values();
+            $removed = $before->diff($after)->values()->all();
+            $added = $after->diff($before)->values()->all();
+
+            if ($removed === [] && $added === []) {
+                return;
+            }
+
+            $this->auditService->log(
+                'role.permissions.updated',
+                $role,
+                $removed !== [] ? ['permissions_removed' => $removed] : null,
+                $added !== [] ? ['permissions_added' => $added] : null,
+            );
+        });
+
+        // syncPermissions() mengosongkan cache spatie sebelum commit, jadi request lain bisa
+        // mengisinya lagi dengan data lama. Kosongkan sekali lagi setelah commit.
+        app(PermissionRegistrar::class)->forgetCachedPermissions();
 
         Log::channel($this->channelLog)->info(
             $this->headerLog.'SYNCPERMISSIONS => '.$traceId.' => syncPermissions : SUCCESS',

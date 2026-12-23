@@ -3,6 +3,7 @@
 namespace App\JsonApi\Serializers;
 
 use App\Models\Program\Program;
+use App\Support\ApiFormat;
 
 final class ProgramSerializer
 {
@@ -16,12 +17,14 @@ final class ProgramSerializer
                 'name' => $program->name,
                 'description' => $program->description,
                 'target_amount' => $program->target_amount,
+                'target_amount_formatted' => ApiFormat::rupiah($program->target_amount),
                 'status' => $program->status,
             ],
             'relationships' => [
                 'annual-goal' => self::toOne('annual-goals', $program->annual_goal_id),
                 'program-cluster' => self::toOne('program-clusters', $program->cluster_id),
                 'program-field' => self::toOne('program-fields', $program->field_id),
+                'donatur-category' => self::toOne('donatur-categories', $program->donatur_category_id),
                 'organization-unit' => self::toOne('organization-units', $program->organization_unit_id),
             ],
         ];

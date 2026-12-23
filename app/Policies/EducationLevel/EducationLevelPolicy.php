@@ -14,7 +14,7 @@ class EducationLevelPolicy
 
     public function viewAny(User $user): bool
     {
-        return $user->hasPermissionTo('education-level.view', self::GUARD);
+        return $user->checkPermissionTo('education-level.view', self::GUARD);
     }
 
     public function view(User $user): bool

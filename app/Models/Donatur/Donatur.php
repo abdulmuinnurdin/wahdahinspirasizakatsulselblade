@@ -5,16 +5,19 @@ namespace App\Models\Donatur;
 use App\Models\BusinessField\BusinessField;
 use App\Models\City\City;
 use App\Models\Country\Country;
+use App\Models\DonaturCategory\DonaturCategory;
 use App\Models\DonaturType\DonaturType;
 use App\Models\EducationLevel\EducationLevel;
 use App\Models\Occupation\Occupation;
 use App\Models\Outlet\Outlet;
 use App\Models\Province\Province;
+use App\Traits\HasEncryptedRouteBinding;
 use Database\Factories\Donatur\DonaturFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 /**
  * .prd/feature/14-master-donatur.md §3.2. `nik`/`npwp` Mode A (encrypt-only, tanpa
@@ -36,13 +39,18 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class Donatur extends Model
 {
     /** @use HasFactory<DonaturFactory> */
-    use HasFactory;
+    use HasEncryptedRouteBinding, HasFactory;
 
     public const STATUS_ACTIVE = 'active';
 
     public const STATUS_INACTIVE = 'inactive';
 
     public const STATUS_BLOCKED = 'blocked';
+
+    /** Asal kategori di pivot donatur_donatur_category (§16.3 PRD 14). */
+    public const CATEGORY_SOURCE_MANUAL = 'manual';
+
+    public const CATEGORY_SOURCE_TRANSACTION = 'transaction';
 
     protected function casts(): array
     {
@@ -94,5 +102,13 @@ class Donatur extends Model
     public function educationLevel(): BelongsTo
     {
         return $this->belongsTo(EducationLevel::class);
+    }
+
+    /** Kategori Donatur (FR-DNT-13), termasuk yang sudah nonaktif (BR-DNT-16). */
+    public function categories(): BelongsToMany
+    {
+        return $this->belongsToMany(DonaturCategory::class, 'donatur_donatur_category')
+            ->withPivot(['source', 'added_at'])
+            ->orderBy('donatur_categories.name');
     }
 }

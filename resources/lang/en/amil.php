@@ -15,6 +15,8 @@ return [
     'user_id_hint' => 'Enter the ID of a registered user who does not yet have another Amil profile.',
 
     'create_subtitle' => 'Add a new Amil along with a login account',
+    'register_heading' => 'Register Amil',
+    'register_subheading' => 'Fill in this form to get direct access',
     'card_account_data' => 'Account Data',
     'card_profile_data' => 'Amil Profile Data',
     'card_role_scope_data' => 'Role & Scope Access',
@@ -27,6 +29,8 @@ return [
 
     'full_name_column' => 'Full Name',
     'phone_column' => 'Phone',
+    'whatsapp_number_column' => 'WhatsApp Number',
+    'whatsapp_number_hint' => 'Used for system notifications. Format 08xxx, 62xxx, or +62xxx — stored as 62xxx.',
     'status_column' => 'Status',
     'detail_label' => 'Detail',
 
@@ -51,6 +55,8 @@ return [
     'role_label' => 'Role',
     'scope_access_label' => 'Scope Access',
     'active_since_label' => 'Active Since',
+    'assignment_label' => 'Assignment',
+    'assignment_position_label' => 'Assignment/Position',
 
     'membership_label' => 'Membership Status',
     'membership_help' => 'Membership marks when an Amil becomes active at WIZ. Ending a membership will automatically end all active assignments, employment, and revoke this Amil\'s access roles.',

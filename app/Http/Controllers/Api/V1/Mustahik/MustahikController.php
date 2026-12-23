@@ -9,6 +9,7 @@ use App\Http\Requests\Api\StoreMustahikKtpPhotoRequest;
 use App\Http\Requests\Api\StoreMustahikProfilePhotoRequest;
 use App\Http\Requests\Api\StoreMustahikRequest;
 use App\Http\Requests\Api\UpdateMustahikRequest;
+use App\Http\Services\FileDownloadRecorder;
 use App\Http\Services\MustahikService;
 use App\JsonApi\JsonApi;
 use App\JsonApi\Serializers\MustahikSerializer;
@@ -67,7 +68,7 @@ class MustahikController extends Controller
         abort_unless(
             $policy->canCreateForOutlet($request->user(), (int) $attributes['outlet_id']),
             403,
-            'Anda tidak berhak membuat Mustahik di Gerai tersebut.',
+            __('errors.scope.mustahik_create'),
         );
 
         $mustahik = $service->create($attributes);
@@ -91,7 +92,7 @@ class MustahikController extends Controller
             abort_unless(
                 $policy->canCreateForOutlet($request->user(), (int) $attributes['outlet_id']),
                 403,
-                'Anda tidak berhak memindahkan Mustahik ke Gerai tersebut.',
+                __('errors.scope.mustahik_move'),
             );
         }
 
@@ -156,38 +157,45 @@ class MustahikController extends Controller
         ));
     }
 
-    /** File privat — lewat route+authorization, bukan URL publik (skill msd-laravel-upload §6). */
-    public function downloadHomePhoto(Mustahik $mustahik)
+    /**
+     * File privat — lewat route+authorization, bukan URL publik (skill msd-laravel-upload §6).
+     * Unduhan wajib tercatat sebelum file dikirim (.prd/feature/09-audit-trail.md §25 D-04).
+     */
+    public function downloadHomePhoto(Request $request, Mustahik $mustahik, FileDownloadRecorder $downloads)
     {
         $this->authorize('view', $mustahik);
         abort_unless($mustahik->home_photo_path, 404);
+        $downloads->recordPrivate($request, $mustahik, 'home_photo');
 
         return Storage::disk($mustahik->home_photo_disk)
             ->download($mustahik->home_photo_path, $mustahik->home_photo_original_name);
     }
 
-    public function downloadProfilePhoto(Mustahik $mustahik)
+    public function downloadProfilePhoto(Request $request, Mustahik $mustahik, FileDownloadRecorder $downloads)
     {
         $this->authorize('view', $mustahik);
         abort_unless($mustahik->profile_photo_path, 404);
+        $downloads->recordPrivate($request, $mustahik, 'profile_photo');
 
         return Storage::disk($mustahik->profile_photo_disk)
             ->download($mustahik->profile_photo_path, $mustahik->profile_photo_original_name);
     }
 
-    public function downloadKtpPhoto(Mustahik $mustahik)
+    public function downloadKtpPhoto(Request $request, Mustahik $mustahik, FileDownloadRecorder $downloads)
     {
         $this->authorize('view', $mustahik);
         abort_unless($mustahik->ktp_photo_path, 404);
+        $downloads->recordPrivate($request, $mustahik, 'ktp_photo');
 
         return Storage::disk($mustahik->ktp_photo_disk)
             ->download($mustahik->ktp_photo_path, $mustahik->ktp_photo_original_name);
     }
 
-    public function downloadKkPhoto(Mustahik $mustahik)
+    public function downloadKkPhoto(Request $request, Mustahik $mustahik, FileDownloadRecorder $downloads)
     {
         $this->authorize('view', $mustahik);
         abort_unless($mustahik->kk_photo_path, 404);
+        $downloads->recordPrivate($request, $mustahik, 'kk_photo');
 
         return Storage::disk($mustahik->kk_photo_disk)
             ->download($mustahik->kk_photo_path, $mustahik->kk_photo_original_name);

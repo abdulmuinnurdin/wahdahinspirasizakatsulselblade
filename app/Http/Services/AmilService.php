@@ -7,6 +7,7 @@ use App\Models\AmilAssignment\AmilAssignment;
 use App\Models\User;
 use App\Support\TraceId;
 use App\Support\TransactionRetry;
+use App\Support\WhatsappNumber;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Hash;
@@ -31,14 +32,18 @@ class AmilService
         private readonly UserService $userService,
         private readonly RoleService $roleService,
         private readonly UserAccessService $userAccessService,
+        private readonly OrganizationUnitAccessService $accessService,
     ) {}
 
     /**
+     * Listing di-scope ke Organization Unit milik $viewer (.prd/feature/19 BR-SCP-01/03/04)
+     * lewat OrganizationUnitAccessService — berlaku untuk API maupun halaman Blade.
+     *
      * @param  array{search?: string|null, country_id?: int|string|null, province_id?: int|string|null, city_id?: int|string|null, outlet_id?: int|string|null}  $filters
      */
-    public function list(array $filters, int $size, int $page): LengthAwarePaginator
+    public function list(User $viewer, array $filters, int $size, int $page): LengthAwarePaginator
     {
-        $query = Amil::query();
+        $query = $this->accessService->scopeAmilQuery(Amil::query(), $viewer);
 
         if (array_key_exists('search', $filters) && filled($filters['search'])) {
             $search = $filters['search'];
@@ -155,6 +160,7 @@ class AmilService
         $role = $attributes['role'] ?? null;
         $accessLevelId = $attributes['access_level_id'] ?? null;
         $organizationUnitId = $attributes['organization_unit_id'] ?? null;
+        $attributes = $this->normalizeWhatsappNumber($attributes);
         unset(
             $attributes['create_membership'], $attributes['membership_starts_at'],
             $attributes['user'], $attributes['role'], $attributes['access_level_id'], $attributes['organization_unit_id'],
@@ -210,13 +216,17 @@ class AmilService
     {
         $traceId = TraceId::current();
 
+        $attributes = $this->normalizeWhatsappNumber($attributes);
+
         $amil = TransactionRetry::run(function () use ($amil, $attributes) {
             $amil->update($attributes);
             $changes = $amil->getChanges();
             unset($changes['updated_at']);
 
             if (! empty($changes)) {
-                $old = array_intersect_key($amil->getOriginal(), $changes);
+                // getPrevious(): nilai mentah SEBELUM update. getOriginal()/getRawOriginal() sudah
+                // disamakan Eloquent dengan nilai baru begitu update() selesai.
+                $old = array_intersect_key($amil->getPrevious(), $changes);
                 $this->auditService->log('amil.updated', $amil, $old, $changes);
             }
 
@@ -229,6 +239,16 @@ class AmilService
         );
 
         return $amil->fresh();
+    }
+
+    /** OQ-WA-04: input 08xxx/+62xxx/62xxx (sudah tervalidasi) disimpan kanonik 62xxx. */
+    private function normalizeWhatsappNumber(array $attributes): array
+    {
+        if (array_key_exists('whatsapp_number', $attributes)) {
+            $attributes['whatsapp_number'] = WhatsappNumber::normalize($attributes['whatsapp_number']);
+        }
+
+        return $attributes;
     }
 
     /** Admin set password baru langsung untuk akun (User) yang terhubung ke Amil ini. */

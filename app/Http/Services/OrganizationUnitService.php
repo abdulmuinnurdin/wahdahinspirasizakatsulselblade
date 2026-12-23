@@ -9,6 +9,7 @@ use App\Support\TraceId;
 use App\Support\TransactionRetry;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Collection as SupportCollection;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\ValidationException;
 
@@ -187,6 +188,37 @@ class OrganizationUnitService
         return $this->setActive($unit, false);
     }
 
+    /**
+     * ID unit itu sendiri beserta semua ancestor-nya (closure depth 0..N), mis. untuk
+     * Rekening Penerimaan / Campaign milik unit pencatat atau unit di atasnya (PRD 22 BR-PHM-04/18).
+     *
+     * @return SupportCollection<int, int>
+     */
+    public function ancestorIdsWithSelf(int $unitId): SupportCollection
+    {
+        return OrganizationUnitClosure::query()
+            ->where('descendant_id', $unitId)
+            ->pluck('ancestor_id')
+            ->map(fn ($id) => (int) $id)
+            ->values();
+    }
+
+    /**
+     * ID unit itu sendiri beserta semua descendant-nya (closure depth 0..N), mis. untuk
+     * Petugas Langganan Pundi/Kotak: Amil ber-assignment aktif di unit pemilik atau unit di
+     * bawahnya (PRD 22 BR-PHM-11/13).
+     *
+     * @return SupportCollection<int, int>
+     */
+    public function descendantIdsWithSelf(int $unitId): SupportCollection
+    {
+        return OrganizationUnitClosure::query()
+            ->where('ancestor_id', $unitId)
+            ->pluck('descendant_id')
+            ->map(fn ($id) => (int) $id)
+            ->values();
+    }
+
     /** Urut dari ancestor terdekat ke terjauh (depth 1..N, self dikecualikan). */
     public function ancestorsOf(OrganizationUnit $unit): Collection
     {
@@ -233,7 +265,7 @@ class OrganizationUnitService
         if ($parent === null) {
             if (! in_array($unitType, OrganizationUnit::ROOT_ALLOWED_TYPES, true)) {
                 throw ValidationException::withMessages([
-                    'data.attributes.parent_id' => ["Unit bertipe {$unitType} harus memiliki parent."],
+                    'data.attributes.parent_id' => [__('errors.organization_unit.parent_required', ['type' => OrganizationUnit::unitTypeLabel($unitType)])],
                 ]);
             }
 
@@ -241,10 +273,12 @@ class OrganizationUnitService
         }
 
         if (! in_array($parent->unit_type, $allowedParentTypes, true)) {
-            $allowedLabel = $allowedParentTypes !== [] ? implode(', ', $allowedParentTypes) : 'tidak ada (unit ini harus menjadi root)';
+            $allowedLabel = $allowedParentTypes !== []
+                ? implode(', ', array_map([OrganizationUnit::class, 'unitTypeLabel'], $allowedParentTypes))
+                : __('errors.organization_unit.no_parent_allowed');
 
             throw ValidationException::withMessages([
-                'data.attributes.parent_id' => ["Unit bertipe {$unitType} harus memiliki parent bertipe salah satu dari: {$allowedLabel}."],
+                'data.attributes.parent_id' => [__('errors.organization_unit.parent_type_invalid', ['type' => OrganizationUnit::unitTypeLabel($unitType), 'allowed' => $allowedLabel])],
             ]);
         }
     }
@@ -256,14 +290,14 @@ class OrganizationUnitService
 
         if ($requiredColumn !== null && empty($attributes[$requiredColumn])) {
             throw ValidationException::withMessages([
-                "data.attributes.{$requiredColumn}" => ["Kolom {$requiredColumn} wajib diisi untuk unit bertipe {$unitType}."],
+                "data.attributes.{$requiredColumn}" => [__('errors.organization_unit.column_required', ['column' => __("validation.attributes.{$requiredColumn}"), 'type' => OrganizationUnit::unitTypeLabel($unitType)])],
             ]);
         }
 
         foreach (self::GEOGRAPHY_COLUMN as $type => $column) {
             if ($type !== $unitType && ! empty($attributes[$column] ?? null)) {
                 throw ValidationException::withMessages([
-                    "data.attributes.{$column}" => ["Kolom {$column} tidak boleh diisi untuk unit bertipe {$unitType}."],
+                    "data.attributes.{$column}" => [__('errors.organization_unit.column_forbidden', ['column' => __("validation.attributes.{$column}"), 'type' => OrganizationUnit::unitTypeLabel($unitType)])],
                 ]);
             }
         }
@@ -280,7 +314,7 @@ class OrganizationUnitService
 
         if ($query->exists()) {
             throw ValidationException::withMessages([
-                'data.attributes.name' => ["Nama unit organisasi \"{$name}\" sudah digunakan."],
+                'data.attributes.name' => [__('errors.organization_unit.name_taken', ['name' => $name])],
             ]);
         }
     }
@@ -300,7 +334,7 @@ class OrganizationUnitService
 
         if ($query->exists()) {
             throw ValidationException::withMessages([
-                'data.attributes.code' => ["Kode unit organisasi \"{$code}\" sudah digunakan."],
+                'data.attributes.code' => [__('errors.organization_unit.code_taken', ['code' => $code])],
             ]);
         }
     }
@@ -314,7 +348,7 @@ class OrganizationUnitService
 
         if ($newParentId === $unit->id) {
             throw ValidationException::withMessages([
-                'data.attributes.parent_id' => ['Unit tidak boleh menjadi parent dari dirinya sendiri.'],
+                'data.attributes.parent_id' => [__('errors.organization_unit.self_parent')],
             ]);
         }
 
@@ -325,7 +359,7 @@ class OrganizationUnitService
 
         if ($isDescendant) {
             throw ValidationException::withMessages([
-                'data.attributes.parent_id' => ['Parent baru menyebabkan circular hierarchy.'],
+                'data.attributes.parent_id' => [__('errors.organization_unit.circular')],
             ]);
         }
     }

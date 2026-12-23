@@ -126,6 +126,51 @@ class OrganizationUnitServiceTest extends TestCase
         ]);
     }
 
+    public function test_ancestor_ids_with_self_returns_unit_and_all_ancestors(): void
+    {
+        $countryUnit = $this->createCountryUnit();
+        $provinceUnit = $this->service->create([
+            'unit_type' => OrganizationUnit::TYPE_PROVINCE,
+            'name' => 'Sulawesi Selatan',
+            'parent_id' => $countryUnit->id,
+            'province_id' => Province::factory()->create()->id,
+        ]);
+        $siblingProvince = $this->service->create([
+            'unit_type' => OrganizationUnit::TYPE_PROVINCE,
+            'name' => 'Sulawesi Barat',
+            'parent_id' => $countryUnit->id,
+            'province_id' => Province::factory()->create()->id,
+        ]);
+
+        $ids = $this->service->ancestorIdsWithSelf($provinceUnit->id);
+
+        $this->assertEqualsCanonicalizing([$countryUnit->id, $provinceUnit->id], $ids->all());
+        $this->assertNotContains($siblingProvince->id, $ids->all());
+    }
+
+    public function test_descendant_ids_with_self_returns_unit_and_all_descendants(): void
+    {
+        $countryUnit = $this->createCountryUnit();
+        $provinceUnit = $this->service->create([
+            'unit_type' => OrganizationUnit::TYPE_PROVINCE,
+            'name' => 'Sulawesi Selatan',
+            'parent_id' => $countryUnit->id,
+            'province_id' => Province::factory()->create()->id,
+        ]);
+        $siblingProvince = $this->service->create([
+            'unit_type' => OrganizationUnit::TYPE_PROVINCE,
+            'name' => 'Sulawesi Barat',
+            'parent_id' => $countryUnit->id,
+            'province_id' => Province::factory()->create()->id,
+        ]);
+
+        $this->assertEqualsCanonicalizing(
+            [$countryUnit->id, $provinceUnit->id, $siblingProvince->id],
+            $this->service->descendantIdsWithSelf($countryUnit->id)->all()
+        );
+        $this->assertSame([$provinceUnit->id], $this->service->descendantIdsWithSelf($provinceUnit->id)->all());
+    }
+
     public function test_create_province_under_country_succeeds(): void
     {
         $countryUnit = $this->createCountryUnit();

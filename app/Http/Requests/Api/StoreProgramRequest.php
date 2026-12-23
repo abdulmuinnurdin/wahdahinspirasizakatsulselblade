@@ -23,6 +23,8 @@ class StoreProgramRequest extends JsonApiFormRequest
             'data.attributes.annual_goal_id' => ['required', 'integer', 'exists:annual_goals,id'],
             'data.attributes.cluster_id' => ['required', 'integer', 'exists:program_clusters,id'],
             'data.attributes.field_id' => ['required', 'integer', 'exists:program_fields,id'],
+            // BR-PRG-15: satu Kategori Donatur per Program, wajib di form (OQ-DNT-18).
+            'data.attributes.donatur_category_id' => ['required', 'integer', Rule::exists('donatur_categories', 'id')->where('is_active', true)],
             'data.attributes.organization_unit_id' => ['required', 'integer', 'exists:organization_units,id'],
             'data.attributes.name' => ['required', 'string', 'max:255'],
             'data.attributes.description' => ['nullable', 'string'],

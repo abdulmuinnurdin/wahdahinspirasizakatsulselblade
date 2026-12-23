@@ -2,6 +2,7 @@
 
 namespace App\Models\UserAccess;
 
+use App\Http\Services\OrganizationUnitAccessService;
 use App\Models\AccessLevel\AccessLevel;
 use App\Models\OrganizationUnit\OrganizationUnit;
 use App\Models\User;
@@ -16,6 +17,26 @@ class UserAccess extends Model
 {
     /** @use HasFactory<UserAccessFactory> */
     use HasFactory;
+
+    /**
+     * Invalidasi cache scope milik user pemilik access ini (.prd/feature/19 BR-SCP-06).
+     * Kalau user_id dipindah, user lama juga di-forget.
+     */
+    protected static function booted(): void
+    {
+        $forget = function (UserAccess $access) {
+            OrganizationUnitAccessService::forgetScopeCache((int) $access->user_id);
+
+            $originalUserId = $access->getOriginal('user_id');
+
+            if ($originalUserId !== null && (int) $originalUserId !== (int) $access->user_id) {
+                OrganizationUnitAccessService::forgetScopeCache((int) $originalUserId);
+            }
+        };
+
+        static::saved($forget);
+        static::deleted($forget);
+    }
 
     protected function casts(): array
     {

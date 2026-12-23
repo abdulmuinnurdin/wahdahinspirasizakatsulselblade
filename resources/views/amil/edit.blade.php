@@ -96,7 +96,7 @@
         <div class="col-sm-12 text-left">
             <a href="{{ route('amil.index') }}" class="btn btn-default"><i
                     class="fa fa-arrow-left m-r-5"></i>{{ __('common.back_to_list') }}</a>
-            <a href="{{ route('amil.show', $amil) }}" class="btn btn-info"><i
+            <a href="{{ route('amil.show', ['amil' => $amil->encryptedRouteKey()]) }}" class="btn btn-info"><i
                     class="fa fa-eye m-r-5"></i>{{ __('common.detail_label') }}</a>
         </div>
     </div>
@@ -128,7 +128,7 @@
                     <div class="card-content-languages">
                         <div class="card-content-languages-group">
                             <div>
-                                <h4>User</h4>
+                                <h4>{{ __('access.users.entity') }}</h4>
                             </div>
                             <div>
                                 <ul>
@@ -138,7 +138,7 @@
                         </div>
                         <div class="card-content-languages-group">
                             <div>
-                                <h4>Email</h4>
+                                <h4>{{ __('common.email_column') }}</h4>
                             </div>
                             <div>
                                 <ul>
@@ -179,17 +179,17 @@
                 <div class="card-footer">
                     <div class="card-footer-stats" style="flex-wrap: wrap;">
                         <div style="flex: 1 0 50%;">
-                            <p><i class="pe-7s-culture"></i> Unit</p>
+                            <p><i class="pe-7s-culture"></i> {{ __('amil.unit_organisasi_label') }}</p>
                             <span class="stats-small" id="amil-unit-organisasi">-</span>
                         </div>
                         <div style="flex: 1 0 50%;">
-                            <p><i class="pe-7s-network"></i> Amanah</p>
+                            <p><i class="pe-7s-network"></i> {{ __('amil.assignment_label') }}</p>
                             <span class="stats-small" id="amil-jabatan">-</span>
                         </div>
                     </div>
 
                     <div class="card-footer-message">
-                        <i class="pe-7s-check"></i> Aktif Sejak : <span class="stats-small" id="amil-active-since">-</span>
+                        <i class="pe-7s-check"></i> {{ __('amil.active_since_label') }} : <span class="stats-small" id="amil-active-since">-</span>
                     </div>
                 </div>
                 <br>
@@ -242,6 +242,12 @@
                                     <label class="col-sm-3 col-form-label">{{ __('amil.phone_column') }}</label>
                                     <div class="col-sm-9"><input type="text" class="form-control" id="profile-phone"
                                             value="{{ $amil->phone }}"></div>
+                                </div>
+                                <div class="form-group row">
+                                    <label class="col-sm-3 col-form-label">{{ __('amil.whatsapp_number_column') }}</label>
+                                    <div class="col-sm-9"><input type="text" class="form-control" id="profile-whatsapp-number"
+                                            inputmode="tel" placeholder="08xxxxxxxxxx" value="{{ $amil->whatsapp_number }}">
+                                        <small class="text-muted">{{ __('amil.whatsapp_number_hint') }}</small></div>
                                 </div>
                                 <div class="form-group row">
                                     <label class="col-sm-3 col-form-label">{{ __('amil.place_of_birth_column') }}</label>
@@ -716,7 +722,7 @@
                         var $row = $('<tr>');
                         $row.append($('<td>').text(relationshipLabel(item.relationship_type)));
                         $row.append($('<td>').text(item.name));
-                        $row.append($('<td>').text(item.date_of_birth || '-'));
+                        $row.append($('<td>').text(item.date_of_birth_formatted || '-'));
                         $row.append($('<td>').append(actionButtons(function() {
                             deleteFamilyMember(item.id);
                         })));
@@ -823,8 +829,8 @@
                         var $row = $('<tr>');
                         $row.append($('<td>').text(item.name));
                         $row.append($('<td>').text(item.issuer));
-                        $row.append($('<td>').text(item.issued_at || '-'));
-                        $row.append($('<td>').text(item.expires_at || '-'));
+                        $row.append($('<td>').text(item.issued_at_formatted || '-'));
+                        $row.append($('<td>').text(item.expires_at_formatted || '-'));
                         $row.append($('<td>').append(actionButtons(function() {
                             deleteCertification(item.id);
                         })));
@@ -879,8 +885,8 @@
                         var $row = $('<tr>');
                         $row.append($('<td>').text(item.name));
                         $row.append($('<td>').text(item.organizer));
-                        $row.append($('<td>').text(item.start_date || '-'));
-                        $row.append($('<td>').text(item.end_date || '-'));
+                        $row.append($('<td>').text(item.start_date_formatted || '-'));
+                        $row.append($('<td>').text(item.end_date_formatted || '-'));
                         $row.append($('<td>').append(actionButtons(function() {
                             deleteTraining(item.id);
                         })));
@@ -935,7 +941,7 @@
                         var $row = $('<tr>');
                         $row.append($('<td>').text(item.document_type_name));
                         $row.append($('<td>').text(item.original_name));
-                        $row.append($('<td>').text(item.expires_at || '-'));
+                        $row.append($('<td>').text(item.expires_at_formatted || '-'));
 
                         var $avatarBtn = null;
                         if (item.document_type_name === 'Foto') {
@@ -1070,12 +1076,12 @@
 
                     if (membership.status === 'active') {
                         $status.html('<span class="label label-success">' + I18N.membershipActive + ' ' + membership
-                            .starts_at + '</span>');
+                            .starts_at_formatted + '</span>');
                         $('#membership-create-btn').hide();
                         $('#membership-end-btn').show();
                     } else {
                         $status.html('<span class="label label-default">' + I18N.membershipEnded + ' (' + membership
-                            .ends_at + ')</span>');
+                            .ends_at_formatted + ')</span>');
                         $('#membership-create-btn').hide();
                         $('#membership-end-btn').hide();
                     }
@@ -1112,7 +1118,7 @@
                     $('#amil-scope-access').text(scopes.length ? scopes.join(', ') : I18N.none);
 
                     var isMembershipActive = attrs.membership && attrs.membership.status === 'active';
-                    $('#amil-active-since').text(isMembershipActive ? attrs.membership.starts_at : I18N.none);
+                    $('#amil-active-since').text(isMembershipActive ? attrs.membership.starts_at_formatted : I18N.none);
                 }
 
                 // ===== AMANAH DI WIZ (ASSIGNMENT) =====
@@ -1142,8 +1148,8 @@
                         $row.append($('<td>').text(item.position_name || '-'));
                         $row.append($('<td>').html(assignmentStatusBadge(item.status)));
                         $row.append($('<td>').text(item.is_primary ? '✓' : '-'));
-                        $row.append($('<td>').text(item.starts_at || '-'));
-                        $row.append($('<td>').text(item.ends_at || '-'));
+                        $row.append($('<td>').text(item.starts_at_formatted || '-'));
+                        $row.append($('<td>').text(item.ends_at_formatted || '-'));
 
                         var $actions = $('<td>');
                         if (item.status === 'active') {
@@ -1338,6 +1344,7 @@
                                 full_name: $('#profile-full-name').val(),
                                 code: $('#profile-code').val(),
                                 phone: $('#profile-phone').val(),
+                                whatsapp_number: $('#profile-whatsapp-number').val() || null,
                                 place_of_birth: $('#profile-place-of-birth').val(),
                                 date_of_birth: $('#profile-date-of-birth').val() || null,
                                 started_at: $('#profile-started-at').val() || null,

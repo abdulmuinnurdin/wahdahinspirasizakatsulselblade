@@ -4,6 +4,7 @@ use App\Http\Controllers\Access\RoleController;
 use App\Http\Controllers\Access\UserAccessController;
 use App\Http\Controllers\Access\UserController;
 use App\Http\Controllers\Administration\AuditLogController;
+use App\Http\Controllers\Administration\AuditLogExportController;
 use App\Http\Controllers\Amil\AmilController;
 use App\Http\Controllers\Auth\TwoFactorChallengeController;
 use App\Http\Controllers\DashboardController;
@@ -19,6 +20,7 @@ use App\Http\Controllers\MasterData\CityController;
 use App\Http\Controllers\MasterData\CountryController;
 use App\Http\Controllers\MasterData\DistributionTypeController;
 use App\Http\Controllers\MasterData\DocumentTypeController;
+use App\Http\Controllers\MasterData\DonaturCategoryController;
 use App\Http\Controllers\MasterData\DonaturTypeController;
 use App\Http\Controllers\MasterData\EducationLevelController;
 use App\Http\Controllers\MasterData\EmploymentTypeController;
@@ -26,26 +28,43 @@ use App\Http\Controllers\MasterData\FundSourceController;
 use App\Http\Controllers\MasterData\OccupationController;
 use App\Http\Controllers\MasterData\OrganizationUnitController;
 use App\Http\Controllers\MasterData\OutletController;
+use App\Http\Controllers\MasterData\PaymentMethodController;
 use App\Http\Controllers\MasterData\PositionController;
 use App\Http\Controllers\MasterData\ProgramClusterController;
 use App\Http\Controllers\MasterData\ProgramFieldController;
 use App\Http\Controllers\MasterData\ProvinceController;
+use App\Http\Controllers\MasterData\ReceivingAccountController;
 use App\Http\Controllers\Mustahik\MustahikController;
+use App\Http\Controllers\Notification\NotificationController;
+use App\Http\Controllers\Penghimpunan\CancellationRequestController;
+use App\Http\Controllers\Penghimpunan\PickupScheduleController;
+use App\Http\Controllers\Penghimpunan\ProgramTransactionController;
+use App\Http\Controllers\Penghimpunan\VerificationController;
+use App\Http\Controllers\Penghimpunan\ZiscoContainerController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Program\AnnualGoalController;
 use App\Http\Controllers\Program\ProgramCampaignController;
 use App\Http\Controllers\Program\ProgramController;
 use App\Http\Controllers\Program\ProgramDisbursementController;
+use App\Http\Controllers\Program\ProgramMonitoringController;
 use App\Http\Controllers\TutorialController;
+use App\Http\Middleware\RecordDetailView;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return view('welcome');
+    // return view('welcome');
+    //
+    return redirect(route('login'));
 });
 
 // OQ-LGN-02/03 (.prd/Fix/PRD-Login.md): self-registration publik dimatikan (akun
 // diprovisioning admin lewat UserService), verifikasi email diaktifkan.
-Auth::routes(['register' => false, 'verify' => true]);
+// `activity.action`: konfirmasi password dan kirim ulang email verifikasi (user login, belum
+// dicatat sebagai `auth`) jadi baris `action` (BR-ACT-07). Login/logout/reset password ada
+// di RecordWriteAction::EXCLUDED_ROUTES karena sudah dicatat sebagai kategori `auth`.
+Route::middleware('activity.action')->group(function () {
+    Auth::routes(['register' => false, 'verify' => true]);
+});
 
 // Login challenge 2FA — berdiri sendiri dari LoginController, middleware 'guest' sama
 // seperti login (lihat TwoFactorChallengeController::__construct()).
@@ -57,15 +76,18 @@ Route::post('/two-factor-challenge/resend', [TwoFactorChallengeController::class
     ->name('two-factor.challenge.resend')
     ->middleware('throttle:two-factor-verify');
 
-Route::get('/home', [HomeController::class, 'index'])->name('home');
+Route::get('/home', [HomeController::class, 'index'])->middleware('activity.page')->name('home');
 
 // Language switcher (./.claude/skills/msd-laravel-i18n/SKILL.md). Diakses guest maupun
 // user login, jadi sengaja di luar middleware 'auth'.
 Route::post('/locale/{locale}', [LocaleController::class, 'switch'])
+    ->middleware('activity.action')
     ->name('locale.switch');
 
 // `verified`: user dengan email belum terverifikasi diarahkan ke verification.notice.
-Route::middleware(['auth', 'verified'])->group(function () {
+// `activity.page`: akses menu dicatat ke Audit Trail (.prd/feature/09-audit-trail.md FR-ACT-03).
+// `activity.action`: aksi tulis (POST/PUT/PATCH/DELETE) dicatat ke Audit Trail (FR-ACT-04).
+Route::middleware(['auth', 'verified', 'activity.page', 'activity.action'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     // Tutorial penggunaan aplikasi (mode baca), dibuka di tab baru dari ikon navbar.
@@ -78,6 +100,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
             ->where('slug', '[a-z0-9-]+')
             ->name('pdf');
     });
+    // Daftar Notifikasi milik user (.prd/feature/21-notification-locale-web-android.md Q11).
+    Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::post('/profile/avatar', [ProfileController::class, 'updateAvatar'])->name('profile.avatar.update');
@@ -120,10 +144,16 @@ Route::middleware(['auth', 'verified'])->group(function () {
             ->name('document-types');
         Route::get('/donatur-types', [DonaturTypeController::class, 'index'])
             ->name('donatur-types');
+        Route::get('/donatur-categories', [DonaturCategoryController::class, 'index'])
+            ->name('donatur-categories');
         Route::get('/occupations', [OccupationController::class, 'index'])
             ->name('occupations');
         Route::get('/business-fields', [BusinessFieldController::class, 'index'])
             ->name('business-fields');
+        Route::get('/payment-methods', [PaymentMethodController::class, 'index'])
+            ->name('payment-methods');
+        Route::get('/receiving-accounts', [ReceivingAccountController::class, 'index'])
+            ->name('receiving-accounts');
         Route::get('/program-clusters', [ProgramClusterController::class, 'index'])
             ->name('program-clusters');
         Route::get('/program-fields', [ProgramFieldController::class, 'index'])
@@ -140,8 +170,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     });
 
     // Program (.prd/feature/16-program-management.md) — sidebar sendiri "Program",
-    // terpisah dari "Master Data". Goals Tahunan dulu; Daftar Program/Campaign/SPP &
-    // Approval/Dashboard menyusul bertahap.
+    // terpisah dari "Master Data".
     Route::prefix('program')->name('program.')->group(function () {
         Route::get('/annual-goals', [AnnualGoalController::class, 'index'])
             ->name('annual-goals');
@@ -151,14 +180,50 @@ Route::middleware(['auth', 'verified'])->group(function () {
             ->name('campaigns');
         Route::get('/disbursements', [ProgramDisbursementController::class, 'index'])
             ->name('disbursements');
+        Route::get('/monitoring', [ProgramMonitoringController::class, 'index'])
+            ->name('monitoring');
+    });
+
+    // Penghimpunan (.prd/feature/22-penghimpunan-transaksi.md): CRM › Donasi Program (FR-PHM-06) dan Zisco (FR-PHM-03/04).
+    // Sengaja tanpa route edit/hapus: transaksi tidak pernah diedit atau dihapus (ADR 0003).
+    Route::prefix('penghimpunan')->name('penghimpunan.')->group(function () {
+        Route::prefix('program-transactions')->name('program-transactions.')->group(function () {
+            Route::get('/', [ProgramTransactionController::class, 'index'])->name('index');
+            // /create didaftar SEBELUM /{donationTransaction:encrypted} supaya tidak tertangkap wildcard-nya.
+            Route::get('/create', [ProgramTransactionController::class, 'create'])->name('create');
+            // msd-laravel-url: ID di URL berupa token terenkripsi.
+            Route::get('/{donationTransaction:encrypted}', [ProgramTransactionController::class, 'show'])->name('show');
+        });
+        // Pengajuan Batal (FR-PHM-09): antrean pengajuan terbuka untuk pemutus (BR-PHM-27).
+        Route::get('/cancellation-requests', [CancellationRequestController::class, 'index'])->name('cancellation-requests.index');
+        // Verifikasi Keuangan (FR-PHM-09): semua sumber transaksi, hanya web (Q27).
+        Route::get('/verifications', [VerificationController::class, 'index'])->name('verifications.index');
+        foreach (['pundi' => 'pundi', 'kotak-amal' => 'kotak_amal'] as $slug => $containerType) {
+            Route::prefix($slug)->name($slug.'.')->group(function () use ($containerType) {
+                Route::get('/', [ZiscoContainerController::class, 'index'])
+                    ->defaults('containerType', $containerType)->name('index');
+                Route::get('/create', [ZiscoContainerController::class, 'create'])
+                    ->defaults('containerType', $containerType)->name('create');
+                Route::get('/{ziscoContainer:encrypted}/edit', [ZiscoContainerController::class, 'edit'])
+                    ->defaults('containerType', $containerType)->name('edit');
+                // Detail/History (FR-PHM-03/04): identitas, riwayat jadwal, Transaksi Zisco, Catat koreksi.
+                Route::get('/{ziscoContainer:encrypted}', [ZiscoContainerController::class, 'show'])
+                    ->defaults('containerType', $containerType)->name('show');
+            });
+        }
+        // Zisco › Jadwal Penjemputan (FR-PHM-05).
+        Route::get('/pickup-schedules', [PickupScheduleController::class, 'index'])->name('pickup-schedules.index');
     });
 
     // Donatur (.prd/feature/14-master-donatur.md) — sidebar sendiri "Donatur".
     Route::prefix('donatur')->name('donatur.')->group(function () {
         Route::get('/', [DonaturController::class, 'index'])->name('index');
+        // /create didaftar SEBELUM /{donatur:encrypted} supaya tidak tertangkap wildcard-nya.
         Route::get('/create', [DonaturController::class, 'create'])->name('create');
-        Route::get('/{donatur}/edit', [DonaturController::class, 'edit'])->name('edit');
-        Route::get('/{donatur}', [DonaturController::class, 'show'])->name('show');
+        // msd-laravel-url: ID di URL berupa token terenkripsi ({donatur:encrypted}).
+        Route::get('/{donatur:encrypted}/edit', [DonaturController::class, 'edit'])->name('edit');
+        // record.viewed (09-audit-trail §25 D-05): satu baris per buka detail.
+        Route::get('/{donatur:encrypted}', [DonaturController::class, 'show'])->middleware(RecordDetailView::class)->name('show');
     });
 
     // Mustahik (.prd/feature/15-master-mustahik.md) — submenu di grup sidebar yang sama
@@ -168,7 +233,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         // /create didaftar SEBELUM /{mustahik:encrypted} supaya tidak tertangkap wildcard-nya.
         Route::get('/create', [MustahikController::class, 'create'])->name('create');
         // msd-laravel-url: ID di URL berupa token terenkripsi ({mustahik:encrypted}).
-        Route::get('/{mustahik:encrypted}', [MustahikController::class, 'show'])->name('show');
+        Route::get('/{mustahik:encrypted}', [MustahikController::class, 'show'])->middleware(RecordDetailView::class)->name('show');
         Route::get('/{mustahik:encrypted}/edit', [MustahikController::class, 'edit'])->name('edit');
     });
 
@@ -176,15 +241,23 @@ Route::middleware(['auth', 'verified'])->group(function () {
     // grup sidebar "Data" (terpisah dari grup "Master Data"), sesuai permintaan user.
     Route::prefix('amil')->name('amil.')->group(function () {
         Route::get('/', [AmilController::class, 'index'])->name('index');
-        // /create didaftar SEBELUM /{amil} supaya tidak tertangkap wildcard-nya.
+        // /create didaftar SEBELUM /{amil:encrypted} supaya tidak tertangkap wildcard-nya.
         Route::get('/create', [AmilController::class, 'create'])->name('create');
-        Route::get('/{amil}', [AmilController::class, 'show'])->name('show');
-        Route::get('/{amil}/edit', [AmilController::class, 'edit'])->name('edit');
+        // msd-laravel-url: ID di URL berupa token terenkripsi ({amil:encrypted}).
+        Route::get('/{amil:encrypted}', [AmilController::class, 'show'])->middleware(RecordDetailView::class)->name('show');
+        Route::get('/{amil:encrypted}/edit', [AmilController::class, 'edit'])->name('edit');
     });
 
     // Administration (.prd/feature/09-audit-trail.md FR-AUD-03): menu "Administration -> Audit Trail".
     Route::prefix('administration')->name('administration.')->group(function () {
         Route::get('/audit-logs', [AuditLogController::class, 'index'])->name('audit-logs');
+        // Export Excel (FR-ACT-07, §25 D-07): sinkron, dibatasi per user (rate-limit.audit_export).
+        Route::middleware('throttle:audit-export')->group(function () {
+            Route::get('/audit-logs/export/activities', [AuditLogExportController::class, 'activities'])
+                ->name('audit-logs.export.activities');
+            Route::get('/audit-logs/export/changes', [AuditLogExportController::class, 'changes'])
+                ->name('audit-logs.export.changes');
+        });
     });
 
     // Access (.prd/feature/03-master-access-rbac.md) — sidebar sendiri "Access":

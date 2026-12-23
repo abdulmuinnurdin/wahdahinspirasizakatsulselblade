@@ -2,6 +2,7 @@
 
 namespace App\Http\Services;
 
+use App\Http\Services\Concerns\AuditsMasterDataChanges;
 use App\Http\Services\Concerns\CachesMasterDataList;
 use App\Models\City\City;
 use App\Models\Province\Province;
@@ -11,6 +12,7 @@ use Illuminate\Support\Facades\Log;
 
 class CityService
 {
+    use AuditsMasterDataChanges;
     use CachesMasterDataList;
 
     /**
@@ -23,9 +25,14 @@ class CityService
      */
     protected $channelLog = 'frontend';
 
-    protected function masterDataCacheModule(): string
+    protected function masterDataAuditEntity(): string
     {
-        return 'cities';
+        return 'city';
+    }
+
+    protected function masterDataCacheModel(): string
+    {
+        return City::class;
     }
 
     /** @param array{province_id?: int|string|null, is_active?: bool|null, search?: string|null} $filters */
@@ -82,7 +89,7 @@ class CityService
     {
         $traceId = TraceId::current();
 
-        $city = City::query()->create($attributes);
+        $city = $this->createAudited(fn () => City::query()->create($attributes));
 
         Log::channel($this->channelLog)->info(
             $this->headerLog.'CREATE => '.$traceId.' => create : SUCCESS',
@@ -96,7 +103,7 @@ class CityService
     {
         $traceId = TraceId::current();
 
-        $city->update($attributes);
+        $this->updateAudited($city, $attributes);
 
         Log::channel($this->channelLog)->info(
             $this->headerLog.'UPDATE => '.$traceId.' => update : SUCCESS',
@@ -120,7 +127,7 @@ class CityService
     {
         $traceId = TraceId::current();
 
-        $city->update(['is_active' => $isActive]);
+        $this->setActiveAudited($city, $isActive);
 
         Log::channel($this->channelLog)->info(
             $this->headerLog.($isActive ? 'ACTIVATE' : 'DEACTIVATE').' => '.$traceId.' => setActive : SUCCESS',

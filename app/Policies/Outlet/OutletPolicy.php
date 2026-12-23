@@ -14,7 +14,7 @@ class OutletPolicy
 
     public function viewAny(User $user): bool
     {
-        return $user->hasPermissionTo('outlet.view', self::GUARD);
+        return $user->checkPermissionTo('outlet.view', self::GUARD);
     }
 
     public function view(User $user): bool

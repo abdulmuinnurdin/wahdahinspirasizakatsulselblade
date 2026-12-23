@@ -56,6 +56,8 @@
         'selectProvinceFirst' => __('common.select_province_first'),
         'selectCityFirst' => __('common.select_city_first'),
         'selectChoose' => __('common.select_choose'),
+        'categoryRequired' => __('donatur.category_required'),
+        'categoryInactiveSuffix' => __('donatur.category_inactive_suffix'),
         'occupationSearchPlaceholder' => __('donatur.occupation_search_placeholder'),
         'occupationAddNew' => __('donatur.occupation_add_new'),
         'occupationAdded' => __('donatur.occupation_added'),
@@ -94,6 +96,12 @@
                                 <select class="form-control" id="md-donatur-type" required>
                                     <option value="">{{ __('common.select_choose') }}</option>
                                 </select>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12 form-group">
+                                <label>{{ __('donatur.category_column') }} <span class="text-danger">*</span></label>
+                                <div id="md-categories"><span class="text-muted">{{ __('common.loading') }}</span></div>
                             </div>
                         </div>
                         <div class="row">
@@ -415,6 +423,7 @@
                 var field = pointer ? pointer.replace('/data/attributes/', '') : null;
                 var map = {
                     donatur_type_id: '#md-donatur-type',
+                    donatur_category_ids: '#md-categories',
                     name: '#md-name',
                     address: '#md-address',
                     phone: '#md-phone',
@@ -600,6 +609,72 @@
 
             /* ---------- Lookup master select ---------- */
 
+            /* ---------- Kategori Donatur (FR-DNT-13, wajib minimal satu — BR-DNT-17) ---------- */
+
+            // extraCategories: kategori NONAKTIF yang sudah melekat (dari `included`), tetap
+            // ditampilkan supaya tidak hilang diam-diam saat disimpan (BR-DNT-16).
+            function loadCategoryOptions(selectedIds, extraCategories) {
+                var selected = (selectedIds || []).map(String);
+
+                return apiRequest('GET', '/donatur-categories?filter[is_active]=1&page[size]=100').then(function(result) {
+                    var $box = $('#md-categories').empty();
+                    var items = result.ok ? result.data.data.map(function(r) {
+                        return { id: String(r.id), name: r.attributes.name, is_active: true };
+                    }) : [];
+
+                    (extraCategories || []).forEach(function(category) {
+                        if (!items.some(function(item) { return item.id === category.id; })) {
+                            items.push(category);
+                        }
+                    });
+
+                    if (items.length === 0) {
+                        $box.append($('<p class="text-muted m-0">').text(I18N.noData));
+
+                        return;
+                    }
+
+                    items.forEach(function(category) {
+                        var $label = $('<label class="checkbox-inline m-r-15">');
+                        $label.append(
+                            $('<input type="checkbox" class="md-category">')
+                            .val(category.id)
+                            .prop('checked', selected.indexOf(category.id) !== -1),
+                            ' ',
+                            document.createTextNode(category.name)
+                        );
+
+                        if (!category.is_active) {
+                            $label.append(' ', $('<span class="label label-default">').text(I18N.categoryInactiveSuffix));
+                        }
+
+                        $box.append($label);
+                    });
+                });
+            }
+
+            function selectedCategoryIds() {
+                return $('#md-categories .md-category:checked').map(function() {
+                    return parseInt(this.value, 10);
+                }).get();
+            }
+
+            function validateCategories() {
+                var $group = $('#md-categories').closest('.form-group');
+                $group.find('.md-category-error').remove();
+
+                if (selectedCategoryIds().length > 0) {
+                    $group.removeClass('has-error');
+
+                    return true;
+                }
+
+                $group.addClass('has-error');
+                $('#md-categories').after($('<span class="help-block text-danger md-category-error">').text(I18N.categoryRequired));
+
+                return false;
+            }
+
             function loadSimpleOptions($select, resource, selectedId) {
                 return apiRequest('GET', '/' + resource + '?filter[is_active]=1').then(function(result) {
                     $select.empty().append('<option value="">' + I18N.selectChoose + '</option>');
@@ -769,8 +844,13 @@
                 e.preventDefault();
                 hideFormError();
 
+                if (!validateCategories()) {
+                    return;
+                }
+
                 var attributes = {
                     donatur_type_id: $('#md-donatur-type').val() || null,
+                    donatur_category_ids: selectedCategoryIds(),
                     name: $('#md-name').val(),
                     address: $('#md-address').val(),
                     phone: $('#md-phone').val(),
@@ -868,8 +948,16 @@
                 var educationLevelId = relId(resource, 'education-level');
                 var occupationId = relId(resource, 'occupation');
 
+                var categoryLinks = (resource.relationships.categories && resource.relationships.categories.data) || [];
+                var inactiveAttached = (result.data.included || []).filter(function(item) {
+                    return item.type === 'donatur-categories' && !item.attributes.is_active;
+                }).map(function(item) {
+                    return { id: String(item.id), name: item.attributes.name, is_active: false };
+                });
+
                 $.when(
                     loadSimpleOptions($('#md-donatur-type'), 'donatur-types', donaturTypeId),
+                    loadCategoryOptions(categoryLinks.map(function(link) { return link.id; }), inactiveAttached),
                     loadSimpleOptions($('#md-education-level'), 'education-levels', educationLevelId),
                     loadCountryOptions($('#md-country'), countryId).then(function() {
                         return loadProvinceOptionsForCountry($('#md-province'), countryId, provinceId)

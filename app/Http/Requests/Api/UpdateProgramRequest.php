@@ -4,6 +4,7 @@ namespace App\Http\Requests\Api;
 
 use App\Models\Program\Program;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\Rules\Exists;
 
 class UpdateProgramRequest extends JsonApiFormRequest
 {
@@ -23,6 +24,9 @@ class UpdateProgramRequest extends JsonApiFormRequest
             'data.attributes.annual_goal_id' => ['sometimes', 'integer', 'exists:annual_goals,id'],
             'data.attributes.cluster_id' => ['sometimes', 'integer', 'exists:program_clusters,id'],
             'data.attributes.field_id' => ['sometimes', 'integer', 'exists:program_fields,id'],
+            // BR-PRG-15: satu Kategori Donatur per Program, wajib di form (OQ-DNT-18).
+            // Kategori nonaktif hanya boleh dipertahankan (sama dengan nilai sekarang), bukan dipilih baru.
+            'data.attributes.donatur_category_id' => ['sometimes', 'integer', $this->donaturCategoryRule()],
             'data.attributes.organization_unit_id' => ['sometimes', 'integer', 'exists:organization_units,id'],
             'data.attributes.name' => ['sometimes', 'string', 'max:255'],
             'data.attributes.description' => ['nullable', 'string'],
@@ -31,5 +35,18 @@ class UpdateProgramRequest extends JsonApiFormRequest
                 Program::STATUS_DRAFT, Program::STATUS_ACTIVE, Program::STATUS_CLOSED,
             ])],
         ];
+    }
+
+    private function donaturCategoryRule(): Exists
+    {
+        $current = $this->route('program')?->donatur_category_id;
+
+        return Rule::exists('donatur_categories', 'id')->where(function ($query) use ($current) {
+            $query->where('is_active', true);
+
+            if ($current) {
+                $query->orWhere('id', $current);
+            }
+        });
     }
 }

@@ -96,7 +96,7 @@ class FileUploadService
         $source = imagecreatefromstring($contents);
 
         if ($source === false) {
-            throw new InvalidArgumentException('File avatar tidak dapat diproses sebagai gambar.');
+            throw new InvalidArgumentException(__('errors.upload.avatar_not_image'));
         }
 
         $width = imagesx($source);

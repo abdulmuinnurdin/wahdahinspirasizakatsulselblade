@@ -25,6 +25,7 @@ class ProfileControllerTest extends TestCase
             ->assertSessionHas('status');
 
         $this->assertDatabaseHas('users', ['id' => $user->id, 'name' => 'New Name']);
+        $this->assertDatabaseHas('audit_logs', ['event' => 'user.profile.updated', 'subject_user_id' => $user->id]);
     }
 
     public function test_guest_cannot_access_profile_edit(): void
@@ -112,5 +113,20 @@ class ProfileControllerTest extends TestCase
     {
         $this->post(route('profile.avatar.update'), [])
             ->assertRedirect(route('login'));
+    }
+
+    /** §25 D-03 / ADR 0001: ubah profil tidak boleh memakai email Akun Terhapus. */
+    public function test_update_profile_rejects_email_of_soft_deleted_user(): void
+    {
+        $user = User::factory()->create(['email' => 'saya@example.test']);
+        User::factory()->create(['email' => 'lama@example.test'])->delete();
+
+        $this->actingAs($user)
+            ->from(route('profile.edit'))
+            ->put(route('profile.update'), ['name' => $user->name, 'email' => 'lama@example.test'])
+            ->assertRedirect(route('profile.edit'))
+            ->assertSessionHasErrors(['email' => 'Email sudah digunakan.']);
+
+        $this->assertSame('saya@example.test', $user->fresh()->email);
     }
 }

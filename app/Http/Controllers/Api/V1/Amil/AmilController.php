@@ -25,7 +25,7 @@ class AmilController extends Controller
         );
         $page = max($request->integer('page.number', 1), 1);
 
-        $paginator = $service->list([
+        $paginator = $service->list($request->user(), [
             'search' => $request->string('filter.search')->toString() ?: null,
             'country_id' => $request->input('filter.country_id'),
             'province_id' => $request->input('filter.province_id'),
@@ -41,7 +41,7 @@ class AmilController extends Controller
 
     public function show(Amil $amil, AmilService $service)
     {
-        $this->authorize('view', Amil::class);
+        $this->authorize('view', $amil);
 
         return JsonApi::response(JsonApi::document(
             AmilSerializer::resource($service->show($amil)),
@@ -71,7 +71,7 @@ class AmilController extends Controller
 
     public function update(UpdateAmilRequest $request, Amil $amil, AmilService $service)
     {
-        $this->authorize('update', Amil::class);
+        $this->authorize('update', $amil);
 
         $amil = $service->update($amil, $request->validated('data.attributes', []));
 

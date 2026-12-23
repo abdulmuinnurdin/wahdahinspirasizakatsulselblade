@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Support\TransactionRetry;
 use Illuminate\Database\Seeder;
 use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role;
@@ -97,6 +98,26 @@ class RolesAndPermissionsSeeder extends Seeder
             'donatur-type.create',
             'donatur-type.update',
             'donatur-type.manage',
+            'donatur-category.view',
+            'donatur-category.create',
+            'donatur-category.update',
+            'donatur-category.manage',
+            'payment-method.view',
+            'payment-method.create',
+            'payment-method.update',
+            'payment-method.manage',
+            'receiving-account.view',
+            'receiving-account.create',
+            'receiving-account.update',
+            'receiving-account.manage',
+            'zisco-container.view',
+            'zisco-container.create',
+            'zisco-container.update',
+            'zisco-container.manage',
+            'pickup-schedule.view',
+            'pickup-schedule.assign',
+            'pickup-schedule.record',
+            'pickup-schedule.record-on-behalf',
             'occupation.view',
             'occupation.create',
             'occupation.update',
@@ -149,6 +170,15 @@ class RolesAndPermissionsSeeder extends Seeder
             'annual-goal.create',
             'annual-goal.update',
             'annual-goal.manage',
+            // Transaksi Penghimpunan (.prd/feature/22-penghimpunan-transaksi.md FR-PHM-12).
+            // Tanpa update/delete (ADR 0003).
+            'donation-transaction.view',
+            // Pengajuan Batal & keputusannya (BR-PHM-26/27).
+            'donation-transaction.cancel-request',
+            'donation-transaction.cancel-decide',
+            'donation-transaction.create',
+            // Verifikasi Keuangan (FR-PHM-09, BR-PHM-25).
+            'donation-transaction.verify',
         ];
 
         foreach ($permissions as $permission) {
@@ -157,5 +187,32 @@ class RolesAndPermissionsSeeder extends Seeder
 
         $superAdmin = Role::firstOrCreate(['name' => 'super-admin', 'guard_name' => 'web']);
         $superAdmin->syncPermissions($permissions);
+
+        $this->seedKeuanganRole();
+    }
+
+    /**
+     * Keuangan memverifikasi transaksi dan memutuskan Pengajuan Batal (PRD 22 BR-PHM-25/27),
+     * serta mencairkan SPP yang sudah disetujui (PRD 16).
+     * Permission hanya diisi saat role baru dibuat, supaya perubahan manual lewat halaman Role
+     * tidak tertimpa saat seeder dijalankan ulang.
+     */
+    private function seedKeuanganRole(): void
+    {
+        TransactionRetry::run(function () {
+            $keuangan = Role::firstOrCreate(['name' => 'keuangan', 'guard_name' => 'web']);
+
+            if ($keuangan->wasRecentlyCreated) {
+                $keuangan->syncPermissions([
+                    'donation-transaction.view',
+                    'donation-transaction.verify',
+                    'donation-transaction.cancel-decide',
+                    'program.view',
+                    'program-campaign.view',
+                    'program-disbursement.view',
+                    'program-disbursement.disburse',
+                ]);
+            }
+        });
     }
 }

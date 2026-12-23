@@ -2,6 +2,7 @@
 
 namespace App\Http\Services;
 
+use App\Http\Services\Concerns\AuditsMasterDataChanges;
 use App\Http\Services\Concerns\CachesMasterDataList;
 use App\Models\DistributionType\DistributionType;
 use App\Support\TraceId;
@@ -10,6 +11,7 @@ use Illuminate\Support\Facades\Log;
 
 class DistributionTypeService
 {
+    use AuditsMasterDataChanges;
     use CachesMasterDataList;
 
     /**
@@ -22,9 +24,14 @@ class DistributionTypeService
      */
     protected $channelLog = 'frontend';
 
-    protected function masterDataCacheModule(): string
+    protected function masterDataAuditEntity(): string
     {
-        return 'distribution_types';
+        return 'distribution_type';
+    }
+
+    protected function masterDataCacheModel(): string
+    {
+        return DistributionType::class;
     }
 
     /** @param array{is_active?: bool|null, search?: string|null} $filters */
@@ -54,7 +61,7 @@ class DistributionTypeService
     {
         $traceId = TraceId::current();
 
-        $distributionType = DistributionType::query()->create($attributes);
+        $distributionType = $this->createAudited(fn () => DistributionType::query()->create($attributes));
 
         Log::channel($this->channelLog)->info(
             $this->headerLog.'CREATE => '.$traceId.' => create : SUCCESS',
@@ -68,7 +75,7 @@ class DistributionTypeService
     {
         $traceId = TraceId::current();
 
-        $distributionType->update($attributes);
+        $this->updateAudited($distributionType, $attributes);
 
         Log::channel($this->channelLog)->info(
             $this->headerLog.'UPDATE => '.$traceId.' => update : SUCCESS',
@@ -92,7 +99,7 @@ class DistributionTypeService
     {
         $traceId = TraceId::current();
 
-        $distributionType->update(['is_active' => $isActive]);
+        $this->setActiveAudited($distributionType, $isActive);
 
         Log::channel($this->channelLog)->info(
             $this->headerLog.($isActive ? 'ACTIVATE' : 'DEACTIVATE').' => '.$traceId.' => setActive : SUCCESS',

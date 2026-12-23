@@ -2,6 +2,7 @@
 
 namespace App\Http\Services;
 
+use App\Http\Services\Concerns\AuditsMasterDataChanges;
 use App\Http\Services\Concerns\CachesMasterDataList;
 use App\Models\FundSource\FundSource;
 use App\Support\TraceId;
@@ -10,6 +11,7 @@ use Illuminate\Support\Facades\Log;
 
 class FundSourceService
 {
+    use AuditsMasterDataChanges;
     use CachesMasterDataList;
 
     /**
@@ -22,9 +24,14 @@ class FundSourceService
      */
     protected $channelLog = 'frontend';
 
-    protected function masterDataCacheModule(): string
+    protected function masterDataAuditEntity(): string
     {
-        return 'fund_sources';
+        return 'fund_source';
+    }
+
+    protected function masterDataCacheModel(): string
+    {
+        return FundSource::class;
     }
 
     /** @param array{is_active?: bool|null, search?: string|null} $filters */
@@ -54,7 +61,7 @@ class FundSourceService
     {
         $traceId = TraceId::current();
 
-        $fundSource = FundSource::query()->create($attributes);
+        $fundSource = $this->createAudited(fn () => FundSource::query()->create($attributes));
 
         Log::channel($this->channelLog)->info(
             $this->headerLog.'CREATE => '.$traceId.' => create : SUCCESS',
@@ -68,7 +75,7 @@ class FundSourceService
     {
         $traceId = TraceId::current();
 
-        $fundSource->update($attributes);
+        $this->updateAudited($fundSource, $attributes);
 
         Log::channel($this->channelLog)->info(
             $this->headerLog.'UPDATE => '.$traceId.' => update : SUCCESS',
@@ -92,7 +99,7 @@ class FundSourceService
     {
         $traceId = TraceId::current();
 
-        $fundSource->update(['is_active' => $isActive]);
+        $this->setActiveAudited($fundSource, $isActive);
 
         Log::channel($this->channelLog)->info(
             $this->headerLog.($isActive ? 'ACTIVATE' : 'DEACTIVATE').' => '.$traceId.' => setActive : SUCCESS',

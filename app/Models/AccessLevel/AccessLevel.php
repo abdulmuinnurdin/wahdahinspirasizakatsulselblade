@@ -2,6 +2,7 @@
 
 namespace App\Models\AccessLevel;
 
+use App\Models\Concerns\InvalidatesAccessScopeCache;
 use Database\Factories\AccessLevel\AccessLevelFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -11,7 +12,7 @@ use Illuminate\Database\Eloquent\Model;
 class AccessLevel extends Model
 {
     /** @use HasFactory<AccessLevelFactory> */
-    use HasFactory;
+    use HasFactory, InvalidatesAccessScopeCache;
 
     public const ALL = 'ALL';
 

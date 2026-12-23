@@ -10,6 +10,7 @@ use App\Models\Province\Province;
 use App\Models\User;
 use App\Support\TraceId;
 use App\Support\TransactionRetry;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Pagination\LengthAwarePaginator;
@@ -36,10 +37,11 @@ class DonaturService
         private OrganizationUnitAccessService $accessService,
         private FileUploadService $fileUploadService,
         private AuditService $auditService,
+        private OrganizationUnitService $organizationUnitService,
     ) {}
 
     /**
-     * @param  array{status?: ?string, country_id?: ?int, province_id?: ?int, city_id?: ?int, outlet_id?: ?int, search?: ?string}  $filters
+     * @param  array{status?: ?string, donatur_category_id?: ?int, country_id?: ?int, province_id?: ?int, city_id?: ?int, outlet_id?: ?int, search?: ?string}  $filters
      */
     public function list(User $user, array $filters, int $size, int $page): LengthAwarePaginator
     {
@@ -65,6 +67,11 @@ class DonaturService
             $query->where('outlet_id', $filters['outlet_id']);
         }
 
+        // FR-DNT-13 / AC-DNT-25: filter per Kategori Donatur.
+        if (filled($filters['donatur_category_id'] ?? null)) {
+            $query->whereHas('categories', fn ($query) => $query->whereKey($filters['donatur_category_id']));
+        }
+
         if (filled($filters['search'] ?? null)) {
             $search = $filters['search'];
 
@@ -76,7 +83,7 @@ class DonaturService
             });
         }
 
-        return $query->latest('id')->paginate($size, ['*'], 'page', $page);
+        return $query->with('categories')->latest('id')->paginate($size, ['*'], 'page', $page);
     }
 
     /** @return Collection<int, int> */
@@ -96,7 +103,7 @@ class DonaturService
 
     public function show(Donatur $donatur): Donatur
     {
-        return $donatur;
+        return $donatur->load('categories');
     }
 
     /** BR-DNT-08: Donatur baru selalu `active`, field `status` dari input diabaikan. */
@@ -107,15 +114,24 @@ class DonaturService
         $this->validateGeographyHierarchy($attributes);
 
         $attributes['status'] = Donatur::STATUS_ACTIVE;
+        $categoryIds = $this->normalizeCategoryIds($attributes['donatur_category_ids'] ?? []);
+        unset($attributes['donatur_category_ids']);
 
-        $donatur = TransactionRetry::run(function () use ($attributes) {
+        $donatur = TransactionRetry::run(function () use ($attributes, $categoryIds) {
             $donatur = $this->retryOnCodeCollision(function () use ($attributes) {
                 $attributes['donatur_code'] = $this->generateUniqueCode();
 
                 return Donatur::query()->create($attributes);
             });
 
-            $this->auditService->log('donatur.created', $donatur, null, $donatur->getAttributes());
+            $this->syncCategories($donatur, $categoryIds);
+
+            $this->auditService->log(
+                'donatur.created',
+                $donatur,
+                null,
+                $donatur->getAttributes() + ['donatur_category_ids' => $categoryIds],
+            );
 
             return $donatur;
         });
@@ -125,7 +141,80 @@ class DonaturService
             ['trace_id' => $traceId, 'donatur_id' => $donatur->id]
         );
 
-        return $donatur;
+        return $donatur->load('categories');
+    }
+
+    /**
+     * PRD 22 FR-PHM-06 (Tambah Donatur cepat): lengkapi atribut modal (nama, no HP, jenis,
+     * Kategori, outlet) jadi atribut create() PRD 14. Outlet diambil dari unit pencatat
+     * bila unit itu Gerai, kalau tidak wajib dipilih user. Negara/Provinsi/Kota diturunkan
+     * dari outlet (BR-DNT-03-05 otomatis konsisten), alamat dibiarkan kosong. Scope outlet
+     * tetap dicek pemanggil lewat DonaturPolicy::canCreateForOutlet() sebelum create().
+     */
+    public function quickCreateAttributes(array $attributes): array
+    {
+        $unitId = $attributes['organization_unit_id'] ?? null;
+        unset($attributes['organization_unit_id']);
+
+        $outletFromUnit = $unitId !== null
+            ? OrganizationUnit::query()
+                ->whereKey($unitId)
+                ->where('unit_type', OrganizationUnit::TYPE_OUTLET)
+                ->value('outlet_id')
+            : null;
+
+        if ($outletFromUnit !== null) {
+            $attributes['outlet_id'] = (int) $outletFromUnit;
+        }
+
+        $outlet = filled($attributes['outlet_id'] ?? null)
+            ? Outlet::query()->with('city.province')->find($attributes['outlet_id'])
+            : null;
+
+        if ($outlet === null) {
+            throw ValidationException::withMessages([
+                'data.attributes.outlet_id' => [__('validation.required', ['attribute' => __('validation.attributes.outlet_id')])],
+            ]);
+        }
+
+        return $attributes + [
+            'address' => null,
+            'city_id' => $outlet->city_id,
+            'province_id' => $outlet->city->province_id,
+            'country_id' => $outlet->city->province->country_id,
+        ];
+    }
+
+    /**
+     * Pilihan outlet modal Tambah Donatur cepat: Gerai aktif dalam scope user (BR-DNT-13),
+     * dipersempit ke Gerai di bawah unit pencatat bila `$organizationUnitId` diisi.
+     *
+     * @return array{outlets: EloquentCollection<int, Outlet>, fixed: bool}
+     */
+    public function quickOutletOptions(User $user, ?int $organizationUnitId): array
+    {
+        $outletIds = $this->accessibleOutletIds($user);
+        $fixed = false;
+
+        if ($organizationUnitId !== null) {
+            $unit = OrganizationUnit::query()->find($organizationUnitId, ['id', 'unit_type', 'outlet_id']);
+            $fixed = $unit?->unit_type === OrganizationUnit::TYPE_OUTLET;
+
+            $unitOutletIds = $unit === null ? collect() : OrganizationUnit::query()
+                ->whereIn('id', $this->organizationUnitService->descendantIdsWithSelf($unit->id))
+                ->where('unit_type', OrganizationUnit::TYPE_OUTLET)
+                ->pluck('outlet_id');
+
+            $outletIds = $outletIds->intersect($unitOutletIds)->values();
+        }
+
+        $outlets = Outlet::query()
+            ->whereIn('id', $outletIds)
+            ->when(! $fixed, fn ($query) => $query->where('is_active', true))
+            ->orderBy('name')
+            ->get();
+
+        return ['outlets' => $outlets, 'fixed' => $fixed && $outlets->isNotEmpty()];
     }
 
     public function update(Donatur $donatur, array $attributes): Donatur
@@ -134,6 +223,12 @@ class DonaturService
 
         unset($attributes['status'], $attributes['donatur_code']);
 
+        // null = kategori tidak dikirim (PATCH parsial), kategori lama dibiarkan.
+        $categoryIds = array_key_exists('donatur_category_ids', $attributes)
+            ? $this->normalizeCategoryIds($attributes['donatur_category_ids'])
+            : null;
+        unset($attributes['donatur_category_ids']);
+
         $this->validateGeographyHierarchy([
             'country_id' => $attributes['country_id'] ?? $donatur->country_id,
             'province_id' => $attributes['province_id'] ?? $donatur->province_id,
@@ -141,7 +236,7 @@ class DonaturService
             'outlet_id' => $attributes['outlet_id'] ?? $donatur->outlet_id,
         ]);
 
-        $donatur = TransactionRetry::run(function () use ($donatur, $attributes) {
+        $donatur = TransactionRetry::run(function () use ($donatur, $attributes, $categoryIds) {
             // getOriginal() TIDAK bisa dipakai SETELAH update() — Eloquent men-sync $original
             // ke nilai baru saat save(), jadi nilai lama harus diambil SEBELUM update() dipanggil.
             $before = $donatur->getAttributes();
@@ -150,8 +245,19 @@ class DonaturService
             $changes = $donatur->getChanges();
             unset($changes['updated_at']);
 
+            $old = array_intersect_key($before, $changes);
+
+            if ($categoryIds !== null) {
+                $previousIds = $this->categoryIds($donatur);
+
+                if ($previousIds !== $categoryIds) {
+                    $this->syncCategories($donatur, $categoryIds);
+                    $old['donatur_category_ids'] = $previousIds;
+                    $changes['donatur_category_ids'] = $categoryIds;
+                }
+            }
+
             if (! empty($changes)) {
-                $old = array_intersect_key($before, $changes);
                 $this->auditService->log('donatur.updated', $donatur, $old, $changes);
             }
 
@@ -163,7 +269,7 @@ class DonaturService
             ['trace_id' => $traceId, 'donatur_id' => $donatur->id]
         );
 
-        return $donatur->fresh();
+        return $donatur->fresh()->load('categories');
     }
 
     /** BR-DNT-14: transisi status dibatasi ke permission donatur.manage (dicek di Policy/Controller). */
@@ -232,19 +338,66 @@ class DonaturService
     }
 
     /** BR-DNT-03-05: outlet->city->province->country harus konsisten, bukan 4 FK lepas. */
+    /**
+     * FR-DNT-13: samakan kategori Donatur dengan pilihan admin. Kategori yang tetap dipilih
+     * TIDAK disentuh, supaya `source`/`added_at` asal (mis. hasil auto-add transaksi) tetap.
+     * Kategori yang dilepas boleh berasal dari transaksi (OQ-DNT-19, dikonfirmasi).
+     *
+     * @param  list<int>  $categoryIds
+     */
+    private function syncCategories(Donatur $donatur, array $categoryIds): void
+    {
+        $currentIds = $this->categoryIds($donatur);
+
+        $removed = array_values(array_diff($currentIds, $categoryIds));
+        $added = array_values(array_diff($categoryIds, $currentIds));
+
+        if ($removed !== []) {
+            $donatur->categories()->detach($removed);
+        }
+
+        if ($added !== []) {
+            $now = now();
+
+            $donatur->categories()->attach(array_fill_keys($added, [
+                'source' => Donatur::CATEGORY_SOURCE_MANUAL,
+                'added_at' => $now,
+            ]));
+        }
+
+        $donatur->unsetRelation('categories');
+    }
+
+    /** @return list<int> */
+    private function categoryIds(Donatur $donatur): array
+    {
+        return $this->normalizeCategoryIds(
+            $donatur->categories()->pluck('donatur_categories.id')->all(),
+        );
+    }
+
+    /** @return list<int> urut naik, unik — supaya perbandingan & audit stabil. */
+    private function normalizeCategoryIds(array $ids): array
+    {
+        $ids = array_values(array_unique(array_map('intval', $ids)));
+        sort($ids);
+
+        return $ids;
+    }
+
     private function validateGeographyHierarchy(array $attributes): void
     {
         $outlet = Outlet::query()->find($attributes['outlet_id'] ?? null);
 
         if ($outlet === null) {
             throw ValidationException::withMessages([
-                'data.attributes.outlet_id' => ['Gerai tidak ditemukan.'],
+                'data.attributes.outlet_id' => [__('errors.location.outlet_not_found')],
             ]);
         }
 
         if ((int) $outlet->city_id !== (int) ($attributes['city_id'] ?? null)) {
             throw ValidationException::withMessages([
-                'data.attributes.city_id' => ['Kota harus sesuai dengan Gerai yang dipilih.'],
+                'data.attributes.city_id' => [__('errors.location.city_mismatch')],
             ]);
         }
 
@@ -252,7 +405,7 @@ class DonaturService
 
         if ((int) $city->province_id !== (int) ($attributes['province_id'] ?? null)) {
             throw ValidationException::withMessages([
-                'data.attributes.province_id' => ['Provinsi harus sesuai dengan Kota yang dipilih.'],
+                'data.attributes.province_id' => [__('errors.location.province_mismatch')],
             ]);
         }
 
@@ -260,7 +413,7 @@ class DonaturService
 
         if ((int) $province->country_id !== (int) ($attributes['country_id'] ?? null)) {
             throw ValidationException::withMessages([
-                'data.attributes.country_id' => ['Negara harus sesuai dengan Provinsi yang dipilih.'],
+                'data.attributes.country_id' => [__('errors.location.country_mismatch')],
             ]);
         }
     }

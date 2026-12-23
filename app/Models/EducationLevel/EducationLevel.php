@@ -2,13 +2,14 @@
 
 namespace App\Models\EducationLevel;
 
+use App\Contracts\GlobalMasterData;
 use Database\Factories\EducationLevel\EducationLevelFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 #[Fillable(['code', 'name', 'sort_order', 'is_active'])]
-class EducationLevel extends Model
+class EducationLevel extends Model implements GlobalMasterData
 {
     /** @use HasFactory<EducationLevelFactory> */
     use HasFactory;

@@ -2,6 +2,7 @@
 
 namespace App\Http\Services;
 
+use App\Http\Services\Concerns\AuditsMasterDataChanges;
 use App\Http\Services\Concerns\CachesMasterDataList;
 use App\Models\ProgramCluster\ProgramCluster;
 use App\Support\TraceId;
@@ -10,6 +11,7 @@ use Illuminate\Support\Facades\Log;
 
 class ProgramClusterService
 {
+    use AuditsMasterDataChanges;
     use CachesMasterDataList;
 
     /**
@@ -22,9 +24,14 @@ class ProgramClusterService
      */
     protected $channelLog = 'frontend';
 
-    protected function masterDataCacheModule(): string
+    protected function masterDataAuditEntity(): string
     {
-        return 'program_clusters';
+        return 'program_cluster';
+    }
+
+    protected function masterDataCacheModel(): string
+    {
+        return ProgramCluster::class;
     }
 
     /** @param array{is_active?: bool|null, search?: string|null} $filters */
@@ -54,7 +61,7 @@ class ProgramClusterService
     {
         $traceId = TraceId::current();
 
-        $programCluster = ProgramCluster::query()->create($attributes);
+        $programCluster = $this->createAudited(fn () => ProgramCluster::query()->create($attributes));
 
         Log::channel($this->channelLog)->info(
             $this->headerLog.'CREATE => '.$traceId.' => create : SUCCESS',
@@ -68,7 +75,7 @@ class ProgramClusterService
     {
         $traceId = TraceId::current();
 
-        $programCluster->update($attributes);
+        $this->updateAudited($programCluster, $attributes);
 
         Log::channel($this->channelLog)->info(
             $this->headerLog.'UPDATE => '.$traceId.' => update : SUCCESS',
@@ -92,7 +99,7 @@ class ProgramClusterService
     {
         $traceId = TraceId::current();
 
-        $programCluster->update(['is_active' => $isActive]);
+        $this->setActiveAudited($programCluster, $isActive);
 
         Log::channel($this->channelLog)->info(
             $this->headerLog.($isActive ? 'ACTIVATE' : 'DEACTIVATE').' => '.$traceId.' => setActive : SUCCESS',

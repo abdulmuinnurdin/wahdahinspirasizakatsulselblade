@@ -4,8 +4,10 @@ namespace Tests\Feature;
 
 use App\Http\Services\TutorialService;
 use App\Models\User;
+use App\Models\UserActivityLog\UserActivityLog;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Schema;
 use Tests\TestCase;
 
 class TutorialControllerTest extends TestCase
@@ -20,9 +22,11 @@ class TutorialControllerTest extends TestCase
 
         // Bab tutorial palsu, supaya test tidak bergantung pada isi resources/tutorial/.
         $this->directory = storage_path('framework/testing/tutorial-'.uniqid());
-        File::ensureDirectoryExists($this->directory);
-        File::put($this->directory.'/01-login.md', "# Login ke Aplikasi\n\nKlik **Login**.");
-        File::put($this->directory.'/02-donatur.md', "# Data Donatur\n\nTambah donatur.");
+        File::ensureDirectoryExists($this->directory.'/id');
+        File::ensureDirectoryExists($this->directory.'/en');
+        File::put($this->directory.'/id/01-login.md', "# Login ke Aplikasi\n\nKlik **Login**.");
+        File::put($this->directory.'/id/02-donatur.md', "# Data Donatur\n\nTambah donatur.");
+        File::put($this->directory.'/en/01-login.md', "# Logging In\n\nClick **Login**.");
 
         $this->app->instance(TutorialService::class, new TutorialService($this->directory));
     }
@@ -92,6 +96,32 @@ class TutorialControllerTest extends TestCase
             ->assertHeader('Content-Disposition', 'attachment; filename="tutorial-donatur.pdf"');
     }
 
+    /** .prd/feature/09-audit-trail.md §17.1 `download`: PDF tutorial dicatat best-effort. */
+    public function test_pdf_download_records_download_activity(): void
+    {
+        $user = User::factory()->create();
+
+        $this->actingAs($user)->get(route('tutorial.pdf', ['slug' => 'donatur']))->assertOk();
+
+        $this->assertDatabaseHas('user_activity_logs', [
+            'user_id' => $user->id,
+            'category' => 'download',
+            'activity' => 'file.downloaded',
+            'subject_type' => null,
+        ]);
+        $this->assertSame(['file_type' => 'tutorial_pdf'], UserActivityLog::query()->sole()->metadata);
+    }
+
+    public function test_pdf_still_downloads_when_activity_cannot_be_recorded(): void
+    {
+        Schema::drop('user_activity_logs');
+
+        $this->actingAs(User::factory()->create())
+            ->get(route('tutorial.pdf', ['slug' => 'donatur']))
+            ->assertOk()
+            ->assertHeader('Content-Type', 'application/pdf');
+    }
+
     public function test_pdf_returns_404_for_unknown_chapter(): void
     {
         $this->actingAs(User::factory()->create())
@@ -105,5 +135,23 @@ class TutorialControllerTest extends TestCase
             ->get(route('dashboard'))
             ->assertOk()
             ->assertSee('href="'.route('tutorial.index').'" target="_blank"', false);
+    }
+
+    public function test_english_user_reads_english_chapter_under_the_same_slug(): void
+    {
+        $this->actingAs(User::factory()->create(['language' => 'en']))
+            ->get(route('tutorial.show', ['slug' => 'login']))
+            ->assertOk()
+            ->assertSee('Logging In')
+            ->assertDontSee('Login ke Aplikasi');
+    }
+
+    public function test_indonesian_user_reads_indonesian_chapter(): void
+    {
+        $this->actingAs(User::factory()->create(['language' => 'id']))
+            ->get(route('tutorial.show', ['slug' => 'login']))
+            ->assertOk()
+            ->assertSee('Login ke Aplikasi')
+            ->assertDontSee('Logging In');
     }
 }

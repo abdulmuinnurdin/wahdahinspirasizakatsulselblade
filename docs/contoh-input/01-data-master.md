@@ -129,6 +129,22 @@ Sudah diisi seeder. Cukup periksa datanya ada:
 |---|---|
 | Individu | ✔ |
 | Institusi | ✔ |
+| Masjid | ✔ |
+| Toko/Warung | ✔ |
+
+Keempat jenis di atas sudah dibuat oleh seeder.
+
+### 5.1b Kategori Donatur — *Data Master → Donatur → Kategori Donatur*
+
+Tiga kategori awal sudah dibuat oleh seeder. Cukup periksa isinya:
+
+| Nama | Aktif |
+|---|---|
+| Zakat | ✔ |
+| Infaq Tidak Terikat | ✔ |
+| Infaq Terikat | ✔ |
+
+Coba klik **Edit** pada **Zakat**: checkbox Aktif terkunci dan tidak ada tombol **Nonaktifkan**, karena ketiga kategori ini dipakai sebagai Jenis Dana.
 
 ### 5.2 Pekerjaan — *Data Master → Pekerjaan*
 
@@ -146,6 +162,32 @@ Sudah diisi seeder. Cukup periksa datanya ada:
 | Perdagangan | ✔ |
 | Kuliner | ✔ |
 | Pertanian | ✔ |
+
+### 5.4 Metode Pembayaran — *Data Master → Penghimpunan → Metode Pembayaran*
+
+14 metode awal sudah dibuat oleh seeder: Tunai; QRIS, DANA, OVO, GoPay, LinkAja; BSI, Bank Muamalat, BCA Syariah, CIMB Niaga Syariah, Maybank, BNI, Mandiri, BRI. Tambahkan satu:
+
+| Grup | Nama | Aktif |
+|---|---|---|
+| Transfer Bank | Bank Sulselbar Syariah | ✔ |
+
+**Hasil yang diharapkan:**
+- Grup **Tunai** tidak bisa dipilih di form tambah.
+- Saat **Edit**, grup terkunci.
+- Baris **Tunai** tidak punya tombol **Nonaktifkan**.
+- Menambah **BSI** lagi di grup Transfer Bank ditolak karena nama sudah ada di grup itu.
+
+### 5.5 Rekening Penerimaan — *Data Master → Penghimpunan → Rekening Penerimaan*
+
+| Metode | No. Rekening / ID Merchant | Atas Nama | Unit Pemilik | Aktif |
+|---|---|---|---|---|
+| BSI | 7123456789 | LAZNAS Wahdah Inspirasi Zakat | (unit Pusat/Provinsi) | ✔ |
+| QRIS | ID1020304050 | WIZ Sulsel | (unit Provinsi) | ✔ |
+
+**Hasil yang diharapkan:**
+- Pilihan metode tidak memuat **Tunai**.
+- Saat **Edit**, metode dan unit pemilik terkunci.
+- Menyimpan no rekening **7123456789** lagi untuk BSI ditolak.
 
 ## 6. Uji Aktif/Nonaktif
 

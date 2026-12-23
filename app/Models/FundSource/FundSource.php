@@ -2,6 +2,7 @@
 
 namespace App\Models\FundSource;
 
+use App\Contracts\GlobalMasterData;
 use App\Models\Concerns\InvalidatesMasterDataCache;
 use Database\Factories\FundSource\FundSourceFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -9,7 +10,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 #[Fillable(['name', 'is_active'])]
-class FundSource extends Model
+class FundSource extends Model implements GlobalMasterData
 {
     /** @use HasFactory<FundSourceFactory> */
     use HasFactory;

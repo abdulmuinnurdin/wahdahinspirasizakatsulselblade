@@ -87,7 +87,7 @@ class ProgramCampaignService
             unset($changes['updated_at']);
 
             if (! empty($changes)) {
-                $old = array_intersect_key($campaign->getOriginal(), $changes);
+                $old = array_intersect_key($campaign->getPrevious(), $changes);
                 $this->auditService->log('program_campaign.updated', $campaign, $old, $changes);
             }
 

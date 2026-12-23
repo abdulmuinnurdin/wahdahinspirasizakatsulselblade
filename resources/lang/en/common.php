@@ -15,6 +15,9 @@ return [
     'home' => 'Home',
     'dashboard' => 'Dashboard',
     'master_data_menu' => 'Master Data',
+    'region_menu' => 'Region',
+    'nav_heading_main' => 'Main Navigation',
+    'nav_heading_operation' => 'Operation Navigation',
 
     'add' => 'Add :entity',
     'edit' => 'Edit :entity',
@@ -56,6 +59,7 @@ return [
     'password_update_hint' => 'Leave blank to keep the current password.',
     'code_placeholder' => ':entity code',
     'search_by_name_or_code' => 'Search by name or code...',
+    'search_by_name' => 'Search by name...',
     'search_this_page' => 'Search this page',
     'select_placeholder' => '-- select :entity --',
     'select_loading' => '-- loading --',
@@ -75,6 +79,7 @@ return [
     'loading' => 'Loading data...',
     'processing' => 'Processing...',
     'no_data' => 'No data yet.',
+    'date_range_separator' => 'to',
     'load_failed' => 'Failed to load data.',
     'load_entity_failed' => 'Failed to load :entity data.',
     'save_failed' => 'Failed to save data.',
@@ -86,6 +91,7 @@ return [
     'entity_deleted' => ':entity deleted successfully.',
     'delete_failed' => 'Failed to delete data.',
     'confirm_delete_label' => 'Confirm Delete?',
+    'close' => 'Close',
 
     'role_name_column' => 'Role Name',
     'role_name_placeholder' => 'Role name',

@@ -27,4 +27,12 @@ class UpdateUserRequest extends JsonApiFormRequest
             'data.attributes.password' => ['sometimes', 'nullable', 'string', 'min:8'],
         ];
     }
+
+    /** §25 D-03: pesan generik, juga saat email milik Akun Terhapus. */
+    public function messages(): array
+    {
+        return [
+            'data.attributes.email.unique' => __('validation.email_taken'),
+        ];
+    }
 }

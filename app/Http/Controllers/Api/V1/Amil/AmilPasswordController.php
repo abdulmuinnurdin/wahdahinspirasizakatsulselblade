@@ -14,7 +14,7 @@ class AmilPasswordController extends Controller
 {
     public function update(ResetAmilPasswordRequest $request, Amil $amil, AmilService $service)
     {
-        $this->authorize('manage', Amil::class);
+        $this->authorize('manage', $amil);
 
         $amil = $service->resetPassword($amil, $request->validated('password'));
 

@@ -23,7 +23,7 @@ class LocaleController extends Controller
         );
 
         if ($validator->fails()) {
-            abort(422, 'Locale tidak didukung.');
+            abort(422, __('errors.locale.unsupported'));
         }
 
         $localeService->switchTo($locale, $request->user());

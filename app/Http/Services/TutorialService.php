@@ -6,16 +6,19 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 
 /**
- * Membaca bab tutorial penggunaan aplikasi dari file Markdown.
+ * Membaca bab tutorial penggunaan aplikasi dari file Markdown, per bahasa.
  *
- * Satu file = satu bab, nama file `{nn}-{slug}.md` (mis. `01-login-dan-keamanan.md`).
+ * Satu file = satu bab, di `{directory}/{locale}/{nn}-{slug}.md` (mis. `id/02-login-dan-keamanan.md`).
  * `{nn}` menentukan urutan, `{slug}` dipakai di URL, judul diambil dari heading `# ` pertama.
- * Slug hanya dicocokkan ke daftar file yang ada (bukan disusun jadi path), sehingga input
- * URL tidak bisa dipakai untuk membaca file lain di server.
+ * Daftar bab diambil dari folder bahasa default, dan nama file sama di setiap bahasa, jadi
+ * URL bab tidak berubah saat user ganti bahasa. Bab yang belum diterjemahkan memakai versi
+ * bahasa default. Slug hanya dicocokkan ke daftar file yang ada (bukan disusun jadi path),
+ * sehingga input URL tidak bisa dipakai untuk membaca file lain di server.
  */
 class TutorialService
 {
-    private ?Collection $chapters = null;
+    /** @var array<string, Collection> */
+    private array $chapters = [];
 
     public function __construct(private ?string $directory = null)
     {
@@ -27,11 +30,16 @@ class TutorialService
      */
     public function chapters(): Collection
     {
-        return $this->chapters ??= collect(glob($this->directory.DIRECTORY_SEPARATOR.'*.md') ?: [])
+        $locale = app()->getLocale();
+        $default = config('locale.default');
+
+        return $this->chapters[$locale] ??= collect(glob($this->localeDirectory($default).'*.md') ?: [])
             ->sort()
             ->values()
-            ->map(function (string $path) {
-                $basename = basename($path, '.md');
+            ->map(function (string $defaultPath) use ($locale) {
+                $basename = basename($defaultPath, '.md');
+                $translated = $this->localeDirectory($locale).$basename.'.md';
+                $path = is_file($translated) ? $translated : $defaultPath;
 
                 return [
                     'slug' => preg_replace('/^\d+-/', '', $basename),
@@ -39,6 +47,11 @@ class TutorialService
                     'path' => $path,
                 ];
             });
+    }
+
+    private function localeDirectory(string $locale): string
+    {
+        return $this->directory.DIRECTORY_SEPARATOR.basename($locale).DIRECTORY_SEPARATOR;
     }
 
     /**

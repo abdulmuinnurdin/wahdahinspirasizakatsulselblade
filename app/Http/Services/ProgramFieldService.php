@@ -2,6 +2,7 @@
 
 namespace App\Http\Services;
 
+use App\Http\Services\Concerns\AuditsMasterDataChanges;
 use App\Http\Services\Concerns\CachesMasterDataList;
 use App\Models\ProgramField\ProgramField;
 use App\Support\TraceId;
@@ -10,6 +11,7 @@ use Illuminate\Support\Facades\Log;
 
 class ProgramFieldService
 {
+    use AuditsMasterDataChanges;
     use CachesMasterDataList;
 
     /**
@@ -22,9 +24,14 @@ class ProgramFieldService
      */
     protected $channelLog = 'frontend';
 
-    protected function masterDataCacheModule(): string
+    protected function masterDataAuditEntity(): string
     {
-        return 'program_fields';
+        return 'program_field';
+    }
+
+    protected function masterDataCacheModel(): string
+    {
+        return ProgramField::class;
     }
 
     /**
@@ -71,7 +78,7 @@ class ProgramFieldService
     {
         $traceId = TraceId::current();
 
-        $programField = ProgramField::query()->create($attributes);
+        $programField = $this->createAudited(fn () => ProgramField::query()->create($attributes));
 
         Log::channel($this->channelLog)->info(
             $this->headerLog.'CREATE => '.$traceId.' => create : SUCCESS',
@@ -85,7 +92,7 @@ class ProgramFieldService
     {
         $traceId = TraceId::current();
 
-        $programField->update($attributes);
+        $this->updateAudited($programField, $attributes);
 
         Log::channel($this->channelLog)->info(
             $this->headerLog.'UPDATE => '.$traceId.' => update : SUCCESS',
@@ -109,7 +116,7 @@ class ProgramFieldService
     {
         $traceId = TraceId::current();
 
-        $programField->update(['is_active' => $isActive]);
+        $this->setActiveAudited($programField, $isActive);
 
         Log::channel($this->channelLog)->info(
             $this->headerLog.($isActive ? 'ACTIVATE' : 'DEACTIVATE').' => '.$traceId.' => setActive : SUCCESS',

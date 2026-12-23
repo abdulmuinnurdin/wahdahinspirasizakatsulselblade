@@ -16,7 +16,7 @@ class AmilCertificationController extends Controller
 {
     public function store(StoreAmilCertificationRequest $request, Amil $amil, AmilCertificationService $service)
     {
-        $this->authorize('update', Amil::class);
+        $this->authorize('update', $amil);
 
         $certification = $service->create($amil, $request->validated('data.attributes'));
 
@@ -29,7 +29,7 @@ class AmilCertificationController extends Controller
 
     public function update(UpdateAmilCertificationRequest $request, Amil $amil, AmilCertification $certification, AmilCertificationService $service)
     {
-        $this->authorize('update', Amil::class);
+        $this->authorize('update', $amil);
         abort_unless($certification->amil_id === $amil->id, 404);
 
         $certification = $service->update($certification, $request->validated('data.attributes', []));
@@ -41,7 +41,7 @@ class AmilCertificationController extends Controller
 
     public function destroy(Amil $amil, AmilCertification $certification, AmilCertificationService $service)
     {
-        $this->authorize('update', Amil::class);
+        $this->authorize('update', $amil);
         abort_unless($certification->amil_id === $amil->id, 404);
 
         $service->delete($certification);

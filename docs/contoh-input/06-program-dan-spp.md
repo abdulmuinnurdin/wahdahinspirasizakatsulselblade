@@ -42,6 +42,7 @@ flowchart LR
 | Goals Tahunan | Goals Demo 2027: Penyaluran Zakat Sulsel | Goals Demo 2027: Penyaluran Zakat Sulsel |
 | Klaster Program | Ekonomi | Pendidikan |
 | Bidang Program | Pemberdayaan | Bantuan Langsung |
+| Kategori Donatur | Zakat | Infaq Terikat |
 | Unit Organisasi | Gerai Demo Panakkukang | Gerai Demo Panakkukang |
 | Nama | Program Demo Modal Usaha Mikro | Program Demo Beasiswa Anak |
 | Target Dana | 150000000 | 75000000 |
@@ -167,6 +168,19 @@ Tanggal Pencairan = hari ini.
 | `approver.kota@example.com` | Buka SPP baru yang masih di tahap Gerai | Tombol **Setujui/Tolak** tidak muncul |
 | `test@example.com` (scope All Organization, tanpa unit) | Tambah SPP | *Anda belum terdaftar di unit organisasi mana pun...* |
 | `operator.sulbar@example.com` | Buka SPP & Approval | SPP Sulsel tidak terlihat |
+
+## 6b. Dasbor Program
+
+**Login sebagai:** `staf.program@example.com`, setelah SPP A dicairkan dan SPP B ditolak.
+**Menu:** *Program → Dasbor Program*, **Tahun** `2027`.
+
+| Yang dicek | Hasil yang diharapkan |
+|---|---|
+| Total Dana Diajukan | Jumlah SPP A + SPP B (SPP ditolak tetap dihitung) |
+| Total Dana Disetujui dan Total Dana Tersalurkan | Hanya SPP A |
+| % Capaian Target Tahunan | Nominal SPP A ÷ 5.000.000.000 × 100 |
+| Total Donasi Diterima dan % Penyaluran | `Rp. 0,-` dan `–` (modul Transaksi Donasi belum ada) |
+| Klik **+** pada Program Demo Modal Usaha Mikro | Muncul rincian per kampanye |
 
 ## 7. Uji Pengganti Approver (opsional, untuk developer/QA)
 

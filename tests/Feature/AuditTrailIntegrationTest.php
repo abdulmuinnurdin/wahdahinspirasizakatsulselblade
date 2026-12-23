@@ -3,16 +3,24 @@
 namespace Tests\Feature;
 
 use App\Http\Services\AmilService;
+use App\Http\Services\AuditService;
 use App\Http\Services\MembershipService;
+use App\Http\Services\MustahikService;
 use App\Http\Services\RoleService;
 use App\Http\Services\UserAccessService;
 use App\Models\AccessLevel\AccessLevel;
 use App\Models\Amil\Amil;
+use App\Models\AmilAssignment\AmilAssignment;
+use App\Models\AuditLog\AuditLog;
+use App\Models\Mustahik\Mustahik;
 use App\Models\OrganizationMember\OrganizationMember;
+use App\Models\OrganizationUnit\OrganizationUnit;
 use App\Models\User;
 use App\Models\UserAccess\UserAccess;
+use App\Support\AuditSensitiveData;
 use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use RuntimeException;
 use Spatie\Permission\Models\Role;
 use Tests\TestCase;
 
@@ -46,6 +54,22 @@ class AuditTrailIntegrationTest extends TestCase
             'auditable_type' => Amil::class,
             'auditable_id' => $amil->id,
         ]);
+    }
+
+    /** BUG-AUD-02: NIK/No. KK/telepon Mustahik pernah tersimpan plaintext di old_values. */
+    public function test_updating_mustahik_never_stores_sensitive_values(): void
+    {
+        $old = ['nik' => '7371000000000001', 'no_kk' => '7371000000000002', 'phone' => '081111111111'];
+        $new = ['nik' => '7371000000000003', 'no_kk' => '7371000000000004', 'phone' => '082222222222'];
+        $mustahik = Mustahik::factory()->create($old)->fresh();
+
+        app(MustahikService::class)->update($mustahik, $new);
+
+        $log = AuditLog::query()->where('event', 'mustahik.updated')->firstOrFail();
+        $masked = array_fill_keys(array_keys($old), AuditSensitiveData::MASK);
+
+        $this->assertEquals($masked, array_intersect_key($log->old_values, $old));
+        $this->assertEquals($masked, array_intersect_key($log->new_values, $new));
     }
 
     public function test_ending_membership_logs_full_offboarding_event_chain(): void
@@ -90,6 +114,52 @@ class AuditTrailIntegrationTest extends TestCase
         $this->assertDatabaseHas('audit_logs', ['event' => 'role.updated', 'auditable_type' => Role::class, 'auditable_id' => $role->id]);
     }
 
+    public function test_syncing_role_permissions_logs_only_added_and_removed_permissions(): void
+    {
+        $this->seed(RolesAndPermissionsSeeder::class);
+        $actor = User::factory()->create();
+        $role = Role::create(['name' => 'ops-manager', 'guard_name' => 'web']);
+        $role->givePermissionTo(['amil.view', 'donatur.view']);
+
+        $this->actingAs($actor);
+        app(RoleService::class)->syncPermissions($role, ['donatur.view', 'user.view', 'role.view']);
+
+        $log = AuditLog::query()->where('event', 'role.permissions.updated')->sole();
+        $this->assertSame(Role::class, $log->auditable_type);
+        $this->assertSame($role->id, $log->auditable_id);
+        $this->assertSame($actor->id, $log->actor_id);
+        $this->assertEquals(['permissions_removed' => ['amil.view']], $log->old_values);
+        $this->assertEquals(['permissions_added' => ['role.view', 'user.view']], $log->new_values);
+    }
+
+    public function test_syncing_unchanged_role_permissions_writes_no_audit_log(): void
+    {
+        $this->seed(RolesAndPermissionsSeeder::class);
+        $role = Role::create(['name' => 'ops-manager', 'guard_name' => 'web']);
+        $role->givePermissionTo(['amil.view', 'donatur.view']);
+
+        app(RoleService::class)->syncPermissions($role, ['donatur.view', 'amil.view']);
+
+        $this->assertDatabaseMissing('audit_logs', ['event' => 'role.permissions.updated']);
+    }
+
+    public function test_role_permissions_are_rolled_back_when_audit_log_fails(): void
+    {
+        $this->seed(RolesAndPermissionsSeeder::class);
+        $role = Role::create(['name' => 'ops-manager', 'guard_name' => 'web']);
+        $role->givePermissionTo('amil.view');
+        $this->mock(AuditService::class)->shouldReceive('log')->once()->andThrow(new RuntimeException('audit failed'));
+
+        try {
+            app(RoleService::class)->syncPermissions($role, ['user.view']);
+            $this->fail('Expected the audit failure to bubble up.');
+        } catch (RuntimeException $e) {
+            $this->assertSame('audit failed', $e->getMessage());
+        }
+
+        $this->assertSame(['amil.view'], $role->fresh()->permissions->pluck('name')->all());
+    }
+
     public function test_deleting_role_logs_role_deleted_event(): void
     {
         $role = Role::create(['name' => 'temp-role', 'guard_name' => 'web']);
@@ -108,6 +178,29 @@ class AuditTrailIntegrationTest extends TestCase
         app(RoleService::class)->assignToUser($targetUser, 'ops-manager');
 
         $this->assertDatabaseHas('audit_logs', ['event' => 'user.role.created', 'subject_user_id' => $targetUser->id]);
+    }
+
+    /** §25 D-13: log `user.role.*` dimiliki unit Pelaku (assignment aktifnya), bukan unit user target. */
+    public function test_user_role_log_is_owned_by_the_actor_unit(): void
+    {
+        Role::create(['name' => 'ops-manager', 'guard_name' => 'web']);
+        $actorUnit = OrganizationUnit::factory()->create();
+        $actor = Amil::factory()->create();
+        AmilAssignment::factory()->create([
+            'organization_member_id' => OrganizationMember::factory()->create(['amil_id' => $actor->id])->id,
+            'organization_unit_id' => $actorUnit->id,
+            'is_primary' => true,
+        ]);
+        $target = Amil::factory()->create();
+        AmilAssignment::factory()->create([
+            'organization_member_id' => OrganizationMember::factory()->create(['amil_id' => $target->id])->id,
+            'is_primary' => true,
+        ]);
+        $this->actingAs($actor->user);
+
+        app(RoleService::class)->assignToUser($target->user, 'ops-manager');
+
+        $this->assertSame($actorUnit->id, AuditLog::query()->where('event', 'user.role.created')->sole()->organization_unit_id);
     }
 
     public function test_revoking_role_from_user_logs_user_role_revoked_event(): void

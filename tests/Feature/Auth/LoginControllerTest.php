@@ -3,6 +3,7 @@
 namespace Tests\Feature\Auth;
 
 use App\Models\User;
+use Illuminate\Auth\SessionGuard;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
 use Tests\TestCase;
@@ -37,6 +38,22 @@ class LoginControllerTest extends TestCase
             ->assertViewIs('auth.login');
     }
 
+    /** §25 D-06 (.prd/feature/09-audit-trail.md): pemberitahuan pencatatan aktivitas. */
+    public function test_login_page_shows_audit_notice_in_indonesian_by_default(): void
+    {
+        $this->get('/login')
+            ->assertOk()
+            ->assertSeeText('Aktivitas Anda di aplikasi ini dicatat untuk keperluan audit.');
+    }
+
+    public function test_login_page_shows_audit_notice_in_english_when_locale_is_en(): void
+    {
+        $this->withSession(['locale' => 'en'])
+            ->get('/login')
+            ->assertOk()
+            ->assertSeeText('Your activity in this application is recorded for audit purposes.');
+    }
+
     public function test_authenticated_user_is_redirected_away_from_login_page(): void
     {
         $this->actingAs($this->createUser())
@@ -52,6 +69,27 @@ class LoginControllerTest extends TestCase
             ->assertRedirect('/dashboard');
 
         $this->assertAuthenticatedAs($user);
+    }
+
+    /** §25 D-03: Akun Terhapus tidak bisa login lewat web. */
+    public function test_soft_deleted_user_cannot_login(): void
+    {
+        $this->createUser()->delete();
+
+        $this->post('/login', ['email' => 'amil@example.test', 'password' => 'secret123'])
+            ->assertSessionHasErrors('email');
+
+        $this->assertGuest();
+    }
+
+    public function test_session_of_soft_deleted_user_is_no_longer_authenticated(): void
+    {
+        $user = $this->createUser();
+        $user->delete();
+
+        $this->withSession(['login_web_'.sha1(SessionGuard::class) => $user->id])
+            ->get('/dashboard')
+            ->assertRedirect('/login');
     }
 
     public function test_login_with_wrong_password_stays_guest_with_error(): void

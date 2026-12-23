@@ -5,7 +5,9 @@ namespace App\Http\Services;
 use App\JsonApi\JsonApi;
 use App\Models\AmilAssignment\AmilAssignment;
 use App\Models\AmilAttendance\AmilAttendance;
+use App\Models\User;
 use App\Support\TraceId;
+use App\Support\TransactionRetry;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\Exceptions\HttpResponseException;
 use Illuminate\Pagination\LengthAwarePaginator;
@@ -24,7 +26,7 @@ class AttendanceService
 
         $traceId = TraceId::current();
 
-        $attendance = $this->upsertToday($assignment, now()->toDateString(), [
+        $attendance = $this->upsertAndAudit('attendance.checked_in', $assignment, now()->toDateString(), [
             'status' => AmilAttendance::STATUS_HADIR,
             'jam_masuk' => now()->format('H:i:s'),
         ]);
@@ -43,7 +45,7 @@ class AttendanceService
 
         $traceId = TraceId::current();
 
-        $attendance = $this->upsertToday($assignment, now()->toDateString(), [
+        $attendance = $this->upsertAndAudit('attendance.checked_out', $assignment, now()->toDateString(), [
             'jam_pulang' => now()->format('H:i:s'),
         ]);
 
@@ -62,7 +64,7 @@ class AttendanceService
 
         $traceId = TraceId::current();
 
-        $attendance = $this->upsertToday($assignment, $tanggal, [
+        $attendance = $this->upsertAndAudit('attendance.recorded', $assignment, $tanggal, [
             'status' => $status,
             'keterangan' => $keterangan,
             'jam_masuk' => null,
@@ -77,10 +79,15 @@ class AttendanceService
         return $attendance;
     }
 
+    public function __construct(
+        private readonly OrganizationUnitAccessService $accessService,
+        private readonly AuditService $auditService,
+    ) {}
+
     /** @param array{amil_assignment_id?: int|null} $filters */
-    public function list(array $filters, int $size, int $page): LengthAwarePaginator
+    public function list(User $viewer, array $filters, int $size, int $page): LengthAwarePaginator
     {
-        $query = AmilAttendance::query()->with('amilAssignment');
+        $query = $this->accessService->scopeAttendanceQuery(AmilAttendance::query(), $viewer)->with('amilAssignment');
 
         if (! empty($filters['amil_assignment_id'])) {
             $query->where('amil_assignment_id', $filters['amil_assignment_id']);
@@ -92,6 +99,36 @@ class AttendanceService
     public function show(AmilAttendance $amilAttendance): AmilAttendance
     {
         return $amilAttendance->loadMissing('amilAssignment');
+    }
+
+    /**
+     * BR-AUD-03/04: upsert + audit dalam satu transaction. Event `attendance.recorded`
+     * dipakai untuk input izin/sakit/alpha (recordNonAttendance).
+     */
+    private function upsertAndAudit(string $event, AmilAssignment $assignment, string $tanggal, array $attributes): AmilAttendance
+    {
+        return TransactionRetry::run(function () use ($event, $assignment, $tanggal, $attributes) {
+            $attendance = $this->upsertToday($assignment, $tanggal, $attributes);
+            $subjectUserId = $assignment->organizationMember?->amil?->user_id;
+
+            if ($attendance->wasRecentlyCreated) {
+                $this->auditService->log($event, $attendance, null, $attendance->getAttributes(), null, $subjectUserId);
+
+                return $attendance;
+            }
+
+            $changes = $attendance->getChanges();
+            unset($changes['updated_at']);
+
+            // Input ulang dengan nilai sama tidak mengubah apa pun -> tidak ada perubahan data untuk dicatat.
+            if (! empty($changes)) {
+                // BR-ACT-10: getPrevious() = nilai sebelum update, hanya field yang berubah.
+                $old = array_intersect_key($attendance->getPrevious(), $changes);
+                $this->auditService->log($event, $attendance, $old, $changes, null, $subjectUserId);
+            }
+
+            return $attendance;
+        });
     }
 
     /**
@@ -152,7 +189,7 @@ class AttendanceService
     {
         if ($assignment->status !== AmilAssignment::STATUS_ACTIVE) {
             throw new HttpResponseException(JsonApi::response(['errors' => [
-                JsonApi::error(409, 'Conflict', 'Assignment ini sudah berakhir, tidak dapat dipakai untuk absensi (AC-ATT-02).'),
+                JsonApi::error(409, 'Conflict', __('errors.assignment.ended_for_attendance')),
             ]], 409));
         }
     }

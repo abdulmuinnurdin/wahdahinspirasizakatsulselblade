@@ -15,12 +15,18 @@ class EnforceJsonApi
             && $request->getContent() !== ''
             && ! $this->hasAllowedContentType((string) $request->header('Content-Type'))) {
             return JsonApi::response(['errors' => [
-                JsonApi::error(415, 'Unsupported Media Type', 'Gunakan application/vnd.api+json tanpa parameter selain ext dan profile.'),
+                JsonApi::error(415, 'Unsupported Media Type', __('errors.json_api.unsupported_media_type')),
             ]], 415);
         }
 
         $response = $next($request);
-        $response->headers->set('Content-Type', JsonApi::MEDIA_TYPE);
+
+        // Unduhan file (bukti transfer, KTP/KK, dokumen Amil, kwitansi PDF) membawa
+        // Content-Disposition dan Content-Type aslinya; menimpanya dengan media type JSON:API
+        // membuat client (browser, Android) salah membaca file.
+        if (! $response->headers->has('Content-Disposition')) {
+            $response->headers->set('Content-Type', JsonApi::MEDIA_TYPE);
+        }
 
         return $response;
     }

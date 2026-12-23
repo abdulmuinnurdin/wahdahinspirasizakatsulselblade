@@ -17,7 +17,7 @@ class EmploymentController extends Controller
     /** FR-EMP-03: list riwayat employment milik satu Amil. */
     public function index(Amil $amil, EmploymentService $service)
     {
-        $this->authorize('view', AmilEmployment::class);
+        $this->authorize('view', [AmilEmployment::class, $amil]);
 
         $employments = $service->listForAmil($amil);
 
@@ -29,7 +29,7 @@ class EmploymentController extends Controller
 
     public function store(StoreEmploymentRequest $request, Amil $amil, EmploymentService $service)
     {
-        $this->authorize('create', AmilEmployment::class);
+        $this->authorize('create', [AmilEmployment::class, $amil]);
 
         $employment = $service->create($amil, $request->validated('data.attributes'));
 
@@ -42,7 +42,7 @@ class EmploymentController extends Controller
 
     public function end(EndEmploymentRequest $request, Amil $amil, AmilEmployment $employment, EmploymentService $service)
     {
-        $this->authorize('manage', AmilEmployment::class);
+        $this->authorize('manage', [AmilEmployment::class, $amil]);
         abort_unless($employment->amil_id === $amil->id, 404);
 
         $employment = $service->end($employment, $request->validated('data.attributes.ends_at'));

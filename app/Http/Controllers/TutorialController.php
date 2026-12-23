@@ -3,9 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Actions\Tutorial\GenerateTutorialChapterPdfAction;
+use App\Http\Services\FileDownloadRecorder;
 use App\Http\Services\TutorialService;
 use App\Support\TraceId;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Log;
 use Illuminate\View\View;
@@ -60,7 +62,11 @@ class TutorialController extends Controller
         ]);
     }
 
-    public function pdf(string $slug, GenerateTutorialChapterPdfAction $generatePdf): Response
+    /**
+     * PDF tutorial bukan dokumen privat (isinya panduan umum), jadi pencatatan unduhannya
+     * best-effort (BR-ACT-03), bukan mode wajib §25 D-04.
+     */
+    public function pdf(Request $request, string $slug, GenerateTutorialChapterPdfAction $generatePdf, FileDownloadRecorder $downloads): Response
     {
         $traceId = TraceId::current();
         $chapter = $this->tutorials->find($slug) ?? abort(404);
@@ -69,6 +75,8 @@ class TutorialController extends Controller
             $this->headerLog.'PDF => '.$traceId.' => downloadChapterPdf : '.$slug,
             ['trace_id' => $traceId, 'user_id' => auth()->id(), 'slug' => $slug]
         );
+
+        $downloads->record($request, 'tutorial_pdf');
 
         return response($generatePdf->execute($chapter), 200, [
             'Content-Type' => 'application/pdf',

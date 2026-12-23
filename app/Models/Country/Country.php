@@ -2,6 +2,7 @@
 
 namespace App\Models\Country;
 
+use App\Contracts\GlobalMasterData;
 use App\Models\Concerns\InvalidatesMasterDataCache;
 use App\Models\Province\Province;
 use Database\Factories\Country\CountryFactory;
@@ -11,7 +12,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 #[Fillable(['code', 'name', 'is_active'])]
-class Country extends Model
+class Country extends Model implements GlobalMasterData
 {
     /** @use HasFactory<CountryFactory> */
     use HasFactory;
@@ -21,6 +22,12 @@ class Country extends Model
     public function masterDataCacheModule(): string
     {
         return 'countries';
+    }
+
+    /** List Provinsi memuat negara induknya (`include=country`). */
+    public function masterDataCacheDependents(): array
+    {
+        return ['provinces'];
     }
 
     protected function casts(): array

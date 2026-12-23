@@ -14,7 +14,7 @@ class ProgramClusterPolicy
 
     public function viewAny(User $user): bool
     {
-        return $user->hasPermissionTo('program-cluster.view', self::GUARD);
+        return $user->checkPermissionTo('program-cluster.view', self::GUARD);
     }
 
     public function view(User $user): bool

@@ -37,7 +37,7 @@ class MustahikPageTest extends TestCase
 
     public function test_authenticated_user_can_view_mustahik_page(): void
     {
-        $user = User::factory()->create();
+        $user = $this->scopedUserWithMustahiks()['user'];
 
         $this->actingAs($user)
             ->get(route('mustahik.index'))
@@ -47,7 +47,7 @@ class MustahikPageTest extends TestCase
 
     public function test_list_page_links_add_button_to_create_page_without_inline_form(): void
     {
-        $user = User::factory()->create();
+        $user = $this->scopedUserWithMustahiks()['user'];
 
         $this->actingAs($user)
             ->get(route('mustahik.index'))

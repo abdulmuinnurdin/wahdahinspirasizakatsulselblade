@@ -26,4 +26,12 @@ class UpdateProfileRequest extends FormRequest
             'password' => ['nullable', 'confirmed', 'min:8'],
         ];
     }
+
+    /** §25 D-03: pesan generik, juga saat email milik Akun Terhapus. */
+    public function messages(): array
+    {
+        return [
+            'email.unique' => __('validation.email_taken'),
+        ];
+    }
 }

@@ -3,6 +3,7 @@
 namespace App\JsonApi\Serializers;
 
 use App\Models\Mustahik\Mustahik;
+use App\Support\ApiFormat;
 
 /**
  * BR-MHK-11: seluruh foto (home/profile/ktp/kk) disk PRIVAT — TIDAK ada satu pun yang
@@ -39,6 +40,7 @@ final class MustahikSerializer
                 'gender' => $mustahik->gender,
                 'birth_place' => $mustahik->birth_place,
                 'birth_date' => $mustahik->birth_date?->toDateString(),
+                'birth_date_formatted' => ApiFormat::date($mustahik->birth_date),
                 'religion' => $mustahik->religion,
                 'nik' => $mustahik->nik,
                 'no_kk' => $mustahik->no_kk,
@@ -64,16 +66,27 @@ final class MustahikSerializer
                 'employment_status' => $mustahik->employment_status,
                 'workplace_name' => $mustahik->workplace_name,
                 'primary_income' => $mustahik->primary_income,
+                'primary_income_formatted' => ApiFormat::rupiah($mustahik->primary_income),
                 'additional_income' => $mustahik->additional_income,
+                'additional_income_formatted' => ApiFormat::rupiah($mustahik->additional_income),
                 'spouse_income' => $mustahik->spouse_income,
+                'spouse_income_formatted' => ApiFormat::rupiah($mustahik->spouse_income),
                 'family_member_income' => $mustahik->family_member_income,
+                'family_member_income_formatted' => ApiFormat::rupiah($mustahik->family_member_income),
                 'total_family_income' => $mustahik->total_family_income,
+                'total_family_income_formatted' => ApiFormat::rupiah($mustahik->total_family_income),
                 'food_expense' => $mustahik->food_expense,
+                'food_expense_formatted' => ApiFormat::rupiah($mustahik->food_expense),
                 'education_expense' => $mustahik->education_expense,
+                'education_expense_formatted' => ApiFormat::rupiah($mustahik->education_expense),
                 'health_expense' => $mustahik->health_expense,
+                'health_expense_formatted' => ApiFormat::rupiah($mustahik->health_expense),
                 'housing_expense' => $mustahik->housing_expense,
+                'housing_expense_formatted' => ApiFormat::rupiah($mustahik->housing_expense),
                 'transportation_expense' => $mustahik->transportation_expense,
+                'transportation_expense_formatted' => ApiFormat::rupiah($mustahik->transportation_expense),
                 'debt_amount' => $mustahik->debt_amount,
+                'debt_amount_formatted' => ApiFormat::rupiah($mustahik->debt_amount),
                 'debt_source' => $mustahik->debt_source,
                 'productive_assets' => $mustahik->productive_assets,
                 'nonproductive_assets' => $mustahik->nonproductive_assets,

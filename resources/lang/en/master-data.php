@@ -36,6 +36,13 @@ return [
         'entity' => 'Organization Unit',
         'subtitle' => 'Organization structure: :global, :countries, :provinces, :cities, :outlets',
         'unit_type_global' => 'Headquarters (Global)',
+        'unit_types' => [
+            'global' => 'Headquarters (Global)',
+            'country' => 'Country',
+            'province' => 'Province',
+            'city' => 'City',
+            'outlet' => 'Outlet',
+        ],
         'logo_label' => 'Organization Logo',
         'logo_hint' => 'Optional. Save the unit first, then upload a logo.',
         'change_logo' => 'Change Logo',
@@ -72,20 +79,51 @@ return [
     ],
 
     'donatur_types' => [
-        'entity' => 'Donatur Type',
-        'subtitle' => 'Donatur type master data (Individual/Institution)',
+        'entity' => 'Donor Type',
+        'subtitle' => 'Donor type master data (Individual/Institution)',
+    ],
+
+    'donatur_categories' => [
+        'entity' => 'Donor Category',
+        'subtitle' => 'Donor category master data (Zakat, Unrestricted Infaq, Restricted Infaq)',
     ],
 
     'occupations' => [
         'entity' => 'Occupation',
-        'subtitle' => 'Donatur occupation master data',
+        'subtitle' => 'Donor occupation master data',
         'is_entrepreneur_column' => 'Entrepreneur?',
-        'is_entrepreneur_hint' => 'Check if this occupation is an entrepreneur/business owner (requires Business Field in the Donatur form).',
+        'is_entrepreneur_hint' => 'Check if this occupation is an entrepreneur/business owner (requires Business Field in the Donor form).',
     ],
 
     'business_fields' => [
         'entity' => 'Business Field',
-        'subtitle' => 'Donatur business field master data',
+        'subtitle' => 'Donor business field master data',
+    ],
+
+    'payment_methods' => [
+        'entity' => 'Payment Method',
+        'subtitle' => 'Master data of how funds are received: Cash, E-Wallet/QRIS, and Bank Transfer',
+        'group_column' => 'Group',
+        'group_placeholder' => 'Select a group',
+        'group_locked_hint' => 'The group cannot be changed after saving.',
+        'cash_locked_hint' => 'Cash is used by every Zisco transaction, so it cannot be deactivated.',
+        'filter_all_groups' => 'All groups',
+        'groups' => [
+            'cash' => 'Cash',
+            'ewallet_qris' => 'E-Wallet/QRIS',
+            'bank_transfer' => 'Bank Transfer',
+        ],
+    ],
+
+    'receiving_accounts' => [
+        'entity' => 'Receiving Account',
+        'subtitle' => 'Bank accounts or merchant accounts owned by a unit, where non-cash funds arrive',
+        'payment_method_column' => 'Method',
+        'account_number_column' => 'Account No. / Merchant ID',
+        'account_name_column' => 'Account Name',
+        'unit_column' => 'Owning Unit',
+        'locked_hint' => 'The method and owning unit cannot be changed after saving. If wrong, deactivate it and create a new account.',
+        'filter_all_methods' => 'All methods',
     ],
 
     'program_clusters' => [

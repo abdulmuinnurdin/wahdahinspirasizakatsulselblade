@@ -4,7 +4,9 @@ namespace App\Http\Controllers\Auth;
 
 use App\Actions\Auth\TwoFactor\StartTwoFactorChallengeAction;
 use App\Http\Controllers\Controller;
+use App\Http\Services\AuthActivityRecorder;
 use App\Models\User;
+use App\Support\EmailHash;
 use App\Support\TraceId;
 use Illuminate\Foundation\Auth\AuthenticatesUsers;
 use Illuminate\Http\Request;
@@ -50,8 +52,10 @@ class LoginController extends Controller
      */
     protected $redirectTo = '/dashboard';
 
-    public function __construct(private readonly StartTwoFactorChallengeAction $startTwoFactorChallengeAction)
-    {
+    public function __construct(
+        private readonly StartTwoFactorChallengeAction $startTwoFactorChallengeAction,
+        private readonly AuthActivityRecorder $authActivityRecorder,
+    ) {
         $this->middleware('guest')->except('logout');
         $this->middleware('auth')->only('logout');
     }
@@ -75,6 +79,9 @@ class LoginController extends Controller
 
         if (! $user || ! Hash::check($request->input('password'), $user->password)) {
             $this->incrementLoginAttempts($request);
+            // Event `Failed` tidak terpicu (tanpa Auth::attempt()), jadi dicatat eksplisit.
+            // Response tetap sama untuk akun ada/tidak ada (BR-ACT-05).
+            $this->authActivityRecorder->loginFailed($user, $request->input($this->username()));
 
             return $this->sendFailedLoginResponse($request);
         }
@@ -111,7 +118,7 @@ class LoginController extends Controller
 
         Log::channel($this->channelLog)->info(
             $this->headerLog.'LOGIN => '.$traceId.' => authenticated : SUCCESS',
-            ['trace_id' => $traceId, 'user_id' => $user->id, 'email' => $user->email]
+            ['trace_id' => $traceId, 'user_id' => $user->id]
         );
     }
 
@@ -121,7 +128,7 @@ class LoginController extends Controller
 
         Log::channel($this->channelLog)->warning(
             $this->headerLog.'LOGIN => '.$traceId.' => sendFailedLoginResponse : FAILED',
-            ['trace_id' => $traceId, 'email' => $request->input($this->username())]
+            ['trace_id' => $traceId, 'email_hash' => EmailHash::make($request->input($this->username()))]
         );
 
         return $this->traitSendFailedLoginResponse($request);

@@ -14,7 +14,7 @@ class RolePolicy
 
     public function viewAny(User $user): bool
     {
-        return $user->hasPermissionTo('role.view', self::GUARD);
+        return $user->checkPermissionTo('role.view', self::GUARD);
     }
 
     public function view(User $user): bool

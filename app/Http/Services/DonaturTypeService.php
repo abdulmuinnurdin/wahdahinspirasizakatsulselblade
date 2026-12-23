@@ -2,6 +2,7 @@
 
 namespace App\Http\Services;
 
+use App\Http\Services\Concerns\AuditsMasterDataChanges;
 use App\Models\DonaturType\DonaturType;
 use App\Support\TraceId;
 use Illuminate\Pagination\LengthAwarePaginator;
@@ -9,9 +10,16 @@ use Illuminate\Support\Facades\Log;
 
 class DonaturTypeService
 {
+    use AuditsMasterDataChanges;
+
     protected $headerLog = '[DonaturTypeService] => ';
 
     protected $channelLog = 'frontend';
+
+    protected function masterDataAuditEntity(): string
+    {
+        return 'donatur_type';
+    }
 
     /** @param array{is_active?: bool|null, search?: string|null} $filters */
     public function list(array $filters, int $size, int $page): LengthAwarePaginator
@@ -38,7 +46,7 @@ class DonaturTypeService
     {
         $traceId = TraceId::current();
 
-        $donaturType = DonaturType::query()->create($attributes);
+        $donaturType = $this->createAudited(fn () => DonaturType::query()->create($attributes));
 
         Log::channel($this->channelLog)->info(
             $this->headerLog.'CREATE => '.$traceId.' => create : SUCCESS',
@@ -52,7 +60,7 @@ class DonaturTypeService
     {
         $traceId = TraceId::current();
 
-        $donaturType->update($attributes);
+        $this->updateAudited($donaturType, $attributes);
 
         Log::channel($this->channelLog)->info(
             $this->headerLog.'UPDATE => '.$traceId.' => update : SUCCESS',
@@ -76,7 +84,7 @@ class DonaturTypeService
     {
         $traceId = TraceId::current();
 
-        $donaturType->update(['is_active' => $isActive]);
+        $this->setActiveAudited($donaturType, $isActive);
 
         Log::channel($this->channelLog)->info(
             $this->headerLog.($isActive ? 'ACTIVATE' : 'DEACTIVATE').' => '.$traceId.' => setActive : SUCCESS',

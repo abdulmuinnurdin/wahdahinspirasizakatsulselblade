@@ -13,6 +13,7 @@
 @php
     $i18n = [
         'none' => '-',
+        'primary' => __('amil.is_primary_column'),
         'loadEntityFailed' => __('common.load_entity_failed', ['entity' => __('amil.entity')]),
         'relationshipWife' => __('amil.relationship_wife'),
         'relationshipChild' => __('amil.relationship_child'),
@@ -24,6 +25,7 @@
         'assignmentStatusEnded' => __('amil.assignment_status_ended'),
         'active' => __('common.active'),
         'noData' => __('common.no_data'),
+        'dateRangeSeparator' => __('common.date_range_separator'),
     ];
 @endphp
 
@@ -32,7 +34,7 @@
         <div class="col-sm-12 text-left">
             <a href="{{ route('amil.index') }}" class="btn btn-default"><i
                     class="fa fa-arrow-left m-r-5"></i>{{ __('common.back_to_list') }}</a>
-            <a href="{{ route('amil.edit', $amil) }}" class="btn btn-warning"><i
+            <a href="{{ route('amil.edit', ['amil' => $amil->encryptedRouteKey()]) }}" class="btn btn-warning"><i
                     class="fa fa-edit m-r-5"></i>{{ __('common.edit_label') }}</a>
         </div>
     </div>
@@ -72,6 +74,8 @@
                         <ul>
                             <li><span>{{ __('amil.phone_column') }}: <strong id="dt-phone">-</strong></span>
                             </li>
+                            <li><span>{{ __('amil.whatsapp_number_column') }}: <strong id="dt-whatsapp-number">-</strong></span>
+                            </li>
                             <li><span>{{ __('amil.place_of_birth_column') }}: <strong
                                         id="dt-place-of-birth">-</strong></span>
                             </li>
@@ -81,8 +85,8 @@
                             <li><span>{{ __('amil.role_label') }}: <strong id="dt-role">-</strong></span></li>
                             <li><span>{{ __('amil.scope_access_label') }}: <strong id="dt-scope-access">-</strong></span>
                             </li>
-                            <li><span>Unit Organisasi: <strong id="dt-unit-organisasi">-</strong></span></li>
-                            <li><span>Amanah/Jabatan: <strong id="dt-jabatan">-</strong></span></li>
+                            <li><span>{{ __('amil.unit_organisasi_label') }}: <strong id="dt-unit-organisasi">-</strong></span></li>
+                            <li><span>{{ __('amil.assignment_position_label') }}: <strong id="dt-jabatan">-</strong></span></li>
                         </ul>
 
                         <hr>
@@ -120,9 +124,6 @@
                     </div>
                 </div>
             </div>
-        </div>
-        <div class="panel-footer">
-            This is standard panel footer
         </div>
     </div>
 @endsection
@@ -230,8 +231,9 @@
                 $('#dt-email').text((attrs.user && attrs.user.email) || I18N.none);
                 $('#dt-code').text(attrs.code || I18N.none);
                 $('#dt-phone').text(attrs.phone || I18N.none);
+                $('#dt-whatsapp-number').text(attrs.whatsapp_number || I18N.none);
                 $('#dt-place-of-birth').text(attrs.place_of_birth || I18N.none);
-                $('#dt-date-of-birth').text(attrs.date_of_birth || I18N.none);
+                $('#dt-date-of-birth').text(attrs.date_of_birth_formatted || I18N.none);
 
                 var assignments = attrs.assignments || [];
                 var activeAssignment = assignments.find(function(a) {
@@ -266,15 +268,15 @@
                 } else if (membership.status === 'active') {
                     $('#dt-membership-status').html('<span class="label label-success">' + I18N
                         .membershipActive + '</span>');
-                    $('#dt-started-at-label').text(membership.starts_at);
+                    $('#dt-started-at-label').text(membership.starts_at_formatted);
                 } else {
                     $('#dt-membership-status').html('<span class="label label-default">' + I18N
                         .membershipEnded + '</span>');
-                    $('#dt-started-at-label').text(membership.ends_at);
+                    $('#dt-started-at-label').text(membership.ends_at_formatted);
                 }
 
                 fillList('#dt-address-list', '#dt-address-count', attrs.addresses || [], function(item) {
-                    var primary = item.is_primary ? ' <span class="label label-success">Utama</span>' :
+                    var primary = item.is_primary ? ' <span class="label label-success">' + I18N.primary + '</span>' :
                         '';
 
                     return $('<span>').html(
@@ -286,7 +288,7 @@
                 fillList('#dt-family-list', '#dt-family-count', attrs.family_members || [], function(item) {
                     return $('<span>').text(
                         relationshipLabel(item.relationship_type) + ': ' + item.name +
-                        (item.date_of_birth ? ' (' + item.date_of_birth + ')' : '')
+                        (item.date_of_birth ? ' (' + item.date_of_birth_formatted + ')' : '')
                     );
                 });
 
@@ -299,28 +301,28 @@
 
                 fillList('#dt-certification-list', null, attrs.certifications || [], function(item) {
                     return $('<span>').text(
-                        item.name + ' — ' + item.issuer + ' (' + (item.issued_at || '-') +
-                        (item.expires_at ? ' s/d ' + item.expires_at : '') + ')'
+                        item.name + ' — ' + item.issuer + ' (' + (item.issued_at_formatted || '-') +
+                        (item.expires_at ? ' ' + I18N.dateRangeSeparator + ' ' + item.expires_at_formatted : '') + ')'
                     );
                 });
 
                 fillList('#dt-training-list', null, attrs.trainings || [], function(item) {
                     return $('<span>').text(
-                        item.name + ' — ' + item.organizer + ' (' + (item.start_date || '-') +
-                        (item.end_date ? ' s/d ' + item.end_date : '') + ')'
+                        item.name + ' — ' + item.organizer + ' (' + (item.start_date_formatted || '-') +
+                        (item.end_date ? ' ' + I18N.dateRangeSeparator + ' ' + item.end_date_formatted : '') + ')'
                     );
                 });
 
                 fillList('#dt-assignment-list', '#dt-assignment-count', assignments, function(item) {
-                    var primary = item.is_primary ? ' <span class="label label-success">Utama</span>' :
+                    var primary = item.is_primary ? ' <span class="label label-success">' + I18N.primary + '</span>' :
                         '';
 
                     return $('<span>').html(
                         (item.organization_unit_name || '-') + ' — ' + (item.position_name || '-') +
                         ' ' +
                         assignmentStatusBadge(item.status) + primary +
-                        '<br><small class="text-muted">' + (item.starts_at || '-') + ' s/d ' + (item
-                            .ends_at || '-') + '</small>'
+                        '<br><small class="text-muted">' + (item.starts_at_formatted || '-') + ' ' + I18N.dateRangeSeparator + ' ' + (item
+                            .ends_at_formatted || '-') + '</small>'
                     );
                 });
 

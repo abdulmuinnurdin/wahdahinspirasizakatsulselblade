@@ -13,3 +13,22 @@ Schedule::command('simpeg:expiry-reminder')->daily();
 
 // .prd/feature/16-program-management.md BR-PRG-10c: ganti approver SPP yang kehilangan hak.
 Schedule::command('program:sync-disbursement-approvals')->everyFifteenMinutes()->withoutOverlapping();
+
+// msd-laravel-idempotency §6: bersihkan Idempotency-Key yang lewat TTL.
+Schedule::command('idempotency:prune')->hourly();
+
+// Store cache `database` tidak menghapus sendiri baris kedaluwarsa yang tidak dibaca lagi.
+Schedule::command('cache:prune-expired')->hourly();
+
+// .prd/feature/21-notification-locale-web-android.md Q9: retensi Notifikasi 365 hari.
+Schedule::command('notifications:prune')->daily();
+
+// .prd/feature/09-audit-trail.md FR-ACT-08: pindahkan log lewat masa simpan ke tabel _completed.
+// Jam sepi, terpisah dari job harian 00:00 lain.
+Schedule::command('audit:archive')->dailyAt('02:30')->withoutOverlapping();
+
+// .prd/feature/22-penghimpunan-transaksi.md FR-PHM-10: ringkasan pagi Petugas Penjemputan.
+Schedule::command('penghimpunan:pickup-morning-digest')
+    ->dailyAt(config('pickup-digest.time'))
+    ->timezone(config('pickup-digest.timezone'))
+    ->withoutOverlapping();

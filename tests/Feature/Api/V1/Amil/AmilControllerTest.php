@@ -46,6 +46,7 @@ class AmilControllerTest extends TestCase
                     'user_id' => $targetUser->id,
                     'code' => 'AMIL-0001',
                     'full_name' => 'Budi Santoso',
+                    'whatsapp_number' => '081234567890',
                 ],
             ],
         ];
@@ -56,7 +57,8 @@ class AmilControllerTest extends TestCase
         $response->assertStatus(201)
             ->assertHeader('Location')
             ->assertJsonPath('data.attributes.code', 'AMIL-0001')
-            ->assertJsonPath('data.attributes.full_name', 'Budi Santoso');
+            ->assertJsonPath('data.attributes.full_name', 'Budi Santoso')
+            ->assertJsonPath('data.attributes.whatsapp_number', '6281234567890');
 
         $this->assertDatabaseHas('amils', ['user_id' => $targetUser->id, 'code' => 'AMIL-0001']);
 
@@ -561,5 +563,48 @@ class AmilControllerTest extends TestCase
 
         $response->assertStatus(200)
             ->assertJsonPath('data.code', 'AMIL-0002');
+    }
+
+    /** §25 D-03 / ADR 0001: akun baru untuk Amil tidak boleh memakai email Akun Terhapus. */
+    public function test_create_amil_with_new_user_rejects_email_of_soft_deleted_user(): void
+    {
+        $user = $this->userWithPermissions(self::PERMISSIONS);
+        $role = Role::create(['name' => 'amil-biasa', 'guard_name' => 'web']);
+        User::factory()->create(['email' => 'lama@example.test'])->delete();
+
+        $response = $this->actingAs($user, 'sanctum')->postJson('/api/v1/amils', [
+            'data' => [
+                'type' => 'amils',
+                'attributes' => [
+                    'code' => 'AMIL-REUSE',
+                    'full_name' => 'Amil Pengganti',
+                    'user' => ['name' => 'Amil Pengganti', 'email' => 'lama@example.test', 'password' => 'password123'],
+                    'role' => $role->name,
+                ],
+            ],
+        ], ['Content-Type' => self::MEDIA_TYPE, 'Accept' => self::MEDIA_TYPE]);
+
+        $response->assertStatus(422)
+            ->assertJsonPath('errors.0.source.pointer', '/data/attributes/user/email')
+            ->assertJsonPath('errors.0.detail', 'Email sudah digunakan.');
+        $this->assertDatabaseMissing('amils', ['code' => 'AMIL-REUSE']);
+    }
+
+    public function test_create_amil_rejects_soft_deleted_user_id(): void
+    {
+        $user = $this->userWithPermissions(self::PERMISSIONS);
+        $deletedUser = User::factory()->create();
+        $deletedUser->delete();
+
+        $response = $this->actingAs($user, 'sanctum')->postJson('/api/v1/amils', [
+            'data' => [
+                'type' => 'amils',
+                'attributes' => ['user_id' => $deletedUser->id, 'code' => 'AMIL-GONE', 'full_name' => 'Amil Hilang'],
+            ],
+        ], ['Content-Type' => self::MEDIA_TYPE, 'Accept' => self::MEDIA_TYPE]);
+
+        $response->assertStatus(422)
+            ->assertJsonPath('errors.0.source.pointer', '/data/attributes/user_id');
+        $this->assertDatabaseMissing('amils', ['code' => 'AMIL-GONE']);
     }
 }

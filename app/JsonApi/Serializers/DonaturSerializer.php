@@ -3,7 +3,11 @@
 namespace App\JsonApi\Serializers;
 
 use App\Http\Services\FileUploadService;
+use App\JsonApi\JsonApi;
 use App\Models\Donatur\Donatur;
+use App\Models\DonaturCategory\DonaturCategory;
+use App\Support\ApiFormat;
+use Illuminate\Support\Carbon;
 
 final class DonaturSerializer
 {
@@ -15,6 +19,8 @@ final class DonaturSerializer
             'type' => 'donaturs',
             'id' => (string) $donatur->getKey(),
             'attributes' => [
+                // msd-laravel-url §2.5: token untuk href halaman Blade show/edit; `id` tetap plain.
+                'url_key' => $donatur->encryptedRouteKey(),
                 'donatur_code' => $donatur->donatur_code,
                 'name' => $donatur->name,
                 'address' => $donatur->address,
@@ -26,6 +32,7 @@ final class DonaturSerializer
                 'gender' => $donatur->gender,
                 'birth_place' => $donatur->birth_place,
                 'birth_date' => $donatur->birth_date?->toDateString(),
+                'birth_date_formatted' => ApiFormat::date($donatur->birth_date),
                 'nik' => $donatur->nik,
                 'npwp' => $donatur->npwp,
                 'npwz' => $donatur->npwz,
@@ -33,6 +40,7 @@ final class DonaturSerializer
                 'company_name' => $donatur->company_name,
                 'job_title' => $donatur->job_title,
                 'income' => $donatur->income,
+                'income_formatted' => ApiFormat::rupiah($donatur->income),
                 // File privat (KTP/KK) TIDAK pernah expose path/disk mentah — hanya flag +
                 // link download yang dicek authorization (skill msd-laravel-upload §6).
                 'home_photo_url' => $donatur->home_photo_path
@@ -56,6 +64,19 @@ final class DonaturSerializer
                 'occupation' => self::toOne('occupations', $donatur->occupation_id),
                 'business-field' => self::toOne('business-fields', $donatur->business_field_id),
                 'education-level' => self::toOne('education-levels', $donatur->education_level_id),
+                // FR-DNT-13: meta.source = manual | transaction (BR-DNT-21). Nama ada di `included`.
+                'categories' => [
+                    'data' => $donatur->categories->map(fn (DonaturCategory $category) => [
+                        'type' => 'donatur-categories',
+                        'id' => (string) $category->getKey(),
+                        'meta' => [
+                            'source' => $category->pivot->source,
+                            'added_at' => $category->pivot->added_at
+                                ? Carbon::parse($category->pivot->added_at)->toIso8601String()
+                                : null,
+                        ],
+                    ])->values()->all(),
+                ],
             ],
         ];
     }
@@ -63,6 +84,40 @@ final class DonaturSerializer
     private static function toOne(string $type, ?int $id): array
     {
         return ['data' => $id ? ['type' => $type, 'id' => (string) $id] : null];
+    }
+
+    /** Dokumen satu Donatur + kategori di `included` (JSON:API compound document). */
+    public static function document(Donatur $donatur): array
+    {
+        return JsonApi::document(self::resource($donatur), [
+            'included' => self::includedCategories([$donatur]),
+        ]);
+    }
+
+    /**
+     * Kategori unik dari sekumpulan Donatur, untuk `included`.
+     *
+     * @param  iterable<Donatur>  $donaturs
+     * @return list<array<string, mixed>>
+     */
+    public static function includedCategories(iterable $donaturs): array
+    {
+        $included = [];
+
+        foreach ($donaturs as $donatur) {
+            foreach ($donatur->categories as $category) {
+                $included[$category->getKey()] ??= [
+                    'type' => 'donatur-categories',
+                    'id' => (string) $category->getKey(),
+                    'attributes' => [
+                        'name' => $category->name,
+                        'is_active' => (bool) $category->is_active,
+                    ],
+                ];
+            }
+        }
+
+        return array_values($included);
     }
 
     /** @return array<int, array<string, mixed>> */

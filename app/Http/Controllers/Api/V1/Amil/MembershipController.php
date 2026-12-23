@@ -16,7 +16,7 @@ class MembershipController extends Controller
 {
     public function store(StoreMembershipRequest $request, Amil $amil, MembershipService $service)
     {
-        $this->authorize('create', OrganizationMember::class);
+        $this->authorize('create', [OrganizationMember::class, $amil]);
 
         $membership = $service->create($amil, [
             'starts_at' => $request->validated('data.attributes.starts_at') ?? now()->toDateString(),
@@ -31,7 +31,7 @@ class MembershipController extends Controller
 
     public function end(EndMembershipRequest $request, Amil $amil, MembershipService $service)
     {
-        $this->authorize('manage', OrganizationMember::class);
+        $this->authorize('manage', [OrganizationMember::class, $amil]);
         abort_unless($amil->membership, 404);
 
         $membership = $service->end($amil->membership, $request->validated('data.attributes.ends_at'));

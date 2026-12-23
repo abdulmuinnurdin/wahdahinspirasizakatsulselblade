@@ -5,33 +5,38 @@ namespace App\Models;
 use App\Http\Services\FileUploadService;
 use App\Models\Amil\Amil;
 use App\Models\AmilAssignment\AmilAssignment;
+use App\Models\DeviceToken\DeviceToken;
 use App\Models\UserAccess\UserAccess;
 use App\Notifications\ResetPasswordNotification;
 use App\Notifications\VerifyEmailNotification;
 use Database\Factories\UserFactory;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
+use Illuminate\Contracts\Translation\HasLocalePreference;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Facades\App;
+use Illuminate\Support\Facades\DB;
 use Laravel\Sanctum\HasApiTokens;
 use Spatie\Permission\Traits\HasRoles;
 
 #[Fillable(['name', 'email', 'password', 'language', 'avatar_path', 'last_active_assignment_id'])]
 #[Hidden(['password', 'remember_token', 'two_factor_secret', 'two_factor_recovery_codes'])]
-class User extends Authenticatable implements MustVerifyEmail
+class User extends Authenticatable implements HasLocalePreference, MustVerifyEmail
 {
     /** @use HasFactory<UserFactory> */
-    use HasApiTokens, HasFactory, HasRoles, Notifiable;
+    use HasApiTokens, HasFactory, HasRoles, Notifiable, SoftDeletes;
 
     /**
      * Hapus file avatar fisik saat user dihapus, supaya tidak jadi orphan di disk
-     * (./.claude/skills/msd-laravel-upload/SKILL.md bagian 7).
+     * (./.claude/skills/msd-laravel-upload/SKILL.md bagian 7). User hanya di-soft delete
+     * (§25 D-03, ADR 0001) dan tidak bisa di-restore, jadi avatar tidak dibutuhkan lagi.
      */
     protected static function booted(): void
     {
@@ -58,9 +63,16 @@ class User extends Authenticatable implements MustVerifyEmail
         });
 
         static::deleting(function (User $user) {
+            // Akun Terhapus tidak menerima Push lagi (PRD 21 Q6); berlaku juga untuk soft delete.
+            $user->deviceTokens()->delete();
+
+            // File fisik baru dihapus setelah transaction commit (msd-laravel-db-transaction §5),
+            // supaya rollback UserService::delete() tidak meninggalkan user tanpa avatar.
             if ($user->avatar_path) {
-                App::make(FileUploadService::class)
-                    ->delete(config('upload.categories.image.disk'), $user->avatar_path);
+                $avatarPath = $user->avatar_path;
+
+                DB::afterCommit(fn () => App::make(FileUploadService::class)
+                    ->delete(config('upload.categories.image.disk'), $avatarPath));
             }
         });
     }
@@ -113,6 +125,18 @@ class User extends Authenticatable implements MustVerifyEmail
         return $this->two_factor_method !== null && $this->two_factor_confirmed_at !== null;
     }
 
+    /**
+     * Bahasa semua notifikasi ke user ini (mail, WA, Notifikasi, Push), termasuk yang dikirim
+     * dari queue/cron (.prd/feature/21-notification-locale-web-android.md Q2). Nilai di luar
+     * config('locale.available') jatuh ke bahasa default.
+     */
+    public function preferredLocale(): string
+    {
+        return array_key_exists((string) $this->language, config('locale.available'))
+            ? $this->language
+            : config('locale.default');
+    }
+
     public function sendPasswordResetNotification($token): void
     {
         $this->notify(new ResetPasswordNotification($token));
@@ -121,6 +145,23 @@ class User extends Authenticatable implements MustVerifyEmail
     public function sendEmailVerificationNotification(): void
     {
         $this->notify(new VerifyEmailNotification);
+    }
+
+    /**
+     * Tujuan WhatsappChannel (PRD 13): nomor WA di profil Amil (62xxx, plaintext hasil cast
+     * encrypted). Null kalau user bukan Amil atau nomornya belum diisi → channel melewati.
+     */
+    public function routeNotificationForWhatsapp(): ?string
+    {
+        $amil = $this->relationLoaded('amil') ? $this->amil : $this->amil()->first();
+
+        return $amil?->whatsapp_number;
+    }
+
+    /** Perangkat Terdaftar untuk Push (PRD 21). */
+    public function deviceTokens(): HasMany
+    {
+        return $this->hasMany(DeviceToken::class);
     }
 
     public function userAccesses(): HasMany

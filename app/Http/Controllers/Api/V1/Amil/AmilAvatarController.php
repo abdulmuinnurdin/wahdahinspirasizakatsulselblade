@@ -14,7 +14,7 @@ class AmilAvatarController extends Controller
 {
     public function store(StoreAmilAvatarRequest $request, Amil $amil, AmilAvatarService $service)
     {
-        $this->authorize('update', Amil::class);
+        $this->authorize('update', $amil);
 
         $amil = $service->replace($amil, $request->file('avatar'));
 
@@ -25,7 +25,7 @@ class AmilAvatarController extends Controller
 
     public function destroy(Amil $amil, AmilAvatarService $service)
     {
-        $this->authorize('update', Amil::class);
+        $this->authorize('update', $amil);
 
         $amil = $service->remove($amil);
 

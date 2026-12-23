@@ -45,13 +45,13 @@ $i18n = [
 
                 <form id="md-form">
                     <div class="form-group row">
-                        <label for="md-amil-id" class="col-sm-5 col-form-label">Amil ID</label>
+                        <label for="md-amil-id" class="col-sm-5 col-form-label">{{ __('hr.leave_requests.amil_id_label') }}</label>
                         <div class="col-sm-7">
                             <input type="number" min="1" class="form-control" id="md-amil-id" required>
                         </div>
                     </div>
                     <div class="form-group row">
-                        <label for="md-leave-type-id" class="col-sm-5 col-form-label">{{ __('hr.leave_requests.leave_type_column') }} ID</label>
+                        <label for="md-leave-type-id" class="col-sm-5 col-form-label">{{ __('hr.leave_requests.leave_type_id_label') }}</label>
                         <div class="col-sm-7">
                             <input type="number" min="1" class="form-control" id="md-leave-type-id" required>
                         </div>
@@ -209,8 +209,8 @@ $i18n = [
                 $row.append($('<td>').text(resource.id));
                 $row.append($('<td>').text(attrs.amil_name || attrs.amil_id));
                 $row.append($('<td>').text(attrs.leave_type_name || attrs.leave_type_id));
-                $row.append($('<td>').text(attrs.start_date));
-                $row.append($('<td>').text(attrs.end_date));
+                $row.append($('<td>').text(attrs.start_date_formatted));
+                $row.append($('<td>').text(attrs.end_date_formatted));
                 $row.append($('<td>').html(statusBadge(attrs.status)));
 
                 var $actions = $('<td>');

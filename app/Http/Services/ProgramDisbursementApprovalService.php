@@ -7,6 +7,7 @@ use App\Models\OrganizationUnitClosure\OrganizationUnitClosure;
 use App\Models\ProgramDisbursement\ProgramDisbursement;
 use App\Models\ProgramDisbursementApproval\ProgramDisbursementApproval;
 use App\Models\User;
+use App\Notifications\ProgramDisbursementNotification;
 use App\Support\TraceId;
 use App\Support\TransactionRetry;
 use Illuminate\Http\Exceptions\HttpResponseException;
@@ -77,6 +78,8 @@ class ProgramDisbursementApprovalService
                 'disbursed_by' => $user->id,
             ]);
 
+            $locked->submittedBy?->notify(new ProgramDisbursementNotification($locked, 'disbursed', $user->id));
+
             $this->auditService->log(
                 'program_disbursement.disbursed',
                 $locked,
@@ -89,7 +92,7 @@ class ProgramDisbursementApprovalService
         });
 
         if (! $ok) {
-            $this->conflict('Hanya SPP berstatus Disetujui yang bisa ditandai Dicairkan.');
+            $this->conflict(__('errors.disbursement.only_approved_can_disburse'));
         }
 
         Log::channel($this->channelLog)->info(
@@ -191,12 +194,12 @@ class ProgramDisbursementApprovalService
         });
 
         if ($result === 'conflict') {
-            $this->conflict('SPP ini sudah tidak dalam proses approval.');
+            $this->conflict(__('errors.disbursement.not_in_approval'));
         }
 
         if ($result === 'forbidden') {
             throw new HttpResponseException(JsonApi::response(['errors' => [
-                JsonApi::error(403, 'Forbidden', 'Anda bukan approver pada tahap SPP yang sedang berjalan.'),
+                JsonApi::error(403, 'Forbidden', __('errors.disbursement.not_approver')),
             ]], 403));
         }
 
@@ -311,6 +314,13 @@ class ProgramDisbursementApprovalService
 
         $disbursement->update(['status' => $status, 'current_tier_organization_unit_id' => null]);
 
+        // Pengaju tidak pernah jadi approver SPP sendiri, jadi tidak ada Pelaku yang perlu dilewati.
+        $disbursement->submittedBy?->notify(new ProgramDisbursementNotification(
+            $disbursement,
+            $status,
+            note: $extra['decision_note'] ?? null,
+        ));
+
         $this->auditService->log(
             'program_disbursement.'.$status,
             $disbursement,
@@ -320,6 +330,11 @@ class ProgramDisbursementApprovalService
         );
     }
 
+    /**
+     * Baris pending dibuat tepat saat tier aktif atau saat approver pengganti masuk, jadi di
+     * sinilah approver diberi Notifikasi (PRD 21 Q4). Tanpa actorId: ini tugas baru untuk
+     * penerima, bukan kabar tentang aksinya sendiri.
+     */
     private function createPendingRow(ProgramDisbursement $disbursement, int $unitId, int $tierOrder, int $approverId): void
     {
         ProgramDisbursementApproval::query()->create([
@@ -329,6 +344,8 @@ class ProgramDisbursementApprovalService
             'approver_user_id' => $approverId,
             'decision' => ProgramDisbursementApproval::DECISION_PENDING,
         ]);
+
+        User::query()->find($approverId)?->notify(new ProgramDisbursementNotification($disbursement, 'approval_requested'));
     }
 
     private function logSkippedTier(ProgramDisbursement $disbursement, int $unitId, int $tierOrder): void

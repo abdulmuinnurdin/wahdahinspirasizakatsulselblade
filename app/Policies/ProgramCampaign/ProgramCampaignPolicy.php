@@ -20,7 +20,7 @@ class ProgramCampaignPolicy
 
     public function viewAny(User $user): bool
     {
-        return $user->hasPermissionTo('program-campaign.view', self::GUARD);
+        return $user->checkPermissionTo('program-campaign.view', self::GUARD);
     }
 
     public function view(User $user, ProgramCampaign $campaign): bool

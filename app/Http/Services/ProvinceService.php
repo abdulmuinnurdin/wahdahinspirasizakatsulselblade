@@ -2,6 +2,7 @@
 
 namespace App\Http\Services;
 
+use App\Http\Services\Concerns\AuditsMasterDataChanges;
 use App\Http\Services\Concerns\CachesMasterDataList;
 use App\Models\Country\Country;
 use App\Models\Province\Province;
@@ -11,6 +12,7 @@ use Illuminate\Support\Facades\Log;
 
 class ProvinceService
 {
+    use AuditsMasterDataChanges;
     use CachesMasterDataList;
 
     /**
@@ -23,9 +25,14 @@ class ProvinceService
      */
     protected $channelLog = 'frontend';
 
-    protected function masterDataCacheModule(): string
+    protected function masterDataAuditEntity(): string
     {
-        return 'provinces';
+        return 'province';
+    }
+
+    protected function masterDataCacheModel(): string
+    {
+        return Province::class;
     }
 
     /**
@@ -102,7 +109,7 @@ class ProvinceService
     {
         $traceId = TraceId::current();
 
-        $province = Province::query()->create($attributes);
+        $province = $this->createAudited(fn () => Province::query()->create($attributes));
 
         Log::channel($this->channelLog)->info(
             $this->headerLog.'CREATE => '.$traceId.' => create : SUCCESS',
@@ -116,7 +123,7 @@ class ProvinceService
     {
         $traceId = TraceId::current();
 
-        $province->update($attributes);
+        $this->updateAudited($province, $attributes);
 
         Log::channel($this->channelLog)->info(
             $this->headerLog.'UPDATE => '.$traceId.' => update : SUCCESS',
@@ -140,7 +147,7 @@ class ProvinceService
     {
         $traceId = TraceId::current();
 
-        $province->update(['is_active' => $isActive]);
+        $this->setActiveAudited($province, $isActive);
 
         Log::channel($this->channelLog)->info(
             $this->headerLog.($isActive ? 'ACTIVATE' : 'DEACTIVATE').' => '.$traceId.' => setActive : SUCCESS',

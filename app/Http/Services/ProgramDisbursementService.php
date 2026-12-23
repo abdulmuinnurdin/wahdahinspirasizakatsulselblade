@@ -75,9 +75,13 @@ class ProgramDisbursementService
         return $disbursement->load([
             'campaign:id,name', 'organizationUnit:id,name', 'currentTierOrganizationUnit:id,name',
             'asnafCategory:id,name', 'fundSource:id,name', 'distributionType:id,name',
-            'submittedBy:id,name', 'disbursedBy:id,name',
+            // withTrashed hanya untuk tampilan (§25 D-10): relasi di model sengaja tidak
+            // withTrashed supaya Notifikasi tidak terkirim ke Akun Terhapus.
+            'submittedBy' => fn ($query) => $query->withTrashed()->select('id', 'name', 'deleted_at'),
+            'disbursedBy' => fn ($query) => $query->withTrashed()->select('id', 'name', 'deleted_at'),
             'approvals' => fn ($query) => $query->orderBy('tier_order')->orderBy('id'),
-            'approvals.approver:id,name', 'approvals.organizationUnit:id,name',
+            'approvals.approver' => fn ($query) => $query->withTrashed()->select('id', 'name', 'deleted_at'),
+            'approvals.organizationUnit:id,name',
         ])->loadExists(['approvals as awaiting_current_user' => fn (Builder $query) => $this->awaitingUser($query, $user)]);
     }
 
@@ -140,7 +144,7 @@ class ProgramDisbursementService
             unset($changes['updated_at']);
 
             if (! empty($changes)) {
-                $old = array_intersect_key($locked->getOriginal(), $changes);
+                $old = array_intersect_key($locked->getPrevious(), $changes);
                 $this->auditService->log(
                     'program_disbursement.updated', $locked, $old, $changes,
                     organizationUnitId: $locked->organization_unit_id,
@@ -152,7 +156,7 @@ class ProgramDisbursementService
 
         if (! $updated) {
             throw new HttpResponseException(JsonApi::response(['errors' => [
-                JsonApi::error(409, 'Conflict', 'SPP hanya bisa diedit sebelum ada keputusan approver (BR-PRG-14).'),
+                JsonApi::error(409, 'Conflict', __('errors.disbursement.edit_locked')),
             ]], 409));
         }
 
@@ -179,7 +183,7 @@ class ProgramDisbursementService
 
         if ($unitIds->isEmpty()) {
             throw ValidationException::withMessages([
-                $pointer => 'Anda belum memiliki unit organisasi aktif, sehingga tidak bisa mengajukan SPP.',
+                $pointer => __('errors.disbursement.no_unit'),
             ]);
         }
 
@@ -189,13 +193,13 @@ class ProgramDisbursementService
             }
 
             throw ValidationException::withMessages([
-                $pointer => 'Pilih unit organisasi pengaju (Anda terdaftar di lebih dari satu unit).',
+                $pointer => __('errors.disbursement.choose_unit'),
             ]);
         }
 
         if (! $unitIds->contains((int) $requested)) {
             throw ValidationException::withMessages([
-                $pointer => 'Unit pengaju harus salah satu unit organisasi Anda sendiri.',
+                $pointer => __('errors.disbursement.unit_not_owned'),
             ]);
         }
 

@@ -109,7 +109,7 @@ class ProgramService
             unset($changes['updated_at']);
 
             if (! empty($changes)) {
-                $old = array_intersect_key($program->getOriginal(), $changes);
+                $old = array_intersect_key($program->getPrevious(), $changes);
                 $this->auditService->log('program.updated', $program, $old, $changes);
             }
 

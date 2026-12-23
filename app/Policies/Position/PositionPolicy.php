@@ -14,7 +14,7 @@ class PositionPolicy
 
     public function viewAny(User $user): bool
     {
-        return $user->hasPermissionTo('position.view', self::GUARD);
+        return $user->checkPermissionTo('position.view', self::GUARD);
     }
 
     public function view(User $user): bool

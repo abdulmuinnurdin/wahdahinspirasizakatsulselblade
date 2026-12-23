@@ -4,6 +4,7 @@ namespace App\Models\OrganizationUnit;
 
 use App\Http\Services\FileUploadService;
 use App\Models\City\City;
+use App\Models\Concerns\InvalidatesAccessScopeCache;
 use App\Models\Country\Country;
 use App\Models\OrganizationUnitClosure\OrganizationUnitClosure;
 use App\Models\Outlet\Outlet;
@@ -20,7 +21,7 @@ use Illuminate\Support\Facades\App;
 class OrganizationUnit extends Model
 {
     /** @use HasFactory<OrganizationUnitFactory> */
-    use HasFactory;
+    use HasFactory, InvalidatesAccessScopeCache;
 
     /**
      * Hapus file logo fisik saat unit dihapus, supaya tidak jadi orphan di disk
@@ -63,6 +64,14 @@ class OrganizationUnit extends Model
 
     /** unit_type yang boleh dibuat tanpa parent (root) — BR-ORG-01/11. */
     public const ROOT_ALLOWED_TYPES = [self::TYPE_GLOBAL, self::TYPE_COUNTRY];
+
+    /** Label unit_type sesuai locale aktif, untuk pesan error/tampilan (msd-laravel-i18n). */
+    public static function unitTypeLabel(string $unitType): string
+    {
+        $key = "master-data.organization_units.unit_types.{$unitType}";
+
+        return trans()->has($key) ? __($key) : $unitType;
+    }
 
     protected function casts(): array
     {

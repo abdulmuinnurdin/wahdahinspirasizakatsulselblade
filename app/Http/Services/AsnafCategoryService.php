@@ -2,6 +2,7 @@
 
 namespace App\Http\Services;
 
+use App\Http\Services\Concerns\AuditsMasterDataChanges;
 use App\Http\Services\Concerns\CachesMasterDataList;
 use App\Models\AsnafCategory\AsnafCategory;
 use App\Support\TraceId;
@@ -10,6 +11,7 @@ use Illuminate\Support\Facades\Log;
 
 class AsnafCategoryService
 {
+    use AuditsMasterDataChanges;
     use CachesMasterDataList;
 
     /**
@@ -22,9 +24,14 @@ class AsnafCategoryService
      */
     protected $channelLog = 'frontend';
 
-    protected function masterDataCacheModule(): string
+    protected function masterDataAuditEntity(): string
     {
-        return 'asnaf_categories';
+        return 'asnaf_category';
+    }
+
+    protected function masterDataCacheModel(): string
+    {
+        return AsnafCategory::class;
     }
 
     /** @param array{is_active?: bool|null, search?: string|null} $filters */
@@ -54,7 +61,7 @@ class AsnafCategoryService
     {
         $traceId = TraceId::current();
 
-        $asnafCategory = AsnafCategory::query()->create($attributes);
+        $asnafCategory = $this->createAudited(fn () => AsnafCategory::query()->create($attributes));
 
         Log::channel($this->channelLog)->info(
             $this->headerLog.'CREATE => '.$traceId.' => create : SUCCESS',
@@ -68,7 +75,7 @@ class AsnafCategoryService
     {
         $traceId = TraceId::current();
 
-        $asnafCategory->update($attributes);
+        $this->updateAudited($asnafCategory, $attributes);
 
         Log::channel($this->channelLog)->info(
             $this->headerLog.'UPDATE => '.$traceId.' => update : SUCCESS',
@@ -92,7 +99,7 @@ class AsnafCategoryService
     {
         $traceId = TraceId::current();
 
-        $asnafCategory->update(['is_active' => $isActive]);
+        $this->setActiveAudited($asnafCategory, $isActive);
 
         Log::channel($this->channelLog)->info(
             $this->headerLog.($isActive ? 'ACTIVATE' : 'DEACTIVATE').' => '.$traceId.' => setActive : SUCCESS',

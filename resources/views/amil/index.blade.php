@@ -36,8 +36,10 @@
 @section('content')
     <div class="row m-b-15">
         <div class="col-sm-12 text-left">
+            @can('create', App\Models\Amil\Amil::class)
             <a href="{{ route('amil.create') }}" class="btn btn-success"><i
                     class="fa fa-plus-circle m-r-5"></i>{{ __('amil.add_button') }}</a>
+            @endcan
         </div>
     </div>
 
@@ -142,7 +144,9 @@
             var MEDIA_TYPE = 'application/vnd.api+json';
             var PAGE_SIZE = {{ (int) $pageSize }};
             var csrfToken = $('meta[name="csrf-token"]').attr('content');
-            var DETAIL_BASE_URL = '{{ url('/amil') }}';
+            // msd-laravel-url §2.6: link halaman dibangun dari attributes.url_key, bukan resource.id.
+            var SHOW_URL_TEMPLATE = '{{ route('amil.show', ['amil' => '__KEY__']) }}';
+            var EDIT_URL_TEMPLATE = '{{ route('amil.edit', ['amil' => '__KEY__']) }}';
 
             var I18N = @json($i18n);
 
@@ -214,12 +218,13 @@
                             .text(isMembershipActive ? I18N.active : I18N.inactive)
                         )
                     );
+                    var urlKey = encodeURIComponent(attrs.url_key);
                     var $actions = $('<td>').append(
                         $('<a>').addClass('btn btn-xs btn-info m-r-5')
-                        .attr('href', DETAIL_BASE_URL + '/' + resource.id)
+                        .attr('href', SHOW_URL_TEMPLATE.replace('__KEY__', urlKey))
                         .html('<i class="fa fa-eye m-r-5"></i>' + I18N.detailLabel),
                         $('<a>').addClass('btn btn-xs btn-warning m-r-5')
-                        .attr('href', DETAIL_BASE_URL + '/' + resource.id + '/edit')
+                        .attr('href', EDIT_URL_TEMPLATE.replace('__KEY__', urlKey))
                         .html('<i class="fa fa-edit m-r-5"></i>' + I18N.editLabel)
                     );
 

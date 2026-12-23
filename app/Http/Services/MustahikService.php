@@ -156,7 +156,7 @@ class MustahikService
             unset($changes['updated_at']);
 
             if (! empty($changes)) {
-                $old = array_intersect_key($mustahik->getOriginal(), $changes);
+                $old = array_intersect_key($mustahik->getPrevious(), $changes);
                 $this->auditService->log('mustahik.updated', $mustahik, $old, $changes);
             }
 
@@ -264,13 +264,13 @@ class MustahikService
 
         if ($outlet === null) {
             throw ValidationException::withMessages([
-                'data.attributes.outlet_id' => ['Gerai tidak ditemukan.'],
+                'data.attributes.outlet_id' => [__('errors.location.outlet_not_found')],
             ]);
         }
 
         if ((int) $outlet->city_id !== (int) ($attributes['city_id'] ?? null)) {
             throw ValidationException::withMessages([
-                'data.attributes.city_id' => ['Kota harus sesuai dengan Gerai yang dipilih.'],
+                'data.attributes.city_id' => [__('errors.location.city_mismatch')],
             ]);
         }
 
@@ -278,7 +278,7 @@ class MustahikService
 
         if ((int) $city->province_id !== (int) ($attributes['province_id'] ?? null)) {
             throw ValidationException::withMessages([
-                'data.attributes.province_id' => ['Provinsi harus sesuai dengan Kota yang dipilih.'],
+                'data.attributes.province_id' => [__('errors.location.province_mismatch')],
             ]);
         }
 
@@ -286,7 +286,7 @@ class MustahikService
 
         if ((int) $province->country_id !== (int) ($attributes['country_id'] ?? null)) {
             throw ValidationException::withMessages([
-                'data.attributes.country_id' => ['Negara harus sesuai dengan Provinsi yang dipilih.'],
+                'data.attributes.country_id' => [__('errors.location.country_mismatch')],
             ]);
         }
     }

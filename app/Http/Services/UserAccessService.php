@@ -63,7 +63,7 @@ class UserAccessService
 
         if (! $this->accessService->canGrantAccessLevel($actingUser, $accessLevel->id, $organizationUnitId)) {
             throw new AuthorizationException(
-                'Anda tidak dapat memberi access scope di luar scope yang Anda miliki sendiri.'
+                __('errors.user_access.outside_own_scope')
             );
         }
 
@@ -139,7 +139,7 @@ class UserAccessService
         if ($accessLevel->code === AccessLevel::ALL) {
             if ($organizationUnitId !== null) {
                 throw ValidationException::withMessages([
-                    'data.attributes.organization_unit_id' => 'Access level ALL tidak boleh menyertakan organization_unit_id (BR-ACC-04).',
+                    'data.attributes.organization_unit_id' => __('errors.user_access.all_level_without_unit'),
                 ]);
             }
 
@@ -148,7 +148,7 @@ class UserAccessService
 
         if ($organizationUnitId === null) {
             throw ValidationException::withMessages([
-                'data.attributes.organization_unit_id' => 'organization_unit_id wajib diisi untuk access level ini.',
+                'data.attributes.organization_unit_id' => __('errors.user_access.unit_required'),
             ]);
         }
 
@@ -158,7 +158,10 @@ class UserAccessService
 
         if ($unit === null || ! in_array($unit->unit_type, $allowedTypes, true)) {
             throw ValidationException::withMessages([
-                'data.attributes.organization_unit_id' => 'Unit organisasi harus bertipe ['.implode(', ', $allowedTypes)."] untuk access level {$accessLevel->code}.",
+                'data.attributes.organization_unit_id' => __('errors.user_access.unit_type_invalid', [
+                    'types' => implode(', ', array_map([OrganizationUnit::class, 'unitTypeLabel'], $allowedTypes)),
+                    'level' => $accessLevel->name,
+                ]),
             ]);
         }
     }

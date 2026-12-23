@@ -3,6 +3,7 @@
 namespace App\Actions\Auth\TwoFactor;
 
 use App\Http\Services\AuditService;
+use App\Http\Services\AuthActivityRecorder;
 use App\Models\User;
 use App\Support\TraceId;
 use App\Support\TwoFactor\TotpCodeVerifier;
@@ -25,6 +26,7 @@ final class VerifyTwoFactorChallengeAction
     public function __construct(
         private readonly TotpCodeVerifier $totpCodeVerifier,
         private readonly AuditService $auditService,
+        private readonly AuthActivityRecorder $authActivityRecorder,
     ) {}
 
     /** @return array{ok: bool, reason: ?string, user: ?User, remember: bool, device_name: ?string} */
@@ -40,13 +42,13 @@ final class VerifyTwoFactorChallengeAction
                 ['trace_id' => $traceId, 'context' => $context]
             );
 
-            return $this->failure('challenge_invalid');
+            return $this->failure('challenge_invalid', null);
         }
 
         if (Carbon::parse($payload['expires_at'])->isPast()) {
             Cache::forget($cacheKey);
 
-            return $this->failure('challenge_expired');
+            return $this->failure('challenge_expired', User::query()->find($payload['user_id']));
         }
 
         $user = User::query()->find($payload['user_id']);
@@ -60,7 +62,7 @@ final class VerifyTwoFactorChallengeAction
                 ['trace_id' => $traceId, 'user_id' => $payload['user_id']]
             );
 
-            return $this->failure('challenge_invalid');
+            return $this->failure('challenge_invalid', $user);
         }
 
         $verified = $recoveryCode !== null
@@ -77,6 +79,9 @@ final class VerifyTwoFactorChallengeAction
             $this->headerLog.'HANDLE => '.$traceId.' => verifyChallenge : SUCCESS',
             ['trace_id' => $traceId, 'user_id' => $user->id, 'via_recovery_code' => $recoveryCode !== null]
         );
+
+        // Login sukses sendiri dicatat pemanggil setelah session/token benar-benar terbit.
+        $this->authActivityRecorder->twoFactorSucceeded($user, $recoveryCode !== null);
 
         return [
             'ok' => true,
@@ -143,18 +148,20 @@ final class VerifyTwoFactorChallengeAction
                 ['trace_id' => $traceId, 'user_id' => $user->id]
             );
 
-            return $this->failure('max_attempts_reached');
+            return $this->failure('max_attempts_reached', $user);
         }
 
         $remainingSeconds = max(Carbon::parse($payload['expires_at'])->diffInSeconds(now(), false) * -1, 1);
         Cache::put($cacheKey, $payload, now()->addSeconds($remainingSeconds));
 
-        return $this->failure('code_invalid');
+        return $this->failure('code_invalid', $user);
     }
 
     /** @return array{ok: bool, reason: ?string, user: ?User, remember: bool, device_name: ?string} */
-    private function failure(string $reason): array
+    private function failure(string $reason, ?User $user): array
     {
+        $this->authActivityRecorder->twoFactorFailed($user, $reason);
+
         return ['ok' => false, 'reason' => $reason, 'user' => null, 'remember' => false, 'device_name' => null];
     }
 }
