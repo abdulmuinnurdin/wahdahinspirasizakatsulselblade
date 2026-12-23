@@ -124,6 +124,9 @@
         <div class="col-md-6 m-b-10 text-right">
             <button type="button" class="btn btn-sm btn-primary" id="{{ $prefix }}-apply"><i class="fa fa-search m-r-5"></i>{{ __('common.search_label') }}</button>
             <button type="button" class="btn btn-sm btn-default" id="{{ $prefix }}-reset"><i class="fa fa-times m-r-5"></i>{{ __('common.reset_filter_label') }}</button>
+            @if ($exportable)
+            <x-penghimpunan.export-button :id="$prefix.'-export'" route="penghimpunan.export.transactions" :model="App\Models\DonationTransaction\DonationTransaction::class" />
+            @endif
         </div>
     </div>
 
@@ -263,6 +266,8 @@
             }
 
             $('#' + prefix + '-apply').on('click', apply);
+            // Tombol Export Excel (jika dirender) memakai filter yang sama dengan tabel & ringkasan.
+            if (window.PenghimpunanExport) { PenghimpunanExport.bind(prefix + '-export', queryString); }
             $('#' + prefix + '-search').on('keypress', function (e) { if (e.which === 13) { apply(); } });
             $('#' + prefix + '-reset').on('click', function () {
                 $root.find('[data-filter]').val('');

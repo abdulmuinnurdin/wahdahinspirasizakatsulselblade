@@ -46,7 +46,7 @@ $i18n = [
             </div>
             <div class="panel-body">
                 {{-- Filter + ringkasan bersama FR-PHM-08; halaman ini hanya Transaksi Program. --}}
-                <x-penghimpunan.transaction-filters prefix="trx" :fixed="['source' => 'program']" />
+                <x-penghimpunan.transaction-filters prefix="trx" :fixed="['source' => 'program']" :exportable="true" />
 
                 <hr>
 

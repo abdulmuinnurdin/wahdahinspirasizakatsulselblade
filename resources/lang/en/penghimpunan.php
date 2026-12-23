@@ -372,6 +372,11 @@ return [
     // Fundraising Excel exports (.prd/feature/22-penghimpunan-transaksi.md §15 CR-E-01..05).
     'exports' => [
         'button_label' => 'Export Excel',
+        'exporting' => 'Exporting...',
+        'export_success' => 'Excel file downloaded.',
+        'export_failed' => 'Failed to export the data.',
+        'export_forbidden' => 'You are not allowed to export this data.',
+        'export_too_many' => 'Too many export requests. Try again in a minute.',
         'yes' => 'Yes',
         'no' => 'No',
         'source_program' => 'Program Transaction',

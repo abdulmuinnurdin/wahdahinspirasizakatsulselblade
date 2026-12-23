@@ -34,6 +34,7 @@ class TransactionFilters extends Component
      * @param  string  $prefix  prefix id elemen, unik per halaman
      * @param  array<string, string|int>  $fixed  filter yang selalu dikirim dan tidak bisa diubah user
      * @param  array<int, string>  $hide  kunci filter yang disembunyikan
+     * @param  bool  $exportable  tampilkan tombol Export Excel (PRD 22 §15 CR-E-01) untuk pemegang izin export
      */
     public function __construct(
         Request $request,
@@ -42,6 +43,7 @@ class TransactionFilters extends Component
         public array $fixed = [],
         public array $hide = [],
         public bool $showSummary = true,
+        public bool $exportable = false,
     ) {
         $this->options = $service->filterOptions($request->user());
         // Filter yang sudah dikunci tidak perlu dipilih lagi.

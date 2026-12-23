@@ -11,6 +11,7 @@ use App\Models\PickupSchedule\PickupSchedule;
 use App\Models\User;
 use App\Models\UserActivityLog\UserActivityLog;
 use App\Models\ZiscoContainer\ZiscoContainer;
+use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 use Illuminate\Testing\TestResponse;
@@ -37,6 +38,7 @@ class PenghimpunanExportTest extends TestCase
         parent::setUp();
 
         $this->travelTo(Carbon::parse('2026-12-22 10:00:00'));
+        $this->seed(RolesAndPermissionsSeeder::class);
         $this->buildPenghimpunanUnits();
         $this->exporter = $this->unitUser($this->units['outletA'], self::EXPORTER);
     }
@@ -293,5 +295,60 @@ class PenghimpunanExportTest extends TestCase
         $this->assertSame(__('penghimpunan.pickup_schedules.status_overdue'), $overdueRow[7]);
         $this->assertSame(__('penghimpunan.pickup_schedules.status_postponed'), $postponedRow[7]);
         $this->assertSame(__(PickupSchedule::SYSTEM_REASONS[ZiscoContainer::STATUS_WITHDRAWN]), $postponedRow[10]);
+    }
+
+    /* ---------- Tombol di halaman ---------- */
+
+    /** @return array<string, string> label halaman => URL */
+    private function exportPages(): array
+    {
+        $pundi = $this->containerIn('outletA');
+
+        return [
+            'program' => route('penghimpunan.program-transactions.index'),
+            'pundi list' => route('penghimpunan.pundi.index'),
+            'kotak list' => route('penghimpunan.kotak-amal.index'),
+            'schedules' => route('penghimpunan.pickup-schedules.index'),
+            'pundi history' => route('penghimpunan.pundi.show', ['ziscoContainer' => $pundi->encryptedRouteKey()]),
+            'donatur history' => route('donatur.show', ['donatur' => $pundi->donatur->encryptedRouteKey()]),
+        ];
+    }
+
+    public function test_export_button_is_shown_on_every_export_page_for_exporters(): void
+    {
+        $user = $this->unitUser($this->units['outletA'], [...self::EXPORTER, 'donatur.view']);
+        $expected = [
+            'program' => route('penghimpunan.export.transactions'),
+            'pundi list' => route('penghimpunan.export.pundi'),
+            'kotak list' => route('penghimpunan.export.kotak-amal'),
+            'schedules' => route('penghimpunan.export.pickup-schedules'),
+            'pundi history' => route('penghimpunan.export.transactions'),
+            'donatur history' => route('penghimpunan.export.transactions'),
+        ];
+
+        foreach ($this->exportPages() as $page => $url) {
+            $this->actingAs($user)->get($url)->assertOk()
+                ->assertSee('fa-file-excel-o', false)
+                ->assertSee('data-url="'.$expected[$page].'"', false);
+        }
+    }
+
+    public function test_export_button_is_hidden_without_export_permission(): void
+    {
+        $viewer = $this->unitUser($this->units['outletA'], [
+            'donation-transaction.view', 'zisco-container.view', 'pickup-schedule.view', 'donatur.view',
+        ]);
+
+        foreach ($this->exportPages() as $url) {
+            $this->actingAs($viewer)->get($url)->assertOk()->assertDontSee('fa-file-excel-o', false);
+        }
+    }
+
+    public function test_verification_queue_has_no_export_button(): void
+    {
+        $user = $this->unitUser($this->units['outletA'], [...self::EXPORTER, 'donation-transaction.verify']);
+
+        $this->actingAs($user)->get(route('penghimpunan.verifications.index'))->assertOk()
+            ->assertDontSee('fa-file-excel-o', false);
     }
 }

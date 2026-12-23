@@ -188,7 +188,7 @@ konsisten dengan amil/show.blade.php. --}}
 
                     {{-- Filter + ringkasan bersama FR-PHM-08 dengan Donatur terkunci. Transaksi Kotak
 Amal punya donatur_id kosong (BR-PHM-16), jadi otomatis tidak ikut. --}}
-                    <x-penghimpunan.transaction-filters prefix="dnt" :fixed="['donatur_id' => $donatur->id]" />
+                    <x-penghimpunan.transaction-filters prefix="dnt" :fixed="['donatur_id' => $donatur->id]" :exportable="true" />
 
                     <hr>
 

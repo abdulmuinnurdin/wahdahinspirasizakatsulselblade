@@ -372,6 +372,11 @@ return [
     // Export Excel Penghimpunan (.prd/feature/22-penghimpunan-transaksi.md §15 CR-E-01..05).
     'exports' => [
         'button_label' => 'Export Excel',
+        'exporting' => 'Mengekspor...',
+        'export_success' => 'File Excel berhasil diunduh.',
+        'export_failed' => 'Gagal mengekspor data.',
+        'export_forbidden' => 'Anda tidak memiliki izin untuk mengekspor data ini.',
+        'export_too_many' => 'Terlalu banyak permintaan export. Coba lagi dalam satu menit.',
         'yes' => 'Ya',
         'no' => 'Tidak',
         'source_program' => 'Transaksi Program',
