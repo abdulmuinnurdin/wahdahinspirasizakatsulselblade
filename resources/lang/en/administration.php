@@ -112,6 +112,7 @@ return [
             'file_viewed' => 'Viewed file :file',
             'file_downloaded' => 'Downloaded file :file',
             'audit_exported' => 'Exported Audit Trail data',
+            'penghimpunan_exported' => 'Exported :menu data',
             'access_denied' => 'Access denied to :target',
         ],
         'actions' => [

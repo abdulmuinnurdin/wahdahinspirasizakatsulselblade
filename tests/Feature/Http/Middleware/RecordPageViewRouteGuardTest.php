@@ -33,6 +33,11 @@ class RecordPageViewRouteGuardTest extends TestCase
         // Export Excel Audit Trail (file xlsx, bukan halaman); dicatat sebagai `audit.exported` (§25 D-07).
         'administration.audit-logs.export.activities',
         'administration.audit-logs.export.changes',
+        // Export Excel Penghimpunan (file xlsx); dicatat sebagai `penghimpunan.exported` (PRD 22 §15 CR-E-05).
+        'penghimpunan.export.transactions',
+        'penghimpunan.export.pundi',
+        'penghimpunan.export.kotak-amal',
+        'penghimpunan.export.pickup-schedules',
     ];
 
     /** @return array<string, RoutingRoute> */

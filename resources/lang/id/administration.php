@@ -112,6 +112,7 @@ return [
             'file_viewed' => 'Melihat file :file',
             'file_downloaded' => 'Mengunduh file :file',
             'audit_exported' => 'Mengekspor data Audit Trail',
+            'penghimpunan_exported' => 'Mengekspor data :menu',
             'access_denied' => 'Akses ditolak ke :target',
         ],
         'actions' => [

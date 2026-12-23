@@ -251,5 +251,13 @@ class AppServiceProvider extends ServiceProvider
                 config('rate-limit.audit_export.max_attempts'),
             )->by($request->user()?->id ?: $request->ip());
         });
+
+        // Export Excel Penghimpunan (PRD 22 §15 CR-E-02): sinkron, jadi dibatasi per user.
+        RateLimiter::for('penghimpunan-export', function (Request $request) {
+            return Limit::perMinutes(
+                config('rate-limit.penghimpunan_export.decay_minutes'),
+                config('rate-limit.penghimpunan_export.max_attempts'),
+            )->by($request->user()?->id ?: $request->ip());
+        });
     }
 }
