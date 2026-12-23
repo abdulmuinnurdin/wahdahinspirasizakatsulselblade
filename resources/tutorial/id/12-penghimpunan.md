@@ -84,7 +84,7 @@ nama pencatat sebagai penerima.
 - Transaksi **Dibatalkan** tidak bisa dicetak kwitansinya, dan tombolnya disembunyikan.
 - Transaksi bertanda **Hamba Allah** selalu mencetak "Hamba Allah", tanpa nama Donatur.
 - Kwitansi selalu berbahasa Indonesia, apa pun bahasa yang Anda pilih.
-- Setiap unduhan kwitansi tercatat di Audit Trail.
+- Setiap unduhan kwitansi tercatat di Jejak Audit.
 
 ## 3. Pengajuan Batal
 
