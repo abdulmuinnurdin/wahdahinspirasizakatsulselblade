@@ -12,6 +12,7 @@ use Illuminate\Http\Request;
 /** Halaman gabungan "SPP & Approval" (FR-PRG-05) dengan tab status. */
 class ProgramDisbursementController extends Controller
 {
+    /** Halaman SPP. Pilihan unit pengaju dibatasi pada unit milik user login. */
     public function index(Request $request, ProgramDisbursementService $service): View
     {
         $this->authorize('viewAny', ProgramDisbursement::class);

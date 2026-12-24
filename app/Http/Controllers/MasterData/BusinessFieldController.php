@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\BusinessField\BusinessField;
 use Illuminate\Contracts\View\View;
 
+/** Halaman Blade daftar bidang usaha. Data tabelnya dimuat browser lewat API. */
 class BusinessFieldController extends Controller
 {
     public function index(): View

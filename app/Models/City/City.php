@@ -13,6 +13,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
+/** Master data Kota/Kabupaten, di bawah Provinsi. */
 #[Fillable(['province_id', 'code', 'name', 'is_active'])]
 class City extends Model implements GlobalMasterData
 {

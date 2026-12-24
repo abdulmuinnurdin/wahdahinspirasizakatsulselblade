@@ -18,6 +18,10 @@ trait HasEncryptedRouteBinding
         return EncryptedId::encode($this->getKey());
     }
 
+    /**
+     * Untuk binding `{model:encrypted}`, mendekripsi token di URL menjadi ID. Token rusak
+     * menghasilkan 404.
+     */
     public function resolveRouteBinding($value, $field = null)
     {
         if ($field !== 'encrypted') {

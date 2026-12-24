@@ -5,8 +5,10 @@ namespace App\JsonApi\Serializers;
 use App\Models\UserAccess\UserAccess;
 use App\Support\ApiFormat;
 
+/** Mengubah access scope user menjadi resource JSON:API bertipe `user-accesses`. */
 final class UserAccessSerializer
 {
+    /** Bentuk JSON:API satu access scope user. */
     public static function resource(UserAccess $userAccess): array
     {
         return [

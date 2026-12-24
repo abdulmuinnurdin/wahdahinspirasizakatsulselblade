@@ -14,6 +14,7 @@ use Illuminate\Http\Request;
 /** Manajemen User (menu "Access -> User"). */
 class UserController extends Controller
 {
+    /** Daftar user (paginate). Filter: `search`. */
     public function index(Request $request, UserService $service)
     {
         $this->authorize('viewAny', User::class);
@@ -43,6 +44,7 @@ class UserController extends Controller
         ));
     }
 
+    /** Membuat user baru. Balas 201 beserta header Location. */
     public function store(StoreUserRequest $request, UserService $service)
     {
         $this->authorize('create', User::class);

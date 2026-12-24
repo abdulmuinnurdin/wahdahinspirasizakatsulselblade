@@ -10,6 +10,10 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+/**
+ * Hubungan kerja (kontrak) Amil, terpisah dari keanggotaan dan penempatan. `ends_at` dipakai
+ * reminder kedaluwarsa.
+ */
 #[Fillable(['amil_id', 'employment_type_id', 'status', 'starts_at', 'ends_at', 'contract_number', 'notes'])]
 class AmilEmployment extends Model
 {

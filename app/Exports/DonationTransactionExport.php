@@ -26,7 +26,12 @@ class DonationTransactionExport implements FromQuery, WithCustomValueBinder, Wit
     /** @param  array<string, mixed>  $filters  sudah dinormalisasi ParsesDonationTransactionFilters */
     public function __construct(private User $viewer, private array $filters) {}
 
-    /** @return Builder<DonationTransaction> */
+    /**
+     * Memakai query dan scope unit yang sama dengan halaman list, jadi isi file sama dengan yang
+     * boleh dilihat user.
+     *
+     * @return Builder<DonationTransaction>
+     */
     public function query(): Builder
     {
         return app(DonationTransactionService::class)->filteredQuery($this->viewer, $this->filters)
@@ -58,6 +63,8 @@ class DonationTransactionExport implements FromQuery, WithCustomValueBinder, Wit
     }
 
     /**
+     * Satu baris Excel per transaksi. Urutan kolomnya harus sama dengan headings().
+     *
      * @param  DonationTransaction  $transaction
      * @return list<string|float>
      */

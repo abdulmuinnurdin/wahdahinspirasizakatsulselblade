@@ -4,6 +4,7 @@ namespace App\JsonApi\Serializers;
 
 use App\Models\AsnafCategory\AsnafCategory;
 
+/** Mengubah kategori asnaf menjadi resource JSON:API bertipe `asnaf-categories`. */
 final class AsnafCategorySerializer
 {
     public static function resource(AsnafCategory $asnafCategory): array

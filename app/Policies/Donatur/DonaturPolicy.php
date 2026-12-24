@@ -58,6 +58,7 @@ class DonaturPolicy
             && $this->canAccessOutlet($user, $donatur->outlet_id);
     }
 
+    /** Mengecek scope lewat Organization Unit yang mewakili Gerai. Gerai tanpa unit selalu ditolak. */
     private function canAccessOutlet(User $user, int $outletId): bool
     {
         $organizationUnitId = OrganizationUnit::query()

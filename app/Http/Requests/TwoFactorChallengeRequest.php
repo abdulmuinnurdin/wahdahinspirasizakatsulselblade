@@ -4,6 +4,7 @@ namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 
+/** Validasi form 2FA saat login web: wajib kode atau recovery code. */
 class TwoFactorChallengeRequest extends FormRequest
 {
     public function authorize(): bool

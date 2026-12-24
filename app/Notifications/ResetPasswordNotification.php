@@ -6,6 +6,7 @@ use Illuminate\Bus\Queueable;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
+/** Email berisi link reset password. */
 class ResetPasswordNotification extends Notification
 {
     use Queueable;
@@ -17,6 +18,7 @@ class ResetPasswordNotification extends Notification
         return ['mail'];
     }
 
+    /** Email berisi link reset beserta masa berlakunya. */
     public function toMail($notifiable): MailMessage
     {
         $url = url(route('password.reset', [

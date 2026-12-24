@@ -17,6 +17,10 @@ final class EmailHash
 {
     private static bool $missingKeyReported = false;
 
+    /**
+     * HMAC email yang sudah dinormalisasi, atau null kalau email kosong atau AUDIT_HASH_KEY belum
+     * diisi.
+     */
     public static function make(?string $email): ?string
     {
         $normalized = self::normalize($email);
@@ -43,6 +47,7 @@ final class EmailHash
         return $normalized === '' ? null : $normalized;
     }
 
+    /** Mencatat AUDIT_HASH_KEY yang kosong, cukup sekali per proses. */
     private static function reportMissingKey(): void
     {
         if (self::$missingKeyReported) {

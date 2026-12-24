@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Amil\Amil;
 use Illuminate\Contracts\View\View;
 
+/** Halaman Blade Amil: daftar, tambah, detail, dan edit. */
 class AmilController extends Controller
 {
     public function index(): View

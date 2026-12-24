@@ -14,6 +14,7 @@ use App\JsonApi\Serializers\AuditLogSerializer;
  */
 class AuditLogController extends Controller
 {
+    /** Daftar Perubahan Data (Audit Trail) (paginate). */
     public function index(ListAuditLogsRequest $request, AuditLogService $service)
     {
         $size = min(

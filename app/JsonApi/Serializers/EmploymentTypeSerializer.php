@@ -4,8 +4,10 @@ namespace App\JsonApi\Serializers;
 
 use App\Models\EmploymentType\EmploymentType;
 
+/** Mengubah jenis hubungan kerja menjadi resource JSON:API bertipe `employment-types`. */
 final class EmploymentTypeSerializer
 {
+    /** Bentuk JSON:API satu jenis hubungan kerja. */
     public static function resource(EmploymentType $employmentType): array
     {
         return [

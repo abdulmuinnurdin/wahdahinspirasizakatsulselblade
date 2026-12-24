@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Api;
 
+/** Validasi payload JSON:API untuk menyelesaikan login 2FA. */
 class TwoFactorChallengeRequest extends JsonApiFormRequest
 {
     protected function type(): string

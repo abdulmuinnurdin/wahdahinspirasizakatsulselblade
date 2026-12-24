@@ -13,6 +13,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
+/** Master data Provinsi, di bawah Negara. */
 #[Fillable(['country_id', 'code', 'name', 'is_active'])]
 class Province extends Model implements GlobalMasterData
 {

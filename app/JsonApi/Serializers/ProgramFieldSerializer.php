@@ -4,6 +4,7 @@ namespace App\JsonApi\Serializers;
 
 use App\Models\ProgramField\ProgramField;
 
+/** Mengubah bidang Program menjadi resource JSON:API bertipe `program-fields`. */
 final class ProgramFieldSerializer
 {
     public static function resource(ProgramField $programField): array

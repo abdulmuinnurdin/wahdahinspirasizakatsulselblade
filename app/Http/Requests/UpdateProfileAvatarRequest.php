@@ -4,6 +4,7 @@ namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 
+/** Validasi unggahan avatar di halaman profil. */
 class UpdateProfileAvatarRequest extends FormRequest
 {
     public function authorize(): bool

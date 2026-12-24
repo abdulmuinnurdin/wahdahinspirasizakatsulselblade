@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Api;
 
+/** Validasi payload JSON:API untuk mengubah alamat Amil. */
 class UpdateAmilAddressRequest extends JsonApiFormRequest
 {
     protected function type(): string

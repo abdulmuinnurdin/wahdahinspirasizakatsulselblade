@@ -6,6 +6,7 @@ use App\Models\AmilAttendance\AmilAttendance;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
+/** Validasi pencatatan ketidakhadiran: status izin, sakit, atau alpha. */
 class RecordNonAttendanceRequest extends FormRequest
 {
     public function authorize(): bool

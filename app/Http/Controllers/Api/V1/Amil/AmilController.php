@@ -15,6 +15,10 @@ use Illuminate\Http\Request;
 /** Profil Amil inti (docs/prd/feature/05-amil-profile-personal-data.md). */
 class AmilController extends Controller
 {
+    /**
+     * Daftar Amil (paginate). Filter: `search`, `country_id`, `province_id`, `city_id`,
+     * `outlet_id`.
+     */
     public function index(Request $request, AmilService $service)
     {
         $this->authorize('viewAny', Amil::class);
@@ -56,6 +60,7 @@ class AmilController extends Controller
         return JsonApi::response(JsonApi::document(['code' => $service->suggestCode($codeGenerator)]));
     }
 
+    /** Membuat Amil baru. Balas 201 beserta header Location. */
     public function store(StoreAmilRequest $request, AmilService $service)
     {
         $this->authorize('create', Amil::class);

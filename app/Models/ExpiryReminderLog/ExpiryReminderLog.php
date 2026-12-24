@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
+/** Catatan reminder kedaluwarsa yang sudah terkirim, supaya satu data tidak diingatkan dua kali. */
 #[Fillable(['source_type', 'source_id', 'reminded_at'])]
 class ExpiryReminderLog extends Model
 {

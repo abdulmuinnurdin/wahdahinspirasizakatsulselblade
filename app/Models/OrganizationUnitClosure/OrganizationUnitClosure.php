@@ -10,6 +10,10 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+/**
+ * Closure table unit: semua pasangan leluhur-turunan beserta jaraknya. Dikelola
+ * OrganizationUnitService, jangan diubah langsung.
+ */
 #[Fillable(['ancestor_id', 'descendant_id', 'depth'])]
 class OrganizationUnitClosure extends Model
 {

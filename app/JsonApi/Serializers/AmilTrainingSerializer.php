@@ -5,8 +5,10 @@ namespace App\JsonApi\Serializers;
 use App\Models\AmilTraining\AmilTraining;
 use App\Support\ApiFormat;
 
+/** Mengubah pelatihan Amil menjadi resource JSON:API bertipe `amil-trainings`. */
 final class AmilTrainingSerializer
 {
+    /** Bentuk JSON:API satu pelatihan Amil. */
     public static function resource(AmilTraining $training): array
     {
         return [

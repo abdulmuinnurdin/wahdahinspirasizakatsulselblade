@@ -5,6 +5,7 @@ namespace App\Http\Requests\Api;
 use App\Models\Occupation\Occupation;
 use Illuminate\Validation\Validator;
 
+/** Validasi payload JSON:API untuk membuat Mustahik. */
 class StoreMustahikRequest extends JsonApiFormRequest
 {
     protected function type(): string
@@ -80,6 +81,7 @@ class StoreMustahikRequest extends JsonApiFormRequest
         ];
     }
 
+    /** Aturan yang butuh data lain: bidang usaha wajib untuk pekerjaan pengusaha. */
     public function withValidator(Validator $validator): void
     {
         // BR-MHK-08: business_field_id wajib kalau occupation dipilih bertipe pengusaha.

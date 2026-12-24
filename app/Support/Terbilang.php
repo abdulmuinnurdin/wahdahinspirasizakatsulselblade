@@ -38,6 +38,10 @@ class Terbilang
         return ucfirst($text);
     }
 
+    /**
+     * Mengeja bilangan secara rekursif. Nilai 0 menghasilkan string kosong supaya sisa bagi nol
+     * tidak ikut dieja.
+     */
     private static function words(int $number): string
     {
         $text = match (true) {

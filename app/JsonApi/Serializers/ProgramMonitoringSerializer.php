@@ -9,6 +9,10 @@ use App\Support\ApiFormat;
 /** Dashboard Monitoring Program (FR-PRG-10). Atribut `monitoring` diisi ProgramMonitoringService. */
 final class ProgramMonitoringSerializer
 {
+    /**
+     * Bentuk JSON:API monitoring satu Program. Atribut `monitoring` harus sudah diisi
+     * ProgramMonitoringService.
+     */
     public static function program(Program $program): array
     {
         return [
@@ -40,6 +44,10 @@ final class ProgramMonitoringSerializer
         ];
     }
 
+    /**
+     * Bentuk JSON:API monitoring satu Campaign. Atribut `monitoring` harus sudah diisi
+     * ProgramMonitoringService.
+     */
     public static function campaign(ProgramCampaign $campaign): array
     {
         return [
@@ -77,6 +85,7 @@ final class ProgramMonitoringSerializer
         ];
     }
 
+    /** Menambahkan versi `_formatted` (rupiah) untuk setiap angka berakhiran `_amount`. */
     private static function metrics(array $metrics): array
     {
         $attributes = [];

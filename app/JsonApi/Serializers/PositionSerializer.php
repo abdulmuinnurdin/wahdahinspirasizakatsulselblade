@@ -4,8 +4,10 @@ namespace App\JsonApi\Serializers;
 
 use App\Models\Position\Position;
 
+/** Mengubah jabatan menjadi resource JSON:API bertipe `positions`. */
 final class PositionSerializer
 {
+    /** Bentuk JSON:API satu jabatan. */
     public static function resource(Position $position): array
     {
         return [

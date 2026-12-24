@@ -27,6 +27,10 @@ class WhatsappChannel
 
     public function __construct(protected WhatsappGatewayContract $gateway) {}
 
+    /**
+     * Mengirim lewat gateway WhatsApp. Penerima tanpa nomor dilewati, dan error gateway dilempar
+     * ulang supaya queue mencoba lagi.
+     */
     public function send(object $notifiable, Notification $notification): void
     {
         // Notification queued membawa trace_id dari proses asal (msd-laravel-logging §4.2):

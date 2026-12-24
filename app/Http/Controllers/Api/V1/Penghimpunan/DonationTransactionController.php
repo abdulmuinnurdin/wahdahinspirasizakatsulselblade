@@ -23,6 +23,10 @@ class DonationTransactionController extends Controller
 {
     use ParsesDonationTransactionFilters;
 
+    /**
+     * Daftar Transaksi Penghimpunan (paginate) sesuai scope unit user, dengan data relasi di
+     * `included`.
+     */
     public function index(Request $request, DonationTransactionService $service)
     {
         $this->authorize('viewAny', DonationTransaction::class);
@@ -93,6 +97,7 @@ class DonationTransactionController extends Controller
         return JsonApi::response(DonationTransactionSerializer::document($service->show($donationTransaction)));
     }
 
+    /** Mencatat Transaksi Program baru atas nama user login. Balas 201 beserta header Location. */
     public function store(StoreDonationTransactionRequest $request, DonationTransactionService $service)
     {
         $this->authorize('create', DonationTransaction::class);

@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Occupation\Occupation;
 use Illuminate\Contracts\View\View;
 
+/** Halaman Blade daftar pekerjaan. Data tabelnya dimuat browser lewat API. */
 class OccupationController extends Controller
 {
     public function index(): View

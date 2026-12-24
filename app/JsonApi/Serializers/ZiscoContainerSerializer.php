@@ -6,8 +6,13 @@ use App\Models\Amil\Amil;
 use App\Models\ZiscoContainer\ZiscoContainer;
 use App\Support\ApiFormat;
 
+/** Mengubah Pundi/Kotak menjadi resource JSON:API bertipe `zisco-containers`. */
 final class ZiscoContainerSerializer
 {
+    /**
+     * Bentuk JSON:API satu Pundi/Kotak. Jadwal berikutnya dan total terhimpun hanya ikut kalau
+     * dimuat oleh query.
+     */
     public static function resource(ZiscoContainer $container): array
     {
         return [
@@ -96,7 +101,11 @@ final class ZiscoContainerSerializer
         return array_values($included);
     }
 
-    /** @return array<string, mixed> */
+    /**
+     * Jadwal penjemputan berikutnya, hanya kalau relasi `openPickupSchedule` di-eager-load.
+     *
+     * @return array<string, mixed>
+     */
     private static function nextPickup(ZiscoContainer $container): array
     {
         if (! $container->relationLoaded('openPickupSchedule')) {

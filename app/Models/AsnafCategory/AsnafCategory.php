@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
+/** Master data golongan penerima zakat (asnaf), dipakai SPP. */
 #[Fillable(['name', 'is_active'])]
 class AsnafCategory extends Model implements GlobalMasterData
 {

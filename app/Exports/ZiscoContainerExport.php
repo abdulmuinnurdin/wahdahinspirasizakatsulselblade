@@ -41,6 +41,8 @@ class ZiscoContainerExport implements FromQuery, WithCustomValueBinder, WithHead
     }
 
     /**
+     * Satu baris Excel per Pundi/Kotak. Urutan kolomnya harus sama dengan headings().
+     *
      * @param  ZiscoContainer  $container
      * @return list<string|int|float>
      */

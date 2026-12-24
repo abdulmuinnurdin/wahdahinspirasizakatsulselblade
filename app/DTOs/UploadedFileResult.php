@@ -2,6 +2,10 @@
 
 namespace App\DTOs;
 
+/**
+ * Hasil penyimpanan file oleh FileUploadService: lokasi (disk dan path) serta metadata file
+ * aslinya.
+ */
 final class UploadedFileResult
 {
     public function __construct(

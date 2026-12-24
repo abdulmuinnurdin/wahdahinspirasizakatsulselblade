@@ -16,6 +16,7 @@ use Illuminate\Http\Request;
 /** Check-in/check-out & status non-hadir (docs/prd/feature/11-attendance.md). */
 class AttendanceController extends Controller
 {
+    /** Daftar absensi (paginate). Filter: `amil_assignment_id`. */
     public function index(Request $request, AttendanceService $service)
     {
         $this->authorize('viewAny', AmilAttendance::class);
@@ -65,6 +66,10 @@ class AttendanceController extends Controller
         ));
     }
 
+    /**
+     * Mencatat ketidakhadiran (izin, sakit, atau alpha) untuk satu assignment pada tanggal
+     * tertentu.
+     */
     public function recordNonAttendance(RecordNonAttendanceRequest $request, AttendanceService $service)
     {
         $assignment = AmilAssignment::query()->findOrFail($request->validated('amil_assignment_id'));

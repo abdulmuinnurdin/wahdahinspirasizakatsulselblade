@@ -12,8 +12,13 @@ use App\JsonApi\Serializers\OrganizationUnitSerializer;
 use App\Models\OrganizationUnit\OrganizationUnit;
 use Illuminate\Http\Request;
 
+/**
+ * API Organization Unit: CRUD, aktif/nonaktif, saran kode, serta daftar unit di atas dan di
+ * bawahnya.
+ */
 class OrganizationUnitController extends Controller
 {
+    /** Daftar Organization Unit (paginate). Filter: `unit_type`, `parent_id`, `is_active`. */
     public function index(Request $request, OrganizationUnitService $service)
     {
         $this->authorize('viewAny', OrganizationUnit::class);
@@ -55,6 +60,7 @@ class OrganizationUnitController extends Controller
         return JsonApi::response(JsonApi::document(['code' => $code]));
     }
 
+    /** Membuat Organization Unit baru. Hak akses dicek terhadap parent yang dipilih. */
     public function store(StoreOrganizationUnitRequest $request, OrganizationUnitService $service)
     {
         $this->authorize('create', [OrganizationUnit::class, $request->input('data.attributes.parent_id')]);

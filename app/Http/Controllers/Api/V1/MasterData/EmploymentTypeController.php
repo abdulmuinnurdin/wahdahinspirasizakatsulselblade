@@ -15,6 +15,7 @@ use Illuminate\Http\Request;
 /** Master jenis hubungan kerja (docs/prd/feature/08-employment.md). Tanpa delete, hanya activate/deactivate. */
 class EmploymentTypeController extends Controller
 {
+    /** Daftar jenis hubungan kerja (paginate). Filter: `is_active`, `search`. */
     public function index(Request $request, EmploymentTypeService $service)
     {
         $this->authorize('viewAny', EmploymentType::class);
@@ -53,6 +54,7 @@ class EmploymentTypeController extends Controller
         return JsonApi::response(JsonApi::document(['code' => $service->suggestCode($codeGenerator)]));
     }
 
+    /** Membuat jenis hubungan kerja baru. Balas 201 beserta header Location. */
     public function store(StoreEmploymentTypeRequest $request, EmploymentTypeService $service)
     {
         $this->authorize('create', EmploymentType::class);

@@ -14,6 +14,7 @@ use Illuminate\Http\Request;
 /** Master Metode Pembayaran (docs/prd/feature/22-penghimpunan-transaksi.md FR-PHM-01). Tanpa delete, hanya activate/deactivate (BR-PHM-03). */
 class PaymentMethodController extends Controller
 {
+    /** Daftar metode pembayaran (paginate). Filter: `group`, `is_active`, `search`. */
     public function index(Request $request, PaymentMethodService $service)
     {
         $this->authorize('viewAny', PaymentMethod::class);
@@ -45,6 +46,7 @@ class PaymentMethodController extends Controller
         ));
     }
 
+    /** Membuat metode pembayaran baru. Balas 201 beserta header Location. */
     public function store(StorePaymentMethodRequest $request, PaymentMethodService $service)
     {
         $this->authorize('create', PaymentMethod::class);

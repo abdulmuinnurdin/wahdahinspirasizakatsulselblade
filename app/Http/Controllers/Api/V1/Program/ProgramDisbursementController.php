@@ -24,6 +24,10 @@ use Illuminate\Http\Request;
  */
 class ProgramDisbursementController extends Controller
 {
+    /**
+     * Daftar SPP (paginate). `filter.status` menerima beberapa status dipisah koma, dan
+     * `filter.awaiting_me` hanya menampilkan SPP yang menunggu keputusan user login.
+     */
     public function index(Request $request, ProgramDisbursementService $service)
     {
         $this->authorize('viewAny', ProgramDisbursement::class);
@@ -59,6 +63,7 @@ class ProgramDisbursementController extends Controller
         return $this->detail($request, $service, $programDisbursement);
     }
 
+    /** Mengajukan SPP untuk sebuah Campaign. Pengajuan langsung memulai alur approval berjenjang. */
     public function store(StoreProgramDisbursementRequest $request, ProgramDisbursementService $service, ProgramDisbursementPolicy $policy)
     {
         $this->authorize('create', ProgramDisbursement::class);

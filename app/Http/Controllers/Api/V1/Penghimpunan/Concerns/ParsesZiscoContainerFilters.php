@@ -12,7 +12,12 @@ use Illuminate\Validation\Rule;
  */
 trait ParsesZiscoContainerFilters
 {
-    /** @return array{type: ?string, status: ?string, donatur_id: ?int, organization_unit_id: ?int, preferred_amil_id: ?int, search: ?string} */
+    /**
+     * Memvalidasi query filter Pundi/Kotak lalu mengubahnya menjadi array filter untuk service.
+     * Filter kosong menjadi null.
+     *
+     * @return array{type: ?string, status: ?string, donatur_id: ?int, organization_unit_id: ?int, preferred_amil_id: ?int, search: ?string}
+     */
     private function containerFilters(Request $request): array
     {
         $request->validate([

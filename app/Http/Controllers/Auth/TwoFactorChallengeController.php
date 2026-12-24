@@ -10,6 +10,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\ValidationException;
 
+/** Halaman kode 2FA pada login web, setelah password benar dan sebelum session login dibuat. */
 class TwoFactorChallengeController extends Controller
 {
     protected $headerLog = '[TwoFactorChallengeController] => ';
@@ -30,6 +31,10 @@ class TwoFactorChallengeController extends Controller
         return view('auth.two-factor-challenge');
     }
 
+    /**
+     * Memverifikasi kode atau recovery code, lalu membuat session login. Tanpa challenge aktif,
+     * kembali ke halaman login.
+     */
     public function store(
         TwoFactorChallengeRequest $request,
         VerifyTwoFactorChallengeAction $verifyTwoFactorChallengeAction,

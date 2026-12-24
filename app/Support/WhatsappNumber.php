@@ -12,6 +12,10 @@ final class WhatsappNumber
     /** Nomor HP Indonesia: 62 + 8 + 7-11 digit (setara 08xx 10-13 digit). */
     private const PATTERN = '/^628\d{7,11}$/';
 
+    /**
+     * Mengubah nomor Indonesia ke format 62xxx, atau null kalau tidak valid atau bukan nomor
+     * Indonesia.
+     */
     public static function normalize(?string $value): ?string
     {
         if ($value === null) {

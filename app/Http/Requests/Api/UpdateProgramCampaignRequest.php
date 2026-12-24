@@ -7,6 +7,7 @@ use Illuminate\Support\Carbon;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Validator;
 
+/** Validasi payload JSON:API untuk mengubah Campaign. */
 class UpdateProgramCampaignRequest extends JsonApiFormRequest
 {
     protected function type(): string

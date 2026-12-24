@@ -5,6 +5,7 @@ namespace App\Http\Requests\Api;
 use App\Models\ProgramCampaign\ProgramCampaign;
 use Illuminate\Validation\Rule;
 
+/** Validasi payload JSON:API untuk membuat Campaign. */
 class StoreProgramCampaignRequest extends JsonApiFormRequest
 {
     protected function type(): string

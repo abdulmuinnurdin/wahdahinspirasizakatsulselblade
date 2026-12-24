@@ -7,6 +7,10 @@ use App\Support\TraceId;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Log;
 
+/**
+ * Menghapus Idempotency-Key yang lewat masa berlakunya. Dijadwalkan tiap jam di
+ * routes/console.php.
+ */
 class PruneIdempotencyKeysCommand extends Command
 {
     protected $signature = 'idempotency:prune';

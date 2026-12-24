@@ -5,6 +5,10 @@ namespace App\Http\Controllers\Auth;
 use App\Http\Controllers\Controller;
 use Illuminate\Foundation\Auth\ConfirmsPasswords;
 
+/**
+ * Halaman konfirmasi ulang password sebelum aksi sensitif (trait ConfirmsPasswords bawaan
+ * laravel/ui).
+ */
 class ConfirmPasswordController extends Controller
 {
     /*

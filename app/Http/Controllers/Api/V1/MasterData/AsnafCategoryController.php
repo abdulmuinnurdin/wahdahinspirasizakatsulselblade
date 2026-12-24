@@ -14,6 +14,7 @@ use Illuminate\Http\Request;
 /** Master Kategori Asnaf (PRD Modul Program & SPP). Tanpa delete, hanya activate/deactivate. */
 class AsnafCategoryController extends Controller
 {
+    /** Daftar kategori asnaf (paginate). Filter: `is_active`, `search`. */
     public function index(Request $request, AsnafCategoryService $service)
     {
         $this->authorize('viewAny', AsnafCategory::class);
@@ -44,6 +45,7 @@ class AsnafCategoryController extends Controller
         ));
     }
 
+    /** Membuat kategori asnaf baru. Balas 201 beserta header Location. */
     public function store(StoreAsnafCategoryRequest $request, AsnafCategoryService $service)
     {
         $this->authorize('create', AsnafCategory::class);

@@ -27,6 +27,10 @@ class ProgramTransactionController extends Controller
         ]);
     }
 
+    /**
+     * Form catat Transaksi Program. Query string mengisi form lebih dulu untuk alur "Simpan &
+     * catat lagi".
+     */
     public function create(Request $request, DonationTransactionService $service, OrganizationUnitAccessService $accessService): View
     {
         $this->authorize('create', DonationTransaction::class);

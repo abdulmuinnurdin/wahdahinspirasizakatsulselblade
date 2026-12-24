@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Api;
 
+/** Validasi payload JSON:API untuk mengubah Pundi/Kotak. */
 class UpdateZiscoContainerRequest extends JsonApiFormRequest
 {
     protected function type(): string

@@ -4,8 +4,10 @@ namespace App\JsonApi\Serializers;
 
 use App\Models\Occupation\Occupation;
 
+/** Mengubah pekerjaan menjadi resource JSON:API bertipe `occupations`. */
 final class OccupationSerializer
 {
+    /** Bentuk JSON:API satu pekerjaan. */
     public static function resource(Occupation $occupation): array
     {
         return [

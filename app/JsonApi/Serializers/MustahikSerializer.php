@@ -12,6 +12,7 @@ use App\Support\ApiFormat;
  */
 final class MustahikSerializer
 {
+    /** Bentuk JSON:API satu Mustahik. Semua kolom uang disertai versi `_formatted` dalam rupiah. */
     public static function resource(Mustahik $mustahik): array
     {
         return [

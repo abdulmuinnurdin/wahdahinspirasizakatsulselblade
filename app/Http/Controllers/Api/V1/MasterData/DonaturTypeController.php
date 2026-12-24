@@ -14,6 +14,7 @@ use Illuminate\Http\Request;
 /** Master jenis donatur (docs/prd/feature/14-master-donatur.md §3.1). Tanpa delete, hanya activate/deactivate. */
 class DonaturTypeController extends Controller
 {
+    /** Daftar jenis Donatur (paginate). Filter: `is_active`, `search`. */
     public function index(Request $request, DonaturTypeService $service)
     {
         $this->authorize('viewAny', DonaturType::class);
@@ -44,6 +45,7 @@ class DonaturTypeController extends Controller
         ));
     }
 
+    /** Membuat jenis Donatur baru. Balas 201 beserta header Location. */
     public function store(StoreDonaturTypeRequest $request, DonaturTypeService $service)
     {
         $this->authorize('create', DonaturType::class);

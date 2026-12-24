@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Api;
 
+/** Validasi payload JSON:API untuk membuat tingkat pendidikan. */
 class StoreEducationLevelRequest extends JsonApiFormRequest
 {
     protected function type(): string

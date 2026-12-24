@@ -6,8 +6,13 @@ use App\Models\PickupSchedule\PickupSchedule;
 use App\Models\ZiscoContainer\ZiscoContainer;
 use App\Support\ApiFormat;
 
+/** Mengubah Jadwal Penjemputan menjadi resource JSON:API bertipe `pickup-schedules`. */
 final class PickupScheduleSerializer
 {
+    /**
+     * Bentuk JSON:API satu Jadwal Penjemputan. Status Terlambat dihitung saat dibaca, tidak
+     * disimpan.
+     */
     public static function resource(PickupSchedule $schedule): array
     {
         $systemPostponed = $schedule->isSystemPostponed();
@@ -120,7 +125,11 @@ final class PickupScheduleSerializer
         ];
     }
 
-    /** @return array<string, int> */
+    /**
+     * Jumlah transaksi jadwal, hanya kalau query memuatnya lewat withCount.
+     *
+     * @return array<string, int>
+     */
     private static function transactionCounts(PickupSchedule $schedule): array
     {
         $attributes = $schedule->getAttributes();

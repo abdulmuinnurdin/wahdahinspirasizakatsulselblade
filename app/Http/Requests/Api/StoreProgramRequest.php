@@ -5,6 +5,7 @@ namespace App\Http\Requests\Api;
 use App\Models\Program\Program;
 use Illuminate\Validation\Rule;
 
+/** Validasi payload JSON:API untuk membuat Program. */
 class StoreProgramRequest extends JsonApiFormRequest
 {
     protected function type(): string

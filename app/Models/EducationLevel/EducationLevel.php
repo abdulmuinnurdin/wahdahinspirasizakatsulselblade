@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
+/** Master data tingkat pendidikan, ditampilkan menurut `sort_order`. */
 #[Fillable(['code', 'name', 'sort_order', 'is_active'])]
 class EducationLevel extends Model implements GlobalMasterData
 {

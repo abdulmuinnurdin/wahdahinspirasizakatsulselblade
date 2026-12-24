@@ -7,6 +7,10 @@ use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 
+/**
+ * Memberi setiap request satu trace ID (dari header `X-Trace-Id` atau dibuat baru) untuk log,
+ * audit, dan response.
+ */
 class AssignTraceId
 {
     public function handle(Request $request, Closure $next)

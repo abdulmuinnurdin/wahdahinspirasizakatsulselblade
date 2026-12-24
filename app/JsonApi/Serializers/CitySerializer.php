@@ -4,8 +4,10 @@ namespace App\JsonApi\Serializers;
 
 use App\Models\City\City;
 
+/** Mengubah Kota/Kabupaten menjadi resource JSON:API bertipe `cities`. */
 final class CitySerializer
 {
+    /** Bentuk JSON:API satu Kota/Kabupaten. */
     public static function resource(City $city): array
     {
         return [

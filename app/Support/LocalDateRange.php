@@ -15,7 +15,12 @@ use Illuminate\Database\Eloquent\Model;
  */
 final class LocalDateRange
 {
-    /** @param  Builder<Model>  $query */
+    /**
+     * Memfilter kolom waktu berdasarkan tanggal lokal (`api-format.timezone`), dikonversi ke zona
+     * waktu penyimpanan. Tanggal akhir ikut termasuk.
+     *
+     * @param  Builder<Model>  $query
+     */
     public static function apply(Builder $query, ?string $from, ?string $to, string $column = 'created_at'): void
     {
         $timezone = config('api-format.timezone');

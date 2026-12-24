@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
+/** Master data pekerjaan. `is_entrepreneur` mewajibkan pengisian bidang usaha. */
 #[Fillable(['name', 'is_entrepreneur', 'is_active'])]
 class Occupation extends Model implements GlobalMasterData
 {

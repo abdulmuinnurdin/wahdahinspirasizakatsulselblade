@@ -15,6 +15,7 @@ use Spatie\Permission\Models\Role;
 /** Manajemen Role (docs/prd/feature/03-master-access-rbac.md FR-RBAC-01/02). Tanpa activate/deactivate. */
 class RoleController extends Controller
 {
+    /** Daftar role (paginate). Filter: `search`, `exclude_name`. */
     public function index(Request $request, RoleService $service)
     {
         $this->authorize('viewAny', Role::class);
@@ -45,6 +46,7 @@ class RoleController extends Controller
         ));
     }
 
+    /** Membuat role baru. Balas 201 beserta header Location. */
     public function store(StoreRoleRequest $request, RoleService $service)
     {
         $this->authorize('create', Role::class);

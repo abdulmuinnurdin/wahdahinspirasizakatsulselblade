@@ -14,6 +14,7 @@ use Illuminate\Http\Request;
 /** Master Bidang Usaha Donatur (docs/prd/feature/14-master-donatur.md §3.1b). Tanpa delete, hanya activate/deactivate. */
 class BusinessFieldController extends Controller
 {
+    /** Daftar bidang usaha (paginate). Filter: `is_active`, `search`. */
     public function index(Request $request, BusinessFieldService $service)
     {
         $this->authorize('viewAny', BusinessField::class);
@@ -44,6 +45,7 @@ class BusinessFieldController extends Controller
         ));
     }
 
+    /** Membuat bidang usaha baru. Balas 201 beserta header Location. */
     public function store(StoreBusinessFieldRequest $request, BusinessFieldService $service)
     {
         $this->authorize('create', BusinessField::class);

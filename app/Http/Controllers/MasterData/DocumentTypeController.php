@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\DocumentType\DocumentType;
 use Illuminate\Contracts\View\View;
 
+/** Halaman Blade daftar jenis dokumen. Data tabelnya dimuat browser lewat API. */
 class DocumentTypeController extends Controller
 {
     public function index(): View

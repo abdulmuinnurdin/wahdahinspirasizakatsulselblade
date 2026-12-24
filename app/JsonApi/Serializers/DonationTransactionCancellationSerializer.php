@@ -9,6 +9,7 @@ use App\Support\ApiFormat;
 /** Pengajuan Batal (docs/prd/feature/22-penghimpunan-transaksi.md §4.6). */
 final class DonationTransactionCancellationSerializer
 {
+    /** Bentuk JSON:API satu Pengajuan Batal. `decision` null berarti masih menunggu keputusan. */
     public static function resource(DonationTransactionCancellation $cancellation): array
     {
         return [

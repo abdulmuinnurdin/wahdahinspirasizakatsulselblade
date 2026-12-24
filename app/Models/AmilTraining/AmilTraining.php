@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+/** Riwayat pelatihan Amil. `expires_at` dipakai reminder kedaluwarsa. */
 #[Fillable(['amil_id', 'name', 'organizer', 'start_date', 'end_date', 'expires_at', 'certificate_number', 'document_id'])]
 class AmilTraining extends Model
 {

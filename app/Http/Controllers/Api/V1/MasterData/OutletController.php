@@ -15,6 +15,7 @@ use Illuminate\Http\Request;
 /** Master geografi (00PRD/features/01-master-organization.md). Tanpa delete, hanya activate/deactivate. */
 class OutletController extends Controller
 {
+    /** Daftar Gerai (paginate). Filter: `city_id`, `is_active`, `search`. */
     public function index(Request $request, OutletService $service)
     {
         $this->authorize('viewAny', Outlet::class);
@@ -56,6 +57,7 @@ class OutletController extends Controller
         return JsonApi::response(JsonApi::document(['code' => $code]));
     }
 
+    /** Membuat Gerai baru. Balas 201 beserta header Location. */
     public function store(StoreOutletRequest $request, OutletService $service)
     {
         $this->authorize('create', Outlet::class);

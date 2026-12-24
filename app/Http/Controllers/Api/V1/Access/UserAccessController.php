@@ -23,6 +23,7 @@ use Illuminate\Http\Request;
  */
 class UserAccessController extends Controller
 {
+    /** Pencarian user (nama/email, maksimal 20) yang hak aksesnya boleh dikelola oleh user login. */
     public function lookupUsers(Request $request, OrganizationUnitAccessService $accessService)
     {
         $this->authorize('viewAny', UserAccess::class);
@@ -48,6 +49,7 @@ class UserAccessController extends Controller
         ));
     }
 
+    /** Detail satu user beserta role dan seluruh access scope-nya (di `meta`). */
     public function showUserAccess(User $user, UserAccessService $service)
     {
         $this->authorize('view', [UserAccess::class, $user]);
@@ -66,6 +68,7 @@ class UserAccessController extends Controller
         ));
     }
 
+    /** Memberikan satu role ke user. */
     public function assignRole(AssignUserRoleRequest $request, User $user, RoleService $service)
     {
         $this->authorize('manage', [UserAccess::class, $user]);
@@ -88,6 +91,10 @@ class UserAccessController extends Controller
         return response()->noContent();
     }
 
+    /**
+     * Memberikan access scope (level dan unit) ke user. Service menolak scope di luar jangkauan
+     * pemberi.
+     */
     public function storeAccess(StoreUserAccessRequest $request, User $user, UserAccessService $service)
     {
         $this->authorize('create', [UserAccess::class, $user]);

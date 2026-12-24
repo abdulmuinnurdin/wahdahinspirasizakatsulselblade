@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\LeaveType\LeaveType;
 use Illuminate\Contracts\View\View;
 
+/** Halaman Blade daftar jenis cuti. Data tabelnya dimuat browser lewat API. */
 class LeaveTypeController extends Controller
 {
     public function index(): View

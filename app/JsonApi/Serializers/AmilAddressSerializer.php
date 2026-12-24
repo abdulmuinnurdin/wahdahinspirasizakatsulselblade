@@ -4,8 +4,10 @@ namespace App\JsonApi\Serializers;
 
 use App\Models\AmilAddress\AmilAddress;
 
+/** Mengubah alamat Amil menjadi resource JSON:API bertipe `amil-addresses`. */
 final class AmilAddressSerializer
 {
+    /** Bentuk JSON:API satu alamat Amil. */
     public static function resource(AmilAddress $address): array
     {
         return [

@@ -5,6 +5,7 @@ namespace App\Http\Requests\Api;
 use App\Models\ZiscoContainer\ZiscoContainer;
 use Illuminate\Validation\Rule;
 
+/** Validasi payload JSON:API untuk membuat Pundi/Kotak. */
 class StoreZiscoContainerRequest extends JsonApiFormRequest
 {
     protected function type(): string

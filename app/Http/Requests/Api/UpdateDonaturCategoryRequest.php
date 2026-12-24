@@ -4,6 +4,7 @@ namespace App\Http\Requests\Api;
 
 use Illuminate\Validation\Rule;
 
+/** Validasi payload JSON:API untuk mengubah Kategori Donatur. */
 class UpdateDonaturCategoryRequest extends JsonApiFormRequest
 {
     protected function type(): string

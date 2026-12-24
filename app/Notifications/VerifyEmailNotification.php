@@ -39,6 +39,7 @@ class VerifyEmailNotification extends VerifyEmail implements ShouldQueue
         return [10, 30, 60];
     }
 
+    /** Email berisi link verifikasi beserta masa berlakunya. */
     public function toMail($notifiable): MailMessage
     {
         $traceId = TraceId::current();

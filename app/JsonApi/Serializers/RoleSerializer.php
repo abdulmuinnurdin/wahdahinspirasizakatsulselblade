@@ -4,8 +4,10 @@ namespace App\JsonApi\Serializers;
 
 use Spatie\Permission\Models\Role;
 
+/** Mengubah role menjadi resource JSON:API bertipe `roles`. */
 final class RoleSerializer
 {
+    /** Bentuk JSON:API satu role. Daftar permission hanya ikut kalau relasinya di-eager-load. */
     public static function resource(Role $role): array
     {
         $attributes = [

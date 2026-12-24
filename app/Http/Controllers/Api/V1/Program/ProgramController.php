@@ -19,6 +19,10 @@ use Illuminate\Http\Request;
  */
 class ProgramController extends Controller
 {
+    /**
+     * Daftar Program (paginate). Filter: `annual_goal_id`, `cluster_id`, `field_id`,
+     * `organization_unit_id`, `status`, `search`.
+     */
     public function index(Request $request, ProgramService $service)
     {
         $this->authorize('viewAny', Program::class);
@@ -53,6 +57,7 @@ class ProgramController extends Controller
         ));
     }
 
+    /** Membuat Program baru. Unit pemiliknya wajib berada dalam scope user (403 kalau tidak). */
     public function store(StoreProgramRequest $request, ProgramService $service, ProgramPolicy $policy)
     {
         $this->authorize('create', Program::class);
@@ -74,6 +79,10 @@ class ProgramController extends Controller
         );
     }
 
+    /**
+     * Mengubah Program. Memindahkan ke unit lain hanya boleh kalau unit tujuan juga dalam scope
+     * user.
+     */
     public function update(UpdateProgramRequest $request, Program $program, ProgramService $service, ProgramPolicy $policy)
     {
         $this->authorize('update', $program);

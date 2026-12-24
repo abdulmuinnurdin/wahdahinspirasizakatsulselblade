@@ -6,6 +6,7 @@ use App\Models\Program\Program;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Exists;
 
+/** Validasi payload JSON:API untuk mengubah Program. */
 class UpdateProgramRequest extends JsonApiFormRequest
 {
     protected function type(): string
@@ -37,6 +38,7 @@ class UpdateProgramRequest extends JsonApiFormRequest
         ];
     }
 
+    /** Kategori Donatur harus aktif, kecuali kategori yang memang sudah dipakai Program ini. */
     private function donaturCategoryRule(): Exists
     {
         $current = $this->route('program')?->donatur_category_id;

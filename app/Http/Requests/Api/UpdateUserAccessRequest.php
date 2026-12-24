@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Api;
 
+/** Validasi payload JSON:API untuk mengubah access scope user. */
 class UpdateUserAccessRequest extends JsonApiFormRequest
 {
     protected function type(): string

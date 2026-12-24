@@ -11,6 +11,10 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\ValidationException;
 
+/**
+ * Login API dengan email dan password. Menghasilkan token Sanctum, atau challenge token kalau user
+ * memakai 2FA.
+ */
 final class AuthenticateUser
 {
     /**

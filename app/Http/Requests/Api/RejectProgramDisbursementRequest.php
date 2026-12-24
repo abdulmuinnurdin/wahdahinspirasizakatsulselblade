@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Api;
 
+/** Validasi payload JSON:API untuk menolak SPP. */
 class RejectProgramDisbursementRequest extends JsonApiFormRequest
 {
     protected function type(): string

@@ -4,6 +4,7 @@ namespace App\Http\Requests\Api;
 
 use Illuminate\Validation\Rule;
 
+/** Validasi payload JSON:API untuk mengganti seluruh permission sebuah role. */
 class SyncRolePermissionsRequest extends JsonApiFormRequest
 {
     protected function type(): string

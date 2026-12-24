@@ -46,6 +46,10 @@ class RecordAccessDenied
         return $next($request);
     }
 
+    /**
+     * Mencatat Aktivitas "akses ditolak" untuk GET/HEAD yang dibalas 403 bagi user login. Berjalan
+     * setelah response terkirim.
+     */
     public function terminate(Request $request, Response $response): void
     {
         try {
@@ -83,6 +87,7 @@ class RecordAccessDenied
         return null;
     }
 
+    /** Mencatat kegagalan ke log file tanpa melempar exception lagi. */
     private function reportFailure(Throwable $e): void
     {
         $traceId = TraceId::current();

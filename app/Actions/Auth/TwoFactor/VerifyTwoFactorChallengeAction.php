@@ -92,6 +92,7 @@ final class VerifyTwoFactorChallengeAction
         ];
     }
 
+    /** Mencocokkan kode 2FA: TOTP lewat secret user, atau hash OTP email yang belum kedaluwarsa. */
     private function verifyCode(User $user, array $payload, string $code): bool
     {
         if ($user->two_factor_method === 'totp') {
@@ -105,6 +106,10 @@ final class VerifyTwoFactorChallengeAction
         return Hash::check($code, $payload['email_otp_hash']);
     }
 
+    /**
+     * Mencocokkan recovery code. Kode yang cocok langsung dihapus (sekali pakai) dan pemakaiannya
+     * dicatat di Audit Trail.
+     */
     private function verifyRecoveryCode(User $user, string $recoveryCode): bool
     {
         $hashedCodes = $user->two_factor_recovery_codes ?? [];
@@ -131,6 +136,10 @@ final class VerifyTwoFactorChallengeAction
         return false;
     }
 
+    /**
+     * Menambah hitungan percobaan gagal tanpa memperpanjang masa berlaku challenge. Challenge
+     * dihapus begitu batas `two-factor.max_verify_attempts` tercapai.
+     */
     private function handleFailedAttempt(string $cacheKey, array $payload, User $user, string $traceId): array
     {
         $payload['attempts']++;

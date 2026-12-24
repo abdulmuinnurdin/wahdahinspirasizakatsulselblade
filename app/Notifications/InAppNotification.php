@@ -78,6 +78,10 @@ abstract class InAppNotification extends Notification implements ShouldQueue
         return [];
     }
 
+    /**
+     * Channel pengiriman: in-app dan broadcast, ditambah Push kalau ada perangkat. Pelaku dan akun
+     * terhapus tidak dikirimi.
+     */
     public function via(object $notifiable): array
     {
         if ($this->isActor($notifiable) || $this->isDeletedAccount($notifiable)) {

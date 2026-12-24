@@ -6,6 +6,10 @@ use App\JsonApi\JsonApi;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Http\Exceptions\HttpResponseException;
 
+/**
+ * Induk FormRequest untuk body JSON:API. Menolak `data.type` yang tidak sesuai (409) sebelum
+ * validasi berjalan.
+ */
 abstract class JsonApiFormRequest extends FormRequest
 {
     abstract protected function type(): string;

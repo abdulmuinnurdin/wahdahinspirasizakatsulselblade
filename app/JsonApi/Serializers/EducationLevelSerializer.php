@@ -4,8 +4,10 @@ namespace App\JsonApi\Serializers;
 
 use App\Models\EducationLevel\EducationLevel;
 
+/** Mengubah tingkat pendidikan menjadi resource JSON:API bertipe `education-levels`. */
 final class EducationLevelSerializer
 {
+    /** Bentuk JSON:API satu tingkat pendidikan. */
     public static function resource(EducationLevel $educationLevel): array
     {
         return [

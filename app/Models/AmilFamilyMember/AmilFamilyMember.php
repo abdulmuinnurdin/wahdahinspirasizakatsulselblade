@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+/** Anggota keluarga Amil. */
 #[Fillable(['amil_id', 'relationship_type', 'name', 'date_of_birth', 'notes'])]
 class AmilFamilyMember extends Model
 {

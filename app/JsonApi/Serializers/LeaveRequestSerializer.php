@@ -5,8 +5,10 @@ namespace App\JsonApi\Serializers;
 use App\Models\LeaveRequest\LeaveRequest;
 use App\Support\ApiFormat;
 
+/** Mengubah pengajuan cuti menjadi resource JSON:API bertipe `leave-requests`. */
 final class LeaveRequestSerializer
 {
+    /** Bentuk JSON:API satu pengajuan cuti. */
     public static function resource(LeaveRequest $leaveRequest): array
     {
         return [

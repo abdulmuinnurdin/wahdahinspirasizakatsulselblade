@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
+/** Master data sumber dana, dipakai SPP. */
 #[Fillable(['name', 'is_active'])]
 class FundSource extends Model implements GlobalMasterData
 {

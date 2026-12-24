@@ -5,6 +5,7 @@ namespace App\Http\Requests\Api;
 use App\Models\AmilFamilyMember\AmilFamilyMember;
 use Illuminate\Validation\Rule;
 
+/** Validasi payload JSON:API untuk membuat anggota keluarga Amil. */
 class StoreAmilFamilyMemberRequest extends JsonApiFormRequest
 {
     protected function type(): string

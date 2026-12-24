@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Api;
 
+/** Validasi payload JSON:API untuk mengubah Organization Unit. */
 class UpdateOrganizationUnitRequest extends JsonApiFormRequest
 {
     protected function type(): string

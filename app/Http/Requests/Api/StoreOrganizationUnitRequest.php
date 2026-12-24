@@ -5,6 +5,7 @@ namespace App\Http\Requests\Api;
 use App\Models\OrganizationUnit\OrganizationUnit;
 use Illuminate\Validation\Rule;
 
+/** Validasi payload JSON:API untuk membuat Organization Unit. */
 class StoreOrganizationUnitRequest extends JsonApiFormRequest
 {
     protected function type(): string

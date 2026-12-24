@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Api;
 
+/** Validasi payload JSON:API untuk mengakhiri assignment Amil. */
 class EndAssignmentRequest extends JsonApiFormRequest
 {
     protected function type(): string

@@ -5,6 +5,7 @@ namespace App\Http\Requests;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
+/** Validasi form profil user login: nama, email unik, dan password baru yang opsional. */
 class UpdateProfileRequest extends FormRequest
 {
     public function authorize(): bool

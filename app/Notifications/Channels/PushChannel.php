@@ -29,6 +29,10 @@ class PushChannel
 
     public function __construct(protected PushGatewayContract $gateway) {}
 
+    /**
+     * Mengirim Push ke semua perangkat user. Token yang tidak valid dihapus; exception hanya
+     * dilempar kalau tidak ada satu pun yang terkirim.
+     */
     public function send(object $notifiable, Notification $notification): void
     {
         if (! $notification instanceof InAppNotification) {

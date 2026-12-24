@@ -15,6 +15,7 @@ use Illuminate\Http\Request;
 /** Master geografi (00PRD/features/01-master-organization.md). Tanpa delete, hanya activate/deactivate. */
 class CityController extends Controller
 {
+    /** Daftar Kota/Kabupaten (paginate). Filter: `province_id`, `is_active`, `search`. */
     public function index(Request $request, CityService $service)
     {
         $this->authorize('viewAny', City::class);
@@ -56,6 +57,7 @@ class CityController extends Controller
         return JsonApi::response(JsonApi::document(['code' => $code]));
     }
 
+    /** Membuat Kota/Kabupaten baru. Balas 201 beserta header Location. */
     public function store(StoreCityRequest $request, CityService $service)
     {
         $this->authorize('create', City::class);

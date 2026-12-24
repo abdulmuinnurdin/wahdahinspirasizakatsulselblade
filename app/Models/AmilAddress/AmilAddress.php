@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+/** Alamat milik Amil. Bisa lebih dari satu, dengan penanda alamat utama. */
 #[Fillable(['amil_id', 'address_type', 'address', 'postal_code', 'is_primary'])]
 class AmilAddress extends Model
 {

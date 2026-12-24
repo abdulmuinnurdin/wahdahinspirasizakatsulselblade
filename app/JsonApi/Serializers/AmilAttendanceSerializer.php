@@ -5,8 +5,10 @@ namespace App\JsonApi\Serializers;
 use App\Models\AmilAttendance\AmilAttendance;
 use App\Support\ApiFormat;
 
+/** Mengubah absensi menjadi resource JSON:API bertipe `amil-attendances`. */
 final class AmilAttendanceSerializer
 {
+    /** Bentuk JSON:API satu absensi. */
     public static function resource(AmilAttendance $attendance): array
     {
         return [

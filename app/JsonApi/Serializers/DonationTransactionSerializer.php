@@ -12,6 +12,10 @@ use App\Support\ApiFormat;
 /** Transaksi Penghimpunan (docs/prd/feature/22-penghimpunan-transaksi.md §4.5). */
 final class DonationTransactionSerializer
 {
+    /**
+     * Bentuk JSON:API satu Transaksi Penghimpunan. Bukti transfer hanya berupa flag dan nama file,
+     * tanpa path.
+     */
     public static function resource(DonationTransaction $transaction): array
     {
         $resource = [
@@ -195,6 +199,7 @@ final class DonationTransactionSerializer
         return ['id' => (string) $category->id, 'name' => $category->name, 'fund_type' => $category->fund_type];
     }
 
+    /** Pengajuan Batal dalam bentuk ringkas untuk `included`. */
     private static function cancellation(DonationTransactionCancellation $cancellation): array
     {
         return [

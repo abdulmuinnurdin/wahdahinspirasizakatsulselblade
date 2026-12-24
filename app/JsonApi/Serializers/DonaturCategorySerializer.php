@@ -4,8 +4,10 @@ namespace App\JsonApi\Serializers;
 
 use App\Models\DonaturCategory\DonaturCategory;
 
+/** Mengubah Kategori Donatur menjadi resource JSON:API bertipe `donatur-categories`. */
 final class DonaturCategorySerializer
 {
+    /** Bentuk JSON:API satu Kategori Donatur. */
     public static function resource(DonaturCategory $donaturCategory): array
     {
         return [

@@ -4,6 +4,10 @@ namespace App\Support;
 
 use Illuminate\Support\Str;
 
+/**
+ * Trace ID proses yang sedang berjalan, untuk menghubungkan log, Audit Trail, dan job queue dari
+ * satu request.
+ */
 final class TraceId
 {
     private static ?string $current = null;

@@ -4,6 +4,7 @@ namespace App\JsonApi\Serializers;
 
 use App\Models\BusinessField\BusinessField;
 
+/** Mengubah bidang usaha menjadi resource JSON:API bertipe `business-fields`. */
 final class BusinessFieldSerializer
 {
     public static function resource(BusinessField $businessField): array

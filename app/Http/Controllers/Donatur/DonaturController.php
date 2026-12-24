@@ -42,6 +42,10 @@ class DonaturController extends Controller
         ]);
     }
 
+    /**
+     * Halaman detail Donatur. Tab donasi dan daftar Pundi/Kotak hanya tampil sesuai permission
+     * user.
+     */
     public function show(Request $request, Donatur $donatur): View
     {
         $this->authorize('view', $donatur);

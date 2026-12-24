@@ -8,8 +8,13 @@ use App\Support\ApiFormat;
 use App\Support\AuditSensitiveData;
 use App\Support\AuditSubjectLabel;
 
+/** Mengubah Perubahan Data (Audit Trail) menjadi resource JSON:API bertipe `audit-logs`. */
 final class AuditLogSerializer
 {
+    /**
+     * Bentuk JSON:API satu baris Perubahan Data. Nilai field sensitif dibuang dan diganti
+     * keterangan di `sensitive_changes`.
+     */
     public static function resource(AuditLog $log): array
     {
         return [

@@ -4,8 +4,10 @@ namespace App\JsonApi\Serializers;
 
 use App\Models\Province\Province;
 
+/** Mengubah Provinsi menjadi resource JSON:API bertipe `provinces`. */
 final class ProvinceSerializer
 {
+    /** Bentuk JSON:API satu Provinsi. */
     public static function resource(Province $province): array
     {
         return [

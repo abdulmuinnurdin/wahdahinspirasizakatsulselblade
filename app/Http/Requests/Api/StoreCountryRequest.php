@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Api;
 
+/** Validasi payload JSON:API untuk membuat Negara. */
 class StoreCountryRequest extends JsonApiFormRequest
 {
     protected function type(): string

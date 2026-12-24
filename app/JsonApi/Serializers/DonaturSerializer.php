@@ -9,8 +9,13 @@ use App\Models\DonaturCategory\DonaturCategory;
 use App\Support\ApiFormat;
 use Illuminate\Support\Carbon;
 
+/** Mengubah Donatur menjadi resource JSON:API bertipe `donaturs`. */
 final class DonaturSerializer
 {
+    /**
+     * Bentuk JSON:API satu Donatur. KTP dan KK hanya berupa flag dan nama file, tanpa path. Relasi
+     * `categories` wajib di-eager-load.
+     */
     public static function resource(Donatur $donatur): array
     {
         $fileUploadService = app(FileUploadService::class);

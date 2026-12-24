@@ -14,6 +14,10 @@ use PhpOffice\PhpSpreadsheet\Cell\DataType;
  */
 trait BindsTextSafely
 {
+    /**
+     * Angka tetap numerik, nilai lain dipaksa menjadi teks supaya isian user tidak dibaca sebagai
+     * formula Excel.
+     */
     public function bindValue(Cell $cell, mixed $value): bool
     {
         if (is_int($value) || is_float($value)) {

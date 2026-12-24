@@ -15,6 +15,7 @@ use Illuminate\Http\Request;
 /** Master jabatan/amanah (docs/prd/feature/02-master-position.md). Tanpa delete, hanya activate/deactivate. */
 class PositionController extends Controller
 {
+    /** Daftar jabatan (paginate). Filter: `is_active`, `search`. */
     public function index(Request $request, PositionService $service)
     {
         $this->authorize('viewAny', Position::class);
@@ -53,6 +54,7 @@ class PositionController extends Controller
         return JsonApi::response(JsonApi::document(['code' => $service->suggestCode($codeGenerator)]));
     }
 
+    /** Membuat jabatan baru. Balas 201 beserta header Location. */
     public function store(StorePositionRequest $request, PositionService $service)
     {
         $this->authorize('create', Position::class);

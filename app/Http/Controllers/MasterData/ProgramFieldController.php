@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\ProgramField\ProgramField;
 use Illuminate\Contracts\View\View;
 
+/** Halaman Blade daftar bidang Program. Data tabelnya dimuat browser lewat API. */
 class ProgramFieldController extends Controller
 {
     public function index(): View

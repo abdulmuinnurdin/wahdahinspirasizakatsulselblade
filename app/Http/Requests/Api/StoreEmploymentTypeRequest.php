@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Api;
 
+/** Validasi payload JSON:API untuk membuat jenis hubungan kerja. */
 class StoreEmploymentTypeRequest extends JsonApiFormRequest
 {
     protected function type(): string

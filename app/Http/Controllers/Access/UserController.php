@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Contracts\View\View;
 
+/** Halaman Blade daftar user. Data tabelnya dimuat browser lewat API. */
 class UserController extends Controller
 {
     public function index(): View

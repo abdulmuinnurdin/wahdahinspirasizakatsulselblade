@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Api;
 
+/** Validasi payload JSON:API untuk membuat access scope user. */
 class StoreUserAccessRequest extends JsonApiFormRequest
 {
     protected function type(): string

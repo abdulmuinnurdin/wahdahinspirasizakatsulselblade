@@ -52,6 +52,7 @@ class RecordDetailView
         return $next($request);
     }
 
+    /** Mencatat Aktivitas "membuka detail data". Berjalan setelah response terkirim. */
     public function terminate(Request $request, Response $response): void
     {
         try {
@@ -105,6 +106,7 @@ class RecordDetailView
         return null;
     }
 
+    /** Mencatat kegagalan ke log file tanpa melempar exception lagi. */
     private function reportFailure(Throwable $e): void
     {
         $traceId = TraceId::current();

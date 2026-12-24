@@ -14,6 +14,7 @@ use Illuminate\Http\Request;
 /** Master Kategori Donatur (docs/prd/feature/14-master-donatur.md §16, FR-DNT-12). Tanpa delete, hanya activate/deactivate (BR-DNT-15). */
 class DonaturCategoryController extends Controller
 {
+    /** Daftar Kategori Donatur (paginate). Filter: `is_active`, `search`. */
     public function index(Request $request, DonaturCategoryService $service)
     {
         $this->authorize('viewAny', DonaturCategory::class);
@@ -44,6 +45,7 @@ class DonaturCategoryController extends Controller
         ));
     }
 
+    /** Membuat Kategori Donatur baru. Balas 201 beserta header Location. */
     public function store(StoreDonaturCategoryRequest $request, DonaturCategoryService $service)
     {
         $this->authorize('create', DonaturCategory::class);

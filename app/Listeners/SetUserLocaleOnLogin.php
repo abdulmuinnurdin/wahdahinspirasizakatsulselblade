@@ -6,6 +6,7 @@ use Illuminate\Auth\Events\Login;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Session;
 
+/** Menerapkan bahasa tersimpan milik user begitu login web berhasil. */
 class SetUserLocaleOnLogin
 {
     /**

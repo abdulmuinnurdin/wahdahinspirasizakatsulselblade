@@ -5,6 +5,7 @@ namespace App\Http\Requests\Api;
 use App\Models\AnnualGoal\AnnualGoal;
 use Illuminate\Validation\Rule;
 
+/** Validasi payload JSON:API untuk mengubah Goals Tahunan. */
 class UpdateAnnualGoalRequest extends JsonApiFormRequest
 {
     protected function type(): string

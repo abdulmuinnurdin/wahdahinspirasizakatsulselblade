@@ -4,6 +4,7 @@ namespace App\JsonApi\Serializers;
 
 use App\Models\ProgramCluster\ProgramCluster;
 
+/** Mengubah cluster Program menjadi resource JSON:API bertipe `program-clusters`. */
 final class ProgramClusterSerializer
 {
     public static function resource(ProgramCluster $programCluster): array

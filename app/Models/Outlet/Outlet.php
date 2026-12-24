@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+/** Master data Gerai, di bawah Kota/Kabupaten. */
 #[Fillable(['city_id', 'code', 'name', 'is_active'])]
 class Outlet extends Model implements GlobalMasterData
 {

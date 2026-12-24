@@ -101,6 +101,7 @@ use Illuminate\Support\Str;
 use Laravel\Fortify\Fortify;
 use Spatie\Permission\Models\Role;
 
+/** Binding Contract ke implementasinya, pendaftaran Policy, Gate, dan rate limiter aplikasi. */
 class AppServiceProvider extends ServiceProvider
 {
     /**

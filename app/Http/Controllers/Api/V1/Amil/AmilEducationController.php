@@ -14,6 +14,7 @@ use App\Models\AmilEducation\AmilEducation;
 /** Nested di bawah Amil (docs/prd/feature/05). Otorisasi reuse AmilPolicy::update. */
 class AmilEducationController extends Controller
 {
+    /** Membuat riwayat pendidikan Amil baru. Balas 201 beserta header Location. */
     public function store(StoreAmilEducationRequest $request, Amil $amil, AmilEducationService $service)
     {
         $this->authorize('update', $amil);

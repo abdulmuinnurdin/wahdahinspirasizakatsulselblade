@@ -16,6 +16,10 @@ use Illuminate\Http\Request;
  */
 class DeviceTokenController extends Controller
 {
+    /**
+     * Mendaftarkan token perangkat untuk Push. Balas 201 kalau baru, 200 kalau token sudah
+     * terdaftar.
+     */
     public function store(StoreDeviceTokenRequest $request, DeviceTokenService $service)
     {
         [$deviceToken, $created] = $service->register(

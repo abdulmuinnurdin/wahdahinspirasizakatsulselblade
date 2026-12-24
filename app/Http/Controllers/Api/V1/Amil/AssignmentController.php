@@ -30,6 +30,10 @@ class AssignmentController extends Controller
         ));
     }
 
+    /**
+     * Menempatkan Amil di sebuah unit dengan jabatan tertentu. Hak akses dicek terhadap unit
+     * tujuan.
+     */
     public function store(StoreAssignmentRequest $request, Amil $amil, AssignmentService $service)
     {
         $this->authorize('create', [AmilAssignment::class, $amil, (int) $request->validated('data.attributes.organization_unit_id')]);

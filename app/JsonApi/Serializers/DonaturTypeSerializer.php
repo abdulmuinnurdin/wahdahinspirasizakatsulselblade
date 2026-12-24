@@ -4,6 +4,7 @@ namespace App\JsonApi\Serializers;
 
 use App\Models\DonaturType\DonaturType;
 
+/** Mengubah jenis Donatur menjadi resource JSON:API bertipe `donatur-types`. */
 final class DonaturTypeSerializer
 {
     public static function resource(DonaturType $donaturType): array

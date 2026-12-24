@@ -14,6 +14,10 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
 
+/**
+ * Login dan logout web berbasis session, dengan pembatasan percobaan login dan cabang ke challenge
+ * 2FA.
+ */
 class LoginController extends Controller
 {
     /*

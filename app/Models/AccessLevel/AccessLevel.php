@@ -8,6 +8,10 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
+/**
+ * Tingkat access scope: ALL, COUNTRY, PROVINCE, atau LOCAL. Menentukan jenis unit yang boleh
+ * dipilih di UserAccess.
+ */
 #[Fillable(['code', 'name'])]
 class AccessLevel extends Model
 {

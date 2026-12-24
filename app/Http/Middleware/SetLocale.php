@@ -6,6 +6,7 @@ use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\App;
 
+/** Menerapkan bahasa aktif untuk setiap request web dan API. */
 class SetLocale
 {
     /**

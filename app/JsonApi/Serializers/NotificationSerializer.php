@@ -9,6 +9,10 @@ use Illuminate\Notifications\DatabaseNotification;
 /** Teks Notifikasi dirender dalam bahasa user saat request, bukan saat dikirim (ADR-0002). */
 final class NotificationSerializer
 {
+    /**
+     * Bentuk JSON:API satu Notifikasi. Judul dan isinya diterjemahkan ke bahasa aktif saat dibaca
+     * (ADR 0002).
+     */
     public static function resource(DatabaseNotification $notification): array
     {
         $presented = app(NotificationService::class)->present($notification->data);

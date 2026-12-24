@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Api;
 
+/** Validasi payload JSON:API untuk membuat keanggotaan Amil. */
 class StoreMembershipRequest extends JsonApiFormRequest
 {
     protected function type(): string

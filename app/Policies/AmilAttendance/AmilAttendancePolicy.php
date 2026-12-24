@@ -54,6 +54,10 @@ class AmilAttendancePolicy
         return $this->canActOnAssignment($user, $assignment);
     }
 
+    /**
+     * Pengelola absensi boleh untuk assignment dalam scope-nya. Amil biasa hanya untuk assignment
+     * miliknya sendiri.
+     */
     private function canActOnAssignment(User $user, AmilAssignment $assignment): bool
     {
         if ($user->hasPermissionTo('attendance.manage', self::GUARD)

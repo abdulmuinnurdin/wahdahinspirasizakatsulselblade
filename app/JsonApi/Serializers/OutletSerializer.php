@@ -4,8 +4,10 @@ namespace App\JsonApi\Serializers;
 
 use App\Models\Outlet\Outlet;
 
+/** Mengubah Gerai menjadi resource JSON:API bertipe `outlets`. */
 final class OutletSerializer
 {
+    /** Bentuk JSON:API satu Gerai. */
     public static function resource(Outlet $outlet): array
     {
         return [

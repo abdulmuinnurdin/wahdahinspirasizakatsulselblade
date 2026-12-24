@@ -5,8 +5,10 @@ namespace App\JsonApi\Serializers;
 use App\Models\Program\Program;
 use App\Support\ApiFormat;
 
+/** Mengubah Program menjadi resource JSON:API bertipe `programs`. */
 final class ProgramSerializer
 {
+    /** Bentuk JSON:API satu Program. */
     public static function resource(Program $program): array
     {
         return [

@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\AsnafCategory\AsnafCategory;
 use Illuminate\Contracts\View\View;
 
+/** Halaman Blade daftar kategori asnaf. Data tabelnya dimuat browser lewat API. */
 class AsnafCategoryController extends Controller
 {
     public function index(): View

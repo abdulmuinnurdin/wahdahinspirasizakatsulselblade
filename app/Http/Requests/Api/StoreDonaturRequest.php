@@ -7,6 +7,7 @@ use App\Models\DonaturType\DonaturType;
 use App\Models\Occupation\Occupation;
 use Illuminate\Validation\Validator;
 
+/** Validasi payload JSON:API untuk membuat Donatur. */
 class StoreDonaturRequest extends JsonApiFormRequest
 {
     protected function type(): string
@@ -54,6 +55,10 @@ class StoreDonaturRequest extends JsonApiFormRequest
         ];
     }
 
+    /**
+     * Aturan yang butuh data lain: jenis dan kategori Donatur harus aktif, dan bidang usaha wajib
+     * untuk pekerjaan pengusaha.
+     */
     public function withValidator(Validator $validator): void
     {
         $validator->after(function (Validator $validator) {

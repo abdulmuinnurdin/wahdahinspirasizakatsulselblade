@@ -20,6 +20,7 @@ class PickupScheduleController extends Controller
 {
     public function __construct(private OrganizationUnitAccessService $accessService) {}
 
+    /** Halaman Jadwal Penjemputan: menyiapkan pilihan unit dan flag tombol sesuai permission user. */
     public function index(Request $request): View
     {
         $this->authorize('viewAny', PickupSchedule::class);

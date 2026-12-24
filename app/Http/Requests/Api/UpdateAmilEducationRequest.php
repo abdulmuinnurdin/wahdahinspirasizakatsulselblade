@@ -4,6 +4,7 @@ namespace App\Http\Requests\Api;
 
 use Illuminate\Validation\Rule;
 
+/** Validasi payload JSON:API untuk mengubah riwayat pendidikan Amil. */
 class UpdateAmilEducationRequest extends JsonApiFormRequest
 {
     protected function type(): string

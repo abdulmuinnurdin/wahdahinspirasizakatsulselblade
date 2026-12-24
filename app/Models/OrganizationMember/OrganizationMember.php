@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+/** Keanggotaan (membership) Amil. Syarat untuk bisa ditempatkan lewat AmilAssignment. */
 #[Fillable(['amil_id', 'status', 'starts_at', 'ends_at'])]
 class OrganizationMember extends Model
 {

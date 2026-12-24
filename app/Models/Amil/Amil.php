@@ -24,6 +24,10 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 
+/**
+ * Profil Amil beserta data pribadi, keanggotaan, penempatan, dan hubungan kerjanya. Terhubung ke
+ * satu akun User.
+ */
 #[Fillable(['user_id', 'code', 'full_name', 'place_of_birth', 'date_of_birth', 'phone', 'whatsapp_number', 'started_at', 'status'])]
 class Amil extends Model
 {

@@ -23,6 +23,10 @@ final class UserActivityDescription
     /** Akhiran menu_key yang hanya menunjukkan jenis halaman, bukan nama menunya. */
     private const PAGE_SUFFIXES = ['index', 'show', 'edit', 'create', 'detail'];
 
+    /**
+     * Kalimat Aktivitas untuk ditampilkan sesuai bahasa aktif. Aktivitas tanpa terjemahan tampil
+     * dengan nama aslinya.
+     */
     public static function sentence(UserActivityLog $log): string
     {
         if ($log->activity === 'action.performed') {

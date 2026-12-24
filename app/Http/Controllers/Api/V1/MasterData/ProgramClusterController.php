@@ -14,6 +14,7 @@ use Illuminate\Http\Request;
 /** Master Klaster Program (PRD Modul Program & SPP). Tanpa delete, hanya activate/deactivate. */
 class ProgramClusterController extends Controller
 {
+    /** Daftar cluster Program (paginate). Filter: `is_active`, `search`. */
     public function index(Request $request, ProgramClusterService $service)
     {
         $this->authorize('viewAny', ProgramCluster::class);
@@ -44,6 +45,7 @@ class ProgramClusterController extends Controller
         ));
     }
 
+    /** Membuat cluster Program baru. Balas 201 beserta header Location. */
     public function store(StoreProgramClusterRequest $request, ProgramClusterService $service)
     {
         $this->authorize('create', ProgramCluster::class);

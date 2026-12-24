@@ -6,6 +6,7 @@ use App\Support\TraceId;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Support\Facades\Log;
 
+/** Halaman `home` bawaan laravel/ui. Halaman utama setelah login adalah DashboardController. */
 class HomeController extends Controller
 {
     /**

@@ -5,6 +5,7 @@ namespace App\Http\Requests\Api;
 use App\Rules\WhatsappNumberRule;
 use Illuminate\Validation\Rule;
 
+/** Validasi payload JSON:API untuk mengubah Amil. */
 class UpdateAmilRequest extends JsonApiFormRequest
 {
     protected function type(): string

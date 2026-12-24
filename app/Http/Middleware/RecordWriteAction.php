@@ -106,6 +106,10 @@ class RecordWriteAction
         return $next($request);
     }
 
+    /**
+     * Mencatat Aktivitas aksi tulis beserta hasilnya. Replay idempotency ditandai `replayed`.
+     * Berjalan setelah response terkirim.
+     */
     public function terminate(Request $request, Response $response): void
     {
         try {
@@ -159,6 +163,7 @@ class RecordWriteAction
         return $model;
     }
 
+    /** Mencatat kegagalan ke log file tanpa melempar exception lagi. */
     private function reportFailure(Throwable $e): void
     {
         $traceId = TraceId::current();

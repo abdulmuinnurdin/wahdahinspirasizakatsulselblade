@@ -46,6 +46,10 @@ class PickupMorningDigestCommand extends Command
         return self::SUCCESS;
     }
 
+    /**
+     * Tanggal acuan dari opsi `--date`, default hari ini. Mengembalikan null kalau formatnya bukan
+     * Y-m-d yang valid.
+     */
     private function resolveDate(): ?string
     {
         $option = $this->option('date');

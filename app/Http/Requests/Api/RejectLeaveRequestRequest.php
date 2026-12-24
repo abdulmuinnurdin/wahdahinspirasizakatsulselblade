@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Api;
 
+/** Validasi payload JSON:API untuk menolak pengajuan cuti. */
 class RejectLeaveRequestRequest extends JsonApiFormRequest
 {
     protected function type(): string

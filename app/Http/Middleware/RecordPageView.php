@@ -44,6 +44,7 @@ class RecordPageView
         return $next($request);
     }
 
+    /** Mencatat Aktivitas "membuka menu/halaman". Berjalan setelah response terkirim. */
     public function terminate(Request $request, Response $response): void
     {
         try {
@@ -89,6 +90,7 @@ class RecordPageView
         return null;
     }
 
+    /** Mencatat kegagalan ke log file tanpa melempar exception lagi. */
     private function reportFailure(Throwable $e): void
     {
         $traceId = TraceId::current();

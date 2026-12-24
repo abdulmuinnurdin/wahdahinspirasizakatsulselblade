@@ -11,6 +11,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Password;
 
+/** Permintaan link reset password lewat email. Setiap permintaan dicatat sebagai Aktivitas. */
 class ForgotPasswordController extends Controller
 {
     /*
@@ -49,6 +50,7 @@ class ForgotPasswordController extends Controller
         $this->middleware('throttle:password-reset')->only('sendResetLinkEmail');
     }
 
+    /** Response saat link terkirim. Meng-override bawaan trait untuk mencatat Aktivitas. */
     protected function sendResetLinkResponse(Request $request, $response)
     {
         $traceId = TraceId::current();
@@ -63,6 +65,7 @@ class ForgotPasswordController extends Controller
         return $this->traitSendResetLinkResponse($request, $response);
     }
 
+    /** Response saat link gagal dikirim. Alasannya hanya dicatat di Aktivitas. */
     protected function sendResetLinkFailedResponse(Request $request, $response)
     {
         $traceId = TraceId::current();

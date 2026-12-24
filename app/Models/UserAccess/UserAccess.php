@@ -12,6 +12,10 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+/**
+ * Access scope user: unit mana yang datanya boleh dilihat. Terpisah dari role/permission yang
+ * mengatur boleh melakukan apa.
+ */
 #[Fillable(['user_id', 'access_level_id', 'organization_unit_id', 'starts_at', 'ends_at', 'is_active'])]
 class UserAccess extends Model
 {

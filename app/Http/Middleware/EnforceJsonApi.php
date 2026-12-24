@@ -7,6 +7,10 @@ use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
+/**
+ * Mewajibkan Content-Type JSON:API pada POST/PATCH yang punya body, dan memasangnya di setiap
+ * response selain unduhan file.
+ */
 class EnforceJsonApi
 {
     public function handle(Request $request, Closure $next): Response
@@ -31,6 +35,7 @@ class EnforceJsonApi
         return $response;
     }
 
+    /** Hanya menerima media type JSON:API dengan parameter `ext`/`profile`, sesuai spesifikasi. */
     private function hasAllowedContentType(string $header): bool
     {
         $parts = array_map('trim', explode(';', $header));

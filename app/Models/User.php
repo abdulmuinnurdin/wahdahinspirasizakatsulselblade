@@ -26,6 +26,7 @@ use Illuminate\Support\Facades\DB;
 use Laravel\Sanctum\HasApiTokens;
 use Spatie\Permission\Traits\HasRoles;
 
+/** Akun login web dan API. Hanya di-soft delete dan emailnya tidak bisa dipakai lagi (ADR 0001). */
 #[Fillable(['name', 'email', 'password', 'language', 'avatar_path', 'last_active_assignment_id'])]
 #[Hidden(['password', 'remember_token', 'two_factor_secret', 'two_factor_recovery_codes'])]
 class User extends Authenticatable implements HasLocalePreference, MustVerifyEmail

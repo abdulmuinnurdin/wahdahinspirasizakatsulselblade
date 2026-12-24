@@ -55,6 +55,10 @@ class DonationTransactionCancellationNotification extends InAppNotification
         return ['key' => 'notification.donation_transaction_cancellation.'.$this->event.'_title'];
     }
 
+    /**
+     * Isi Notifikasi sebagai translation key dan params. Persetujuan tanpa catatan memakai teks
+     * tersendiri.
+     */
     protected function body(): array
     {
         $key = 'notification.donation_transaction_cancellation.'.$this->event.'_body';

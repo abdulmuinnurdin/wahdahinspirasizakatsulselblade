@@ -5,8 +5,10 @@ namespace App\JsonApi\Serializers;
 use App\Models\DeviceToken\DeviceToken;
 use App\Support\ApiFormat;
 
+/** Mengubah token perangkat Push menjadi resource JSON:API bertipe `device-tokens`. */
 final class DeviceTokenSerializer
 {
+    /** Bentuk JSON:API satu token perangkat Push. */
     public static function resource(DeviceToken $deviceToken): array
     {
         return [

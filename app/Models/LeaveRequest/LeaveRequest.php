@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+/** Pengajuan cuti Amil: pending, lalu disetujui atau ditolak oleh approver. */
 #[Fillable(['amil_id', 'leave_type_id', 'start_date', 'end_date', 'status', 'approver_user_id', 'reason', 'rejection_reason'])]
 class LeaveRequest extends Model
 {

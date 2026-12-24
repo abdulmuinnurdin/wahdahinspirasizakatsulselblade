@@ -18,6 +18,7 @@ class ProvinceController extends Controller
 {
     private const ALLOWED_INCLUDES = ['country'];
 
+    /** Daftar Provinsi (paginate). Filter: `country_id`, `is_active`, `search`. */
     public function index(Request $request, ProvinceService $service)
     {
         $this->authorize('viewAny', Province::class);
@@ -44,6 +45,7 @@ class ProvinceController extends Controller
         ));
     }
 
+    /** Detail Provinsi, dengan Negara induknya kalau diminta lewat `include`. */
     public function show(Request $request, Province $province, ProvinceService $service)
     {
         $this->authorize('view', Province::class);
@@ -68,6 +70,9 @@ class ProvinceController extends Controller
     }
 
     /**
+     * Menyusun `included` berisi Negara induk tanpa duplikat, hanya kalau `include=country`
+     * diminta.
+     *
      * @param  iterable<Province>  $provinces
      * @param  array<int, string>  $with
      * @return array<int, array<string, mixed>>
@@ -102,6 +107,7 @@ class ProvinceController extends Controller
         return JsonApi::response(JsonApi::document(['code' => $code]));
     }
 
+    /** Membuat Provinsi baru. Balas 201 beserta header Location. */
     public function store(StoreProvinceRequest $request, ProvinceService $service)
     {
         $this->authorize('create', Province::class);

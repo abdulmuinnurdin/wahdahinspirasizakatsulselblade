@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\LeaveRequest\LeaveRequest;
 use Illuminate\Contracts\View\View;
 
+/** Halaman Blade daftar pengajuan cuti. Data tabelnya dimuat browser lewat API. */
 class LeaveRequestController extends Controller
 {
     public function index(): View

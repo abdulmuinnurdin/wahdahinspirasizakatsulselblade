@@ -46,6 +46,7 @@ class ExpiryReminderDigestNotification extends InAppNotification
         return ['route' => 'amil.index'];
     }
 
+    /** Email ringkasan, satu baris per data yang akan kedaluwarsa. */
     public function toMail($notifiable): MailMessage
     {
         $message = (new MailMessage)->subject(__('hr.expiry_reminder.digest_subject'));

@@ -74,7 +74,12 @@ class EnsureIdempotent
         return $response;
     }
 
-    /** @param array{key: string, user_id: int|null, request_hash: string} $attributes */
+    /**
+     * Membalas request ulang dengan response tersimpan. 409 kalau key dipakai untuk payload lain,
+     * atau request pertamanya belum selesai.
+     *
+     * @param  array{key: string, user_id: int|null, request_hash: string}  $attributes
+     */
     private function replay(array $attributes): Response
     {
         $existing = IdempotencyKey::query()

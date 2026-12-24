@@ -5,8 +5,10 @@ namespace App\JsonApi\Serializers;
 use App\Models\AmilCertification\AmilCertification;
 use App\Support\ApiFormat;
 
+/** Mengubah sertifikasi Amil menjadi resource JSON:API bertipe `amil-certifications`. */
 final class AmilCertificationSerializer
 {
+    /** Bentuk JSON:API satu sertifikasi Amil. */
     public static function resource(AmilCertification $certification): array
     {
         return [

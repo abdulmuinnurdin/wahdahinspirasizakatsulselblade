@@ -65,7 +65,11 @@ abstract class ExportAuditTrailRequest extends FormRequest
         ];
     }
 
-    /** @return array<int, callable> */
+    /**
+     * Menolak rentang tanggal export yang melebihi batas maxDays().
+     *
+     * @return array<int, callable>
+     */
     public function after(): array
     {
         return [

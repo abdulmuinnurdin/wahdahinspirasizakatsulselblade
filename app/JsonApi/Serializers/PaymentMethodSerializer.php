@@ -4,8 +4,10 @@ namespace App\JsonApi\Serializers;
 
 use App\Models\PaymentMethod\PaymentMethod;
 
+/** Mengubah metode pembayaran menjadi resource JSON:API bertipe `payment-methods`. */
 final class PaymentMethodSerializer
 {
+    /** Bentuk JSON:API satu metode pembayaran. */
     public static function resource(PaymentMethod $paymentMethod): array
     {
         return [

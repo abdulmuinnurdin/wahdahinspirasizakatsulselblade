@@ -9,6 +9,7 @@ use Illuminate\Foundation\Auth\ResetsPasswords;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 
+/** Menyimpan password baru dari link reset yang dikirim ke email. */
 class ResetPasswordController extends Controller
 {
     /*

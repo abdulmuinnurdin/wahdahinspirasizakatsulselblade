@@ -27,6 +27,7 @@ class EmploymentController extends Controller
         ));
     }
 
+    /** Membuat hubungan kerja Amil baru. Balas 201 beserta header Location. */
     public function store(StoreEmploymentRequest $request, Amil $amil, EmploymentService $service)
     {
         $this->authorize('create', [AmilEmployment::class, $amil]);

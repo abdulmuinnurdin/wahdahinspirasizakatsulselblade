@@ -18,6 +18,10 @@ use Illuminate\Support\Facades\Storage;
 /** Upload & kepemilikan dokumen Amil (docs/prd/feature/05 FR-AMIL-07/07a). */
 class AmilDocumentController extends Controller
 {
+    /**
+     * Mengunggah dokumen Amil. `meta.is_photo_type` memberi tahu client bahwa file ini bisa
+     * dijadikan avatar.
+     */
     public function store(StoreAmilDocumentRequest $request, Amil $amil, AmilDocumentService $service)
     {
         $this->authorize('update', $amil);

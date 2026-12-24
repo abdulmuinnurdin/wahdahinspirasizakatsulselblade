@@ -5,8 +5,10 @@ namespace App\JsonApi\Serializers;
 use App\Models\OrganizationMember\OrganizationMember;
 use App\Support\ApiFormat;
 
+/** Mengubah keanggotaan Amil menjadi resource JSON:API bertipe `organization-members`. */
 final class MembershipSerializer
 {
+    /** Bentuk JSON:API satu keanggotaan Amil. */
     public static function resource(OrganizationMember $membership): array
     {
         return [

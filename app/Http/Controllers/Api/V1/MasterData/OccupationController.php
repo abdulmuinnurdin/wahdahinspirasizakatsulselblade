@@ -17,6 +17,7 @@ use Illuminate\Http\Request;
  */
 class OccupationController extends Controller
 {
+    /** Daftar pekerjaan (paginate). Filter: `is_active`, `search`. */
     public function index(Request $request, OccupationService $service)
     {
         $this->authorize('viewAny', Occupation::class);
@@ -47,6 +48,7 @@ class OccupationController extends Controller
         ));
     }
 
+    /** Membuat pekerjaan baru. Balas 201 beserta header Location. */
     public function store(StoreOccupationRequest $request, OccupationService $service)
     {
         $this->authorize('create', Occupation::class);

@@ -9,6 +9,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 
+/** Verifikasi alamat email user dan pengiriman ulang link verifikasinya. */
 class VerificationController extends Controller
 {
     /*
@@ -67,6 +68,7 @@ class VerificationController extends Controller
         );
     }
 
+    /** Mengirim ulang email verifikasi. Tidak melakukan apa-apa kalau email sudah terverifikasi. */
     public function resend(Request $request)
     {
         $traceId = TraceId::current();

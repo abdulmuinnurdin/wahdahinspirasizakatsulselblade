@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Api;
 
+/** Validasi payload JSON:API untuk membuat cluster Program. */
 class StoreProgramClusterRequest extends JsonApiFormRequest
 {
     protected function type(): string

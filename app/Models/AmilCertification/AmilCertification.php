@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+/** Sertifikasi milik Amil. `expires_at` dipakai reminder kedaluwarsa. */
 #[Fillable(['amil_id', 'name', 'issuer', 'certificate_number', 'issued_at', 'expires_at', 'document_id'])]
 class AmilCertification extends Model
 {

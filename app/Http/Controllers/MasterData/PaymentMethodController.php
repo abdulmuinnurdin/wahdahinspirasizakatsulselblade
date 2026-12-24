@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\PaymentMethod\PaymentMethod;
 use Illuminate\Contracts\View\View;
 
+/** Halaman Blade daftar metode pembayaran. Data tabelnya dimuat browser lewat API. */
 class PaymentMethodController extends Controller
 {
     public function index(): View

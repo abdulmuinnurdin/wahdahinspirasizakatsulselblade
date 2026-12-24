@@ -15,6 +15,7 @@ use App\JsonApi\Serializers\UserActivityLogSerializer;
  */
 class UserActivityLogController extends Controller
 {
+    /** Daftar Aktivitas user (Audit Trail) (paginate). */
     public function index(ListUserActivityLogsRequest $request, UserActivityLogService $service)
     {
         $size = min(

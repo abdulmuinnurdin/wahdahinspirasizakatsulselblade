@@ -18,6 +18,7 @@ use Illuminate\Http\Request;
  */
 class ProgramFieldController extends Controller
 {
+    /** Daftar bidang Program (paginate). Filter: `is_active`, `search`. */
     public function index(Request $request, ProgramFieldService $service)
     {
         $this->authorize('viewAny', ProgramField::class);
@@ -48,6 +49,7 @@ class ProgramFieldController extends Controller
         ));
     }
 
+    /** Membuat bidang Program baru. Balas 201 beserta header Location. */
     public function store(StoreProgramFieldRequest $request, ProgramFieldService $service)
     {
         $this->authorize('create', ProgramField::class);

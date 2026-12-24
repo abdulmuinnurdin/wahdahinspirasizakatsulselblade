@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
+/** Master data Negara, tingkat teratas wilayah. */
 #[Fillable(['code', 'name', 'is_active'])]
 class Country extends Model implements GlobalMasterData
 {

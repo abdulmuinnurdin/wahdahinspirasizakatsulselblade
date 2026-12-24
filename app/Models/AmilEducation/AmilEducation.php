@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+/** Riwayat pendidikan Amil. */
 #[Fillable(['amil_id', 'education_level_id', 'institution_name', 'graduation_year'])]
 class AmilEducation extends Model
 {

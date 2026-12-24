@@ -4,6 +4,7 @@ namespace App\JsonApi\Serializers;
 
 use App\Models\FundSource\FundSource;
 
+/** Mengubah sumber dana menjadi resource JSON:API bertipe `fund-sources`. */
 final class FundSourceSerializer
 {
     public static function resource(FundSource $fundSource): array

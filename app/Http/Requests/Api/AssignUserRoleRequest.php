@@ -4,6 +4,7 @@ namespace App\Http\Requests\Api;
 
 use Illuminate\Validation\Rule;
 
+/** Validasi payload JSON:API untuk memberikan role ke user. */
 class AssignUserRoleRequest extends JsonApiFormRequest
 {
     protected function type(): string

@@ -14,6 +14,7 @@ use Illuminate\Http\Request;
 /** Master Sumber Dana (PRD Modul Program & SPP). Tanpa delete, hanya activate/deactivate. */
 class FundSourceController extends Controller
 {
+    /** Daftar sumber dana (paginate). Filter: `is_active`, `search`. */
     public function index(Request $request, FundSourceService $service)
     {
         $this->authorize('viewAny', FundSource::class);
@@ -44,6 +45,7 @@ class FundSourceController extends Controller
         ));
     }
 
+    /** Membuat sumber dana baru. Balas 201 beserta header Location. */
     public function store(StoreFundSourceRequest $request, FundSourceService $service)
     {
         $this->authorize('create', FundSource::class);

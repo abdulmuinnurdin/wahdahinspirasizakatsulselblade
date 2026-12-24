@@ -15,6 +15,7 @@ use Illuminate\Http\Request;
 /** Master jenis dokumen (docs/prd/feature/04-master-education-document.md). Tanpa delete, hanya activate/deactivate. */
 class DocumentTypeController extends Controller
 {
+    /** Daftar jenis dokumen (paginate). Filter: `is_active`, `search`. */
     public function index(Request $request, DocumentTypeService $service)
     {
         $this->authorize('viewAny', DocumentType::class);
@@ -53,6 +54,7 @@ class DocumentTypeController extends Controller
         return JsonApi::response(JsonApi::document(['code' => $service->suggestCode($codeGenerator)]));
     }
 
+    /** Membuat jenis dokumen baru. Balas 201 beserta header Location. */
     public function store(StoreDocumentTypeRequest $request, DocumentTypeService $service)
     {
         $this->authorize('create', DocumentType::class);

@@ -4,8 +4,10 @@ namespace App\JsonApi\Serializers;
 
 use App\Models\User;
 
+/** Mengubah user menjadi resource JSON:API bertipe `users`. */
 final class UserSerializer
 {
+    /** Bentuk JSON:API satu user. $meta dipakai antara lain untuk token hasil login. */
     public static function resource(User $user, array $meta = []): array
     {
         $resource = [

@@ -25,6 +25,10 @@ use Illuminate\Support\Facades\Storage;
  */
 class MustahikController extends Controller
 {
+    /**
+     * Daftar Mustahik (paginate). Filter: `status`, `country_id`, `province_id`, `city_id`,
+     * `outlet_id`, `search`.
+     */
     public function index(Request $request, MustahikService $service)
     {
         $this->authorize('viewAny', Mustahik::class);
@@ -59,6 +63,10 @@ class MustahikController extends Controller
         ));
     }
 
+    /**
+     * Membuat Mustahik baru. Selain Policy, Gerai tujuan wajib berada dalam scope user (403 kalau
+     * tidak).
+     */
     public function store(StoreMustahikRequest $request, MustahikService $service, MustahikPolicy $policy)
     {
         $this->authorize('create', Mustahik::class);
@@ -80,6 +88,10 @@ class MustahikController extends Controller
         );
     }
 
+    /**
+     * Mengubah Mustahik. Memindahkan ke Gerai lain hanya boleh kalau Gerai tujuan juga dalam scope
+     * user.
+     */
     public function update(UpdateMustahikRequest $request, Mustahik $mustahik, MustahikService $service, MustahikPolicy $policy)
     {
         $this->authorize('update', $mustahik);

@@ -5,8 +5,10 @@ namespace App\JsonApi\Serializers;
 use App\Models\AmilEmployment\AmilEmployment;
 use App\Support\ApiFormat;
 
+/** Mengubah hubungan kerja Amil menjadi resource JSON:API bertipe `amil-employments`. */
 final class AmilEmploymentSerializer
 {
+    /** Bentuk JSON:API satu hubungan kerja Amil. */
     public static function resource(AmilEmployment $employment): array
     {
         return [

@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
+/** Master data jenis Donatur: individu, institusi, masjid, dan seterusnya. */
 #[Fillable(['name', 'is_active'])]
 class DonaturType extends Model implements GlobalMasterData
 {

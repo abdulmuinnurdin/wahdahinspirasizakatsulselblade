@@ -5,6 +5,7 @@ namespace App\JsonApi;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Str;
 
+/** Pembentuk dokumen dan response JSON:API. Semua response API disusun lewat class ini. */
 final class JsonApi
 {
     public const MEDIA_TYPE = 'application/vnd.api+json';
@@ -25,6 +26,7 @@ final class JsonApi
         return response()->json($document, $status, ['Content-Type' => self::MEDIA_TYPE] + $headers);
     }
 
+    /** Satu objek error JSON:API. Tanpa $code, kodenya dibuat dari $title (snake_case). */
     public static function error(int $status, string $title, ?string $detail = null, ?string $pointer = null, ?string $parameter = null, ?string $code = null): array
     {
         $error = ['status' => (string) $status, 'code' => $code ?? Str::snake($title), 'title' => $title];

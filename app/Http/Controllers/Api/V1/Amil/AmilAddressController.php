@@ -14,6 +14,7 @@ use App\Models\AmilAddress\AmilAddress;
 /** Nested di bawah Amil (docs/prd/feature/05). Otorisasi reuse AmilPolicy::update. */
 class AmilAddressController extends Controller
 {
+    /** Membuat alamat Amil baru. Balas 201 beserta header Location. */
     public function store(StoreAmilAddressRequest $request, Amil $amil, AmilAddressService $service)
     {
         $this->authorize('update', $amil);

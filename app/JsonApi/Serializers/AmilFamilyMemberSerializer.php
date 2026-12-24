@@ -5,8 +5,10 @@ namespace App\JsonApi\Serializers;
 use App\Models\AmilFamilyMember\AmilFamilyMember;
 use App\Support\ApiFormat;
 
+/** Mengubah anggota keluarga Amil menjadi resource JSON:API bertipe `amil-family-members`. */
 final class AmilFamilyMemberSerializer
 {
+    /** Bentuk JSON:API satu anggota keluarga Amil. */
     public static function resource(AmilFamilyMember $member): array
     {
         return [

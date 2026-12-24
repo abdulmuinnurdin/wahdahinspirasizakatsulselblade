@@ -9,6 +9,10 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
+/**
+ * Master data Kategori Donatur. Yang punya `fund_type` adalah Jenis Dana dan tidak boleh
+ * dinonaktifkan.
+ */
 #[Fillable(['name', 'is_active'])]
 class DonaturCategory extends Model implements GlobalMasterData
 {

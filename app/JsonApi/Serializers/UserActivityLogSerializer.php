@@ -14,6 +14,7 @@ use App\Support\UserActivityDescription;
  */
 final class UserActivityLogSerializer
 {
+    /** Bentuk JSON:API satu Aktivitas user (Audit Trail). */
     public static function resource(UserActivityLog $log): array
     {
         return [

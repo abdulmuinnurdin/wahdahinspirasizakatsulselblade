@@ -14,6 +14,7 @@ use App\Models\AmilCertification\AmilCertification;
 /** Nested di bawah Amil (docs/prd/feature/05). Otorisasi reuse AmilPolicy::update. */
 class AmilCertificationController extends Controller
 {
+    /** Membuat sertifikasi Amil baru. Balas 201 beserta header Location. */
     public function store(StoreAmilCertificationRequest $request, Amil $amil, AmilCertificationService $service)
     {
         $this->authorize('update', $amil);

@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+/** Penghubung Amil dengan file di Document. */
 #[Fillable(['amil_id', 'document_id'])]
 class AmilDocument extends Model
 {

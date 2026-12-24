@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\DonaturType\DonaturType;
 use Illuminate\Contracts\View\View;
 
+/** Halaman Blade daftar jenis Donatur. Data tabelnya dimuat browser lewat API. */
 class DonaturTypeController extends Controller
 {
     public function index(): View

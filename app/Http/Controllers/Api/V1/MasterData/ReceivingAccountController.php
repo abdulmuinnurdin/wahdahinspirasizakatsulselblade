@@ -14,6 +14,10 @@ use Illuminate\Http\Request;
 /** Master Rekening Penerimaan (docs/prd/feature/22-penghimpunan-transaksi.md FR-PHM-02). Tanpa delete (BR-PHM-03). */
 class ReceivingAccountController extends Controller
 {
+    /**
+     * Daftar Rekening Penerimaan (paginate). Dengan `filter.usable_for_unit`, menjadi lookup
+     * rekening aktif yang boleh dipakai unit itu, tanpa pagination.
+     */
     public function index(Request $request, ReceivingAccountService $service)
     {
         $this->authorize('viewAny', ReceivingAccount::class);

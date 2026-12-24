@@ -13,7 +13,12 @@ use Illuminate\Validation\Rule;
  */
 trait ParsesPickupScheduleFilters
 {
-    /** @return array<string, mixed> */
+    /**
+     * Memvalidasi query filter jadwal lalu mengubahnya menjadi array filter untuk service. Filter
+     * kosong menjadi null.
+     *
+     * @return array<string, mixed>
+     */
     private function scheduleFilters(Request $request): array
     {
         $request->validate([

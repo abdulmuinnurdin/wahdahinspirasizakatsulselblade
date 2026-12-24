@@ -26,6 +26,10 @@ abstract class JsonApiQueryRequest extends FormRequest
         return $attributes;
     }
 
+    /**
+     * Query parameter yang salah dibalas 400 dengan `source.parameter`, bukan 422 seperti validasi
+     * body.
+     */
     protected function failedValidation(Validator $validator): void
     {
         $errors = [];

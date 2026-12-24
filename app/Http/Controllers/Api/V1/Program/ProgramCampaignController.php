@@ -19,6 +19,7 @@ use Illuminate\Http\Request;
  */
 class ProgramCampaignController extends Controller
 {
+    /** Daftar Campaign (paginate). Filter: `program_id`, `status`, `search`. */
     public function index(Request $request, ProgramCampaignService $service)
     {
         $this->authorize('viewAny', ProgramCampaign::class);
@@ -50,6 +51,7 @@ class ProgramCampaignController extends Controller
         ));
     }
 
+    /** Membuat Campaign baru. Program induknya wajib berada dalam scope user (403 kalau tidak). */
     public function store(StoreProgramCampaignRequest $request, ProgramCampaignService $service, ProgramCampaignPolicy $policy)
     {
         $this->authorize('create', ProgramCampaign::class);

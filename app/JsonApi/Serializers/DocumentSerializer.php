@@ -5,8 +5,10 @@ namespace App\JsonApi\Serializers;
 use App\Models\Document\Document;
 use App\Support\ApiFormat;
 
+/** Mengubah dokumen menjadi resource JSON:API bertipe `documents`. */
 final class DocumentSerializer
 {
+    /** Bentuk JSON:API satu dokumen. */
     public static function resource(Document $document): array
     {
         return [

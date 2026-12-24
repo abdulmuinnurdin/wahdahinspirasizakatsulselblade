@@ -14,6 +14,7 @@ use App\Models\OrganizationMember\OrganizationMember;
 /** Nested di bawah Amil (docs/prd/feature/06-membership.md). */
 class MembershipController extends Controller
 {
+    /** Membuat keanggotaan Amil baru. Balas 201 beserta header Location. */
     public function store(StoreMembershipRequest $request, Amil $amil, MembershipService $service)
     {
         $this->authorize('create', [OrganizationMember::class, $amil]);

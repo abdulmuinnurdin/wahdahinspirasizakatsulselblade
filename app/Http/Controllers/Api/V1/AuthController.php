@@ -15,6 +15,7 @@ use App\Support\TraceId;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 
+/** Autentikasi API berbasis token Sanctum: login, challenge 2FA, profil user login, dan logout. */
 class AuthController extends Controller
 {
     /**
@@ -31,6 +32,10 @@ class AuthController extends Controller
      */
     protected $channelLog = 'auth';
 
+    /**
+     * Login dengan email dan password. Balasannya token, atau `challenge_token` kalau user memakai
+     * 2FA.
+     */
     public function login(LoginRequest $request, AuthenticateUser $authenticateUser)
     {
         $result = $authenticateUser->handle(
@@ -52,6 +57,7 @@ class AuthController extends Controller
         ));
     }
 
+    /** Menyelesaikan login 2FA dengan kode atau recovery code, lalu menerbitkan token. */
     public function twoFactorChallenge(
         TwoFactorChallengeRequest $request,
         VerifyTwoFactorChallengeAction $verifyTwoFactorChallengeAction,
@@ -89,6 +95,7 @@ class AuthController extends Controller
         return response()->noContent();
     }
 
+    /** Data user pemilik token yang sedang dipakai. */
     public function me(Request $request)
     {
         $traceId = TraceId::current();
@@ -103,6 +110,7 @@ class AuthController extends Controller
         ));
     }
 
+    /** Mencabut token yang sedang dipakai saja. Untuk semua perangkat, lihat logoutAll(). */
     public function logout(Request $request, AuthActivityRecorder $authActivityRecorder)
     {
         $traceId = TraceId::current();

@@ -4,6 +4,7 @@ namespace App\Http\Requests\Api;
 
 use Illuminate\Validation\Rule;
 
+/** Validasi payload JSON:API untuk mengubah kategori asnaf. */
 class UpdateAsnafCategoryRequest extends JsonApiFormRequest
 {
     protected function type(): string

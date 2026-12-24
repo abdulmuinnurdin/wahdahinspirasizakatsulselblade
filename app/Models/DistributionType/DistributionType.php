@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
+/** Master data jenis penyaluran, dipakai SPP. */
 #[Fillable(['name', 'is_active'])]
 class DistributionType extends Model implements GlobalMasterData
 {

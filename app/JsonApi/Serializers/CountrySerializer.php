@@ -4,8 +4,10 @@ namespace App\JsonApi\Serializers;
 
 use App\Models\Country\Country;
 
+/** Mengubah Negara menjadi resource JSON:API bertipe `countries`. */
 final class CountrySerializer
 {
+    /** Bentuk JSON:API satu Negara. */
     public static function resource(Country $country): array
     {
         return [

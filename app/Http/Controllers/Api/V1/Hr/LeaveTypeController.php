@@ -15,6 +15,7 @@ use Illuminate\Http\Request;
 /** Master jenis cuti (docs/prd/feature/10-leave-management.md FR-LEAVE-04). Tanpa delete, hanya activate/deactivate. */
 class LeaveTypeController extends Controller
 {
+    /** Daftar jenis cuti (paginate). Filter: `is_active`, `search`. */
     public function index(Request $request, LeaveTypeService $service)
     {
         $this->authorize('viewAny', LeaveType::class);
@@ -53,6 +54,7 @@ class LeaveTypeController extends Controller
         return JsonApi::response(JsonApi::document(['code' => $service->suggestCode($codeGenerator)]));
     }
 
+    /** Membuat jenis cuti baru. Balas 201 beserta header Location. */
     public function store(StoreLeaveTypeRequest $request, LeaveTypeService $service)
     {
         $this->authorize('create', LeaveType::class);

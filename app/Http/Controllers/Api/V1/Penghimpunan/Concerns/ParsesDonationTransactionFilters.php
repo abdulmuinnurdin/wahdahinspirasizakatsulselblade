@@ -57,6 +57,7 @@ trait ParsesDonationTransactionFilters
         return array_values(array_unique($values));
     }
 
+    /** Membaca filter tanggal berformat Y-m-d. Nilai yang tidak valid ditolak dengan 400. */
     private function date(Request $request, string $filter): ?string
     {
         $value = $request->string("filter.{$filter}")->toString();

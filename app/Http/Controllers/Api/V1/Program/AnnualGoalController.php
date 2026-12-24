@@ -18,6 +18,7 @@ use Illuminate\Http\Request;
  */
 class AnnualGoalController extends Controller
 {
+    /** Daftar Goals Tahunan (paginate). Filter: `year`, `status`, `search`. */
     public function index(Request $request, AnnualGoalService $service)
     {
         $this->authorize('viewAny', AnnualGoal::class);
@@ -49,6 +50,7 @@ class AnnualGoalController extends Controller
         ));
     }
 
+    /** Membuat Goals Tahunan baru. Balas 201 beserta header Location. */
     public function store(StoreAnnualGoalRequest $request, AnnualGoalService $service)
     {
         $this->authorize('create', AnnualGoal::class);

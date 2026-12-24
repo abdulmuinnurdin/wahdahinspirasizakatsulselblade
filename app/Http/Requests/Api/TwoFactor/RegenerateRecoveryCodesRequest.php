@@ -4,6 +4,7 @@ namespace App\Http\Requests\Api\TwoFactor;
 
 use App\Http\Requests\Api\JsonApiFormRequest;
 
+/** Validasi payload JSON:API untuk membuat ulang recovery code 2FA. */
 class RegenerateRecoveryCodesRequest extends JsonApiFormRequest
 {
     protected function type(): string

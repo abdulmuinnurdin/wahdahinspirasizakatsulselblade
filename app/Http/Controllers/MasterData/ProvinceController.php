@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Province\Province;
 use Illuminate\Contracts\View\View;
 
+/** Halaman Blade daftar Provinsi. Data tabelnya dimuat browser lewat API. */
 class ProvinceController extends Controller
 {
     public function index(): View

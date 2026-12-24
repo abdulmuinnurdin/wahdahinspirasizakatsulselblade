@@ -4,6 +4,7 @@ namespace App\JsonApi\Serializers;
 
 use App\Models\AccessLevel\AccessLevel;
 
+/** Mengubah Access Level menjadi resource JSON:API bertipe `access-levels`. */
 final class AccessLevelSerializer
 {
     public static function resource(AccessLevel $accessLevel): array

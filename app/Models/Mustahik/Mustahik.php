@@ -51,6 +51,7 @@ class Mustahik extends Model
 
     public const STATUS_INACTIVE = 'inactive';
 
+    /** NIK, nomor KK, dan telepon terenkripsi di database, jadi tidak bisa dicari dengan WHERE. */
     protected function casts(): array
     {
         return [

@@ -5,8 +5,10 @@ namespace App\JsonApi\Serializers;
 use App\Models\AnnualGoal\AnnualGoal;
 use App\Support\ApiFormat;
 
+/** Mengubah Goals Tahunan menjadi resource JSON:API bertipe `annual-goals`. */
 final class AnnualGoalSerializer
 {
+    /** Bentuk JSON:API satu Goals Tahunan. */
     public static function resource(AnnualGoal $annualGoal): array
     {
         return [

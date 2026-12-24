@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\FundSource\FundSource;
 use Illuminate\Contracts\View\View;
 
+/** Halaman Blade daftar sumber dana. Data tabelnya dimuat browser lewat API. */
 class FundSourceController extends Controller
 {
     public function index(): View

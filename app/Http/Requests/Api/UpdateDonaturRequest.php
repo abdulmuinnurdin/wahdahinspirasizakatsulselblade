@@ -8,6 +8,7 @@ use App\Models\DonaturType\DonaturType;
 use App\Models\Occupation\Occupation;
 use Illuminate\Validation\Validator;
 
+/** Validasi payload JSON:API untuk mengubah Donatur. */
 class UpdateDonaturRequest extends JsonApiFormRequest
 {
     protected function type(): string
@@ -59,6 +60,10 @@ class UpdateDonaturRequest extends JsonApiFormRequest
         ];
     }
 
+    /**
+     * Seperti StoreDonaturRequest, tetapi kategori nonaktif yang sudah melekat pada Donatur boleh
+     * dipertahankan.
+     */
     public function withValidator(Validator $validator): void
     {
         $validator->after(function (Validator $validator) {

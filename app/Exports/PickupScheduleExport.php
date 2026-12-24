@@ -44,6 +44,8 @@ class PickupScheduleExport implements FromQuery, WithCustomValueBinder, WithHead
     }
 
     /**
+     * Satu baris Excel per jadwal. Urutan kolomnya harus sama dengan headings().
+     *
      * @param  PickupSchedule  $schedule
      * @return list<string|float>
      */

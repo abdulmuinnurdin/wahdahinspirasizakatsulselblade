@@ -16,6 +16,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Illuminate\View\View;
 
+/** Halaman profil user login: data diri, password, avatar, dan pengaturan 2FA. */
 class ProfileController extends Controller
 {
     /**
@@ -37,6 +38,7 @@ class ProfileController extends Controller
         $this->middleware('auth');
     }
 
+    /** Menampilkan halaman profil user login. */
     public function edit(): View
     {
         $traceId = TraceId::current();
@@ -51,6 +53,7 @@ class ProfileController extends Controller
         ]);
     }
 
+    /** Menyimpan nama, email, dan password baru (opsional). */
     public function update(UpdateProfileRequest $request, ProfileService $profileService): RedirectResponse
     {
         $traceId = TraceId::current();
@@ -66,6 +69,7 @@ class ProfileController extends Controller
         return redirect()->route('profile.edit')->with('status', __('profile.status.updated'));
     }
 
+    /** Mengganti avatar user login. */
     public function updateAvatar(UpdateProfileAvatarRequest $request, ProfileAvatarService $profileAvatarService): RedirectResponse
     {
         $traceId = TraceId::current();
@@ -81,6 +85,7 @@ class ProfileController extends Controller
         return redirect()->route('profile.edit')->with('status', __('profile.status.avatar_updated'));
     }
 
+    /** Menghapus avatar user login. */
     public function removeAvatar(Request $request, ProfileAvatarService $profileAvatarService): RedirectResponse
     {
         $traceId = TraceId::current();
@@ -96,6 +101,7 @@ class ProfileController extends Controller
         return redirect()->route('profile.edit')->with('status', __('profile.status.avatar_removed'));
     }
 
+    /** Memulai setup 2FA dengan aplikasi authenticator. Belum aktif sampai confirmTwoFactor(). */
     public function setupTwoFactorTotp(Request $request, TwoFactorAuthenticationService $service): RedirectResponse
     {
         $traceId = TraceId::current();
@@ -115,6 +121,7 @@ class ProfileController extends Controller
         ]);
     }
 
+    /** Memulai setup 2FA lewat OTP email. Belum aktif sampai confirmTwoFactor(). */
     public function setupTwoFactorEmail(Request $request, TwoFactorAuthenticationService $service): RedirectResponse
     {
         $traceId = TraceId::current();
@@ -137,6 +144,7 @@ class ProfileController extends Controller
         return redirect()->route('profile.edit')->with('status', __('profile.status.two_factor_email_otp_sent'));
     }
 
+    /** Mengaktifkan 2FA setelah kode setup benar. */
     public function confirmTwoFactor(ConfirmTwoFactorRequest $request, TwoFactorAuthenticationService $service): RedirectResponse
     {
         $traceId = TraceId::current();
@@ -156,6 +164,7 @@ class ProfileController extends Controller
         ]);
     }
 
+    /** Menonaktifkan 2FA setelah password dikonfirmasi. */
     public function disableTwoFactor(DisableTwoFactorRequest $request, TwoFactorAuthenticationService $service): RedirectResponse
     {
         $traceId = TraceId::current();
@@ -171,6 +180,7 @@ class ProfileController extends Controller
         return redirect()->route('profile.edit')->with('status', __('profile.status.two_factor_disabled'));
     }
 
+    /** Membuat ulang recovery code setelah password dikonfirmasi. Kode lama tidak berlaku lagi. */
     public function regenerateTwoFactorRecoveryCodes(RegenerateRecoveryCodesRequest $request, TwoFactorAuthenticationService $service): RedirectResponse
     {
         $traceId = TraceId::current();

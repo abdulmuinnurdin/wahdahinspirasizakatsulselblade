@@ -46,6 +46,7 @@ class TutorialController extends Controller
         return redirect()->route('tutorial.show', ['slug' => $first['slug']]);
     }
 
+    /** Menampilkan satu bab tutorial berdasarkan slug, atau 404 kalau tidak ada. */
     public function show(string $slug): View
     {
         $traceId = TraceId::current();

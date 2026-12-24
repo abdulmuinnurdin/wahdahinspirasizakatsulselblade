@@ -13,8 +13,13 @@ use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Throwable;
 
+/** Mengubah exception menjadi response error JSON:API. */
 final class JsonApiErrors
 {
+    /**
+     * Memetakan exception ke status dan pesan yang sesuai. Detail error 500 disembunyikan di
+     * production.
+     */
     public static function render(Throwable $e): JsonResponse
     {
         if ($e instanceof ValidationException) {

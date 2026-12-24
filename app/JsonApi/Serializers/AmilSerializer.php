@@ -5,8 +5,13 @@ namespace App\JsonApi\Serializers;
 use App\Models\Amil\Amil;
 use App\Support\ApiFormat;
 
+/** Mengubah Amil menjadi resource JSON:API bertipe `amils`. */
 final class AmilSerializer
 {
+    /**
+     * Bentuk JSON:API satu Amil. Data relasi (user, keluarga, assignment, dan lainnya) bernilai
+     * null kalau tidak di-eager-load.
+     */
     public static function resource(Amil $amil): array
     {
         return [

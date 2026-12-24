@@ -4,6 +4,7 @@ namespace App\Http\Requests\Api\TwoFactor;
 
 use App\Http\Requests\Api\JsonApiFormRequest;
 
+/** Validasi payload JSON:API untuk mengonfirmasi setup 2FA. */
 class ConfirmTwoFactorRequest extends JsonApiFormRequest
 {
     protected function type(): string

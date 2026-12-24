@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 
+/** Pengganti bahasa tampilan (switcher id/en). */
 class LocaleController extends Controller
 {
     /**

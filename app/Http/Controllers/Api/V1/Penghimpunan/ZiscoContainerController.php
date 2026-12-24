@@ -27,6 +27,10 @@ class ZiscoContainerController extends Controller
 {
     use ParsesZiscoContainerFilters;
 
+    /**
+     * Daftar Pundi Sedekah/Kotak Amal (paginate) sesuai scope unit user, dengan data relasi di
+     * `included`.
+     */
     public function index(Request $request, ZiscoContainerService $service)
     {
         $this->authorize('viewAny', ZiscoContainer::class);
@@ -183,7 +187,12 @@ class ZiscoContainerController extends Controller
         ));
     }
 
-    /** @return array<int, array<string, mixed>> */
+    /**
+     * Resource jadwal untuk history Pundi/Kotak, ditambah `meta.can_correct`: jadwal selesai yang
+     * tidak lagi punya transaksi terhitung dan boleh dikoreksi user ini.
+     *
+     * @return array<int, array<string, mixed>>
+     */
     private function scheduleResources(Request $request, ZiscoContainer $container, LengthAwarePaginator $paginator): array
     {
         return $paginator->getCollection()->map(function (PickupSchedule $schedule) use ($request, $container) {

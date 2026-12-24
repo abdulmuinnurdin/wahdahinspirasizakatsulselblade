@@ -15,6 +15,7 @@ use Illuminate\Http\Request;
 /** Master tingkat pendidikan (docs/prd/feature/04-master-education-document.md). Tanpa delete, hanya activate/deactivate. */
 class EducationLevelController extends Controller
 {
+    /** Daftar tingkat pendidikan (paginate). Filter: `is_active`, `search`. */
     public function index(Request $request, EducationLevelService $service)
     {
         $this->authorize('viewAny', EducationLevel::class);
@@ -53,6 +54,7 @@ class EducationLevelController extends Controller
         return JsonApi::response(JsonApi::document(['code' => $service->suggestCode($codeGenerator)]));
     }
 
+    /** Membuat tingkat pendidikan baru. Balas 201 beserta header Location. */
     public function store(StoreEducationLevelRequest $request, EducationLevelService $service)
     {
         $this->authorize('create', EducationLevel::class);

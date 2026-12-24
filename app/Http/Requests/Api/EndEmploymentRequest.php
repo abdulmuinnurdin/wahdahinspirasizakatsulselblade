@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Api;
 
+/** Validasi payload JSON:API untuk mengakhiri hubungan kerja Amil. */
 class EndEmploymentRequest extends JsonApiFormRequest
 {
     protected function type(): string

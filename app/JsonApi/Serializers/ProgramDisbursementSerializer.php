@@ -16,6 +16,10 @@ use App\Support\UserDisplayName;
  */
 final class ProgramDisbursementSerializer
 {
+    /**
+     * Bentuk JSON:API satu SPP. Kalau $viewer diberikan, `meta` memuat aksi yang boleh
+     * dilakukannya.
+     */
     public static function resource(ProgramDisbursement $disbursement, ?User $viewer = null): array
     {
         $resource = [

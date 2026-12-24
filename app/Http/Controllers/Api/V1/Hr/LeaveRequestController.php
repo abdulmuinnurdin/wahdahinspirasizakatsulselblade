@@ -15,6 +15,7 @@ use Illuminate\Http\Request;
 /** Pengajuan & approval cuti (docs/prd/feature/10-leave-management.md). */
 class LeaveRequestController extends Controller
 {
+    /** Daftar pengajuan cuti (paginate). Filter: `amil_id`, `status`. */
     public function index(Request $request, LeaveRequestService $service)
     {
         $this->authorize('viewAny', LeaveRequest::class);
@@ -45,6 +46,7 @@ class LeaveRequestController extends Controller
         ));
     }
 
+    /** Mengajukan cuti untuk seorang Amil. Balas 201 beserta header Location. */
     public function store(StoreLeaveRequestRequest $request, Amil $amil, LeaveRequestService $service)
     {
         $this->authorize('create', [LeaveRequest::class, $amil]);

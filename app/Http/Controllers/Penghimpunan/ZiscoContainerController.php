@@ -37,6 +37,7 @@ class ZiscoContainerController extends Controller
         ]);
     }
 
+    /** Form tambah Pundi/Kotak. Unit pada assignment aktif user ikut dikirim ke view. */
     public function create(Request $request): View
     {
         $this->authorize('create', ZiscoContainer::class);
@@ -51,6 +52,7 @@ class ZiscoContainerController extends Controller
         ]);
     }
 
+    /** Form edit Pundi/Kotak. Balas 404 kalau jenisnya tidak sesuai dengan URL yang dibuka. */
     public function edit(Request $request, ZiscoContainer $ziscoContainer): View
     {
         $containerType = $this->containerType($request);

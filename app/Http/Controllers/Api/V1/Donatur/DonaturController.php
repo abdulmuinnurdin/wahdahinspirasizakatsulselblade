@@ -22,6 +22,10 @@ use Illuminate\Support\Facades\Storage;
 /** docs/prd/feature/14-master-donatur.md. Tanpa delete, hanya transisi status (BR-DNT-07/14). */
 class DonaturController extends Controller
 {
+    /**
+     * Daftar Donatur (paginate). Filter: `status`, `donatur_category_id`, `country_id`,
+     * `province_id`, `city_id`, `outlet_id`, `search`.
+     */
     public function index(Request $request, DonaturService $service)
     {
         $this->authorize('viewAny', Donatur::class);
@@ -58,6 +62,10 @@ class DonaturController extends Controller
         return JsonApi::response(DonaturSerializer::document($donatur));
     }
 
+    /**
+     * Membuat Donatur baru. Selain Policy, Gerai tujuan wajib berada dalam scope user (403 kalau
+     * tidak).
+     */
     public function store(StoreDonaturRequest $request, DonaturService $service, DonaturPolicy $policy)
     {
         $this->authorize('create', Donatur::class);
@@ -124,6 +132,10 @@ class DonaturController extends Controller
         ));
     }
 
+    /**
+     * Mengubah Donatur. Memindahkan ke Gerai lain hanya boleh kalau Gerai tujuan juga dalam scope
+     * user.
+     */
     public function update(UpdateDonaturRequest $request, Donatur $donatur, DonaturService $service, DonaturPolicy $policy)
     {
         $this->authorize('update', $donatur);

@@ -14,6 +14,10 @@ use Illuminate\Http\Request;
  */
 class NotificationController extends Controller
 {
+    /**
+     * Daftar Notifikasi milik user login (`filter.unread` untuk yang belum dibaca). Jumlah belum
+     * dibaca ada di `meta`.
+     */
     public function index(Request $request, NotificationService $service)
     {
         $size = min(

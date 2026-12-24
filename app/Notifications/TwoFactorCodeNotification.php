@@ -38,6 +38,7 @@ class TwoFactorCodeNotification extends Notification implements ShouldQueue
         return ['mail'];
     }
 
+    /** Email berisi kode OTP beserta masa berlakunya. */
     public function toMail($notifiable): MailMessage
     {
         $traceId = TraceId::current();
@@ -55,6 +56,7 @@ class TwoFactorCodeNotification extends Notification implements ShouldQueue
             ]);
     }
 
+    /** Dipanggil queue setelah semua percobaan gagal. Dieskalasi ke channel log `urgent`. */
     public function failed(\Throwable $exception): void
     {
         $traceId = TraceId::current();

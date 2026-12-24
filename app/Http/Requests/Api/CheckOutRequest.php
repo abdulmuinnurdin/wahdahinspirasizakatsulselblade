@@ -4,6 +4,7 @@ namespace App\Http\Requests\Api;
 
 use Illuminate\Foundation\Http\FormRequest;
 
+/** Validasi absen pulang (check-out) untuk satu assignment. */
 class CheckOutRequest extends FormRequest
 {
     public function authorize(): bool

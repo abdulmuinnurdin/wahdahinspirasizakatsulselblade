@@ -4,8 +4,10 @@ namespace App\JsonApi\Serializers;
 
 use App\Models\OrganizationUnit\OrganizationUnit;
 
+/** Mengubah Organization Unit menjadi resource JSON:API bertipe `organization-units`. */
 final class OrganizationUnitSerializer
 {
+    /** Bentuk JSON:API satu Organization Unit. */
     public static function resource(OrganizationUnit $unit, array $meta = []): array
     {
         $resource = [

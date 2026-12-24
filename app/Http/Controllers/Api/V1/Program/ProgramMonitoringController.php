@@ -12,6 +12,7 @@ use Illuminate\Http\Request;
 /** Dashboard Monitoring Program (docs/prd/feature/16-program-management.md FR-PRG-10). Hanya baca. */
 class ProgramMonitoringController extends Controller
 {
+    /** Monitoring penyaluran per Program (paginate) beserta ringkasan totalnya di `meta.summary`. */
     public function index(Request $request, ProgramMonitoringService $service)
     {
         $this->authorize('monitorAny', Program::class);
@@ -40,6 +41,7 @@ class ProgramMonitoringController extends Controller
         ));
     }
 
+    /** Rincian monitoring per Campaign dalam satu Program. */
     public function campaigns(Program $program, ProgramMonitoringService $service)
     {
         $this->authorize('monitor', $program);

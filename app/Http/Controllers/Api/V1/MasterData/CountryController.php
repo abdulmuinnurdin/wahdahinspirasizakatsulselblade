@@ -15,6 +15,7 @@ use Illuminate\Http\Request;
 /** Master geografi (00PRD/features/01-master-organization.md). Tanpa delete, hanya activate/deactivate. */
 class CountryController extends Controller
 {
+    /** Daftar Negara (paginate). Filter: `is_active`, `search`. */
     public function index(Request $request, CountryService $service)
     {
         $this->authorize('viewAny', Country::class);
@@ -53,6 +54,7 @@ class CountryController extends Controller
         return JsonApi::response(JsonApi::document(['code' => $service->suggestCode($codeGenerator)]));
     }
 
+    /** Membuat Negara baru. Balas 201 beserta header Location. */
     public function store(StoreCountryRequest $request, CountryService $service)
     {
         $this->authorize('create', Country::class);

@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Api;
 
+/** Validasi payload JSON:API untuk login API. */
 class LoginRequest extends JsonApiFormRequest
 {
     protected function type(): string

@@ -4,6 +4,7 @@ namespace App\JsonApi\Serializers;
 
 use App\Models\DistributionType\DistributionType;
 
+/** Mengubah jenis penyaluran menjadi resource JSON:API bertipe `distribution-types`. */
 final class DistributionTypeSerializer
 {
     public static function resource(DistributionType $distributionType): array

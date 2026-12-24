@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\ReceivingAccount\ReceivingAccount;
 use Illuminate\Contracts\View\View;
 
+/** Halaman Blade daftar Rekening Penerimaan. Data tabelnya dimuat browser lewat API. */
 class ReceivingAccountController extends Controller
 {
     public function index(): View

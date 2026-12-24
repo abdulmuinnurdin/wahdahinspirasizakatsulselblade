@@ -17,6 +17,10 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Facades\App;
 
+/**
+ * Unit organisasi berjenjang: Global, Negara, Provinsi, Kota, Gerai. Dasar pembatasan akses data
+ * per wilayah.
+ */
 #[Fillable(['parent_id', 'unit_type', 'code', 'name', 'country_id', 'province_id', 'city_id', 'outlet_id', 'is_active', 'logo_path'])]
 class OrganizationUnit extends Model
 {

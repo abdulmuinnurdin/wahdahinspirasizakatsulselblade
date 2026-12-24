@@ -70,6 +70,7 @@ class RecordAuthActivity
         }
     }
 
+    /** Menebak cara login dari guard dan URL: remember me, 2FA, reset password, atau password. */
     private function loginVia(Login $event): ?string
     {
         $guard = Auth::guard($event->guard);

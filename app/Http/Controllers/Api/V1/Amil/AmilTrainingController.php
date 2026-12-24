@@ -14,6 +14,7 @@ use App\Models\AmilTraining\AmilTraining;
 /** Nested di bawah Amil (docs/prd/feature/05). Otorisasi reuse AmilPolicy::update. */
 class AmilTrainingController extends Controller
 {
+    /** Membuat pelatihan Amil baru. Balas 201 beserta header Location. */
     public function store(StoreAmilTrainingRequest $request, Amil $amil, AmilTrainingService $service)
     {
         $this->authorize('update', $amil);

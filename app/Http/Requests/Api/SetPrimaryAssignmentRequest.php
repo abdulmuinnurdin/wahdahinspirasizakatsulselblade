@@ -2,6 +2,10 @@
 
 namespace App\Http\Requests\Api;
 
+/**
+ * Validasi payload JSON:API untuk menjadikan sebuah assignment sebagai yang utama. Alasan wajib
+ * diisi.
+ */
 class SetPrimaryAssignmentRequest extends JsonApiFormRequest
 {
     protected function type(): string

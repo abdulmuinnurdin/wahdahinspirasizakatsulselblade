@@ -4,8 +4,10 @@ namespace App\JsonApi\Serializers;
 
 use App\Models\AmilEducation\AmilEducation;
 
+/** Mengubah riwayat pendidikan Amil menjadi resource JSON:API bertipe `amil-educations`. */
 final class AmilEducationSerializer
 {
+    /** Bentuk JSON:API satu riwayat pendidikan Amil. */
     public static function resource(AmilEducation $education): array
     {
         return [

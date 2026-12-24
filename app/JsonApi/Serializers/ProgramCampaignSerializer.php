@@ -5,8 +5,10 @@ namespace App\JsonApi\Serializers;
 use App\Models\ProgramCampaign\ProgramCampaign;
 use App\Support\ApiFormat;
 
+/** Mengubah Campaign menjadi resource JSON:API bertipe `program-campaigns`. */
 final class ProgramCampaignSerializer
 {
+    /** Bentuk JSON:API satu Campaign. */
     public static function resource(ProgramCampaign $campaign): array
     {
         return [

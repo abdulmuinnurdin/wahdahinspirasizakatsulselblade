@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Api;
 
+/** Validasi payload JSON:API untuk menyetujui SPP. */
 class ApproveProgramDisbursementRequest extends JsonApiFormRequest
 {
     protected function type(): string

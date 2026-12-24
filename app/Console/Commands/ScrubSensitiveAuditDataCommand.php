@@ -72,6 +72,10 @@ class ScrubSensitiveAuditDataCommand extends Command
         return self::SUCCESS;
     }
 
+    /**
+     * Memastikan backup `audit_logs` sudah ada, lewat flag `--backup-confirmed` atau pertanyaan
+     * interaktif.
+     */
     private function backupConfirmed(): bool
     {
         if ($this->option('backup-confirmed')) {

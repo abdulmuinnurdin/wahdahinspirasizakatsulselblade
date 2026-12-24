@@ -4,6 +4,7 @@ namespace App\JsonApi\Serializers;
 
 use Spatie\Permission\Models\Permission;
 
+/** Mengubah permission menjadi resource JSON:API bertipe `permissions`. */
 final class PermissionSerializer
 {
     public static function resource(Permission $permission): array

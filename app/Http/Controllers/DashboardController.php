@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Support\TraceId;
 use Illuminate\Support\Facades\Log;
 
+/** Halaman dashboard, tujuan setelah login. */
 class DashboardController extends Controller
 {
     /**

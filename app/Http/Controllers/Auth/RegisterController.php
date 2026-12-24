@@ -11,6 +11,10 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
 
+/**
+ * Registrasi akun bawaan laravel/ui. Route-nya dimatikan di routes/web.php; akun dibuat admin
+ * lewat UserService.
+ */
 class RegisterController extends Controller
 {
     /*

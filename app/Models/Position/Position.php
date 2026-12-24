@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
+/** Master data jabatan/amanah, bisa dibatasi untuk jenis unit tertentu. */
 #[Fillable(['code', 'name', 'is_active'])]
 class Position extends Model implements GlobalMasterData
 {

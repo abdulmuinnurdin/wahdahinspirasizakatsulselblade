@@ -4,8 +4,10 @@ namespace App\JsonApi\Serializers;
 
 use App\Models\ReceivingAccount\ReceivingAccount;
 
+/** Mengubah Rekening Penerimaan menjadi resource JSON:API bertipe `receiving-accounts`. */
 final class ReceivingAccountSerializer
 {
+    /** Bentuk JSON:API satu Rekening Penerimaan. */
     public static function resource(ReceivingAccount $account): array
     {
         return [

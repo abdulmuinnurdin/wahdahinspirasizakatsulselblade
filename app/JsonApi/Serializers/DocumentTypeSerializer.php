@@ -4,8 +4,10 @@ namespace App\JsonApi\Serializers;
 
 use App\Models\DocumentType\DocumentType;
 
+/** Mengubah jenis dokumen menjadi resource JSON:API bertipe `document-types`. */
 final class DocumentTypeSerializer
 {
+    /** Bentuk JSON:API satu jenis dokumen. */
     public static function resource(DocumentType $documentType): array
     {
         return [

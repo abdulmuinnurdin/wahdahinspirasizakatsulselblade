@@ -10,6 +10,10 @@ use App\Http\Services\TwoFactorAuthenticationService;
 use App\JsonApi\JsonApi;
 use Illuminate\Http\Request;
 
+/**
+ * API pengaturan 2FA milik user login: setup TOTP/email, konfirmasi, nonaktifkan, dan buat ulang
+ * recovery code.
+ */
 class TwoFactorController extends Controller
 {
     protected $headerLog = '[Api\\V1\\TwoFactorController] => ';

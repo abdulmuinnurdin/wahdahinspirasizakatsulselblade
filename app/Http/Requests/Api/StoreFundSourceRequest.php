@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Api;
 
+/** Validasi payload JSON:API untuk membuat sumber dana. */
 class StoreFundSourceRequest extends JsonApiFormRequest
 {
     protected function type(): string

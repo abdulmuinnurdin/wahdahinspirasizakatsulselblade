@@ -17,6 +17,10 @@ use Illuminate\Http\Request;
  */
 class AuditLogController extends Controller
 {
+    /**
+     * Halaman Audit Trail (tab Aktivitas dan Perubahan Data): menyiapkan opsi filter dan hak
+     * export.
+     */
     public function index(Request $request, AuditFilterOptionService $options): View
     {
         $this->authorize('viewAny', AuditLog::class);

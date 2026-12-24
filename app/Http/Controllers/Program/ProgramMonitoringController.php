@@ -18,6 +18,10 @@ use Illuminate\Http\Request;
  */
 class ProgramMonitoringController extends Controller
 {
+    /**
+     * Halaman Monitoring Program: menyiapkan opsi filter. Tahun default adalah tahun berjalan,
+     * atau tahun Goals terbaru.
+     */
     public function index(Request $request, OrganizationUnitAccessService $accessService): View
     {
         $this->authorize('monitorAny', Program::class);

@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\AnnualGoal\AnnualGoal;
 use Illuminate\Contracts\View\View;
 
+/** Halaman Blade daftar Goals Tahunan. Data tabelnya dimuat browser lewat API. */
 class AnnualGoalController extends Controller
 {
     public function index(): View

@@ -12,6 +12,10 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+/**
+ * Penempatan Amil: keanggotaan, unit, dan jabatan dalam satu periode. Satu Amil bisa punya banyak
+ * assignment aktif.
+ */
 #[Fillable(['organization_member_id', 'organization_unit_id', 'position_id', 'amil_employment_id', 'is_primary', 'status', 'starts_at', 'ends_at', 'reason', 'notes'])]
 class AmilAssignment extends Model
 {

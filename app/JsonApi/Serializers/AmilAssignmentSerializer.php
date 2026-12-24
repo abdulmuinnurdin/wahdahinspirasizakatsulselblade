@@ -5,8 +5,10 @@ namespace App\JsonApi\Serializers;
 use App\Models\AmilAssignment\AmilAssignment;
 use App\Support\ApiFormat;
 
+/** Mengubah assignment Amil menjadi resource JSON:API bertipe `amil-assignments`. */
 final class AmilAssignmentSerializer
 {
+    /** Bentuk JSON:API satu assignment Amil. */
     public static function resource(AmilAssignment $assignment): array
     {
         return [

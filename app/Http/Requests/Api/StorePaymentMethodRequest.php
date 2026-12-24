@@ -5,6 +5,7 @@ namespace App\Http\Requests\Api;
 use App\Models\PaymentMethod\PaymentMethod;
 use Illuminate\Validation\Rule;
 
+/** Validasi payload JSON:API untuk membuat metode pembayaran. */
 class StorePaymentMethodRequest extends JsonApiFormRequest
 {
     protected function type(): string

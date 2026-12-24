@@ -12,6 +12,7 @@ class ExportAuditLogsRequest extends ExportAuditTrailRequest
         return $this->user()?->can('export', AuditLog::class) ?? false;
     }
 
+    /** Aturan validasi filter khusus export Perubahan Data. */
     protected function filterRules(): array
     {
         return [

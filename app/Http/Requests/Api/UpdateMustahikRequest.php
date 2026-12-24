@@ -5,6 +5,7 @@ namespace App\Http\Requests\Api;
 use App\Models\Occupation\Occupation;
 use Illuminate\Validation\Validator;
 
+/** Validasi payload JSON:API untuk mengubah Mustahik. */
 class UpdateMustahikRequest extends JsonApiFormRequest
 {
     protected function type(): string
@@ -86,6 +87,7 @@ class UpdateMustahikRequest extends JsonApiFormRequest
         ];
     }
 
+    /** Aturan yang butuh data lain: bidang usaha wajib untuk pekerjaan pengusaha. */
     public function withValidator(Validator $validator): void
     {
         $validator->after(function (Validator $validator) {

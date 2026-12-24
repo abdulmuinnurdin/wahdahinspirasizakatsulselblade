@@ -14,6 +14,7 @@ use App\Models\AmilFamilyMember\AmilFamilyMember;
 /** Nested di bawah Amil (docs/prd/feature/05). Otorisasi reuse AmilPolicy::update. */
 class AmilFamilyMemberController extends Controller
 {
+    /** Membuat anggota keluarga Amil baru. Balas 201 beserta header Location. */
     public function store(StoreAmilFamilyMemberRequest $request, Amil $amil, AmilFamilyMemberService $service)
     {
         $this->authorize('update', $amil);

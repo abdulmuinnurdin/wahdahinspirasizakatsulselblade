@@ -2,6 +2,10 @@
 
 namespace App\Http\Requests\Api;
 
+/**
+ * Validasi payload JSON:API untuk memindahkan assignment Amil ke unit/jabatan lain. Alasan wajib
+ * diisi.
+ */
 class ChangeAssignmentRequest extends JsonApiFormRequest
 {
     protected function type(): string

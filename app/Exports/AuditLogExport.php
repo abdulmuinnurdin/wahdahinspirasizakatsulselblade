@@ -36,7 +36,11 @@ class AuditLogExport extends StringValueBinder implements FromQuery, WithCustomV
         return app(AuditLogService::class)->filteredQuery($this->viewer, $this->filters);
     }
 
-    /** @return list<string> */
+    /**
+     * Judul kolom sesuai bahasa aktif. Urutannya harus sama dengan map().
+     *
+     * @return list<string>
+     */
     public function headings(): array
     {
         return [
@@ -55,6 +59,9 @@ class AuditLogExport extends StringValueBinder implements FromQuery, WithCustomV
     }
 
     /**
+     * Satu baris Excel per log. Perubahan field sensitif hanya ditulis sebagai keterangan, bukan
+     * nilainya.
+     *
      * @param  AuditLog  $log
      * @return list<string>
      */

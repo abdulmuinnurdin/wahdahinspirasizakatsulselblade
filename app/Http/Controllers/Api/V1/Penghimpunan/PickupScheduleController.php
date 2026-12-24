@@ -30,6 +30,10 @@ class PickupScheduleController extends Controller
 
     private const CONTAINER_OPTIONS_LIMIT = 20;
 
+    /**
+     * Daftar Jadwal Penjemputan (paginate) sesuai scope unit user, dengan data relasi di
+     * `included`.
+     */
     public function index(Request $request, PickupScheduleService $service)
     {
         $this->authorize('viewAny', PickupSchedule::class);

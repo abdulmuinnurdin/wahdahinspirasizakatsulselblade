@@ -4,8 +4,10 @@ namespace App\JsonApi\Serializers;
 
 use App\Models\LeaveType\LeaveType;
 
+/** Mengubah jenis cuti menjadi resource JSON:API bertipe `leave-types`. */
 final class LeaveTypeSerializer
 {
+    /** Bentuk JSON:API satu jenis cuti. */
     public static function resource(LeaveType $leaveType): array
     {
         return [

@@ -14,6 +14,7 @@ use Illuminate\Http\Request;
 /** Master Jenis Penyaluran (PRD Modul Program & SPP). Tanpa delete, hanya activate/deactivate. */
 class DistributionTypeController extends Controller
 {
+    /** Daftar jenis penyaluran (paginate). Filter: `is_active`, `search`. */
     public function index(Request $request, DistributionTypeService $service)
     {
         $this->authorize('viewAny', DistributionType::class);
@@ -44,6 +45,7 @@ class DistributionTypeController extends Controller
         ));
     }
 
+    /** Membuat jenis penyaluran baru. Balas 201 beserta header Location. */
     public function store(StoreDistributionTypeRequest $request, DistributionTypeService $service)
     {
         $this->authorize('create', DistributionType::class);

@@ -34,7 +34,11 @@ class UserActivityLogExport extends StringValueBinder implements FromQuery, With
         return app(UserActivityLogService::class)->filteredQuery($this->viewer, $this->filters);
     }
 
-    /** @return list<string> */
+    /**
+     * Judul kolom sesuai bahasa aktif. Urutannya harus sama dengan map().
+     *
+     * @return list<string>
+     */
     public function headings(): array
     {
         return [
@@ -53,6 +57,8 @@ class UserActivityLogExport extends StringValueBinder implements FromQuery, With
     }
 
     /**
+     * Satu baris Excel per aktivitas, dengan label yang sama seperti di halaman Audit Trail.
+     *
      * @param  UserActivityLog  $log
      * @return list<string>
      */
