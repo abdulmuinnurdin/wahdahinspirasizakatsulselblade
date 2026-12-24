@@ -1,58 +1,126 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Wahdah Inspirasi Zakat (Portal)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Portal pengelolaan zakat: Amil, Donatur, Mustahik, Program penyaluran, Penghimpunan, dan Audit Trail, berjenjang per Organization Unit (Global → Negara → Provinsi → Kota → Gerai).
 
-## About Laravel
+Dokumen ini untuk programmer yang baru memegang aplikasi. Arti istilah seperti Amil, SPP, dan Pundi Sedekah ada di [GLOSSARY.md](GLOSSARY.md).
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Teknologi
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+| Bagian | Yang dipakai |
+|---|---|
+| Backend | PHP 8.3+, Laravel 13, MySQL |
+| Halaman admin | Blade + JavaScript yang memanggil API internal `/api/v1` |
+| API | JSON:API 1.1, token Sanctum |
+| Hak akses | `spatie/laravel-permission` (role/permission) + access scope per unit |
+| Real-time | Laravel Reverb (opsional) |
+| WhatsApp | Microservice Node.js di [whatsapp-service/](whatsapp-service/README.md) (opsional) |
+| PDF / Excel | `barryvdh/laravel-dompdf`, `maatwebsite/excel` |
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Menjalankan di lokal
 
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+Butuh PHP 8.3+ (dengan ekstensi GD), Composer, Node.js, dan MySQL.
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+composer install
+cp .env.example .env
+php artisan key:generate
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Isi di `.env` sebelum lanjut:
 
-## Contributing
+- `DB_*`: buat dulu database kosongnya.
+- `AUDIT_HASH_KEY`: buat dengan `php -r "echo bin2hex(random_bytes(32));"`. Jangan diganti setelah dipakai, karena hash email lama tidak akan cocok lagi.
+- `BROADCAST_CONNECTION=log` kalau tidak menjalankan Reverb.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```bash
+php artisan migrate --seed
+php artisan storage:link
+npm install
+npm run build
+composer dev
+```
 
-## Code of Conduct
+`composer dev` menjalankan web server, queue worker, dan Vite sekaligus. Buka <http://localhost:8000>.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Seeder membuat akun `test@example.com` dengan role `super-admin`. Password-nya ada di `database/factories/UserFactory.php`. Akun ini hanya untuk lokal: **hapus atau ganti di server**.
 
-## Security Vulnerabilities
+Untuk mengisi data uji semua modul secara berurutan, ikuti [docs/contoh-input/](docs/contoh-input/00-README.md).
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Proses yang harus berjalan
 
-## License
+| Proses | Perintah | Kalau mati |
+|---|---|---|
+| Queue worker | `php artisan queue:work` | Email verifikasi, OTP, dan Notifikasi tidak terkirim |
+| Scheduler | `php artisan schedule:work` (lokal), cron `schedule:run` tiap menit (server) | Tugas terjadwal di bawah tidak jalan |
+| Reverb (opsional) | `php artisan reverb:start` | Lonceng Notifikasi baru berubah setelah halaman dimuat ulang |
+| whatsapp-service (opsional) | Lihat [README-nya](whatsapp-service/README.md) | Pesan WhatsApp gagal terkirim |
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Jadwalnya didefinisikan di [routes/console.php](routes/console.php):
+
+| Command | Waktu | Fungsi |
+|---|---|---|
+| `simpeg:expiry-reminder` | Harian | Reminder data yang kedaluwarsa 30 hari lagi |
+| `program:sync-disbursement-approvals` | 15 menit | Mengganti approver SPP yang kehilangan hak |
+| `penghimpunan:pickup-morning-digest` | Harian, `config/pickup-digest.php` | Ringkasan pagi Petugas Penjemputan |
+| `audit:archive` | 02:30 | Memindahkan log lama ke tabel arsip |
+| `notifications:prune` | Harian | Menghapus Notifikasi yang lewat masa simpan |
+| `idempotency:prune`, `cache:prune-expired` | Tiap jam | Membersihkan data kedaluwarsa |
+
+## Alur kode
+
+```
+Halaman Blade ──► JavaScript ──► /api/v1 ──► FormRequest ──► Controller ──► Service ──► Model
+                                             (validasi)      (Policy)       (logika)
+                                                                 ▼
+                                                      Serializer (JSON:API)
+```
+
+| Folder | Isi |
+|---|---|
+| `app/Http/Controllers/Api/V1` | Endpoint API: cek Policy, panggil service, bentuk response |
+| `app/Http/Controllers/*` lainnya | Halaman Blade, dikelompokkan per menu sidebar |
+| `app/Http/Requests` | Validasi input |
+| `app/Http/Services` | **Logika bisnis**: transaction, Audit Trail, notifikasi |
+| `app/JsonApi` | Bentuk response JSON:API |
+| `app/Policies` | Siapa boleh apa: permission + access scope unit |
+| `app/Notifications`, `app/Exports`, `app/Console/Commands` | Notifikasi, export Excel, tugas terjadwal |
+| `app/Support` | Fungsi bantu: format tanggal/rupiah, retry transaction, trace ID |
+| `resources/lang/{id,en}` | Semua teks tampilan. Jangan tulis teks langsung di Blade |
+| `config/*.php` | Batas, ukuran halaman, dan masa simpan. Jangan hardcode di kode |
+
+## Aturan yang wajib diketahui sebelum mengubah kode
+
+- **Hak akses ada dua lapis.** Role/permission menentukan boleh melakukan apa, access scope (`user_accesses`) menentukan data unit mana yang terlihat. Keduanya dicek di Policy.
+- **Transaksi Penghimpunan tidak pernah diedit atau dihapus.** Koreksi lewat Pengajuan Batal lalu catat ulang ([ADR 0003](docs/adr/0003-transaksi-penghimpunan-tidak-diedit-dan-tidak-dihapus.md)).
+- **User hanya di-soft delete**, dan emailnya tidak bisa dipakai lagi ([ADR 0001](docs/adr/0001-user-soft-delete-email-permanen.md)).
+- **Notifikasi disimpan sebagai translation key**, bukan teks jadi ([ADR 0002](docs/adr/0002-notifikasi-disimpan-sebagai-translation-key.md)).
+- **Perubahan data sensitif wajib menulis Audit Trail** di transaction yang sama (`AuditService` di dalam `TransactionRetry::run()`).
+- **NIK, nomor KK, dan nomor telepon tertentu terenkripsi** dengan `APP_KEY`. Kalau `APP_KEY` hilang atau diganti, datanya tidak bisa dibaca lagi. Backup kunci ini.
+- **Endpoint create memakai header `Idempotency-Key`** supaya request yang diulang tidak membuat data ganda.
+
+## Konvensi komentar
+
+- Setiap class punya docblock singkat: untuk apa class itu ada.
+- Method yang tidak jelas dari namanya punya docblock 1–3 baris: tujuan, efek samping, dan kapan ditolak.
+- Kode seperti `BR-PHM-14` atau `FR-ACT-02` merujuk ke aturan di PRD (`docs/prd/`). PRD tidak ikut di repo, jadi minta ke pemilik proyek.
+
+## Test dan code style
+
+```bash
+php artisan test                               # seluruh test (SQLite in-memory)
+php artisan test tests/Feature/Penghimpunan    # satu folder
+php vendor/bin/pint path/ke/File.php           # rapikan file yang diubah
+```
+
+Jangan menjalankan Pint pada `public/`, karena berisi file pihak ketiga.
+
+## Dokumen lain
+
+| Dokumen | Isi |
+|---|---|
+| [GLOSSARY.md](GLOSSARY.md) | Arti istilah domain |
+| [docs/adr/](docs/adr/) | Keputusan desain dan alasannya |
+| [docs/contoh-input/](docs/contoh-input/00-README.md) | Data uji dan urutan pengisiannya |
+| [postman/](postman/) | Koleksi Postman dan ringkasan API |
+| [resources/tutorial/](resources/tutorial/) | Tutorial pengguna (menu Tutorial di aplikasi) |
+| [.claude/skills/](.claude/skills/) | Standar koding proyek per topik |
