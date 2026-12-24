@@ -81,7 +81,12 @@ class AuditSensitiveScrubService
         return $this->finish($result, $traceId);
     }
 
-    /** @param  Collection<int, AuditLog>  $logs */
+    /**
+     * Menyamarkan field sensitif pada satu potongan log dan menambah hitungan di $result. Tanpa
+     * $execute, hanya menghitung (dry-run).
+     *
+     * @param  Collection<int, AuditLog>  $logs
+     */
     private function scrubChunk(Collection $logs, bool $execute, array &$result): void
     {
         $updates = [];

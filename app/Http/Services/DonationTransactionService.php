@@ -455,7 +455,11 @@ class DonationTransactionService
             ->all();
     }
 
-    /** @return array<int, string|\Closure> */
+    /**
+     * Relasi dan kolom yang di-eager-load untuk list, supaya serializer tidak memicu N+1.
+     *
+     * @return array<int, string|\Closure>
+     */
     private function listRelations(): array
     {
         return [
@@ -538,6 +542,10 @@ class DonationTransactionService
                 ->whereIn('organization_unit_id', $this->organizationUnitService->ancestorIdsWithSelf($unitId)));
     }
 
+    /**
+     * Mengambil Donatur yang boleh dilihat user. Yang tidak ada dan yang di luar scope memberi
+     * pesan error yang sama.
+     */
     private function resolveDonatur(User $user, int $donaturId): Donatur
     {
         $donatur = Donatur::query()->find($donaturId);
@@ -551,6 +559,7 @@ class DonationTransactionService
         return $donatur;
     }
 
+    /** Mengambil Campaign yang terbuka untuk unit pencatat, atau null kalau tidak diisi. */
     private function resolveCampaign(int $unitId, mixed $campaignId): ?ProgramCampaign
     {
         if (blank($campaignId)) {
@@ -601,7 +610,12 @@ class DonationTransactionService
         return $category->id;
     }
 
-    /** @return array{0: int, 1: int|null} BR-PHM-04/22 */
+    /**
+     * Memvalidasi pasangan metode dan rekening: tunai tidak boleh punya rekening, selain tunai
+     * wajib rekening yang boleh dipakai unit itu.
+     *
+     * @return array{0: int, 1: int|null} BR-PHM-04/22
+     */
     private function resolvePayment(int $unitId, int $paymentMethodId, mixed $receivingAccountId): array
     {
         $method = PaymentMethod::query()->whereKey($paymentMethodId)->where('is_active', true)->first();

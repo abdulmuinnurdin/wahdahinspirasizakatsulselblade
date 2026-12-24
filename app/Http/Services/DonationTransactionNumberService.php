@@ -15,6 +15,10 @@ use Illuminate\Support\Str;
  */
 class DonationTransactionNumberService
 {
+    /**
+     * Nomor transaksi berikutnya, format `TRX-YYYYMM-000001`, berurutan per bulan. Wajib dipanggil
+     * di dalam transaction karena mengandalkan lockForUpdate.
+     */
     public function next(?DateTimeInterface $at = null): string
     {
         $period = ($at ? Carbon::instance($at) : now())->format('Ym');

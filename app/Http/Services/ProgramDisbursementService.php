@@ -39,6 +39,9 @@ class ProgramDisbursementService
     ) {}
 
     /**
+     * Daftar SPP (paginate) di unit yang boleh diakses user, dengan tanda apakah menunggu
+     * keputusannya.
+     *
      * @param  array{status?: array<int, string>|null, campaign_id?: int|string|null, awaiting_me?: bool, search?: string|null}  $filters
      */
     public function list(User $user, array $filters, int $size, int $page): LengthAwarePaginator
@@ -70,6 +73,10 @@ class ProgramDisbursementService
         return $query->latest('id')->paginate($size, ['*'], 'page', $page);
     }
 
+    /**
+     * Memuat relasi untuk halaman detail SPP, termasuk riwayat approval dan nama user yang sudah
+     * dihapus.
+     */
     public function show(ProgramDisbursement $disbursement, User $user): ProgramDisbursement
     {
         return $disbursement->load([
@@ -95,6 +102,10 @@ class ProgramDisbursementService
             ->values();
     }
 
+    /**
+     * Mengajukan SPP: menentukan unit pengaju, membuat kode unik, dan memulai alur approval dalam
+     * satu transaction.
+     */
     public function create(User $user, array $attributes): ProgramDisbursement
     {
         $traceId = TraceId::current();
@@ -126,6 +137,7 @@ class ProgramDisbursementService
         return $disbursement->fresh();
     }
 
+    /** Mengubah SPP selama belum ada keputusan (status `submitted`). Setelah itu dibalas 409. */
     public function update(ProgramDisbursement $disbursement, array $attributes): ProgramDisbursement
     {
         $traceId = TraceId::current();
@@ -176,6 +188,10 @@ class ProgramDisbursementService
             ->whereIn('program_disbursements.status', ProgramDisbursement::IN_PROGRESS_STATUSES);
     }
 
+    /**
+     * Menentukan unit pengaju dari unit milik user: otomatis kalau hanya satu, wajib dipilih kalau
+     * lebih.
+     */
     private function resolveSubmittingUnit(User $user, mixed $requested): int
     {
         $pointer = 'data.attributes.organization_unit_id';

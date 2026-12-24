@@ -26,6 +26,9 @@ class TutorialService
     }
 
     /**
+     * Daftar bab sesuai bahasa aktif, urut nama file. Bab yang belum diterjemahkan memakai versi
+     * bahasa default.
+     *
      * @return Collection<int, array{slug: string, title: string, path: string}>
      */
     public function chapters(): Collection
@@ -55,6 +58,8 @@ class TutorialService
     }
 
     /**
+     * Satu bab beserta HTML-nya dan bab sebelum/sesudahnya, atau null kalau slug tidak ada.
+     *
      * @return array{slug: string, title: string, path: string, html: string, previous: ?array, next: ?array}|null
      */
     public function find(string $slug): ?array
@@ -87,6 +92,7 @@ class TutorialService
         ]);
     }
 
+    /** Judul bab dari heading `#` pertama di file Markdown. */
     private function extractTitle(string $path): ?string
     {
         $handle = fopen($path, 'r');

@@ -155,7 +155,12 @@ class MobilePickupScheduleService
         ];
     }
 
-    /** @param  Builder<PickupSchedule>  $query */
+    /**
+     * Membatasi jadwal terbuka ke hari ini, Terlambat, atau mendatang. Periode lain tidak
+     * menyaring apa pun.
+     *
+     * @param  Builder<PickupSchedule>  $query
+     */
     private function applyPeriod(Builder $query, ?string $period): void
     {
         $today = today()->toDateString();

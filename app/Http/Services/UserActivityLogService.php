@@ -97,7 +97,12 @@ class UserActivityLogService
         ];
     }
 
-    /** @param  Builder<UserActivityLog>  $query */
+    /**
+     * Menerapkan rentang tanggal. Tanpa tanggal dipakai rentang default, kecuali saat mencari per
+     * trace ID atau membaca arsip.
+     *
+     * @param  Builder<UserActivityLog>  $query
+     */
     private function applyDateRange(Builder $query, array $filters): void
     {
         $from = $filters['date_from'] ?? null;

@@ -28,7 +28,12 @@ class TwoFactorAuthenticationService
         private readonly AuditService $auditService,
     ) {}
 
-    /** @return array{secret: string, qr_code_svg: string} */
+    /**
+     * Membuat secret TOTP baru dan QR code-nya. 2FA belum aktif sampai confirm(), dan setup
+     * sebelumnya batal.
+     *
+     * @return array{secret: string, qr_code_svg: string}
+     */
     public function setupTotp(User $user): array
     {
         $traceId = TraceId::current();
@@ -54,6 +59,7 @@ class TwoFactorAuthenticationService
         ];
     }
 
+    /** Memilih 2FA lewat email dan mengirim OTP setup. 2FA belum aktif sampai confirm(). */
     public function setupEmail(User $user): void
     {
         $traceId = TraceId::current();
@@ -82,7 +88,12 @@ class TwoFactorAuthenticationService
         $this->sendSetupOtp($user);
     }
 
-    /** @return array<int, string> Recovery codes PLAINTEXT — tampil sekali, tidak pernah lagi setelah ini. */
+    /**
+     * Mengaktifkan 2FA kalau kode setup benar. Recovery code dikembalikan dalam bentuk asli hanya
+     * sekali ini; yang tersimpan hanya hash-nya.
+     *
+     * @return array<int, string> Recovery codes PLAINTEXT — tampil sekali, tidak pernah lagi setelah ini.
+     */
     public function confirm(User $user, string $code): array
     {
         $traceId = TraceId::current();
@@ -121,6 +132,7 @@ class TwoFactorAuthenticationService
         return $recoveryCodes;
     }
 
+    /** Menonaktifkan 2FA dan menghapus secret serta recovery code, setelah password dicek. */
     public function disable(User $user, string $password): void
     {
         $traceId = TraceId::current();
@@ -150,7 +162,12 @@ class TwoFactorAuthenticationService
         });
     }
 
-    /** @return array<int, string> Recovery codes PLAINTEXT baru — set lama langsung diganti total. */
+    /**
+     * Mengganti semua recovery code setelah password dicek. Kode asli hanya dikembalikan sekali
+     * ini.
+     *
+     * @return array<int, string> Recovery codes PLAINTEXT baru — set lama langsung diganti total.
+     */
     public function regenerateRecoveryCodes(User $user, string $password): array
     {
         $traceId = TraceId::current();
@@ -183,6 +200,7 @@ class TwoFactorAuthenticationService
         return $recoveryCodes;
     }
 
+    /** Mengirim OTP setup ke email user. Yang disimpan di cache hanya hash-nya. */
     private function sendSetupOtp(User $user): void
     {
         $code = (string) random_int(0, (10 ** (int) config('two-factor.email_otp_length')) - 1);

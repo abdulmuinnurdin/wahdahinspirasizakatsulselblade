@@ -8,6 +8,10 @@ use App\Support\TraceId;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Log;
 
+/**
+ * Kelola master data bidang usaha: daftar, tambah, ubah, dan aktif/nonaktif. Setiap perubahan
+ * ditulis ke Audit Trail dalam transaction yang sama.
+ */
 class BusinessFieldService
 {
     use AuditsMasterDataChanges;
@@ -21,7 +25,11 @@ class BusinessFieldService
         return 'business_field';
     }
 
-    /** @param array{is_active?: bool|null, search?: string|null} $filters */
+    /**
+     * Daftar bidang usaha (paginate). Filter: `is_active`, `search`.
+     *
+     * @param  array{is_active?: bool|null, search?: string|null}  $filters
+     */
     public function list(array $filters, int $size, int $page): LengthAwarePaginator
     {
         $query = BusinessField::query();
@@ -42,6 +50,7 @@ class BusinessFieldService
         return $businessField;
     }
 
+    /** Membuat bidang usaha beserta Audit Trail dalam satu transaction. */
     public function create(array $attributes): BusinessField
     {
         $traceId = TraceId::current();
@@ -56,6 +65,7 @@ class BusinessFieldService
         return $businessField;
     }
 
+    /** Mengubah bidang usaha. Audit Trail hanya memuat field yang berubah. */
     public function update(BusinessField $businessField, array $attributes): BusinessField
     {
         $traceId = TraceId::current();
@@ -80,6 +90,10 @@ class BusinessFieldService
         return $this->setActive($businessField, false);
     }
 
+    /**
+     * Dipakai activate() dan deactivate(). Audit Trail hanya ditulis kalau statusnya benar-benar
+     * berubah.
+     */
     private function setActive(BusinessField $businessField, bool $isActive): BusinessField
     {
         $traceId = TraceId::current();

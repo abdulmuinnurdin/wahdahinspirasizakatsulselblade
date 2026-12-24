@@ -42,6 +42,9 @@ class MustahikService
     ) {}
 
     /**
+     * Daftar Mustahik di Gerai yang boleh diakses user. Pencarian hanya nama dan kode karena kolom
+     * identitas terenkripsi.
+     *
      * @param  array{status?: ?string, country_id?: ?int, province_id?: ?int, city_id?: ?int, outlet_id?: ?int, search?: ?string}  $filters
      */
     public function list(User $user, array $filters, int $size, int $page): LengthAwarePaginator
@@ -81,7 +84,11 @@ class MustahikService
         return $query->latest('id')->paginate($size, ['*'], 'page', $page);
     }
 
-    /** @return Collection<int, int> */
+    /**
+     * ID Gerai dalam scope user. Kosong berarti user tidak boleh melihat Mustahik mana pun.
+     *
+     * @return Collection<int, int>
+     */
     public function accessibleOutletIds(User $user): Collection
     {
         $accessibleUnitIds = $this->accessService->accessibleUnitIds($user);
@@ -129,6 +136,10 @@ class MustahikService
         return $mustahik;
     }
 
+    /**
+     * Mengubah Mustahik dan menghitung ulang total penghasilan keluarga. `status` dan
+     * `mustahik_code` diabaikan di sini.
+     */
     public function update(Mustahik $mustahik, array $attributes): Mustahik
     {
         $traceId = TraceId::current();

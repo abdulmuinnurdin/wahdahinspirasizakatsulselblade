@@ -140,6 +140,7 @@ class AuthActivityRecorder
         );
     }
 
+    /** Mencatat kegagalan autentikasi. Email hanya disimpan sebagai hash. */
     private function failure(string $activity, ?User $user, ?string $email, string $reasonCode, string $result = UserActivityLog::RESULT_FAILED): void
     {
         $this->logger->record(

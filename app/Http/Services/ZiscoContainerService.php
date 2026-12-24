@@ -131,6 +131,10 @@ class ZiscoContainerService
         return $this->collectorQuery($unitId)->orderBy('full_name')->get(['id', 'code', 'full_name']);
     }
 
+    /**
+     * Mendaftarkan Pundi/Kotak dengan kode otomatis, sekaligus membuat jadwal penjemputan
+     * pertamanya.
+     */
     public function create(User $user, array $attributes): ZiscoContainer
     {
         $traceId = TraceId::current();
@@ -307,6 +311,7 @@ class ZiscoContainerService
         }
     }
 
+    /** Petugas Langganan yang dipilih harus memenuhi syarat untuk unit pemilik. Boleh kosong. */
     private function assertCollectorAllowed(mixed $amilId, int $unitId): void
     {
         if (blank($amilId)) {
@@ -347,6 +352,7 @@ class ZiscoContainerService
         return ZiscoContainer::CODE_PREFIXES[$type].'-'.Str::padLeft((string) $next, 6, '0');
     }
 
+    /** Mencatat log lalu menghentikan request dengan 409 karena Pundi/Kotak sudah tidak aktif. */
     private function rejectNotActive(ZiscoContainer $container, string $action, string $function): never
     {
         $traceId = TraceId::current();
@@ -361,7 +367,11 @@ class ZiscoContainerService
         ]], 409));
     }
 
-    /** @param  Builder<ZiscoContainer>  $query */
+    /**
+     * Menerapkan filter list. Pencarian mencakup kode dan nama Donatur.
+     *
+     * @param  Builder<ZiscoContainer>  $query
+     */
     private function applyFilters(Builder $query, array $filters): void
     {
         foreach (['type', 'status', 'donatur_id', 'organization_unit_id', 'preferred_amil_id'] as $column) {

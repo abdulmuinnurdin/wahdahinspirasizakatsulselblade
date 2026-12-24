@@ -8,6 +8,10 @@ use App\Support\TraceId;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Log;
 
+/**
+ * Kelola master data jenis dokumen: daftar, tambah, ubah, dan aktif/nonaktif. Setiap perubahan
+ * ditulis ke Audit Trail dalam transaction yang sama.
+ */
 class DocumentTypeService
 {
     use AuditsMasterDataChanges;
@@ -27,7 +31,11 @@ class DocumentTypeService
         return 'document_type';
     }
 
-    /** @param array{is_active?: bool|null, search?: string|null} $filters */
+    /**
+     * Daftar jenis dokumen (paginate). Filter: `is_active`, `search`.
+     *
+     * @param  array{is_active?: bool|null, search?: string|null}  $filters
+     */
     public function list(array $filters, int $size, int $page): LengthAwarePaginator
     {
         $query = DocumentType::query();
@@ -59,6 +67,7 @@ class DocumentTypeService
         return $codeGenerator->nextSequential(DocumentType::class);
     }
 
+    /** Membuat jenis dokumen beserta Audit Trail dalam satu transaction. */
     public function create(array $attributes): DocumentType
     {
         $traceId = TraceId::current();
@@ -73,6 +82,7 @@ class DocumentTypeService
         return $documentType;
     }
 
+    /** Mengubah jenis dokumen. Audit Trail hanya memuat field yang berubah. */
     public function update(DocumentType $documentType, array $attributes): DocumentType
     {
         $traceId = TraceId::current();
@@ -97,6 +107,10 @@ class DocumentTypeService
         return $this->setActive($documentType, false);
     }
 
+    /**
+     * Dipakai activate() dan deactivate(). Audit Trail hanya ditulis kalau statusnya benar-benar
+     * berubah.
+     */
     private function setActive(DocumentType $documentType, bool $isActive): DocumentType
     {
         $traceId = TraceId::current();

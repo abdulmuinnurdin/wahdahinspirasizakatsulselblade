@@ -113,7 +113,12 @@ class PickupResultService
         return Gate::forUser($user)->allows('recordsOwn', $schedule) ? $user->amil?->id : null;
     }
 
-    /** @return array{schedule: PickupSchedule, transaction: ?DonationTransaction, next_schedule: ?PickupSchedule} */
+    /**
+     * Menutup jadwal sebagai selesai: mencatat transaksi (hanya kalau nominal di atas 0) dan
+     * membuat jadwal otomatis berikutnya.
+     *
+     * @return array{schedule: PickupSchedule, transaction: ?DonationTransaction, next_schedule: ?PickupSchedule}
+     */
     private function complete(User $user, ZiscoContainer $container, PickupSchedule $schedule, array $attributes, ?int $collectorId): array
     {
         if ($collectorId === null) {
@@ -171,7 +176,12 @@ class PickupResultService
         return ['schedule' => $schedule, 'transaction' => $transaction, 'next_schedule' => $next];
     }
 
-    /** @return array{schedule: PickupSchedule, transaction: null, next_schedule: PickupSchedule} */
+    /**
+     * Menunda jadwal dengan alasan dan membuat jadwal pengganti di tanggal baru. Hanya untuk
+     * Pundi/Kotak yang aktif.
+     *
+     * @return array{schedule: PickupSchedule, transaction: null, next_schedule: PickupSchedule}
+     */
     private function postpone(User $user, ZiscoContainer $container, PickupSchedule $schedule, array $attributes): array
     {
         if (! $container->isActive()) {
@@ -203,6 +213,7 @@ class PickupResultService
         return ['schedule' => $schedule, 'transaction' => null, 'next_schedule' => $next];
     }
 
+    /** Mencatat log lalu menghentikan request dengan 409. */
     private function conflict(string $action, string $detail, array $context): never
     {
         $traceId = TraceId::current();

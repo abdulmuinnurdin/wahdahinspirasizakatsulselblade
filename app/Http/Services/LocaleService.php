@@ -7,6 +7,7 @@ use App\Support\TransactionRetry;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Session;
 
+/** Mengganti bahasa tampilan dan menyimpannya di session serta di data user yang sedang login. */
 class LocaleService
 {
     public function __construct(private readonly AuditService $auditService) {}

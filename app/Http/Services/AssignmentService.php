@@ -47,6 +47,10 @@ class AssignmentService
         return $query->orderByDesc('starts_at')->get();
     }
 
+    /**
+     * Menempatkan Amil di sebuah unit. Ditolak kalau keanggotaannya tidak aktif, jabatannya tidak
+     * berlaku untuk jenis unit itu, atau sudah ada assignment aktif di unit yang sama.
+     */
     public function create(Amil $amil, array $attributes): AmilAssignment
     {
         $traceId = TraceId::current();
@@ -90,6 +94,10 @@ class AssignmentService
         return $assignment->loadMissing('organizationUnit', 'position');
     }
 
+    /**
+     * Mengakhiri assignment dengan alasan. Tanggal berakhir default hari ini dan tidak boleh
+     * sebelum tanggal mulai.
+     */
     public function end(AmilAssignment $assignment, string $reason, ?string $endsAt = null): AmilAssignment
     {
         $traceId = TraceId::current();
@@ -171,6 +179,7 @@ class AssignmentService
         return $newAssignment;
     }
 
+    /** Satu Amil hanya boleh punya satu assignment aktif di unit yang sama. */
     private function assertNoActiveAssignmentOnSameUnit(int $organizationMemberId, int $organizationUnitId): void
     {
         $exists = AmilAssignment::query()

@@ -31,6 +31,10 @@ class AmilDocumentService
         private readonly AuditService $auditService,
     ) {}
 
+    /**
+     * Menyimpan file dokumen lalu melampirkannya ke Amil. File ditulis ke disk sebelum transaction
+     * database dibuka.
+     */
     public function uploadAndAttach(Amil $amil, UploadedFile $file, int $documentTypeId, ?string $expiresAt): Document
     {
         $traceId = TraceId::current();

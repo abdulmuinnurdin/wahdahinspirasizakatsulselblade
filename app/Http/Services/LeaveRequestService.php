@@ -42,7 +42,12 @@ class LeaveRequestService
         private readonly AuditService $auditService,
     ) {}
 
-    /** @param array{amil_id?: int|null, status?: string|null} $filters */
+    /**
+     * Daftar pengajuan cuti (paginate) yang boleh dilihat $viewer, bisa difilter per Amil dan
+     * status.
+     *
+     * @param  array{amil_id?: int|null, status?: string|null}  $filters
+     */
     public function list(User $viewer, array $filters, int $size, int $page): LengthAwarePaginator
     {
         $query = $this->accessService->scopeLeaveRequestQuery(LeaveRequest::query(), $viewer)
@@ -64,6 +69,7 @@ class LeaveRequestService
         return $leaveRequest->loadMissing('leaveType', 'amil', 'approver');
     }
 
+    /** Mengajukan cuti berstatus pending beserta Audit Trail, lalu memberi notifikasi ke approver. */
     public function create(Amil $amil, array $attributes, ?User $actor = null): LeaveRequest
     {
         $traceId = TraceId::current();
@@ -132,6 +138,10 @@ class LeaveRequestService
         return $this->process($leaveRequest, $approver, LeaveRequest::STATUS_REJECTED, $rejectionReason, 'REJECT');
     }
 
+    /**
+     * Menyetujui atau menolak pengajuan yang masih pending, dengan row lock supaya tidak diproses
+     * dua kali. Pemohon diberi notifikasi.
+     */
     private function process(LeaveRequest $leaveRequest, User $approver, string $status, ?string $rejectionReason, string $function): LeaveRequest
     {
         $traceId = TraceId::current();
@@ -231,6 +241,10 @@ class LeaveRequestService
             ->values();
     }
 
+    /**
+     * Mencari approver: pemegang assignment utama di unit pemohon, lalu naik ke unit di atasnya
+     * sampai ketemu. Null kalau tidak ada.
+     */
     public function resolveApprover(Amil $requesterAmil): ?User
     {
         $primaryAssignment = $requesterAmil->assignments()

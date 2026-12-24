@@ -29,6 +29,8 @@ class ProgramService
     ) {}
 
     /**
+     * Daftar Program (paginate) di unit yang boleh diakses user.
+     *
      * @param  array{annual_goal_id?: int|string|null, cluster_id?: int|string|null, field_id?: int|string|null, organization_unit_id?: int|string|null, status?: string|null, search?: string|null}  $filters
      */
     public function list(User $user, array $filters, int $size, int $page): LengthAwarePaginator
@@ -73,6 +75,7 @@ class ProgramService
         return $program;
     }
 
+    /** Membuat Program dengan kode unik otomatis beserta Audit Trail. Status default-nya draft. */
     public function create(array $attributes): Program
     {
         $traceId = TraceId::current();
@@ -97,6 +100,7 @@ class ProgramService
         return $program;
     }
 
+    /** Mengubah Program beserta Audit Trail. `program_code` tidak bisa diubah. */
     public function update(Program $program, array $attributes): Program
     {
         $traceId = TraceId::current();

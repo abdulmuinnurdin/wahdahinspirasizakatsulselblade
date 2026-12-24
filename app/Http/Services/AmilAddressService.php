@@ -8,6 +8,10 @@ use App\Support\TraceId;
 use App\Support\TransactionRetry;
 use Illuminate\Support\Facades\Log;
 
+/**
+ * Tambah, ubah, dan hapus alamat Amil. Setiap perubahan ditulis ke Audit Trail dalam transaction
+ * yang sama.
+ */
 class AmilAddressService
 {
     /**
@@ -22,6 +26,7 @@ class AmilAddressService
 
     public function __construct(private readonly AuditService $auditService) {}
 
+    /** Membuat alamat Amil beserta Audit Trail dalam satu transaction. */
     public function create(Amil $amil, array $attributes): AmilAddress
     {
         $traceId = TraceId::current();
@@ -43,6 +48,7 @@ class AmilAddressService
         return $address;
     }
 
+    /** Mengubah alamat Amil. Audit Trail hanya memuat field yang berubah. */
     public function update(AmilAddress $address, array $attributes): AmilAddress
     {
         $traceId = TraceId::current();
@@ -67,6 +73,7 @@ class AmilAddressService
         return $address->fresh();
     }
 
+    /** Menghapus alamat Amil. Nilai terakhirnya disimpan di Audit Trail. */
     public function delete(AmilAddress $address): void
     {
         $traceId = TraceId::current();

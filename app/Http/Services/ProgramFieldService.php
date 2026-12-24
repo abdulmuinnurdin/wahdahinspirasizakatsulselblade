@@ -9,6 +9,10 @@ use App\Support\TraceId;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Log;
 
+/**
+ * Kelola master data bidang Program: daftar, tambah, ubah, dan aktif/nonaktif. Setiap perubahan
+ * ditulis ke Audit Trail dalam transaction yang sama.
+ */
 class ProgramFieldService
 {
     use AuditsMasterDataChanges;
@@ -35,6 +39,8 @@ class ProgramFieldService
     }
 
     /**
+     * Daftar bidang Program (paginate, di-cache). Filter: `is_active`, `search`.
+     *
      * @param  array{is_active?: bool|null, search?: string|null}  $filters
      * @param  array<int, string>  $with
      */
@@ -74,6 +80,7 @@ class ProgramFieldService
         return $programField;
     }
 
+    /** Membuat bidang Program beserta Audit Trail dalam satu transaction. */
     public function create(array $attributes): ProgramField
     {
         $traceId = TraceId::current();
@@ -88,6 +95,7 @@ class ProgramFieldService
         return $programField;
     }
 
+    /** Mengubah bidang Program. Audit Trail hanya memuat field yang berubah. */
     public function update(ProgramField $programField, array $attributes): ProgramField
     {
         $traceId = TraceId::current();
@@ -112,6 +120,10 @@ class ProgramFieldService
         return $this->setActive($programField, false);
     }
 
+    /**
+     * Dipakai activate() dan deactivate(). Audit Trail hanya ditulis kalau statusnya benar-benar
+     * berubah.
+     */
     private function setActive(ProgramField $programField, bool $isActive): ProgramField
     {
         $traceId = TraceId::current();

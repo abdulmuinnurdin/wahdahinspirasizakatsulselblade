@@ -9,6 +9,10 @@ use App\Support\TransactionRetry;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Log;
 
+/**
+ * Kelola master data jabatan: daftar, tambah, ubah, dan aktif/nonaktif. Setiap perubahan ditulis
+ * ke Audit Trail dalam transaction yang sama.
+ */
 class PositionService
 {
     use AuditsMasterDataChanges;
@@ -28,7 +32,11 @@ class PositionService
         return 'position';
     }
 
-    /** @param array{is_active?: bool|null, search?: string|null} $filters */
+    /**
+     * Daftar jabatan (paginate). Filter: `is_active`, `search`.
+     *
+     * @param  array{is_active?: bool|null, search?: string|null}  $filters
+     */
     public function list(array $filters, int $size, int $page): LengthAwarePaginator
     {
         $query = Position::query()->with('eligibleUnitTypes');
@@ -60,6 +68,10 @@ class PositionService
         return $codeGenerator->nextSequential(Position::class);
     }
 
+    /**
+     * Membuat jabatan beserta jenis unit yang boleh memakainya, dalam satu transaction dengan
+     * Audit Trail.
+     */
     public function create(array $attributes): Position
     {
         $traceId = TraceId::current();
@@ -88,6 +100,7 @@ class PositionService
         return $position->loadMissing('eligibleUnitTypes');
     }
 
+    /** Mengubah jabatan. Kalau `eligible_unit_types` dikirim, daftar lama diganti seluruhnya. */
     public function update(Position $position, array $attributes): Position
     {
         $traceId = TraceId::current();
@@ -137,6 +150,10 @@ class PositionService
         return $this->setActive($position, false);
     }
 
+    /**
+     * Dipakai activate() dan deactivate(). Audit Trail hanya ditulis kalau statusnya benar-benar
+     * berubah.
+     */
     private function setActive(Position $position, bool $isActive): Position
     {
         $traceId = TraceId::current();

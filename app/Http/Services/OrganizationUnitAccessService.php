@@ -296,7 +296,11 @@ class OrganizationUnitAccessService
         });
     }
 
-    /** @return array{all: bool, unit_ids: list<int>} */
+    /**
+     * Scope unit milik user, dari cache atau dihitung ulang dari `user_accesses`.
+     *
+     * @return array{all: bool, unit_ids: list<int>}
+     */
     private function resolveScope(User $user): array
     {
         $key = self::scopeCacheKey($user->id);
@@ -315,6 +319,9 @@ class OrganizationUnitAccessService
     }
 
     /**
+     * Menghitung unit yang boleh diakses: level ALL berarti semua unit, selain itu unit yang
+     * diberikan beserta seluruh turunannya.
+     *
      * @param  Collection<int, UserAccess>  $accesses
      * @return array{all: bool, unit_ids: list<int>}
      */

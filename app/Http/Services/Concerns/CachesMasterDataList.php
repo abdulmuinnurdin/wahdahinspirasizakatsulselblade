@@ -24,7 +24,12 @@ trait CachesMasterDataList
     /** @return class-string<Model> Model yang memakai InvalidatesMasterDataCache. */
     abstract protected function masterDataCacheModel(): string;
 
-    /** @param  array<string, mixed>  $filters */
+    /**
+     * Mengambil list master data dari cache per kombinasi filter dan halaman, atau menjalankan
+     * $query lalu menyimpannya.
+     *
+     * @param  array<string, mixed>  $filters
+     */
     protected function rememberMasterDataList(array $filters, int $size, int $page, \Closure $query): LengthAwarePaginator
     {
         $key = $this->masterDataListCacheKey($filters, $size, $page);
@@ -70,7 +75,11 @@ trait CachesMasterDataList
         ];
     }
 
-    /** @param array{attributes: array<string, mixed>, relations: array<string, array<string, mixed>|null>} $item */
+    /**
+     * Membangun ulang model beserta relasinya dari array yang tersimpan di cache.
+     *
+     * @param  array{attributes: array<string, mixed>, relations: array<string, array<string, mixed>|null>}  $item
+     */
     private function unpackModel(Model $prototype, array $item): Model
     {
         $model = $prototype->newFromBuilder($item['attributes']);

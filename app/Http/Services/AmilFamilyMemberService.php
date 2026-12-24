@@ -8,6 +8,10 @@ use App\Support\TraceId;
 use App\Support\TransactionRetry;
 use Illuminate\Support\Facades\Log;
 
+/**
+ * Tambah, ubah, dan hapus anggota keluarga Amil. Setiap perubahan ditulis ke Audit Trail dalam
+ * transaction yang sama.
+ */
 class AmilFamilyMemberService
 {
     /**
@@ -44,6 +48,7 @@ class AmilFamilyMemberService
         return $member;
     }
 
+    /** Mengubah anggota keluarga Amil. Audit Trail hanya memuat field yang berubah. */
     public function update(AmilFamilyMember $member, array $attributes): AmilFamilyMember
     {
         $traceId = TraceId::current();
@@ -68,6 +73,7 @@ class AmilFamilyMemberService
         return $member->fresh();
     }
 
+    /** Menghapus anggota keluarga Amil. Nilai terakhirnya disimpan di Audit Trail. */
     public function delete(AmilFamilyMember $member): void
     {
         $traceId = TraceId::current();

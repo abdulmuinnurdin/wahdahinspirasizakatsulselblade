@@ -22,7 +22,11 @@ class LeaveTypeService
         return 'leave_type';
     }
 
-    /** @param array{is_active?: bool|null, search?: string|null} $filters */
+    /**
+     * Daftar jenis cuti (paginate). Filter: `is_active`, `search`.
+     *
+     * @param  array{is_active?: bool|null, search?: string|null}  $filters
+     */
     public function list(array $filters, int $size, int $page): LengthAwarePaginator
     {
         $query = LeaveType::query();
@@ -54,6 +58,7 @@ class LeaveTypeService
         return $codeGenerator->nextSequential(LeaveType::class);
     }
 
+    /** Membuat jenis cuti beserta Audit Trail dalam satu transaction. */
     public function create(array $attributes): LeaveType
     {
         $traceId = TraceId::current();
@@ -68,6 +73,7 @@ class LeaveTypeService
         return $leaveType;
     }
 
+    /** Mengubah jenis cuti. Audit Trail hanya memuat field yang berubah. */
     public function update(LeaveType $leaveType, array $attributes): LeaveType
     {
         $traceId = TraceId::current();
@@ -92,6 +98,10 @@ class LeaveTypeService
         return $this->setActive($leaveType, false);
     }
 
+    /**
+     * Dipakai activate() dan deactivate(). Audit Trail hanya ditulis kalau statusnya benar-benar
+     * berubah.
+     */
     private function setActive(LeaveType $leaveType, bool $isActive): LeaveType
     {
         $traceId = TraceId::current();

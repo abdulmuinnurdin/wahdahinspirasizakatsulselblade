@@ -9,6 +9,10 @@ use App\Support\TraceId;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Log;
 
+/**
+ * Kelola master data cluster Program: daftar, tambah, ubah, dan aktif/nonaktif. Setiap perubahan
+ * ditulis ke Audit Trail dalam transaction yang sama.
+ */
 class ProgramClusterService
 {
     use AuditsMasterDataChanges;
@@ -34,7 +38,11 @@ class ProgramClusterService
         return ProgramCluster::class;
     }
 
-    /** @param array{is_active?: bool|null, search?: string|null} $filters */
+    /**
+     * Daftar cluster Program (paginate, di-cache). Filter: `is_active`, `search`.
+     *
+     * @param  array{is_active?: bool|null, search?: string|null}  $filters
+     */
     public function list(array $filters, int $size, int $page): LengthAwarePaginator
     {
         return $this->rememberMasterDataList($filters, $size, $page, function () use ($filters, $size, $page) {
@@ -57,6 +65,7 @@ class ProgramClusterService
         return $programCluster;
     }
 
+    /** Membuat cluster Program beserta Audit Trail dalam satu transaction. */
     public function create(array $attributes): ProgramCluster
     {
         $traceId = TraceId::current();
@@ -71,6 +80,7 @@ class ProgramClusterService
         return $programCluster;
     }
 
+    /** Mengubah cluster Program. Audit Trail hanya memuat field yang berubah. */
     public function update(ProgramCluster $programCluster, array $attributes): ProgramCluster
     {
         $traceId = TraceId::current();
@@ -95,6 +105,10 @@ class ProgramClusterService
         return $this->setActive($programCluster, false);
     }
 
+    /**
+     * Dipakai activate() dan deactivate(). Audit Trail hanya ditulis kalau statusnya benar-benar
+     * berubah.
+     */
     private function setActive(ProgramCluster $programCluster, bool $isActive): ProgramCluster
     {
         $traceId = TraceId::current();

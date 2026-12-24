@@ -51,7 +51,11 @@ class PenghimpunanExportService
         );
     }
 
-    /** @param  array<string, mixed>  $filters  `type` sudah dikunci ke jenis halaman */
+    /**
+     * Export Excel daftar Pundi Sedekah atau Kotak Amal, sesuai `type` pada filter.
+     *
+     * @param  array<string, mixed>  $filters  `type` sudah dikunci ke jenis halaman
+     */
     public function containers(User $viewer, array $filters): BinaryFileResponse
     {
         $type = (string) $filters['type'];
@@ -79,7 +83,12 @@ class PenghimpunanExportService
         );
     }
 
-    /** @param  array<string, mixed>  $filters */
+    /**
+     * Membuat file Excel lalu mencatat unduhannya sebagai Aktivitas: jumlah baris dan nama filter,
+     * tanpa nilai filternya.
+     *
+     * @param  array<string, mixed>  $filters
+     */
     private function download(string $function, User $viewer, FromQuery $export, string $fileName, array $filters, string $menuKey): BinaryFileResponse
     {
         $rows = $export->query()->reorder()->count();

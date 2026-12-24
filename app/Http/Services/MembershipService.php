@@ -34,6 +34,7 @@ class MembershipService
         private readonly AuditService $auditService,
     ) {}
 
+    /** Mendaftarkan keanggotaan aktif untuk Amil. Satu Amil hanya boleh punya satu keanggotaan. */
     public function create(Amil $amil, array $attributes): OrganizationMember
     {
         $traceId = TraceId::current();

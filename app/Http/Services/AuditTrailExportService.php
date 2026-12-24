@@ -58,7 +58,12 @@ class AuditTrailExportService
         );
     }
 
-    /** @param  array<string, string|int|null>  $filters */
+    /**
+     * Membuat file Excel lalu mencatat unduhannya sebagai Aktivitas: jumlah baris dan nama filter,
+     * tanpa nilai filternya.
+     *
+     * @param  array<string, string|int|null>  $filters
+     */
     private function download(string $function, User $viewer, FromQuery $export, string $fileName, array $filters): BinaryFileResponse
     {
         $rows = $export->query()->reorder()->count();

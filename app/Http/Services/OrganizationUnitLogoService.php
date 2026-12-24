@@ -23,6 +23,7 @@ class OrganizationUnitLogoService
         private readonly AuditService $auditService,
     ) {}
 
+    /** Mengganti logo unit, menghapus file lama, dan mencatat Audit Trail. */
     public function replace(OrganizationUnit $unit, UploadedFile $file): OrganizationUnit
     {
         $traceId = TraceId::current();
@@ -46,6 +47,7 @@ class OrganizationUnitLogoService
         return $unit->fresh();
     }
 
+    /** Menghapus logo unit beserta filenya, dan mencatat Audit Trail. */
     public function remove(OrganizationUnit $unit): OrganizationUnit
     {
         $traceId = TraceId::current();

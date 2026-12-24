@@ -514,6 +514,7 @@ class PickupScheduleService
         $amil?->user?->notify(new PickupScheduleAssignedNotification($schedule, $container->code, $container->type, $actorId));
     }
 
+    /** Petugas yang dipilih harus memenuhi syarat untuk unit pemilik Pundi/Kotak. Boleh kosong. */
     private function assertCollectorAllowed(mixed $amilId, int $unitId): void
     {
         if (blank($amilId)) {
@@ -539,6 +540,7 @@ class PickupScheduleService
         ];
     }
 
+    /** Mencatat log lalu menghentikan request dengan 409. */
     private function conflict(string $action, string $function, string $detail, array $context): never
     {
         $traceId = TraceId::current();

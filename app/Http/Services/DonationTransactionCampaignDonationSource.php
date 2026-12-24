@@ -18,6 +18,7 @@ class DonationTransactionCampaignDonationSource implements CampaignDonationSourc
         return true;
     }
 
+    /** Total donasi per Campaign, hanya dari transaksi berstatus terhitung (COUNTED_STATUSES). */
     public function totalsByCampaign(array $campaignIds): array
     {
         if ($campaignIds === []) {

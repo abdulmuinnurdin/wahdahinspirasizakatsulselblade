@@ -8,6 +8,10 @@ use App\Support\TraceId;
 use App\Support\TransactionRetry;
 use Illuminate\Support\Facades\Log;
 
+/**
+ * Tambah, ubah, dan hapus riwayat pendidikan Amil. Setiap perubahan ditulis ke Audit Trail dalam
+ * transaction yang sama.
+ */
 class AmilEducationService
 {
     /**
@@ -22,6 +26,7 @@ class AmilEducationService
 
     public function __construct(private readonly AuditService $auditService) {}
 
+    /** Membuat riwayat pendidikan Amil beserta Audit Trail dalam satu transaction. */
     public function create(Amil $amil, array $attributes): AmilEducation
     {
         $traceId = TraceId::current();
@@ -43,6 +48,7 @@ class AmilEducationService
         return $education->loadMissing('educationLevel');
     }
 
+    /** Mengubah riwayat pendidikan Amil. Audit Trail hanya memuat field yang berubah. */
     public function update(AmilEducation $education, array $attributes): AmilEducation
     {
         $traceId = TraceId::current();
@@ -67,6 +73,7 @@ class AmilEducationService
         return $education->fresh()->loadMissing('educationLevel');
     }
 
+    /** Menghapus riwayat pendidikan Amil. Nilai terakhirnya disimpan di Audit Trail. */
     public function delete(AmilEducation $education): void
     {
         $traceId = TraceId::current();

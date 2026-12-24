@@ -34,6 +34,10 @@ class WhatsappWebJsGatewayService implements WhatsappGatewayContract
 
     protected $channelLog = 'api';
 
+    /**
+     * Mengirim pesan lewat microservice whatsapp-service. Melempar WhatsappGatewayException kalau
+     * nomor tidak valid atau pengiriman gagal.
+     */
     public function send(string $phoneNumber, string $message): void
     {
         $traceId = TraceId::current();
@@ -120,6 +124,7 @@ class WhatsappWebJsGatewayService implements WhatsappGatewayContract
         Cache::forget(self::CACHE_KEY_STATUS);
     }
 
+    /** Melempar WhatsappDisconnectedException kalau session WhatsApp terputus. */
     private function ensureConnected(string $traceId): void
     {
         if ($this->isConnected()) {
@@ -140,6 +145,7 @@ class WhatsappWebJsGatewayService implements WhatsappGatewayContract
         throw new WhatsappDisconnectedException('WhatsApp session is disconnected.');
     }
 
+    /** Menanyakan status session ke whatsapp-service tanpa cache. */
     private function fetchStatus(string $traceId): bool
     {
         $endpoint = '/status';
@@ -176,6 +182,7 @@ class WhatsappWebJsGatewayService implements WhatsappGatewayContract
         return $connected;
     }
 
+    /** HTTP client ke whatsapp-service, lengkap dengan token, trace ID, dan timeout dari config. */
     private function client(string $traceId): PendingRequest
     {
         return Http::baseUrl(rtrim((string) config('whatsapp.service_url'), '/'))

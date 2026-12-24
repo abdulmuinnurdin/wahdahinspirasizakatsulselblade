@@ -9,6 +9,10 @@ use App\Support\TraceId;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Log;
 
+/**
+ * Kelola master data Negara: daftar, tambah, ubah, dan aktif/nonaktif. Setiap perubahan ditulis ke
+ * Audit Trail dalam transaction yang sama.
+ */
 class CountryService
 {
     use AuditsMasterDataChanges;
@@ -34,7 +38,11 @@ class CountryService
         return Country::class;
     }
 
-    /** @param array{is_active?: bool|null, search?: string|null} $filters */
+    /**
+     * Daftar Negara (paginate, di-cache). Filter: `is_active`, `search`.
+     *
+     * @param  array{is_active?: bool|null, search?: string|null}  $filters
+     */
     public function list(array $filters, int $size, int $page): LengthAwarePaginator
     {
         return $this->rememberMasterDataList($filters, $size, $page, function () use ($filters, $size, $page) {
@@ -68,6 +76,7 @@ class CountryService
         return $codeGenerator->nextSequential(Country::class);
     }
 
+    /** Membuat Negara beserta Audit Trail dalam satu transaction. */
     public function create(array $attributes): Country
     {
         $traceId = TraceId::current();
@@ -82,6 +91,7 @@ class CountryService
         return $country;
     }
 
+    /** Mengubah Negara. Audit Trail hanya memuat field yang berubah. */
     public function update(Country $country, array $attributes): Country
     {
         $traceId = TraceId::current();
@@ -106,6 +116,10 @@ class CountryService
         return $this->setActive($country, false);
     }
 
+    /**
+     * Dipakai activate() dan deactivate(). Audit Trail hanya ditulis kalau statusnya benar-benar
+     * berubah.
+     */
     private function setActive(Country $country, bool $isActive): Country
     {
         $traceId = TraceId::current();

@@ -28,6 +28,8 @@ class ProfileService
     public function __construct(private readonly AuditService $auditService) {}
 
     /**
+     * Menyimpan profil user login. Pergantian password dicatat di Audit Trail tanpa nilainya.
+     *
      * @param  array{name: string, email: string, password?: string|null}  $data
      */
     public function update(User $user, array $data): User

@@ -99,6 +99,10 @@ class ReceivingAccountService
         return $account->loadMissing(['paymentMethod', 'organizationUnit:id,name']);
     }
 
+    /**
+     * Membuat Rekening Penerimaan. Unitnya wajib dalam scope user, dan metodenya harus aktif serta
+     * bukan tunai.
+     */
     public function create(User $user, array $attributes): ReceivingAccount
     {
         $traceId = TraceId::current();
@@ -138,6 +142,7 @@ class ReceivingAccountService
         return $this->show($account);
     }
 
+    /** Mengubah rekening beserta Audit Trail yang hanya memuat field yang berubah. */
     public function update(ReceivingAccount $account, array $attributes): ReceivingAccount
     {
         $traceId = TraceId::current();
@@ -166,6 +171,10 @@ class ReceivingAccountService
         return $this->show($account);
     }
 
+    /**
+     * Mengaktifkan/menonaktifkan rekening. Audit Trail hanya ditulis kalau statusnya benar-benar
+     * berubah.
+     */
     public function setActive(ReceivingAccount $account, bool $isActive): ReceivingAccount
     {
         $traceId = TraceId::current();
@@ -192,7 +201,11 @@ class ReceivingAccountService
         return $this->show($account);
     }
 
-    /** @param  Builder<ReceivingAccount>  $query */
+    /**
+     * Menerapkan filter list. Pencarian mencakup nomor dan nama rekening.
+     *
+     * @param  Builder<ReceivingAccount>  $query
+     */
     private function applyFilters($query, array $filters): void
     {
         if (filled($filters['payment_method_id'] ?? null)) {

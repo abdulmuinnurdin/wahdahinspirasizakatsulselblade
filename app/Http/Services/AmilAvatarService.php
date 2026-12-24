@@ -34,6 +34,7 @@ class AmilAvatarService
         private readonly AuditService $auditService,
     ) {}
 
+    /** Mengganti avatar akun milik Amil, dengan Audit Trail pada data Amil-nya. */
     public function replace(Amil $amil, UploadedFile $file): Amil
     {
         $traceId = TraceId::current();
@@ -54,6 +55,7 @@ class AmilAvatarService
         return $amil->fresh('user');
     }
 
+    /** Menghapus avatar akun milik Amil, dengan Audit Trail pada data Amil-nya. */
     public function remove(Amil $amil): Amil
     {
         $traceId = TraceId::current();

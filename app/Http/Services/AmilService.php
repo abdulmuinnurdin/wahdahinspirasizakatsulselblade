@@ -212,6 +212,10 @@ class AmilService
         return $amil;
     }
 
+    /**
+     * Mengubah data Amil. Nomor WhatsApp dinormalisasi lebih dulu, dan Audit Trail hanya memuat
+     * field yang berubah.
+     */
     public function update(Amil $amil, array $attributes): Amil
     {
         $traceId = TraceId::current();

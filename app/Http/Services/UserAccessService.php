@@ -54,6 +54,10 @@ class UserAccessService
             ->get();
     }
 
+    /**
+     * Memberikan access scope ke user. Pemberi hanya boleh memberi scope di dalam jangkauannya
+     * sendiri.
+     */
     public function create(User $user, array $attributes, User $actingUser): UserAccess
     {
         $accessLevel = AccessLevel::query()->findOrFail($attributes['access_level_id']);
@@ -92,6 +96,7 @@ class UserAccessService
         return $userAccess->load(['accessLevel', 'organizationUnit']);
     }
 
+    /** Mengubah masa berlaku atau status aktif scope. Level dan unit tidak bisa diubah. */
     public function update(UserAccess $userAccess, array $attributes): UserAccess
     {
         $traceId = TraceId::current();
@@ -115,6 +120,7 @@ class UserAccessService
         return $userAccess->fresh(['accessLevel', 'organizationUnit']);
     }
 
+    /** Mencabut access scope dari user beserta Audit Trail. */
     public function delete(UserAccess $userAccess): void
     {
         $traceId = TraceId::current();
@@ -134,6 +140,7 @@ class UserAccessService
         );
     }
 
+    /** Level ALL tidak boleh punya unit. Level lain wajib punya unit dengan jenis yang sesuai. */
     private function assertUnitMatchesLevel(AccessLevel $accessLevel, ?int $organizationUnitId): void
     {
         if ($accessLevel->code === AccessLevel::ALL) {

@@ -44,6 +44,9 @@ class PickupCorrectionService
     ) {}
 
     /**
+     * Mencatat transaksi pengganti untuk jadwal selesai yang semua transaksinya sudah tidak
+     * terhitung. Jadwalnya sendiri tidak diubah. Balas 409 kalau syaratnya tidak terpenuhi.
+     *
      * @param  array{amount: mixed, notes: string}  $attributes
      */
     public function record(User $user, PickupSchedule $schedule, array $attributes): DonationTransaction
@@ -111,6 +114,7 @@ class PickupCorrectionService
         return $transaction;
     }
 
+    /** Mencatat log lalu menghentikan request dengan 409. */
     private function conflict(string $detail, array $context): never
     {
         $traceId = TraceId::current();

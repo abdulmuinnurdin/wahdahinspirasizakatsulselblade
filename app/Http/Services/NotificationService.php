@@ -43,6 +43,7 @@ class NotificationService
         return $notification;
     }
 
+    /** Menandai semua Notifikasi user sudah dibaca, dan mengembalikan jumlah yang berubah. */
     public function markAllRead(User $user): int
     {
         $traceId = TraceId::current();

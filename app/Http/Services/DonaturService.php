@@ -41,6 +41,9 @@ class DonaturService
     ) {}
 
     /**
+     * Daftar Donatur di Gerai yang boleh diakses user. Pencarian mencakup nama, email, dan
+     * telepon.
+     *
      * @param  array{status?: ?string, donatur_category_id?: ?int, country_id?: ?int, province_id?: ?int, city_id?: ?int, outlet_id?: ?int, search?: ?string}  $filters
      */
     public function list(User $user, array $filters, int $size, int $page): LengthAwarePaginator
@@ -86,7 +89,11 @@ class DonaturService
         return $query->with('categories')->latest('id')->paginate($size, ['*'], 'page', $page);
     }
 
-    /** @return Collection<int, int> */
+    /**
+     * ID Gerai dalam scope user. Kosong berarti user tidak boleh melihat Donatur mana pun.
+     *
+     * @return Collection<int, int>
+     */
     public function accessibleOutletIds(User $user): Collection
     {
         $accessibleUnitIds = $this->accessService->accessibleUnitIds($user);
@@ -217,6 +224,10 @@ class DonaturService
         return ['outlets' => $outlets, 'fixed' => $fixed && $outlets->isNotEmpty()];
     }
 
+    /**
+     * Mengubah Donatur dan kategorinya dalam satu transaction. `status` dan `donatur_code`
+     * diabaikan di sini.
+     */
     public function update(Donatur $donatur, array $attributes): Donatur
     {
         $traceId = TraceId::current();
@@ -385,6 +396,7 @@ class DonaturService
         return $ids;
     }
 
+    /** Memastikan Gerai, Kota, Provinsi, dan Negara yang dipilih saling berinduk dengan benar. */
     private function validateGeographyHierarchy(array $attributes): void
     {
         $outlet = Outlet::query()->find($attributes['outlet_id'] ?? null);

@@ -26,7 +26,12 @@ class FileUploadService
      */
     protected $channelLog = 'frontend';
 
-    /** @param string $category key di config('upload.categories.*') */
+    /**
+     * Menyimpan file ke disk sesuai kategori di config/upload.php, dengan nama acak di folder
+     * modul/tahun/bulan.
+     *
+     * @param  string  $category  key di config('upload.categories.*')
+     */
     public function store(UploadedFile $file, string $category, string $module): UploadedFileResult
     {
         $config = config("upload.categories.{$category}");
@@ -88,6 +93,7 @@ class FileUploadService
         return $this->compressAndStoreAvatar($contents, $module, basename($sourcePath));
     }
 
+    /** Mengecilkan gambar ke batas dimensi config lalu menyimpannya sebagai JPEG. */
     private function compressAndStoreAvatar(string $contents, string $module, string $originalName): UploadedFileResult
     {
         $maxDimension = (int) config('upload.avatar.max_dimension_px');

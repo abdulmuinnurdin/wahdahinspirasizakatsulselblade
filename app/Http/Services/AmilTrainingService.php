@@ -8,6 +8,10 @@ use App\Support\TraceId;
 use App\Support\TransactionRetry;
 use Illuminate\Support\Facades\Log;
 
+/**
+ * Tambah, ubah, dan hapus pelatihan Amil. Setiap perubahan ditulis ke Audit Trail dalam
+ * transaction yang sama.
+ */
 class AmilTrainingService
 {
     /**
@@ -22,6 +26,7 @@ class AmilTrainingService
 
     public function __construct(private readonly AuditService $auditService) {}
 
+    /** Membuat pelatihan Amil beserta Audit Trail dalam satu transaction. */
     public function create(Amil $amil, array $attributes): AmilTraining
     {
         $traceId = TraceId::current();
@@ -43,6 +48,7 @@ class AmilTrainingService
         return $training;
     }
 
+    /** Mengubah pelatihan Amil. Audit Trail hanya memuat field yang berubah. */
     public function update(AmilTraining $training, array $attributes): AmilTraining
     {
         $traceId = TraceId::current();
@@ -67,6 +73,7 @@ class AmilTrainingService
         return $training->fresh();
     }
 
+    /** Menghapus pelatihan Amil. Nilai terakhirnya disimpan di Audit Trail. */
     public function delete(AmilTraining $training): void
     {
         $traceId = TraceId::current();

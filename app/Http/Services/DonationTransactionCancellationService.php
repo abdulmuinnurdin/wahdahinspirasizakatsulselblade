@@ -157,6 +157,11 @@ class DonationTransactionCancellationService
             ->values();
     }
 
+    /**
+     * Memutuskan Pengajuan Batal: disetujui membuat transaksi `cancelled`, ditolak
+     * mengembalikannya ke `success`. Transaksi dan pengajuan dikunci (lockForUpdate), lalu pengaju
+     * diberi notifikasi setelah commit.
+     */
     private function decide(
         DonationTransactionCancellation $cancellation,
         User $user,

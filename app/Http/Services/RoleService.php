@@ -35,6 +35,8 @@ class RoleService
     public function __construct(private readonly AuditService $auditService) {}
 
     /**
+     * Daftar role (paginate) beserta jumlah permission-nya.
+     *
      * @param  array{search?: string|null, exclude_name?: string|null}  $filters
      *
      * `exclude_name` dipakai dropdown Role di halaman amil.create (docs/prd/feature/17-amil-role-scope-access-create.md)
@@ -61,6 +63,7 @@ class RoleService
         return $role->load('permissions');
     }
 
+    /** Membuat role baru (guard `web`) beserta Audit Trail. */
     public function create(array $attributes): Role
     {
         $traceId = TraceId::current();
@@ -81,6 +84,7 @@ class RoleService
         return $role;
     }
 
+    /** Mengganti nama role. Role super-admin ditolak. */
     public function update(Role $role, array $attributes): Role
     {
         $this->guardProtectedRole($role, __('errors.role.super_admin_update'));
@@ -104,6 +108,7 @@ class RoleService
         return $role->fresh();
     }
 
+    /** Menghapus role. Ditolak untuk super-admin, dan 409 kalau masih dipakai user. */
     public function delete(Role $role): void
     {
         $this->guardProtectedRole($role, __('errors.role.super_admin_delete'));
@@ -131,7 +136,12 @@ class RoleService
         );
     }
 
-    /** @param list<string> $permissionNames */
+    /**
+     * Mengganti seluruh permission role. Audit Trail hanya memuat permission yang ditambah dan
+     * dicabut.
+     *
+     * @param  list<string>  $permissionNames
+     */
     public function syncPermissions(Role $role, array $permissionNames): Role
     {
         $traceId = TraceId::current();
@@ -169,6 +179,7 @@ class RoleService
         return $role->load('permissions');
     }
 
+    /** Memberikan role ke user beserta Audit Trail. */
     public function assignToUser(User $user, string $roleName): void
     {
         $traceId = TraceId::current();
@@ -190,6 +201,7 @@ class RoleService
         );
     }
 
+    /** Mencabut role dari user beserta Audit Trail. */
     public function revokeFromUser(User $user, string $roleName): void
     {
         $traceId = TraceId::current();

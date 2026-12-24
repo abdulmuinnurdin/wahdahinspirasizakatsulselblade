@@ -131,7 +131,12 @@ class ProgramDisbursementApprovalService
             ->exists();
     }
 
-    /** @return Collection<int, int> */
+    /**
+     * User yang berhak menyetujui di unit ini: punya scope aktif tepat di unit itu dan permission
+     * approve. Pengaju bisa dikecualikan.
+     *
+     * @return Collection<int, int>
+     */
     public function eligibleApproverIds(int $organizationUnitId, ?int $excludeUserId): Collection
     {
         return User::query()
@@ -147,6 +152,11 @@ class ProgramDisbursementApprovalService
             ->values();
     }
 
+    /**
+     * Mencatat keputusan approver pada tier yang berjalan. Satu penolakan menghentikan SPP;
+     * persetujuan memajukan tier kalau sudah lengkap. Balas 409 kalau SPP tidak sedang diproses,
+     * 403 kalau user bukan approver-nya.
+     */
     private function decide(ProgramDisbursement $disbursement, User $user, string $decision, ?string $note, string $function): ProgramDisbursement
     {
         $traceId = TraceId::current();
@@ -252,6 +262,7 @@ class ProgramDisbursementApprovalService
         $this->advanceIfTierComplete($disbursement, $tierOrder);
     }
 
+    /** Maju ke tier berikutnya kalau tidak ada lagi keputusan yang ditunggu di tier ini. */
     private function advanceIfTierComplete(ProgramDisbursement $disbursement, int $tierOrder): void
     {
         $pending = $disbursement->approvals()
@@ -308,6 +319,10 @@ class ProgramDisbursementApprovalService
         $this->finish($disbursement, ProgramDisbursement::STATUS_APPROVED);
     }
 
+    /**
+     * Menutup alur approval dengan status akhir, memberi notifikasi ke pengaju, dan mencatat Audit
+     * Trail.
+     */
     private function finish(ProgramDisbursement $disbursement, string $status, array $extra = []): void
     {
         $oldStatus = $disbursement->status;

@@ -8,6 +8,10 @@ use App\Support\TraceId;
 use App\Support\TransactionRetry;
 use Illuminate\Support\Facades\Log;
 
+/**
+ * Tambah, ubah, dan hapus sertifikasi Amil. Setiap perubahan ditulis ke Audit Trail dalam
+ * transaction yang sama.
+ */
 class AmilCertificationService
 {
     /**
@@ -22,6 +26,7 @@ class AmilCertificationService
 
     public function __construct(private readonly AuditService $auditService) {}
 
+    /** Membuat sertifikasi Amil beserta Audit Trail dalam satu transaction. */
     public function create(Amil $amil, array $attributes): AmilCertification
     {
         $traceId = TraceId::current();
@@ -43,6 +48,7 @@ class AmilCertificationService
         return $certification;
     }
 
+    /** Mengubah sertifikasi Amil. Audit Trail hanya memuat field yang berubah. */
     public function update(AmilCertification $certification, array $attributes): AmilCertification
     {
         $traceId = TraceId::current();
@@ -67,6 +73,7 @@ class AmilCertificationService
         return $certification->fresh();
     }
 
+    /** Menghapus sertifikasi Amil. Nilai terakhirnya disimpan di Audit Trail. */
     public function delete(AmilCertification $certification): void
     {
         $traceId = TraceId::current();

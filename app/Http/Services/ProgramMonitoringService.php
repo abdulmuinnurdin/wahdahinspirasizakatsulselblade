@@ -36,6 +36,8 @@ class ProgramMonitoringService
     ) {}
 
     /**
+     * Monitoring per Program untuk satu halaman, ditambah ringkasan dari seluruh hasil filter.
+     *
      * @param  array{year?: int|null, cluster_id?: int|null, field_id?: int|null, organization_unit_id?: int|null, search?: string|null}  $filters
      * @return array{programs: LengthAwarePaginator, summary: array<string, mixed>}
      */
@@ -81,6 +83,7 @@ class ProgramMonitoringService
         return $this->donationSource->isAvailable();
     }
 
+    /** Query Program sesuai scope user dan filter. Filter unit mencakup semua unit di bawahnya. */
     private function filteredPrograms(User $user, array $filters): Builder
     {
         $query = Program::query()->whereIn('organization_unit_id', $this->accessService->accessibleUnitIds($user));
@@ -131,6 +134,8 @@ class ProgramMonitoringService
     }
 
     /**
+     * Total SPP yang diajukan, disetujui, dan dicairkan, dikelompokkan menurut kolom $groupBy.
+     *
      * @param  array<int, int>  $programIds
      * @param  'program_campaigns.id'|'program_campaigns.program_id'  $groupBy
      * @return Collection<int, object> dikunci oleh nilai kolom $groupBy
@@ -157,6 +162,8 @@ class ProgramMonitoringService
     }
 
     /**
+     * Total donasi per Program, dijumlahkan dari Campaign-campaign miliknya.
+     *
      * @param  array<int, int>  $programIds
      * @return array<int, float> program_id => total donasi
      */
@@ -177,7 +184,12 @@ class ProgramMonitoringService
         return $totals;
     }
 
-    /** @return array<string, string|float|null> */
+    /**
+     * Menyusun angka monitoring: nominal, persentase tersalur terhadap donasi, dan capaian
+     * terhadap target Goals.
+     *
+     * @return array<string, string|float|null>
+     */
     private function metrics(?object $amounts, float $donation, string|float|null $goalTarget): array
     {
         $disbursed = (float) ($amounts->disbursed ?? 0);

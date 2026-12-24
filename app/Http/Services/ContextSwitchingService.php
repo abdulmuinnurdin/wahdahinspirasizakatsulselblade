@@ -27,7 +27,12 @@ class ContextSwitchingService
      */
     protected $channelLog = 'frontend';
 
-    /** @return array{assignment: ?AmilAssignment, needs_manual_selection: bool} */
+    /**
+     * Menentukan assignment yang menjadi konteks kerja user: pilihan terakhir, lalu assignment
+     * utama. Tanpa keduanya, `needs_manual_selection` menandakan user harus memilih.
+     *
+     * @return array{assignment: ?AmilAssignment, needs_manual_selection: bool}
+     */
     public function resolveActiveAssignment(User $user): array
     {
         $activeAssignments = $this->activeAssignmentsFor($user);
@@ -101,7 +106,11 @@ class ContextSwitchingService
         return $assignment;
     }
 
-    /** @return Collection<int, AmilAssignment> */
+    /**
+     * Semua assignment aktif milik user, atau collection kosong kalau user bukan Amil.
+     *
+     * @return Collection<int, AmilAssignment>
+     */
     public function activeAssignmentsFor(User $user): Collection
     {
         if (! $user->amil) {

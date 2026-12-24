@@ -112,7 +112,12 @@ class UserActivityLogger
         }
     }
 
-    /** @param  array<string, mixed>  $metadata */
+    /**
+     * Menyusun dan menyimpan satu baris Aktivitas. Pelaku, unit, route, dan IP diisi dari request
+     * kalau tidak diberikan.
+     *
+     * @param  array<string, mixed>  $metadata
+     */
     private function write(
         string $category,
         string $activity,
@@ -226,7 +231,11 @@ class UserActivityLogger
         return $clean === [] ? null : $clean;
     }
 
-    /** @return list<string>|null */
+    /**
+     * Menyimpan hanya nama filter yang valid, tanpa nilainya.
+     *
+     * @return list<string>|null
+     */
     private function filterNames(mixed $filters): ?array
     {
         if (! is_array($filters)) {

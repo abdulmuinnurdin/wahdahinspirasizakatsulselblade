@@ -40,6 +40,10 @@ class ProfileAvatarService
         private readonly AuditService $auditService,
     ) {}
 
+    /**
+     * Menyimpan avatar baru untuk user. File lama dihapus setelah commit; $audit menentukan
+     * pencatatan Audit Trail.
+     */
     public function replace(User $user, UploadedFile $file, string $module = 'profile-avatars', bool $audit = false): User
     {
         $traceId = TraceId::current();
@@ -77,6 +81,10 @@ class ProfileAvatarService
         return $user->fresh();
     }
 
+    /**
+     * Menghapus avatar user. File fisiknya dihapus setelah commit; $audit menentukan pencatatan
+     * Audit Trail.
+     */
     public function remove(User $user, bool $audit = false): User
     {
         $traceId = TraceId::current();

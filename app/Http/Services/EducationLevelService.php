@@ -8,6 +8,10 @@ use App\Support\TraceId;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Log;
 
+/**
+ * Kelola master data tingkat pendidikan: daftar, tambah, ubah, dan aktif/nonaktif. Setiap
+ * perubahan ditulis ke Audit Trail dalam transaction yang sama.
+ */
 class EducationLevelService
 {
     use AuditsMasterDataChanges;
@@ -27,7 +31,11 @@ class EducationLevelService
         return 'education_level';
     }
 
-    /** @param array{is_active?: bool|null, search?: string|null} $filters */
+    /**
+     * Daftar tingkat pendidikan (paginate). Filter: `is_active`, `search`.
+     *
+     * @param  array{is_active?: bool|null, search?: string|null}  $filters
+     */
     public function list(array $filters, int $size, int $page): LengthAwarePaginator
     {
         $query = EducationLevel::query();
@@ -59,6 +67,7 @@ class EducationLevelService
         return $codeGenerator->nextSequential(EducationLevel::class);
     }
 
+    /** Membuat tingkat pendidikan beserta Audit Trail dalam satu transaction. */
     public function create(array $attributes): EducationLevel
     {
         $traceId = TraceId::current();
@@ -73,6 +82,7 @@ class EducationLevelService
         return $educationLevel;
     }
 
+    /** Mengubah tingkat pendidikan. Audit Trail hanya memuat field yang berubah. */
     public function update(EducationLevel $educationLevel, array $attributes): EducationLevel
     {
         $traceId = TraceId::current();
@@ -97,6 +107,10 @@ class EducationLevelService
         return $this->setActive($educationLevel, false);
     }
 
+    /**
+     * Dipakai activate() dan deactivate(). Audit Trail hanya ditulis kalau statusnya benar-benar
+     * berubah.
+     */
     private function setActive(EducationLevel $educationLevel, bool $isActive): EducationLevel
     {
         $traceId = TraceId::current();

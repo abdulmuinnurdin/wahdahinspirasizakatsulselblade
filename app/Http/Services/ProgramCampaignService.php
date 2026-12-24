@@ -25,7 +25,11 @@ class ProgramCampaignService
         private AuditService $auditService,
     ) {}
 
-    /** @param array{program_id?: int|string|null, status?: string|null, search?: string|null} $filters */
+    /**
+     * Daftar Campaign (paginate) dari Program di unit yang boleh diakses user.
+     *
+     * @param  array{program_id?: int|string|null, status?: string|null, search?: string|null}  $filters
+     */
     public function list(User $user, array $filters, int $size, int $page): LengthAwarePaginator
     {
         $accessibleUnitIds = $this->accessService->accessibleUnitIds($user);
@@ -53,6 +57,7 @@ class ProgramCampaignService
         return $campaign;
     }
 
+    /** Membuat Campaign beserta Audit Trail. Status default-nya planned. */
     public function create(array $attributes): ProgramCampaign
     {
         $traceId = TraceId::current();
@@ -75,6 +80,7 @@ class ProgramCampaignService
         return $campaign->fresh();
     }
 
+    /** Mengubah Campaign beserta Audit Trail. Campaign tidak bisa dipindah ke Program lain. */
     public function update(ProgramCampaign $campaign, array $attributes): ProgramCampaign
     {
         $traceId = TraceId::current();

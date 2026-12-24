@@ -10,6 +10,10 @@ use App\Support\TraceId;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Log;
 
+/**
+ * Kelola master data Provinsi: daftar, tambah, ubah, dan aktif/nonaktif. Setiap perubahan ditulis
+ * ke Audit Trail dalam transaction yang sama.
+ */
 class ProvinceService
 {
     use AuditsMasterDataChanges;
@@ -36,6 +40,8 @@ class ProvinceService
     }
 
     /**
+     * Daftar Provinsi (paginate, di-cache). Filter: `country_id`, `is_active`, `search`.
+     *
      * @param  array{country_id?: int|string|null, is_active?: bool|null, search?: string|null}  $filters
      * @param  array<int, string>  $with
      */
@@ -105,6 +111,7 @@ class ProvinceService
         return "{$country->code}-{$sequence}";
     }
 
+    /** Membuat Provinsi beserta Audit Trail dalam satu transaction. */
     public function create(array $attributes): Province
     {
         $traceId = TraceId::current();
@@ -119,6 +126,7 @@ class ProvinceService
         return $province;
     }
 
+    /** Mengubah Provinsi. Audit Trail hanya memuat field yang berubah. */
     public function update(Province $province, array $attributes): Province
     {
         $traceId = TraceId::current();
@@ -143,6 +151,10 @@ class ProvinceService
         return $this->setActive($province, false);
     }
 
+    /**
+     * Dipakai activate() dan deactivate(). Audit Trail hanya ditulis kalau statusnya benar-benar
+     * berubah.
+     */
     private function setActive(Province $province, bool $isActive): Province
     {
         $traceId = TraceId::current();

@@ -105,6 +105,9 @@ class DonationTransactionVerificationService
     }
 
     /**
+     * Memverifikasi banyak transaksi sekaligus dengan row lock. Yang tidak memenuhi syarat masuk
+     * `rejected` beserta alasannya, tanpa menggagalkan yang lain.
+     *
      * @param  array<int, int>  $transactionIds
      * @return array{verified: Collection<int, DonationTransaction>, rejected: array<int, array{id: string, transaction_number: string|null, reason: string, detail: string}>}
      */
@@ -167,6 +170,10 @@ class DonationTransactionVerificationService
         });
     }
 
+    /**
+     * Alasan transaksi tidak bisa diverifikasi, atau null kalau boleh. Pencatat tidak boleh
+     * memverifikasi transaksinya sendiri.
+     */
     private function rejectionReason(User $user, ?DonationTransaction $transaction): ?string
     {
         return match (true) {

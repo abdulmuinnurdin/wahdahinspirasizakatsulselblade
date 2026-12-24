@@ -99,6 +99,10 @@ class AuditArchiveService
         return ['eligible' => $eligible, 'moved' => 0, 'batches' => 0, 'failed' => false, 'error' => null];
     }
 
+    /**
+     * Memindahkan baris yang lebih lama dari $cutoff ke tabel arsip per batch, satu transaction
+     * per batch. Berhenti di batch pertama yang gagal; batch sebelumnya tetap tersimpan.
+     */
     private function moveTable(string $source, string $archive, Carbon $cutoff, int $chunkSize, string $traceId): array
     {
         $stats = ['eligible' => DB::table($source)->where('created_at', '<', $cutoff)->count(), 'moved' => 0, 'batches' => 0, 'failed' => false, 'error' => null];

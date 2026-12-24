@@ -30,6 +30,10 @@ class ExpiryReminderService
 
     protected $channelLog = 'cron';
 
+    /**
+     * Mengirim reminder untuk data yang kedaluwarsa tepat 30 hari lagi, satu kali per data, lalu
+     * ringkasannya ke pemegang `amil.manage`. Mengembalikan jumlah reminder.
+     */
     public function scanAndNotify(): int
     {
         $traceId = TraceId::current();
@@ -84,7 +88,12 @@ class ExpiryReminderService
         return count($digestItems);
     }
 
-    /** @return list<array{source_type: string, source_id: int, source_key: string, item_name: string, amil: Amil|null}> */
+    /**
+     * Mengumpulkan hubungan kerja, sertifikasi, pelatihan, dan dokumen yang berakhir pada
+     * $targetDate.
+     *
+     * @return list<array{source_type: string, source_id: int, source_key: string, item_name: string, amil: Amil|null}>
+     */
     private function collectCandidates(string $targetDate): array
     {
         $candidates = [];

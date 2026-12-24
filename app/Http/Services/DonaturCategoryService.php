@@ -16,6 +16,10 @@ use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
+/**
+ * Kelola master data Kategori Donatur: daftar, tambah, ubah, dan aktif/nonaktif. Setiap perubahan
+ * ditulis ke Audit Trail dalam transaction yang sama.
+ */
 class DonaturCategoryService
 {
     use AuditsMasterDataChanges;
@@ -43,7 +47,11 @@ class DonaturCategoryService
         return DonaturCategory::class;
     }
 
-    /** @param array{is_active?: bool|null, search?: string|null} $filters */
+    /**
+     * Daftar Kategori Donatur (paginate, di-cache). Filter: `is_active`, `search`.
+     *
+     * @param  array{is_active?: bool|null, search?: string|null}  $filters
+     */
     public function list(array $filters, int $size, int $page): LengthAwarePaginator
     {
         return $this->rememberMasterDataList($filters, $size, $page, function () use ($filters, $size, $page) {
@@ -66,6 +74,7 @@ class DonaturCategoryService
         return $donaturCategory;
     }
 
+    /** Membuat Kategori Donatur beserta Audit Trail dalam satu transaction. */
     public function create(array $attributes): DonaturCategory
     {
         $traceId = TraceId::current();
@@ -80,6 +89,10 @@ class DonaturCategoryService
         return $donaturCategory;
     }
 
+    /**
+     * Mengubah Kategori Donatur beserta Audit Trail. Menonaktifkan lewat jalur ini tetap melewati
+     * ensureCanDeactivate().
+     */
     public function update(DonaturCategory $donaturCategory, array $attributes): DonaturCategory
     {
         $traceId = TraceId::current();
@@ -129,6 +142,10 @@ class DonaturCategoryService
         ]], 409));
     }
 
+    /**
+     * Dipakai activate() dan deactivate(). Audit Trail hanya ditulis kalau statusnya benar-benar
+     * berubah.
+     */
     private function setActive(DonaturCategory $donaturCategory, bool $isActive): DonaturCategory
     {
         $traceId = TraceId::current();

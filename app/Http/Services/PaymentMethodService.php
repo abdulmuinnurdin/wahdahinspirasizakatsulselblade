@@ -37,7 +37,11 @@ class PaymentMethodService
         return PaymentMethod::class;
     }
 
-    /** @param array{group?: string|null, is_active?: bool|null, search?: string|null} $filters */
+    /**
+     * Daftar metode pembayaran (paginate, di-cache). Urutannya tunai, e-wallet/QRIS, lalu lainnya.
+     *
+     * @param  array{group?: string|null, is_active?: bool|null, search?: string|null}  $filters
+     */
     public function list(array $filters, int $size, int $page): LengthAwarePaginator
     {
         return $this->rememberMasterDataList($filters, $size, $page, function () use ($filters, $size, $page) {
@@ -67,6 +71,7 @@ class PaymentMethodService
         return $paymentMethod;
     }
 
+    /** Membuat metode pembayaran beserta Audit Trail dalam satu transaction. */
     public function create(array $attributes): PaymentMethod
     {
         $traceId = TraceId::current();
@@ -82,6 +87,10 @@ class PaymentMethodService
         return $paymentMethod;
     }
 
+    /**
+     * Mengubah metode pembayaran beserta Audit Trail. Menonaktifkan lewat jalur ini tetap melewati
+     * ensureCanDeactivate().
+     */
     public function update(PaymentMethod $paymentMethod, array $attributes): PaymentMethod
     {
         $traceId = TraceId::current();
@@ -131,6 +140,10 @@ class PaymentMethodService
         ]], 409));
     }
 
+    /**
+     * Dipakai activate() dan deactivate(). Audit Trail hanya ditulis kalau statusnya benar-benar
+     * berubah.
+     */
     private function setActive(PaymentMethod $paymentMethod, bool $isActive): PaymentMethod
     {
         $traceId = TraceId::current();

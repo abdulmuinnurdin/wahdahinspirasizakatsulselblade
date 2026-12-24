@@ -99,6 +99,10 @@ class OrganizationUnitService
         return $unit;
     }
 
+    /**
+     * Membuat unit beserta baris closure table-nya, setelah jenis parent, pemetaan wilayah, nama,
+     * dan kode divalidasi.
+     */
     public function create(array $attributes): OrganizationUnit
     {
         $traceId = TraceId::current();
@@ -130,6 +134,10 @@ class OrganizationUnitService
         return $unit;
     }
 
+    /**
+     * Mengubah unit. Ganti parent ikut membangun ulang closure subtree dan menolak susunan
+     * melingkar. Jenis unit dan pemetaan wilayah tidak bisa diubah.
+     */
     public function update(OrganizationUnit $unit, array $attributes): OrganizationUnit
     {
         $traceId = TraceId::current();
@@ -243,6 +251,10 @@ class OrganizationUnitService
             ->get();
     }
 
+    /**
+     * Mengaktifkan/menonaktifkan unit. Hanya kolom `is_active` unit ini yang diubah, tanpa
+     * menyentuh unit di bawahnya.
+     */
     private function setActive(OrganizationUnit $unit, bool $isActive): OrganizationUnit
     {
         $traceId = TraceId::current();

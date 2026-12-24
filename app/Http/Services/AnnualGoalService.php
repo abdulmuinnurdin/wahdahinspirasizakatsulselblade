@@ -23,7 +23,11 @@ class AnnualGoalService
 
     public function __construct(private readonly AuditService $auditService) {}
 
-    /** @param array{year?: int|string|null, status?: string|null, search?: string|null} $filters */
+    /**
+     * Daftar Goals Tahunan (paginate). Filter: `year`, `status`, `search`.
+     *
+     * @param  array{year?: int|string|null, status?: string|null, search?: string|null}  $filters
+     */
     public function list(array $filters, int $size, int $page): LengthAwarePaginator
     {
         $query = AnnualGoal::query();
@@ -48,6 +52,7 @@ class AnnualGoalService
         return $annualGoal;
     }
 
+    /** Membuat Goals Tahunan beserta Audit Trail dalam satu transaction. */
     public function create(array $attributes): AnnualGoal
     {
         $traceId = TraceId::current();
@@ -72,6 +77,7 @@ class AnnualGoalService
         return $annualGoal;
     }
 
+    /** Mengubah Goals Tahunan. Audit Trail hanya memuat field yang berubah. */
     public function update(AnnualGoal $annualGoal, array $attributes): AnnualGoal
     {
         $traceId = TraceId::current();

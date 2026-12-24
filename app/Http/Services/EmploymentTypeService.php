@@ -8,6 +8,10 @@ use App\Support\TraceId;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Log;
 
+/**
+ * Kelola master data jenis hubungan kerja: daftar, tambah, ubah, dan aktif/nonaktif. Setiap
+ * perubahan ditulis ke Audit Trail dalam transaction yang sama.
+ */
 class EmploymentTypeService
 {
     use AuditsMasterDataChanges;
@@ -27,7 +31,11 @@ class EmploymentTypeService
         return 'employment_type';
     }
 
-    /** @param array{is_active?: bool|null, search?: string|null} $filters */
+    /**
+     * Daftar jenis hubungan kerja (paginate). Filter: `is_active`, `search`.
+     *
+     * @param  array{is_active?: bool|null, search?: string|null}  $filters
+     */
     public function list(array $filters, int $size, int $page): LengthAwarePaginator
     {
         $query = EmploymentType::query();
@@ -59,6 +67,7 @@ class EmploymentTypeService
         return $codeGenerator->nextSequential(EmploymentType::class);
     }
 
+    /** Membuat jenis hubungan kerja beserta Audit Trail dalam satu transaction. */
     public function create(array $attributes): EmploymentType
     {
         $traceId = TraceId::current();
@@ -73,6 +82,7 @@ class EmploymentTypeService
         return $employmentType;
     }
 
+    /** Mengubah jenis hubungan kerja. Audit Trail hanya memuat field yang berubah. */
     public function update(EmploymentType $employmentType, array $attributes): EmploymentType
     {
         $traceId = TraceId::current();
@@ -97,6 +107,10 @@ class EmploymentTypeService
         return $this->setActive($employmentType, false);
     }
 
+    /**
+     * Dipakai activate() dan deactivate(). Audit Trail hanya ditulis kalau statusnya benar-benar
+     * berubah.
+     */
     private function setActive(EmploymentType $employmentType, bool $isActive): EmploymentType
     {
         $traceId = TraceId::current();

@@ -10,6 +10,10 @@ use App\Support\TraceId;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Log;
 
+/**
+ * Kelola master data Gerai: daftar, tambah, ubah, dan aktif/nonaktif. Setiap perubahan ditulis ke
+ * Audit Trail dalam transaction yang sama.
+ */
 class OutletService
 {
     use AuditsMasterDataChanges;
@@ -35,7 +39,11 @@ class OutletService
         return Outlet::class;
     }
 
-    /** @param array{city_id?: int|string|null, is_active?: bool|null, search?: string|null} $filters */
+    /**
+     * Daftar Gerai (paginate, di-cache). Filter: `city_id`, `is_active`, `search`.
+     *
+     * @param  array{city_id?: int|string|null, is_active?: bool|null, search?: string|null}  $filters
+     */
     public function list(array $filters, int $size, int $page): LengthAwarePaginator
     {
         return $this->rememberMasterDataList($filters, $size, $page, function () use ($filters, $size, $page) {
@@ -85,6 +93,7 @@ class OutletService
         return "{$city->code}-{$sequence}";
     }
 
+    /** Membuat Gerai beserta Audit Trail dalam satu transaction. */
     public function create(array $attributes): Outlet
     {
         $traceId = TraceId::current();
@@ -99,6 +108,7 @@ class OutletService
         return $outlet;
     }
 
+    /** Mengubah Gerai. Audit Trail hanya memuat field yang berubah. */
     public function update(Outlet $outlet, array $attributes): Outlet
     {
         $traceId = TraceId::current();
@@ -123,6 +133,10 @@ class OutletService
         return $this->setActive($outlet, false);
     }
 
+    /**
+     * Dipakai activate() dan deactivate(). Audit Trail hanya ditulis kalau statusnya benar-benar
+     * berubah.
+     */
     private function setActive(Outlet $outlet, bool $isActive): Outlet
     {
         $traceId = TraceId::current();

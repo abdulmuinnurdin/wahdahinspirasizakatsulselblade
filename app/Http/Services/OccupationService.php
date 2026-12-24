@@ -22,7 +22,11 @@ class OccupationService
         return 'occupation';
     }
 
-    /** @param array{is_active?: bool|null, search?: string|null} $filters */
+    /**
+     * Daftar pekerjaan (paginate). Filter: `is_active`, `search`.
+     *
+     * @param  array{is_active?: bool|null, search?: string|null}  $filters
+     */
     public function list(array $filters, int $size, int $page): LengthAwarePaginator
     {
         $query = Occupation::query();
@@ -43,6 +47,7 @@ class OccupationService
         return $occupation;
     }
 
+    /** Membuat pekerjaan beserta Audit Trail dalam satu transaction. */
     public function create(array $attributes): Occupation
     {
         $traceId = TraceId::current();
@@ -57,6 +62,7 @@ class OccupationService
         return $occupation;
     }
 
+    /** Mengubah pekerjaan. Audit Trail hanya memuat field yang berubah. */
     public function update(Occupation $occupation, array $attributes): Occupation
     {
         $traceId = TraceId::current();
@@ -81,6 +87,10 @@ class OccupationService
         return $this->setActive($occupation, false);
     }
 
+    /**
+     * Dipakai activate() dan deactivate(). Audit Trail hanya ditulis kalau statusnya benar-benar
+     * berubah.
+     */
     private function setActive(Occupation $occupation, bool $isActive): Occupation
     {
         $traceId = TraceId::current();

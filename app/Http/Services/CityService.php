@@ -10,6 +10,10 @@ use App\Support\TraceId;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Log;
 
+/**
+ * Kelola master data Kota/Kabupaten: daftar, tambah, ubah, dan aktif/nonaktif. Setiap perubahan
+ * ditulis ke Audit Trail dalam transaction yang sama.
+ */
 class CityService
 {
     use AuditsMasterDataChanges;
@@ -35,7 +39,11 @@ class CityService
         return City::class;
     }
 
-    /** @param array{province_id?: int|string|null, is_active?: bool|null, search?: string|null} $filters */
+    /**
+     * Daftar Kota/Kabupaten (paginate, di-cache). Filter: `province_id`, `is_active`, `search`.
+     *
+     * @param  array{province_id?: int|string|null, is_active?: bool|null, search?: string|null}  $filters
+     */
     public function list(array $filters, int $size, int $page): LengthAwarePaginator
     {
         return $this->rememberMasterDataList($filters, $size, $page, function () use ($filters, $size, $page) {
@@ -85,6 +93,7 @@ class CityService
         return "{$province->code}-{$sequence}";
     }
 
+    /** Membuat Kota/Kabupaten beserta Audit Trail dalam satu transaction. */
     public function create(array $attributes): City
     {
         $traceId = TraceId::current();
@@ -99,6 +108,7 @@ class CityService
         return $city;
     }
 
+    /** Mengubah Kota/Kabupaten. Audit Trail hanya memuat field yang berubah. */
     public function update(City $city, array $attributes): City
     {
         $traceId = TraceId::current();
@@ -123,6 +133,10 @@ class CityService
         return $this->setActive($city, false);
     }
 
+    /**
+     * Dipakai activate() dan deactivate(). Audit Trail hanya ditulis kalau statusnya benar-benar
+     * berubah.
+     */
     private function setActive(City $city, bool $isActive): City
     {
         $traceId = TraceId::current();

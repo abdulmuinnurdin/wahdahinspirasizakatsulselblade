@@ -20,6 +20,7 @@ class AttendanceService
 
     protected $channelLog = 'frontend';
 
+    /** Mencatat jam masuk hari ini dengan status hadir. Hanya untuk assignment yang aktif. */
     public function checkIn(AmilAssignment $assignment): AmilAttendance
     {
         $this->assertAssignmentActive($assignment);
@@ -39,6 +40,7 @@ class AttendanceService
         return $attendance;
     }
 
+    /** Mencatat jam pulang hari ini. Hanya untuk assignment yang aktif. */
     public function checkOut(AmilAssignment $assignment): AmilAttendance
     {
         $this->assertAssignmentActive($assignment);
