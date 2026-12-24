@@ -5,7 +5,7 @@ namespace App\Policies\UserActivityLog;
 use App\Models\User;
 
 /**
- * Aktivitas user di menu Audit Trail (.prd/feature/09-audit-trail.md FR-ACT-06/07). Permission
+ * Aktivitas user di menu Audit Trail (docs/prd/feature/09-audit-trail.md FR-ACT-06/07). Permission
  * sama dengan Perubahan Data (`audit-log.view`); scope unit diterapkan di
  * App\Http\Services\UserActivityLogService. Tidak ada create/update/delete (AC-ACT-10).
  */

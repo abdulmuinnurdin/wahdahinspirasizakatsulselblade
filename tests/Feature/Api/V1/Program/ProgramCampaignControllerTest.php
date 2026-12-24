@@ -10,7 +10,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\Concerns\GrantsFullAccess;
 use Tests\TestCase;
 
-/** .prd/feature/16-program-management.md §3.8, FR-PRG-04 — Campaign/Kegiatan di bawah Program. */
+/** docs/prd/feature/16-program-management.md §3.8, FR-PRG-04 — Campaign/Kegiatan di bawah Program. */
 class ProgramCampaignControllerTest extends TestCase
 {
     use GrantsFullAccess, RefreshDatabase;

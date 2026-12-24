@@ -4,7 +4,7 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Ringkasan pagi Petugas Penjemputan (.prd/feature/22-penghimpunan-transaksi.md FR-PHM-10)
+    | Ringkasan pagi Petugas Penjemputan (docs/prd/feature/22-penghimpunan-transaksi.md FR-PHM-10)
     |--------------------------------------------------------------------------
     |
     | - time: jam kirim harian (HH:MM) untuk scheduler `penghimpunan:pickup-morning-digest`.

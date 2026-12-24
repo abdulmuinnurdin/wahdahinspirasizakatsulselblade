@@ -5,7 +5,7 @@ namespace App\Support;
 use Illuminate\Support\Arr;
 
 /**
- * BR-ACT-09 (.prd/feature/09-audit-trail.md): nilai field sensitif (config/audit.php) tidak
+ * BR-ACT-09 (docs/prd/feature/09-audit-trail.md): nilai field sensitif (config/audit.php) tidak
  * disimpan dan tidak ditampilkan di Audit Trail, cukup keterangan bahwa field itu berubah.
  * Nomor rekening (§25 D-11) disimpan tersamar, hanya 4 digit terakhir (mis. `****1234`),
  * supaya perubahannya tetap bisa dibaca tanpa nomor utuh.

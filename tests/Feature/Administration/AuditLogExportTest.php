@@ -22,7 +22,7 @@ use Tests\Concerns\GrantsFullAccess;
 use Tests\TestCase;
 
 /**
- * Export Excel Audit Trail (.prd/issues/09-audit-trail/14-export-audit.md, FR-ACT-07,
+ * Export Excel Audit Trail (docs/prd/issues/09-audit-trail/14-export-audit.md, FR-ACT-07,
  * §25 D-07): permission `audit-log.export`, rentang tanggal wajib maksimal 31 hari, scope unit
  * dan filter aktif sama dengan listing, tanpa data sensitif, dan setiap export dicatat sebagai
  * `audit.exported`.

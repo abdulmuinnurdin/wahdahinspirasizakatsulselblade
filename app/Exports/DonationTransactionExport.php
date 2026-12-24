@@ -14,7 +14,7 @@ use Maatwebsite\Excel\Concerns\WithHeadings;
 use Maatwebsite\Excel\Concerns\WithMapping;
 
 /**
- * Export Excel Transaksi Penghimpunan (.prd/feature/22-penghimpunan-transaksi.md §15 CR-E-01):
+ * Export Excel Transaksi Penghimpunan (docs/prd/feature/22-penghimpunan-transaksi.md §15 CR-E-01):
  * List Donasi Program, History Pundi/Kotak, dan History Donasi Donatur, sesuai filter aktif.
  * Query = DonationTransactionService::filteredQuery() yang sama dengan list (scope unit).
  * Portal internal: nama Donatur tetap ditulis, dengan kolom Hamba Allah (BR-PHM-23).

@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * Jadwal Penjemputan beserta hasilnya (.prd/feature/22-penghimpunan-transaksi.md §4.4,
+     * Jadwal Penjemputan beserta hasilnya (docs/prd/feature/22-penghimpunan-transaksi.md §4.4,
      * BR-PHM-09..15). Status Terlambat tidak disimpan: dihitung dari `scheduled` +
      * `scheduled_date < hari ini`.
      *

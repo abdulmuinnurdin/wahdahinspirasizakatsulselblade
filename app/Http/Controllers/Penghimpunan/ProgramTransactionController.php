@@ -12,7 +12,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 
 /**
- * Halaman Penghimpunan › CRM › Donasi Program (.prd/feature/22-penghimpunan-transaksi.md
+ * Halaman Penghimpunan › CRM › Donasi Program (docs/prd/feature/22-penghimpunan-transaksi.md
  * FR-PHM-06). Data dimuat/disimpan lewat JSON:API /api/v1/donation-transactions. Sengaja
  * tanpa halaman edit: transaksi tidak pernah diedit atau dihapus (ADR 0003).
  */

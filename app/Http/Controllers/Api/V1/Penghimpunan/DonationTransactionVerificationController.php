@@ -11,7 +11,7 @@ use App\Models\DonationTransaction\DonationTransaction;
 use Illuminate\Http\Request;
 
 /**
- * Verifikasi Keuangan (.prd/feature/22-penghimpunan-transaksi.md FR-PHM-09, BR-PHM-25).
+ * Verifikasi Keuangan (docs/prd/feature/22-penghimpunan-transaksi.md FR-PHM-09, BR-PHM-25).
  * Hanya web (Q27), tanpa endpoint pencabutan: verifikasi tidak bisa dicabut.
  */
 class DonationTransactionVerificationController extends Controller

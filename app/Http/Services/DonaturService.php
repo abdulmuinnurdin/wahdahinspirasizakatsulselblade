@@ -20,7 +20,7 @@ use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
 /**
- * .prd/feature/14-master-donatur.md. list() menerapkan scoping wilayah (BR-DNT-13) lewat
+ * docs/prd/feature/14-master-donatur.md. list() menerapkan scoping wilayah (BR-DNT-13) lewat
  * OrganizationUnitAccessService — SELALU dipanggil dengan $user, tidak ada jalur list tanpa
  * scope (beda dari master data global seperti DonaturType yang tidak di-scope).
  * create()/update()/transitionStatus() WAJIB audit (data identitas & status Donatur sensitif,

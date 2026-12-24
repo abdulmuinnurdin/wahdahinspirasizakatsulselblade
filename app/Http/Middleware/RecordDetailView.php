@@ -18,7 +18,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Throwable;
 
 /**
- * `record.viewed` (.prd/feature/09-audit-trail.md §17.1 `record`, §25 D-05): membuka DETAIL
+ * `record.viewed` (docs/prd/feature/09-audit-trail.md §17.1 `record`, §25 D-05): membuka DETAIL
  * Amil, Donatur, atau Mustahik. Dipasang per route (halaman web show + endpoint show API),
  * bukan global, sehingga list/tabel/dropdown tidak pernah tercatat. Baris terpisah dari
  * `page.viewed` (akses menu) karena tujuannya beda: siapa melihat data pribadi siapa.

@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\URL;
 use Tests\TestCase;
 
 /**
- * OQ-LGN-03 (.prd/Fix/PRD-Login.md): verifikasi email aktif (User implements
+ * OQ-LGN-03 (docs/prd/Fix/PRD-Login.md): verifikasi email aktif (User implements
  * MustVerifyEmail + middleware `verified` di route portal).
  */
 class VerificationControllerTest extends TestCase

@@ -18,7 +18,7 @@ use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
 /**
- * SPP — Surat Permintaan Pencairan (.prd/feature/16-program-management.md §3.9, FR-PRG-05/06).
+ * SPP — Surat Permintaan Pencairan (docs/prd/feature/16-program-management.md §3.9, FR-PRG-05/06).
  * Alur approval didelegasikan ke ProgramDisbursementApprovalService.
  *
  * - Unit pengaju (BR-PRG-06) diambil dari user_access user login, BUKAN input bebas:

@@ -40,7 +40,7 @@ class User extends Authenticatable implements HasLocalePreference, MustVerifyEma
      */
     protected static function booted(): void
     {
-        // OQ-LGN-03 (.prd/Fix/PRD-Login.md): self-registration dimatikan, jadi akun dibuat
+        // OQ-LGN-03 (docs/prd/Fix/PRD-Login.md): self-registration dimatikan, jadi akun dibuat
         // lewat UserService (admin) — link verifikasi dikirim di sini, bukan via event
         // Registered, supaya semua jalur pembuatan user ikut tercakup.
         static::created(function (User $user) {
@@ -127,7 +127,7 @@ class User extends Authenticatable implements HasLocalePreference, MustVerifyEma
 
     /**
      * Bahasa semua notifikasi ke user ini (mail, WA, Notifikasi, Push), termasuk yang dikirim
-     * dari queue/cron (.prd/feature/21-notification-locale-web-android.md Q2). Nilai di luar
+     * dari queue/cron (docs/prd/feature/21-notification-locale-web-android.md Q2). Nilai di luar
      * config('locale.available') jatuh ke bahasa default.
      */
     public function preferredLocale(): string

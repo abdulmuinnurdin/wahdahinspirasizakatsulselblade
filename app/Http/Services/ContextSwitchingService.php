@@ -11,7 +11,7 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\ValidationException;
 
 /**
- * Context Switching (.prd/feature/07-assignment-context-switching.md §5.4). BR-CTX-09:
+ * Context Switching (docs/prd/feature/07-assignment-context-switching.md §5.4). BR-CTX-09:
  * TIDAK PERNAH mengubah role/permission/access scope user — murni memilih "amanah mana
  * yang sedang dipakai sebagai konteks kerja" di UI.
  */

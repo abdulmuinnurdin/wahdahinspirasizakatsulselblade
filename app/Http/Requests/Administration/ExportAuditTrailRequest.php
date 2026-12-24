@@ -8,7 +8,7 @@ use Illuminate\Validation\Rule;
 use Illuminate\Validation\Validator;
 
 /**
- * Aturan bersama export Excel Audit Trail (.prd/feature/09-audit-trail.md §25 D-07): rentang
+ * Aturan bersama export Excel Audit Trail (docs/prd/feature/09-audit-trail.md §25 D-07): rentang
  * tanggal wajib dan maksimal `administration.audit_export_max_days` hari (termasuk tanggal
  * awal dan akhir), karena export diproses langsung tanpa queue. Pengecualian §25 D-15: export
  * lewat trace ID (`filter[trace_id]` terisi, dari tautan dua arah di halaman yang mengosongkan

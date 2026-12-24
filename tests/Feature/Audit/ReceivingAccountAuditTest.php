@@ -16,7 +16,7 @@ use RuntimeException;
 use Tests\Concerns\GrantsFullAccess;
 use Tests\TestCase;
 
-/** §25 D-11 (.prd/feature/09-audit-trail.md): audit Rekening Penerimaan, nomor rekening tersamar. */
+/** §25 D-11 (docs/prd/feature/09-audit-trail.md): audit Rekening Penerimaan, nomor rekening tersamar. */
 class ReceivingAccountAuditTest extends TestCase
 {
     use GrantsFullAccess, RefreshDatabase;

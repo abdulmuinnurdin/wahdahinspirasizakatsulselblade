@@ -1,6 +1,6 @@
 <?php
 
-// Fundraising module (.prd/feature/22-penghimpunan-transaksi.md).
+// Fundraising module (docs/prd/feature/22-penghimpunan-transaksi.md).
 return [
     'menu' => 'Fundraising',
     'crm_menu' => 'CRM',
@@ -347,7 +347,7 @@ return [
         'recorded_with_transaction' => 'Pickup result recorded as transaction :number.',
         'recorded_postponed' => 'Schedule postponed and a new schedule created.',
     ],
-    // Receipt PDF (.prd/feature/22-penghimpunan-transaksi.md §15 CR-C-06/09). The template always
+    // Receipt PDF (docs/prd/feature/22-penghimpunan-transaksi.md §15 CR-C-06/09). The template always
     // renders with the `id` locale (official document); these keys only keep id/en 1:1.
     'receipt' => [
         'title' => 'RECEIPT',
@@ -369,7 +369,7 @@ return [
         'filename' => 'receipt-:number.pdf',
         'download_label' => 'Download Receipt',
     ],
-    // Fundraising Excel exports (.prd/feature/22-penghimpunan-transaksi.md §15 CR-E-01..05).
+    // Fundraising Excel exports (docs/prd/feature/22-penghimpunan-transaksi.md §15 CR-E-01..05).
     'exports' => [
         'button_label' => 'Export Excel',
         'exporting' => 'Exporting...',

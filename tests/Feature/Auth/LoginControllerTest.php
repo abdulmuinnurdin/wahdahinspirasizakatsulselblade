@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Hash;
 use Tests\TestCase;
 
 /**
- * FR-LGN-01 / AC-LGN-05 / BR-LGN-04 (.prd/Fix/PRD-Login.md): login web session-based
+ * FR-LGN-01 / AC-LGN-05 / BR-LGN-04 (docs/prd/Fix/PRD-Login.md): login web session-based
  * beserta lockout ThrottlesLogins. Alur 2FA ada di TwoFactorLoginChallengeWebTest.
  */
 class LoginControllerTest extends TestCase
@@ -38,7 +38,7 @@ class LoginControllerTest extends TestCase
             ->assertViewIs('auth.login');
     }
 
-    /** §25 D-06 (.prd/feature/09-audit-trail.md): pemberitahuan pencatatan aktivitas. */
+    /** §25 D-06 (docs/prd/feature/09-audit-trail.md): pemberitahuan pencatatan aktivitas. */
     public function test_login_page_shows_audit_notice_in_indonesian_by_default(): void
     {
         $this->get('/login')

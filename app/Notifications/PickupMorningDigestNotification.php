@@ -3,7 +3,7 @@
 namespace App\Notifications;
 
 /**
- * Ringkasan pagi Petugas Penjemputan (.prd/feature/22-penghimpunan-transaksi.md FR-PHM-10):
+ * Ringkasan pagi Petugas Penjemputan (docs/prd/feature/22-penghimpunan-transaksi.md FR-PHM-10):
  * jumlah jadwal hari ini + Terlambat yang ditugaskan kepadanya. Dikirim oleh
  * SendPickupMorningDigestJob; tidak dibuat bila kedua jumlah nol. Teks disimpan sebagai
  * translation key (ADR 0002), dirender NotificationService::present().

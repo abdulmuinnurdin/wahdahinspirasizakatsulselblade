@@ -3,7 +3,7 @@
 namespace App\Http\Requests\Api;
 
 /**
- * "Catat koreksi" hasil Penjemputan (.prd/feature/22-penghimpunan-transaksi.md BR-PHM-28):
+ * "Catat koreksi" hasil Penjemputan (docs/prd/feature/22-penghimpunan-transaksi.md BR-PHM-28):
  * nominal pengganti (> 0) dan alasan koreksi yang disimpan sebagai catatan transaksi.
  * Status jadwal dan transaksi lama dicek di PickupCorrectionService di bawah lock.
  */

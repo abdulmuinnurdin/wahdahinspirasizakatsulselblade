@@ -19,7 +19,7 @@ class UpdateAmilEducationRequest extends JsonApiFormRequest
     public function rules(): array
     {
         return [
-            // FR-EDU-02 (.prd/feature/04): education_level nonaktif tidak boleh dipilih ulang.
+            // FR-EDU-02 (docs/prd/feature/04): education_level nonaktif tidak boleh dipilih ulang.
             'data.attributes.education_level_id' => [
                 'sometimes', 'integer',
                 Rule::exists('education_levels', 'id')->where('is_active', true),

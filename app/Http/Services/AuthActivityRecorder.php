@@ -7,7 +7,7 @@ use App\Models\UserActivityLog\UserActivityLog;
 use App\Support\EmailHash;
 
 /**
- * Katalog Aktivitas kategori `auth` (.prd/feature/09-audit-trail.md §17.1, FR-ACT-02,
+ * Katalog Aktivitas kategori `auth` (docs/prd/feature/09-audit-trail.md §17.1, FR-ACT-02,
  * BR-ACT-05, AC-ACT-01/02) di atas UserActivityLogger. Satu tempat untuk nama activity
  * dan aturan identitas, dipakai listener event auth web (App\Listeners\RecordAuthActivity)
  * maupun panggilan eksplisit di jalur yang tidak memicu event Laravel (API, 2FA, login gagal).

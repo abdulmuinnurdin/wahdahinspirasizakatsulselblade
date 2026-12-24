@@ -12,7 +12,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
- * 1 baris per approver per tier (.prd/feature/16-program-management.md §3.10) — unanimous
+ * 1 baris per approver per tier (docs/prd/feature/16-program-management.md §3.10) — unanimous
  * per tier dikonfirmasi user: tier dianggap approved hanya setelah SEMUA baris tier tsb
  * `approved` (BR-PRG-08). Baris INI SENDIRI adalah log audit keputusan approval
  * (BR-PRG-10) — tidak perlu dobel dicatat lewat AuditService.

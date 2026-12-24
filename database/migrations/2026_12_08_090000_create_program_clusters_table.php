@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * Master Klaster Program (.prd/feature/16-program-management.md §3.1).
+     * Master Klaster Program (docs/prd/feature/16-program-management.md §3.1).
      * Independen terhadap `program_fields` — tidak ada FK antar keduanya (dikonfirmasi §2.2).
      */
     public function up(): void

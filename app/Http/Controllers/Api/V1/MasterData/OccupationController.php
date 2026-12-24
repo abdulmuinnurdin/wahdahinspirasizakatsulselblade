@@ -12,7 +12,7 @@ use App\Models\Occupation\Occupation;
 use Illuminate\Http\Request;
 
 /**
- * Master Pekerjaan Donatur (.prd/feature/14-master-donatur.md §3.1b). Tanpa delete, hanya
+ * Master Pekerjaan Donatur (docs/prd/feature/14-master-donatur.md §3.1b). Tanpa delete, hanya
  * activate/deactivate. `store()` juga dipakai FR-DNT-10 (inline-add dari form Donatur).
  */
 class OccupationController extends Controller

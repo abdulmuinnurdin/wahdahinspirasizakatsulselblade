@@ -19,7 +19,7 @@ use Tests\Concerns\BuildsRegionalScope;
 use Tests\TestCase;
 
 /**
- * SPP & approval berjenjang (.prd/feature/16-program-management.md §11 Test Scenarios).
+ * SPP & approval berjenjang (docs/prd/feature/16-program-management.md §11 Test Scenarios).
  * Hierarki: Negara -> Provinsi -> Kota -> Gerai; tier 1 = Gerai pengaju, naik sampai Negara.
  */
 class ProgramDisbursementApprovalTest extends TestCase

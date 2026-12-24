@@ -17,7 +17,7 @@ use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 use Throwable;
 
 /**
- * Aksi tulis (.prd/feature/09-audit-trail.md FR-ACT-04, BR-ACT-07/08, AC-ACT-04/09): satu
+ * Aksi tulis (docs/prd/feature/09-audit-trail.md FR-ACT-04, BR-ACT-07/08, AC-ACT-04/09): satu
  * baris `action.performed` per request POST/PUT/PATCH/DELETE dari user login, termasuk yang
  * ditolak (403 -> `denied`) atau gagal (422/4xx/5xx -> `failed`).
  *

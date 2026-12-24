@@ -14,7 +14,7 @@ use App\Models\Amil\Amil;
 use App\Models\AmilAssignment\AmilAssignment;
 use Illuminate\Http\Request;
 
-/** Nested di bawah Amil (.prd/feature/07-assignment-context-switching.md). */
+/** Nested di bawah Amil (docs/prd/feature/07-assignment-context-switching.md). */
 class AssignmentController extends Controller
 {
     /** FR-ASG-05: list seluruh assignment (aktif + histori) milik satu Amil. */

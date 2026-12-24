@@ -12,7 +12,7 @@ use App\JsonApi\Serializers\RoleSerializer;
 use Illuminate\Http\Request;
 use Spatie\Permission\Models\Role;
 
-/** Manajemen Role (.prd/feature/03-master-access-rbac.md FR-RBAC-01/02). Tanpa activate/deactivate. */
+/** Manajemen Role (docs/prd/feature/03-master-access-rbac.md FR-RBAC-01/02). Tanpa activate/deactivate. */
 class RoleController extends Controller
 {
     public function index(Request $request, RoleService $service)

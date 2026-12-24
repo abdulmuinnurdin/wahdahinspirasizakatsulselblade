@@ -9,7 +9,7 @@ use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Support\Facades\Log;
 
 /**
- * Perangkat Terdaftar (.prd/feature/21-notification-locale-web-android.md Q8): satu user boleh
+ * Perangkat Terdaftar (docs/prd/feature/21-notification-locale-web-android.md Q8): satu user boleh
  * banyak token; token yang didaftarkan user lain (HP berpindah tangan) pindah ke user baru.
  */
 class DeviceTokenService

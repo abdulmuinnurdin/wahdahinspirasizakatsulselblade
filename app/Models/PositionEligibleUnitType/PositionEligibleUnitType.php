@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-/** BR-POS-04 (.prd/feature/02-master-position.md): whitelist unit_type yang boleh memakai position ini. */
+/** BR-POS-04 (docs/prd/feature/02-master-position.md): whitelist unit_type yang boleh memakai position ini. */
 #[Fillable(['position_id', 'unit_type'])]
 class PositionEligibleUnitType extends Model
 {

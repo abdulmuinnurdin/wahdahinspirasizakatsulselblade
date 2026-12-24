@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * Goals Tahunan (.prd/feature/16-program-management.md §2.1, §3.6).
+     * Goals Tahunan (docs/prd/feature/16-program-management.md §2.1, §3.6).
      *
      * BUKAN master data biasa — UX-nya landing page grup sidebar Program meminta pilih
      * `year` lebih dulu sebelum menampilkan list+CRUD (BR-PRG-04). Default saat ini: 1 Goals

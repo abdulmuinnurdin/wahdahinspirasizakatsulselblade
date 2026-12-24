@@ -13,7 +13,7 @@ use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
 
-/** Orkestrasi profil Amil inti (.prd/feature/05-amil-profile-personal-data.md). */
+/** Orkestrasi profil Amil inti (docs/prd/feature/05-amil-profile-personal-data.md). */
 class AmilService
 {
     /**
@@ -36,7 +36,7 @@ class AmilService
     ) {}
 
     /**
-     * Listing di-scope ke Organization Unit milik $viewer (.prd/feature/19 BR-SCP-01/03/04)
+     * Listing di-scope ke Organization Unit milik $viewer (docs/prd/feature/19 BR-SCP-01/03/04)
      * lewat OrganizationUnitAccessService — berlaku untuk API maupun halaman Blade.
      *
      * @param  array{search?: string|null, country_id?: int|string|null, province_id?: int|string|null, city_id?: int|string|null, outlet_id?: int|string|null}  $filters
@@ -125,7 +125,7 @@ class AmilService
     }
 
     /**
-     * Saran kode untuk tombol "Generate" di amil.create (.prd/feature/18-master-data-code-auto-generate.md
+     * Saran kode untuk tombol "Generate" di amil.create (docs/prd/feature/18-master-data-code-auto-generate.md
      * BR-CODE-06) — bukan auto-fill otomatis seperti master data lain, basis parent tidak
      * relevan di sini karena assignment ke organization unit baru dibuat setelah Amil ada.
      */

@@ -9,7 +9,7 @@ use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Log;
 
 /**
- * .prd/feature/16-program-management.md §2.1 — Goals Tahunan BUKAN master data biasa:
+ * docs/prd/feature/16-program-management.md §2.1 — Goals Tahunan BUKAN master data biasa:
  * landing page sidebar Program meminta pilih `year` dulu (BR-PRG-04), filter `year` di
  * list() adalah cara UI itu diimplementasikan (bukan caching generik seperti
  * ProgramClusterService/ProgramFieldService — data ini bukan dropdown cascading

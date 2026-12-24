@@ -11,7 +11,7 @@ use App\JsonApi\Serializers\DonaturCategorySerializer;
 use App\Models\DonaturCategory\DonaturCategory;
 use Illuminate\Http\Request;
 
-/** Master Kategori Donatur (.prd/feature/14-master-donatur.md §16, FR-DNT-12). Tanpa delete, hanya activate/deactivate (BR-DNT-15). */
+/** Master Kategori Donatur (docs/prd/feature/14-master-donatur.md §16, FR-DNT-12). Tanpa delete, hanya activate/deactivate (BR-DNT-15). */
 class DonaturCategoryController extends Controller
 {
     public function index(Request $request, DonaturCategoryService $service)

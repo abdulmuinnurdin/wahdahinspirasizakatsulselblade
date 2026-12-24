@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /** Master Sumber Dana (.prd/feature/16-program-management.md §3.4). */
+    /** Master Sumber Dana (docs/prd/feature/16-program-management.md §3.4). */
     public function up(): void
     {
         Schema::create('fund_sources', function (Blueprint $table) {

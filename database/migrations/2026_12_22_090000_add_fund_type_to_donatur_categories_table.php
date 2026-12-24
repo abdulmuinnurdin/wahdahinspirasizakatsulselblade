@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * Kunci tetap Jenis Dana (.prd/feature/14-master-donatur.md §17, PRD 22 §4.7). Sistem
+     * Kunci tetap Jenis Dana (docs/prd/feature/14-master-donatur.md §17, PRD 22 §4.7). Sistem
      * mencari Zakat / Infaq Terikat / Infaq Tidak Terikat lewat kolom ini, bukan lewat nama,
      * karena admin bisa menambah atau mengganti nama kategori. Tidak bisa diisi dari form/API.
      */

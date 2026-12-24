@@ -17,7 +17,7 @@ use Tests\Concerns\BuildsRegionalScope;
 use Tests\Concerns\GrantsFullAccess;
 use Tests\TestCase;
 
-/** .prd/feature/22-penghimpunan-transaksi.md FR-PHM-03/04, BR-PHM-01/05–08, FR-PHM-12. */
+/** docs/prd/feature/22-penghimpunan-transaksi.md FR-PHM-03/04, BR-PHM-01/05–08, FR-PHM-12. */
 class ZiscoContainerControllerTest extends TestCase
 {
     use BuildsRegionalScope, GrantsFullAccess, RefreshDatabase;

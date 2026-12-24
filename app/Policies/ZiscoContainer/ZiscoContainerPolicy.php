@@ -8,7 +8,7 @@ use App\Models\ZiscoContainer\ZiscoContainer;
 
 /**
  * Dua lapis (msd-laravel-authorization §4): permission umum DAN scoping unit pemilik
- * Pundi/Kotak (.prd/feature/22-penghimpunan-transaksi.md BR-PHM-01, FR-PHM-12).
+ * Pundi/Kotak (docs/prd/feature/22-penghimpunan-transaksi.md BR-PHM-01, FR-PHM-12).
  * `manage` = ubah status Ditarik / Hilang-Rusak (BR-PHM-07).
  */
 class ZiscoContainerPolicy

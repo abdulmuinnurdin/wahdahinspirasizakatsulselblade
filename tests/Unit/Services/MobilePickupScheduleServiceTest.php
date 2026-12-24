@@ -12,7 +12,7 @@ use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Log;
 use Tests\TestCase;
 
-/** "Jadwal saya" Android (.prd/feature/22-penghimpunan-transaksi.md FR-PHM-11 butir 1–3). */
+/** "Jadwal saya" Android (docs/prd/feature/22-penghimpunan-transaksi.md FR-PHM-11 butir 1–3). */
 class MobilePickupScheduleServiceTest extends TestCase
 {
     use RefreshDatabase;

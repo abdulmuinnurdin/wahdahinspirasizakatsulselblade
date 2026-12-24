@@ -8,7 +8,7 @@ use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
-/** .prd/feature/22-penghimpunan-transaksi.md §4.4, BR-PHM-12. */
+/** docs/prd/feature/22-penghimpunan-transaksi.md §4.4, BR-PHM-12. */
 class PickupScheduleTest extends TestCase
 {
     use RefreshDatabase;

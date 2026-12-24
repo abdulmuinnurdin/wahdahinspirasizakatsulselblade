@@ -26,7 +26,7 @@ class AmilController extends Controller
 
     /**
      * View membawa data Amil + User-nya langsung (bukan lewat API), jadi wajib lewat
-     * AmilPolicy yang sama dengan API (scope Organization Unit, .prd/feature/19 FR-SCP-03).
+     * AmilPolicy yang sama dengan API (scope Organization Unit, docs/prd/feature/19 FR-SCP-03).
      */
     public function show(Amil $amil): View
     {

@@ -41,7 +41,7 @@ $i18n = [
 <div class="row m-b-15">
     <div class="col-sm-12 text-left">
         <a href="{{ route('penghimpunan.program-transactions.index') }}" class="btn btn-default"><i class="fa fa-arrow-left m-r-5"></i>{{ __('common.back_to_list') }}</a>
-        {{-- Kwitansi PDF (.prd/feature/22-penghimpunan-transaksi.md §15): disembunyikan untuk transaksi Dibatalkan (CR-C-02). --}}
+        {{-- Kwitansi PDF (docs/prd/feature/22-penghimpunan-transaksi.md §15): disembunyikan untuk transaksi Dibatalkan (CR-C-02). --}}
         <a id="dt-receipt" href="#" class="btn btn-default pull-right" style="display:none;"><i class="fa fa-file-pdf-o m-r-5"></i>{{ __('penghimpunan.receipt.download_label') }}</a>
     </div>
 </div>

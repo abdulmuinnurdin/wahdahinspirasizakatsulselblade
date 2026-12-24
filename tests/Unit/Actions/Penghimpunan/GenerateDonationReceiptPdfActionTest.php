@@ -15,7 +15,7 @@ use Tests\Concerns\BuildsPenghimpunanScenario;
 use Tests\Concerns\BuildsRegionalScope;
 use Tests\TestCase;
 
-/** Isi kwitansi (.prd/feature/22-penghimpunan-transaksi.md §15 CR-C-06/07/09), tanpa membaca biner PDF. */
+/** Isi kwitansi (docs/prd/feature/22-penghimpunan-transaksi.md §15 CR-C-06/07/09), tanpa membaca biner PDF. */
 class GenerateDonationReceiptPdfActionTest extends TestCase
 {
     use BuildsPenghimpunanScenario, BuildsRegionalScope, RefreshDatabase;

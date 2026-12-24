@@ -15,7 +15,7 @@ use Tests\Concerns\BuildsPenghimpunanScenario;
 use Tests\Concerns\BuildsRegionalScope;
 use Tests\TestCase;
 
-/** Filter & ringkasan total transaksi (.prd/feature/22-penghimpunan-transaksi.md FR-PHM-08, Q31, BR-PHM-31). */
+/** Filter & ringkasan total transaksi (docs/prd/feature/22-penghimpunan-transaksi.md FR-PHM-08, Q31, BR-PHM-31). */
 class DonationTransactionFilterSummaryTest extends TestCase
 {
     use BuildsPenghimpunanScenario, BuildsRegionalScope, RefreshDatabase;

@@ -12,7 +12,7 @@ use App\Models\AnnualGoal\AnnualGoal;
 use Illuminate\Http\Request;
 
 /**
- * Goals Tahunan (.prd/feature/16-program-management.md §2.1) — landing page grup sidebar
+ * Goals Tahunan (docs/prd/feature/16-program-management.md §2.1) — landing page grup sidebar
  * Program meminta pilih `filter[year]` dulu (BR-PRG-04); endpoint ini tetap list standar
  * JSON:API (0/1 hasil per tahun karena `year` unique) supaya konsisten dipakai halaman.
  */

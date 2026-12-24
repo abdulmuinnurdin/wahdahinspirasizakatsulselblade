@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * Riwayat hubungan kerja Amil (.prd/feature/08-employment.md). BR-EMP-06: maksimal 1
+     * Riwayat hubungan kerja Amil (docs/prd/feature/08-employment.md). BR-EMP-06: maksimal 1
      * employment AKTIF per amil — divalidasi di service layer (MySQL tidak dukung partial
      * unique index bersyarat status=active, sama pola dengan amil_assignments BR-ASG-03/04).
      */

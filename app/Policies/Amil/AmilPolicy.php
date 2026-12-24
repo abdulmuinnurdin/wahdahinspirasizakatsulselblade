@@ -8,7 +8,7 @@ use App\Models\User;
 
 /**
  * Dua lapis (msd-laravel-authorization §4): permission umum DAN scoping Organization Unit
- * (.prd/feature/19-scope-cascade-filtering-amil-user-backlog.md BR-SCP-01/05) — Amil
+ * (docs/prd/feature/19-scope-cascade-filtering-amil-user-backlog.md BR-SCP-01/05) — Amil
  * dalam scope kalau minimal satu assignment aktifnya (atau UserAccess valid User-nya)
  * berada di unit yang bisa diakses viewer, lewat OrganizationUnitAccessService (closure
  * table). Guard dipaksa 'web' (msd-laravel-authorization §1).

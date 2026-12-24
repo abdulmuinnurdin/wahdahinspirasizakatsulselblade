@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
 /**
- * Nomor Transaksi Penghimpunan `TRX-YYYYMM-000001` (.prd/feature/22-penghimpunan-transaksi.md
+ * Nomor Transaksi Penghimpunan `TRX-YYYYMM-000001` (docs/prd/feature/22-penghimpunan-transaksi.md
  * BR-PHM-20): urutan global, reset tiap bulan. Counter per bulan di-lock (lockForUpdate),
  * bukan MAX()+1, supaya dua pencatatan bersamaan tidak mendapat nomor sama
  * (skill msd-laravel-row-locking). WAJIB dipanggil di dalam DB transaction pemanggil.

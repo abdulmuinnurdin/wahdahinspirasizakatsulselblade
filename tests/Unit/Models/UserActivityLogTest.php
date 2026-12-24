@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Schema;
 use LogicException;
 use Tests\TestCase;
 
-/** BR-ACT-02 (.prd/feature/09-audit-trail.md): user_activity_logs append-only. */
+/** BR-ACT-02 (docs/prd/feature/09-audit-trail.md): user_activity_logs append-only. */
 class UserActivityLogTest extends TestCase
 {
     use RefreshDatabase;

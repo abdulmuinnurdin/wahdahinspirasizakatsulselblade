@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 /**
- * Independen terhadap ProgramCluster (.prd/feature/16-program-management.md §2.2,
+ * Independen terhadap ProgramCluster (docs/prd/feature/16-program-management.md §2.2,
  * dikonfirmasi) — TIDAK ada lagi `program_cluster_id`/relasi `programCluster()`, beda dari
  * implementasi awal yang dependent. Relasi `programs()` lama juga dihapus — Program kini
  * entitas kaya yang memilih `field_id` independen (lihat App\Models\Program\Program).

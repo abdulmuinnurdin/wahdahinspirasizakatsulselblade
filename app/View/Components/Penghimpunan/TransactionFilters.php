@@ -9,7 +9,7 @@ use Illuminate\Http\Request;
 use Illuminate\View\Component;
 
 /**
- * Filter + ringkasan total transaksi (.prd/feature/22-penghimpunan-transaksi.md FR-PHM-08,
+ * Filter + ringkasan total transaksi (docs/prd/feature/22-penghimpunan-transaksi.md FR-PHM-08,
  * Q31), dipakai ulang oleh semua List/History transaksi: Donasi Program, Verifikasi, dan
  * nanti History Pundi/Kotak/Donatur. Data dimuat lewat GET /api/v1/donation-transactions
  * dan /donation-transactions/summary dengan query filter yang sama.

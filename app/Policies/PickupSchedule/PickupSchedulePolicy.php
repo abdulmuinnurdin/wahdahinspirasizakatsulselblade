@@ -8,7 +8,7 @@ use App\Models\User;
 
 /**
  * Dua lapis (msd-laravel-authorization §4): permission umum DAN scoping unit pemilik
- * Pundi/Kotak jadwal (.prd/feature/22-penghimpunan-transaksi.md BR-PHM-01, FR-PHM-12).
+ * Pundi/Kotak jadwal (docs/prd/feature/22-penghimpunan-transaksi.md BR-PHM-01, FR-PHM-12).
  * `assign` = bagi tugas, ganti petugas, jadwal manual, ubah tanggal (FR-PHM-05).
  * `record` = catat hasil jadwal yang petugasnya adalah Amil milik user sendiri (tanpa syarat
  * scope: petugas boleh berasal dari unit di bawah unit pemilik, BR-PHM-13). `record-on-behalf`

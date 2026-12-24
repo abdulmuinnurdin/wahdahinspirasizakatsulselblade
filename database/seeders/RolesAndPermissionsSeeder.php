@@ -179,7 +179,7 @@ class RolesAndPermissionsSeeder extends Seeder
             'annual-goal.create',
             'annual-goal.update',
             'annual-goal.manage',
-            // Transaksi Penghimpunan (.prd/feature/22-penghimpunan-transaksi.md FR-PHM-12).
+            // Transaksi Penghimpunan (docs/prd/feature/22-penghimpunan-transaksi.md FR-PHM-12).
             // Tanpa update/delete (ADR 0003).
             'donation-transaction.view',
             // Pengajuan Batal & keputusannya (BR-PHM-26/27).

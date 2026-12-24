@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\Log;
 use Throwable;
 
 /**
- * Dasar semua Notifikasi in-app (.prd/feature/21-notification-locale-web-android.md).
+ * Dasar semua Notifikasi in-app (docs/prd/feature/21-notification-locale-web-android.md).
  *
  * - Disimpan ke tabel `notifications` sebagai translation key + params, bukan teks jadi
  *   (ADR-0002); teks dirender saat dibaca lewat NotificationService::present().

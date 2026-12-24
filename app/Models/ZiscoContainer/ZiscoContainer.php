@@ -18,7 +18,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 
 /**
- * Pundi Sedekah dan Kotak Amal (GLOSSARY.md, .prd/feature/22-penghimpunan-transaksi.md §4.3).
+ * Pundi Sedekah dan Kotak Amal (GLOSSARY.md, docs/prd/feature/22-penghimpunan-transaksi.md §4.3).
  * `code` dan `status` hanya diisi ZiscoContainerService (FormRequest tidak memvalidasinya).
  */
 #[Fillable([

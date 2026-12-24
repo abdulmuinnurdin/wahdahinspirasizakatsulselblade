@@ -23,7 +23,7 @@ use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
 /**
- * Pundi Sedekah & Kotak Amal (.prd/feature/22-penghimpunan-transaksi.md §4.3, FR-PHM-03/04,
+ * Pundi Sedekah & Kotak Amal (docs/prd/feature/22-penghimpunan-transaksi.md §4.3, FR-PHM-03/04,
  * BR-PHM-01/05–08). Semua mutasi di dalam TransactionRetry + audit di transaction yang sama
  * (BR-PHM-29). Jadwal Penjemputan otomatis pertama dibuat saat Pundi/Kotak dibuat (BR-PHM-09),
  * dan jadwal terbuka ditutup saat Ditarik/Hilang-Rusak (BR-PHM-07) — lewat PickupScheduleService.

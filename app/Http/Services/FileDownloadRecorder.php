@@ -9,7 +9,7 @@ use Illuminate\Http\Request;
 use Throwable;
 
 /**
- * Aktivitas unduhan file (.prd/feature/09-audit-trail.md FR-ACT-04, §17.1 `download`, AC-ACT-12).
+ * Aktivitas unduhan file (docs/prd/feature/09-audit-trail.md FR-ACT-04, §17.1 `download`, AC-ACT-12).
  *
  * Dipanggil controller SETELAH authorization lolos dan SEBELUM file dikirim, sehingga 403
  * tidak menghasilkan baris unduhan (403 baca dicatat `access.denied` oleh RecordAccessDenied).

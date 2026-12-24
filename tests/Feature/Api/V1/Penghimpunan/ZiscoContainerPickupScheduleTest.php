@@ -19,7 +19,7 @@ use Tests\Concerns\GrantsFullAccess;
 use Tests\TestCase;
 
 /**
- * Hook Pundi/Kotak → Jadwal Penjemputan (.prd/feature/22-penghimpunan-transaksi.md):
+ * Hook Pundi/Kotak → Jadwal Penjemputan (docs/prd/feature/22-penghimpunan-transaksi.md):
  * jadwal otomatis pertama saat dibuat (BR-PHM-09/11) dan penutupan jadwal terbuka saat
  * Ditarik/Hilang-Rusak (BR-PHM-07).
  */

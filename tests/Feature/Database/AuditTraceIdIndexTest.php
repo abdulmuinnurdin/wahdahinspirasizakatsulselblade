@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Schema;
 use Tests\TestCase;
 
 /**
- * Index `trace_id` untuk tautan dan export lewat trace ID (.prd/feature/09-audit-trail.md §25 D-15).
+ * Index `trace_id` untuk tautan dan export lewat trace ID (docs/prd/feature/09-audit-trail.md §25 D-15).
  * Suite berjalan di sqlite; SQL MySQL-nya diuji di AuditTraceIdIndexMysqlTest.
  */
 class AuditTraceIdIndexTest extends TestCase

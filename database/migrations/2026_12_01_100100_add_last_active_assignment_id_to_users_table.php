@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /** Context switching (.prd/feature/07, BR-CTX-03): persisten lintas sesi login. */
+    /** Context switching (docs/prd/feature/07, BR-CTX-03): persisten lintas sesi login. */
     public function up(): void
     {
         Schema::table('users', function (Blueprint $table) {

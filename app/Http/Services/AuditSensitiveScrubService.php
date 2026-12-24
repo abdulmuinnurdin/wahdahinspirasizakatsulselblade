@@ -11,7 +11,7 @@ use Illuminate\Support\Facades\Log;
 use Throwable;
 
 /**
- * §25 D-08 / OQ-ACT-02 (.prd/feature/09-audit-trail.md): membersihkan nilai field sensitif
+ * §25 D-08 / OQ-ACT-02 (docs/prd/feature/09-audit-trail.md): membersihkan nilai field sensitif
  * (config('audit.sensitive_fields')) yang masih tersimpan di old_values/new_values baris
  * audit_logs lama, sebelum BR-ACT-09 diterapkan. Ini satu-satunya pengecualian append-only
  * selain arsip: hanya nilai field sensitif yang diganti AuditSensitiveData::MASK, kolom lain

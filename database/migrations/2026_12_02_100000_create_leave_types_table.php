@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /** Master jenis cuti (.prd/feature/10-leave-management.md §3). Tanpa delete, hanya activate/deactivate. */
+    /** Master jenis cuti (docs/prd/feature/10-leave-management.md §3). Tanpa delete, hanya activate/deactivate. */
     public function up(): void
     {
         Schema::create('leave_types', function (Blueprint $table) {

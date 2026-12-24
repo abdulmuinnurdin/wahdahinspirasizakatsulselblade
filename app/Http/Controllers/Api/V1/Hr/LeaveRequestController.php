@@ -12,7 +12,7 @@ use App\Models\Amil\Amil;
 use App\Models\LeaveRequest\LeaveRequest;
 use Illuminate\Http\Request;
 
-/** Pengajuan & approval cuti (.prd/feature/10-leave-management.md). */
+/** Pengajuan & approval cuti (docs/prd/feature/10-leave-management.md). */
 class LeaveRequestController extends Controller
 {
     public function index(Request $request, LeaveRequestService $service)

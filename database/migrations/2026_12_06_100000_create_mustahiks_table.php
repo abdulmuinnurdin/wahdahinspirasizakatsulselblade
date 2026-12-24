@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * Data Mustahik (.prd/feature/15-master-mustahik.md §3.1).
+     * Data Mustahik (docs/prd/feature/15-master-mustahik.md §3.1).
      *
      * - `nik`/`no_kk`/`phone` kolom `text` (ciphertext, cast `encrypted` Mode A — skill
      *   msd-laravel-encrypt), TANPA kolom hash/blind-index (BR-MHK-05/06, dikonfirmasi:

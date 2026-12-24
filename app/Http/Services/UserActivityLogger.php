@@ -13,7 +13,7 @@ use InvalidArgumentException;
 use Throwable;
 
 /**
- * Pencatat Aktivitas user ke `user_activity_logs` (.prd/feature/09-audit-trail.md §15,
+ * Pencatat Aktivitas user ke `user_activity_logs` (docs/prd/feature/09-audit-trail.md §15,
  * BR-ACT-01..04, 11, 12). Beda dari AuditService (Perubahan Data, ditulis DI DALAM
  * transaction mutasi): Aktivitas tidak boleh ikut hilang bila mutasi di-rollback.
  *

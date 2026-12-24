@@ -100,7 +100,7 @@ Route::middleware(EnforceJsonApi::class)
             // di controller), bukan di route/middleware — lihat AppServiceProvider::boot().
             Route::get('/organization-units', [OrganizationUnitController::class, 'index']);
             Route::post('/organization-units', [OrganizationUnitController::class, 'store'])->middleware('idempotent');
-            // next-code WAJIB sebelum {organizationUnit} supaya tidak ditangkap route model binding (.prd/feature/18-master-data-code-auto-generate.md).
+            // next-code WAJIB sebelum {organizationUnit} supaya tidak ditangkap route model binding (docs/prd/feature/18-master-data-code-auto-generate.md).
             Route::get('/organization-units/next-code', [OrganizationUnitController::class, 'nextCode']);
             Route::get('/organization-units/{organizationUnit}', [OrganizationUnitController::class, 'show']);
             Route::patch('/organization-units/{organizationUnit}', [OrganizationUnitController::class, 'update']);
@@ -146,7 +146,7 @@ Route::middleware(EnforceJsonApi::class)
             Route::post('/outlets/{outlet}/activate', [OutletController::class, 'activate']);
             Route::post('/outlets/{outlet}/deactivate', [OutletController::class, 'deactivate']);
 
-            // Master jabatan/amanah (.prd/feature/02-master-position.md): tanpa delete, hanya activate/deactivate.
+            // Master jabatan/amanah (docs/prd/feature/02-master-position.md): tanpa delete, hanya activate/deactivate.
             Route::get('/positions', [PositionController::class, 'index']);
             Route::post('/positions', [PositionController::class, 'store'])->middleware('idempotent');
             Route::get('/positions/next-code', [PositionController::class, 'nextCode']);
@@ -163,7 +163,7 @@ Route::middleware(EnforceJsonApi::class)
             Route::post('/employment-types/{employmentType}/activate', [EmploymentTypeController::class, 'activate']);
             Route::post('/employment-types/{employmentType}/deactivate', [EmploymentTypeController::class, 'deactivate']);
 
-            // Master pendidikan/dokumen (.prd/feature/04-master-education-document.md): tanpa delete, hanya activate/deactivate.
+            // Master pendidikan/dokumen (docs/prd/feature/04-master-education-document.md): tanpa delete, hanya activate/deactivate.
             Route::get('/education-levels', [EducationLevelController::class, 'index']);
             Route::post('/education-levels', [EducationLevelController::class, 'store'])->middleware('idempotent');
             Route::get('/education-levels/next-code', [EducationLevelController::class, 'nextCode']);
@@ -180,7 +180,7 @@ Route::middleware(EnforceJsonApi::class)
             Route::post('/document-types/{documentType}/activate', [DocumentTypeController::class, 'activate']);
             Route::post('/document-types/{documentType}/deactivate', [DocumentTypeController::class, 'deactivate']);
 
-            // Master Donatur (.prd/feature/14-master-donatur.md): tanpa delete, hanya activate/deactivate.
+            // Master Donatur (docs/prd/feature/14-master-donatur.md): tanpa delete, hanya activate/deactivate.
             Route::get('/donatur-types', [DonaturTypeController::class, 'index']);
             Route::post('/donatur-types', [DonaturTypeController::class, 'store'])->middleware('idempotent');
             Route::get('/donatur-types/{donaturType}', [DonaturTypeController::class, 'show']);
@@ -188,7 +188,7 @@ Route::middleware(EnforceJsonApi::class)
             Route::post('/donatur-types/{donaturType}/activate', [DonaturTypeController::class, 'activate']);
             Route::post('/donatur-types/{donaturType}/deactivate', [DonaturTypeController::class, 'deactivate']);
 
-            // Kategori Donatur (.prd/feature/14-master-donatur.md §16, FR-DNT-12): tanpa delete.
+            // Kategori Donatur (docs/prd/feature/14-master-donatur.md §16, FR-DNT-12): tanpa delete.
             Route::get('/donatur-categories', [DonaturCategoryController::class, 'index']);
             Route::post('/donatur-categories', [DonaturCategoryController::class, 'store'])->middleware('idempotent');
             Route::get('/donatur-categories/{donaturCategory}', [DonaturCategoryController::class, 'show']);
@@ -196,7 +196,7 @@ Route::middleware(EnforceJsonApi::class)
             Route::post('/donatur-categories/{donaturCategory}/activate', [DonaturCategoryController::class, 'activate']);
             Route::post('/donatur-categories/{donaturCategory}/deactivate', [DonaturCategoryController::class, 'deactivate']);
 
-            // Metode Pembayaran (.prd/feature/22-penghimpunan-transaksi.md FR-PHM-01): tanpa delete.
+            // Metode Pembayaran (docs/prd/feature/22-penghimpunan-transaksi.md FR-PHM-01): tanpa delete.
             Route::get('/payment-methods', [PaymentMethodController::class, 'index']);
             Route::post('/payment-methods', [PaymentMethodController::class, 'store'])->middleware('idempotent');
             Route::get('/payment-methods/{paymentMethod}', [PaymentMethodController::class, 'show']);
@@ -204,7 +204,7 @@ Route::middleware(EnforceJsonApi::class)
             Route::post('/payment-methods/{paymentMethod}/activate', [PaymentMethodController::class, 'activate']);
             Route::post('/payment-methods/{paymentMethod}/deactivate', [PaymentMethodController::class, 'deactivate']);
 
-            // Rekening Penerimaan (.prd/feature/22-penghimpunan-transaksi.md FR-PHM-02): tanpa delete, scoped unit.
+            // Rekening Penerimaan (docs/prd/feature/22-penghimpunan-transaksi.md FR-PHM-02): tanpa delete, scoped unit.
             Route::get('/receiving-accounts', [ReceivingAccountController::class, 'index']);
             Route::post('/receiving-accounts', [ReceivingAccountController::class, 'store'])->middleware('idempotent');
             Route::get('/receiving-accounts/{receivingAccount}', [ReceivingAccountController::class, 'show']);
@@ -212,7 +212,7 @@ Route::middleware(EnforceJsonApi::class)
             Route::post('/receiving-accounts/{receivingAccount}/activate', [ReceivingAccountController::class, 'activate']);
             Route::post('/receiving-accounts/{receivingAccount}/deactivate', [ReceivingAccountController::class, 'deactivate']);
 
-            // Pundi Sedekah & Kotak Amal (.prd/feature/22-penghimpunan-transaksi.md FR-PHM-03/04):
+            // Pundi Sedekah & Kotak Amal (docs/prd/feature/22-penghimpunan-transaksi.md FR-PHM-03/04):
             // tanpa delete, scoped unit. collector-options didaftar SEBELUM /{ziscoContainer}.
             Route::get('/zisco-containers', [ZiscoContainerController::class, 'index']);
             Route::get('/zisco-containers/collector-options', [ZiscoContainerController::class, 'collectorOptions']);
@@ -225,7 +225,7 @@ Route::middleware(EnforceJsonApi::class)
             Route::post('/zisco-containers/{ziscoContainer}/withdraw', [ZiscoContainerController::class, 'withdraw'])->whereNumber('ziscoContainer');
             Route::post('/zisco-containers/{ziscoContainer}/mark-lost', [ZiscoContainerController::class, 'markLost'])->whereNumber('ziscoContainer');
 
-            // Jadwal Penjemputan (.prd/feature/22-penghimpunan-transaksi.md FR-PHM-05): tanpa delete,
+            // Jadwal Penjemputan (docs/prd/feature/22-penghimpunan-transaksi.md FR-PHM-05): tanpa delete,
             // scoped unit pemilik Pundi/Kotak. Lookup & bulk-assign didaftar SEBELUM /{pickupSchedule}.
             Route::get('/pickup-schedules', [PickupScheduleController::class, 'index']);
             Route::get('/pickup-schedules/collector-options', [PickupScheduleController::class, 'collectorOptions']);
@@ -261,7 +261,7 @@ Route::middleware(EnforceJsonApi::class)
             Route::post('/business-fields/{businessField}/activate', [BusinessFieldController::class, 'activate']);
             Route::post('/business-fields/{businessField}/deactivate', [BusinessFieldController::class, 'deactivate']);
 
-            // Master Klaster & Bidang Program (.prd/feature/16-program-management.md §2.2):
+            // Master Klaster & Bidang Program (docs/prd/feature/16-program-management.md §2.2):
             // KEDUANYA INDEPENDEN (dikonfirmasi) — tidak ada hierarki/cascading antar
             // keduanya, beda dari implementasi awal. Tanpa delete, hanya activate/deactivate.
             Route::get('/program-clusters', [ProgramClusterController::class, 'index']);
@@ -278,7 +278,7 @@ Route::middleware(EnforceJsonApi::class)
             Route::post('/program-fields/{programField}/activate', [ProgramFieldController::class, 'activate']);
             Route::post('/program-fields/{programField}/deactivate', [ProgramFieldController::class, 'deactivate']);
 
-            // Master Kategori Asnaf / Sumber Dana / Jenis Penyaluran (.prd/feature/16-program-management.md
+            // Master Kategori Asnaf / Sumber Dana / Jenis Penyaluran (docs/prd/feature/16-program-management.md
             // §3.3–3.5, FR-PRG-01) — dipakai form SPP. Tanpa delete, hanya activate/deactivate.
             Route::get('/asnaf-categories', [AsnafCategoryController::class, 'index']);
             Route::post('/asnaf-categories', [AsnafCategoryController::class, 'store'])->middleware('idempotent');
@@ -304,7 +304,7 @@ Route::middleware(EnforceJsonApi::class)
             // endpoint JSON:API-nya dibangun menyusul di sesi terpisah, bukan di bawah
             // namespace MasterData lagi.
 
-            // Goals Tahunan (.prd/feature/16-program-management.md §2.1): TANPA delete,
+            // Goals Tahunan (docs/prd/feature/16-program-management.md §2.1): TANPA delete,
             // TANPA activate/deactivate endpoint (status diubah lewat update biasa, enum
             // draft/active/closed, bukan boolean is_active seperti master data lain).
             Route::get('/annual-goals', [AnnualGoalController::class, 'index']);
@@ -312,7 +312,7 @@ Route::middleware(EnforceJsonApi::class)
             Route::get('/annual-goals/{annualGoal}', [AnnualGoalController::class, 'show']);
             Route::patch('/annual-goals/{annualGoal}', [AnnualGoalController::class, 'update']);
 
-            // Program (.prd/feature/16-program-management.md §3.7): skema baru, scoping
+            // Program (docs/prd/feature/16-program-management.md §3.7): skema baru, scoping
             // wilayah lewat OrganizationUnitAccessService (BR-PRG-13). TANPA delete, status
             // via update biasa.
             Route::get('/programs', [ProgramController::class, 'index']);
@@ -320,14 +320,14 @@ Route::middleware(EnforceJsonApi::class)
             Route::get('/programs/{program}', [ProgramController::class, 'show']);
             Route::patch('/programs/{program}', [ProgramController::class, 'update']);
 
-            // Campaign/Kegiatan (.prd/feature/16-program-management.md §3.8, FR-PRG-04):
+            // Campaign/Kegiatan (docs/prd/feature/16-program-management.md §3.8, FR-PRG-04):
             // scope diwarisi dari Program induk. TANPA delete (SPP terikat ke Campaign).
             Route::get('/program-campaigns', [ProgramCampaignController::class, 'index']);
             Route::post('/program-campaigns', [ProgramCampaignController::class, 'store'])->middleware('idempotent');
             Route::get('/program-campaigns/{programCampaign}', [ProgramCampaignController::class, 'show']);
             Route::patch('/program-campaigns/{programCampaign}', [ProgramCampaignController::class, 'update']);
 
-            // SPP & Approval berjenjang (.prd/feature/16-program-management.md FR-PRG-05..08).
+            // SPP & Approval berjenjang (docs/prd/feature/16-program-management.md FR-PRG-05..08).
             // TANPA delete. Approve/reject/disburse lewat endpoint aksi (row-locked di Service).
             Route::get('/program-disbursements', [ProgramDisbursementController::class, 'index']);
             Route::post('/program-disbursements', [ProgramDisbursementController::class, 'store'])->middleware('idempotent');
@@ -337,11 +337,11 @@ Route::middleware(EnforceJsonApi::class)
             Route::post('/program-disbursements/{programDisbursement}/reject', [ProgramDisbursementController::class, 'reject']);
             Route::post('/program-disbursements/{programDisbursement}/disburse', [ProgramDisbursementController::class, 'disburse']);
 
-            // Dashboard Monitoring Program (.prd/feature/16-program-management.md FR-PRG-10). Hanya baca.
+            // Dashboard Monitoring Program (docs/prd/feature/16-program-management.md FR-PRG-10). Hanya baca.
             Route::get('/program-monitoring', [ProgramMonitoringController::class, 'index']);
             Route::get('/program-monitoring/{program}/campaigns', [ProgramMonitoringController::class, 'campaigns']);
 
-            // Transaksi Penghimpunan (.prd/feature/22-penghimpunan-transaksi.md FR-PHM-06/11).
+            // Transaksi Penghimpunan (docs/prd/feature/22-penghimpunan-transaksi.md FR-PHM-06/11).
             // SENGAJA tanpa PATCH/PUT/DELETE: transaksi tidak pernah diedit/dihapus (ADR 0003).
             // /campaign-options dan /summary didaftar SEBELUM /{donationTransaction} supaya tidak tertangkap wildcard.
             Route::get('/donation-transactions', [DonationTransactionController::class, 'index']);
@@ -361,7 +361,7 @@ Route::middleware(EnforceJsonApi::class)
             Route::post('/donation-transactions/verifications', [DonationTransactionVerificationController::class, 'bulk']);
             Route::post('/donation-transactions/{donationTransaction}/verification', [DonationTransactionVerificationController::class, 'verify'])->whereNumber('donationTransaction');
 
-            // Pengajuan Batal (.prd/feature/22-penghimpunan-transaksi.md BR-PHM-26/27, FR-PHM-09/11):
+            // Pengajuan Batal (docs/prd/feature/22-penghimpunan-transaksi.md BR-PHM-26/27, FR-PHM-09/11):
             // tanpa update/delete; keputusan lewat endpoint aksi (row-locked di service).
             Route::post('/donation-transactions/{donationTransaction}/cancellations', [DonationTransactionCancellationController::class, 'store'])->whereNumber('donationTransaction')->middleware('idempotent');
             Route::get('/donation-transaction-cancellations', [DonationTransactionCancellationController::class, 'index']);
@@ -369,7 +369,7 @@ Route::middleware(EnforceJsonApi::class)
             Route::post('/donation-transaction-cancellations/{donationTransactionCancellation}/approve', [DonationTransactionCancellationController::class, 'approve'])->whereNumber('donationTransactionCancellation');
             Route::post('/donation-transaction-cancellations/{donationTransactionCancellation}/reject', [DonationTransactionCancellationController::class, 'reject'])->whereNumber('donationTransactionCancellation');
 
-            // Donatur (.prd/feature/14-master-donatur.md): tanpa delete, hanya transisi status
+            // Donatur (docs/prd/feature/14-master-donatur.md): tanpa delete, hanya transisi status
             // (BR-DNT-14). List di-scope per wilayah lewat OrganizationUnitAccessService (BR-DNT-13).
             Route::get('/donaturs', [DonaturController::class, 'index']);
             Route::post('/donaturs', [DonaturController::class, 'store'])->middleware('idempotent');
@@ -388,7 +388,7 @@ Route::middleware(EnforceJsonApi::class)
             Route::post('/donaturs/{donatur}/kk-photo', [DonaturController::class, 'uploadKkPhoto']);
             Route::get('/donaturs/{donatur}/kk-photo/download', [DonaturController::class, 'downloadKkPhoto']);
 
-            // Mustahik (.prd/feature/15-master-mustahik.md): tanpa delete, hanya transisi
+            // Mustahik (docs/prd/feature/15-master-mustahik.md): tanpa delete, hanya transisi
             // status (BR-MHK-04/13). List di-scope per wilayah (BR-MHK-09). FR-MHK-07:
             // endpoint ini juga dipakai mobile app survey/verifikasi lapangan.
             Route::get('/mustahiks', [MustahikController::class, 'index']);
@@ -406,7 +406,7 @@ Route::middleware(EnforceJsonApi::class)
             Route::post('/mustahiks/{mustahik}/kk-photo', [MustahikController::class, 'uploadKkPhoto']);
             Route::get('/mustahiks/{mustahik}/kk-photo/download', [MustahikController::class, 'downloadKkPhoto']);
 
-            // RBAC: Role & Permission management (.prd/feature/03-master-access-rbac.md FR-RBAC-01/02)
+            // RBAC: Role & Permission management (docs/prd/feature/03-master-access-rbac.md FR-RBAC-01/02)
             Route::get('/roles', [RoleController::class, 'index']);
             Route::post('/roles', [RoleController::class, 'store'])->middleware('idempotent');
             Route::get('/roles/{role}', [RoleController::class, 'show']);
@@ -433,7 +433,7 @@ Route::middleware(EnforceJsonApi::class)
             Route::patch('/user-accesses/{userAccess}', [UserAccessController::class, 'updateAccess']);
             Route::delete('/user-accesses/{userAccess}', [UserAccessController::class, 'destroyAccess']);
 
-            // Amil profile (.prd/feature/05-amil-profile-personal-data.md). Tanpa delete.
+            // Amil profile (docs/prd/feature/05-amil-profile-personal-data.md). Tanpa delete.
             Route::get('/amils', [AmilController::class, 'index']);
             Route::post('/amils', [AmilController::class, 'store'])->middleware('idempotent');
             Route::get('/amils/next-code', [AmilController::class, 'nextCode']);
@@ -470,18 +470,18 @@ Route::middleware(EnforceJsonApi::class)
 
             Route::patch('/amils/{amil}/password', [AmilPasswordController::class, 'update']);
 
-            // Membership (.prd/feature/06-membership.md).
+            // Membership (docs/prd/feature/06-membership.md).
             Route::post('/amils/{amil}/membership', [MembershipController::class, 'store'])->middleware('idempotent');
             Route::post('/amils/{amil}/membership/end', [MembershipController::class, 'end']);
 
-            // Assignment (.prd/feature/07-assignment-context-switching.md).
+            // Assignment (docs/prd/feature/07-assignment-context-switching.md).
             Route::get('/amils/{amil}/assignments', [AssignmentController::class, 'index']);
             Route::post('/amils/{amil}/assignments', [AssignmentController::class, 'store'])->middleware('idempotent');
             Route::post('/amils/{amil}/assignments/{assignment}/end', [AssignmentController::class, 'end']);
             Route::post('/amils/{amil}/assignments/{assignment}/set-primary', [AssignmentController::class, 'setPrimary']);
             Route::post('/amils/{amil}/assignments/{assignment}/change', [AssignmentController::class, 'change'])->middleware('idempotent');
 
-            // Employment (.prd/feature/08-employment.md).
+            // Employment (docs/prd/feature/08-employment.md).
             Route::get('/amils/{amil}/employments', [EmploymentController::class, 'index']);
             Route::post('/amils/{amil}/employments', [EmploymentController::class, 'store'])->middleware('idempotent');
             Route::post('/amils/{amil}/employments/{employment}/end', [EmploymentController::class, 'end']);
@@ -491,12 +491,12 @@ Route::middleware(EnforceJsonApi::class)
             Route::get('/me/active-assignment', [ContextController::class, 'activeAssignment']);
             Route::patch('/me/active-assignment', [ContextController::class, 'switch']);
 
-            // Audit Trail (.prd/feature/09-audit-trail.md). Read-only — FR-AUD-04.
+            // Audit Trail (docs/prd/feature/09-audit-trail.md). Read-only — FR-AUD-04.
             Route::get('/audit-logs', [AuditLogController::class, 'index']);
             // Aktivitas user (FR-ACT-07). Read-only — tidak ada ubah/hapus (AC-ACT-10).
             Route::get('/user-activity-logs', [UserActivityLogController::class, 'index']);
 
-            // Leave Management (.prd/feature/10-leave-management.md).
+            // Leave Management (docs/prd/feature/10-leave-management.md).
             Route::get('/leave-types', [LeaveTypeController::class, 'index']);
             Route::post('/leave-types', [LeaveTypeController::class, 'store'])->middleware('idempotent');
             Route::get('/leave-types/next-code', [LeaveTypeController::class, 'nextCode']);
@@ -505,7 +505,7 @@ Route::middleware(EnforceJsonApi::class)
             Route::post('/leave-types/{leaveType}/activate', [LeaveTypeController::class, 'activate']);
             Route::post('/leave-types/{leaveType}/deactivate', [LeaveTypeController::class, 'deactivate']);
 
-            // Notifikasi milik user sendiri (.prd/feature/21-notification-locale-web-android.md Q13).
+            // Notifikasi milik user sendiri (docs/prd/feature/21-notification-locale-web-android.md Q13).
             Route::get('/notifications', [NotificationController::class, 'index']);
             Route::post('/notifications/read-all', [NotificationController::class, 'readAll']);
             Route::post('/notifications/{notification}/read', [NotificationController::class, 'read']);
@@ -520,7 +520,7 @@ Route::middleware(EnforceJsonApi::class)
             Route::post('/leave-requests/{leaveRequest}/approve', [LeaveRequestController::class, 'approve']);
             Route::post('/leave-requests/{leaveRequest}/reject', [LeaveRequestController::class, 'reject']);
 
-            // Attendance (.prd/feature/11-attendance.md).
+            // Attendance (docs/prd/feature/11-attendance.md).
             Route::get('/attendances', [AttendanceController::class, 'index']);
             Route::get('/attendances/{amilAttendance}', [AttendanceController::class, 'show']);
             Route::post('/attendances/check-in', [AttendanceController::class, 'checkIn'])->middleware('idempotent');

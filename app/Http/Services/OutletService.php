@@ -67,7 +67,7 @@ class OutletService
         return $outlet;
     }
 
-    /** Saran kode berikutnya (.prd/feature/18-master-data-code-auto-generate.md BR-CODE-03: `{city.code}-{seq}`). */
+    /** Saran kode berikutnya (docs/prd/feature/18-master-data-code-auto-generate.md BR-CODE-03: `{city.code}-{seq}`). */
     public function suggestCode(?int $cityId, CodeGeneratorService $codeGenerator): ?string
     {
         if ($cityId === null) {

@@ -21,7 +21,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 
 /**
- * Transaksi Penghimpunan (GLOSSARY.md, .prd/feature/22-penghimpunan-transaksi.md §4.5).
+ * Transaksi Penghimpunan (GLOSSARY.md, docs/prd/feature/22-penghimpunan-transaksi.md §4.5).
  * Tidak pernah diedit/dihapus (ADR 0003): yang berubah hanya status dan Verifikasi Keuangan.
  */
 #[Fillable([

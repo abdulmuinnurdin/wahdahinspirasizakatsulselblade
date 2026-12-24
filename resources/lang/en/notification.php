@@ -32,7 +32,7 @@ return [
         'rejected_body' => 'Your :type request from :start to :end was rejected by :approver. Reason: :reason',
     ],
 
-    // Transaction cancellation requests (.prd/feature/22-penghimpunan-transaksi.md FR-PHM-10).
+    // Transaction cancellation requests (docs/prd/feature/22-penghimpunan-transaksi.md FR-PHM-10).
     'donation_transaction_cancellation' => [
         'requested_title' => 'Transaction cancellation request',
         'requested_body' => 'Cancellation requested for transaction :number of :amount. Reason: :text',

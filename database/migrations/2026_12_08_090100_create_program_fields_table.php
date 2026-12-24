@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * Master Bidang Program (.prd/feature/16-program-management.md §3.2).
+     * Master Bidang Program (docs/prd/feature/16-program-management.md §3.2).
      * Independen terhadap `program_clusters` — TIDAK ada FK ke cluster (dikonfirmasi §2.2,
      * beda dari pola occupation/business_field yang dependent).
      */

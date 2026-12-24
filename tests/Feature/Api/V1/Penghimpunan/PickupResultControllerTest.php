@@ -22,7 +22,7 @@ use Tests\Concerns\BuildsRegionalScope;
 use Tests\TestCase;
 
 /**
- * Catat hasil Penjemputan (.prd/feature/22-penghimpunan-transaksi.md FR-PHM-05/11,
+ * Catat hasil Penjemputan (docs/prd/feature/22-penghimpunan-transaksi.md FR-PHM-05/11,
  * BR-PHM-10/14/15/16, §12 bagian hasil penjemputan dan Kotak Amal).
  */
 class PickupResultControllerTest extends TestCase

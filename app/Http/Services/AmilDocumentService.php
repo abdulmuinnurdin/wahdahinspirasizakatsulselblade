@@ -10,7 +10,7 @@ use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Log;
 
 /**
- * Manajemen dokumen Amil (.prd/feature/05 FR-AMIL-07/07a). Upload dokumen biasa TIDAK
+ * Manajemen dokumen Amil (docs/prd/feature/05 FR-AMIL-07/07a). Upload dokumen biasa TIDAK
  * mengubah avatar — set-as-avatar adalah aksi terpisah (BR-AMIL-09).
  */
 class AmilDocumentService

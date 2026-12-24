@@ -85,7 +85,7 @@ class ProvinceService
     }
 
     /**
-     * Saran kode berikutnya untuk form "Tambah" (.prd/feature/18-master-data-code-auto-generate.md
+     * Saran kode berikutnya untuk form "Tambah" (docs/prd/feature/18-master-data-code-auto-generate.md
      * BR-CODE-03: `{country.code}-{seq}`). Null kalau `countryId` belum dipilih di form.
      */
     public function suggestCode(?int $countryId, CodeGeneratorService $codeGenerator): ?string

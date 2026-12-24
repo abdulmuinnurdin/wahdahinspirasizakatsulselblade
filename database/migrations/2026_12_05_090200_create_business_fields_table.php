@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /** Master Bidang Usaha Donatur (.prd/feature/14-master-donatur.md §3.1b). */
+    /** Master Bidang Usaha Donatur (docs/prd/feature/14-master-donatur.md §3.1b). */
     public function up(): void
     {
         Schema::create('business_fields', function (Blueprint $table) {

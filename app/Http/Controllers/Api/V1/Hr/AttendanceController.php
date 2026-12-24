@@ -13,7 +13,7 @@ use App\Models\AmilAssignment\AmilAssignment;
 use App\Models\AmilAttendance\AmilAttendance;
 use Illuminate\Http\Request;
 
-/** Check-in/check-out & status non-hadir (.prd/feature/11-attendance.md). */
+/** Check-in/check-out & status non-hadir (docs/prd/feature/11-attendance.md). */
 class AttendanceController extends Controller
 {
     public function index(Request $request, AttendanceService $service)

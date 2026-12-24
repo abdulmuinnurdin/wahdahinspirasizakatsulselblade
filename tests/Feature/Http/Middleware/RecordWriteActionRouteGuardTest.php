@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Route;
 use Tests\TestCase;
 
 /**
- * Test penjaga (.prd/feature/09-audit-trail.md §20, FR-ACT-04, BR-ACT-07): route tulis
+ * Test penjaga (docs/prd/feature/09-audit-trail.md §20, FR-ACT-04, BR-ACT-07): route tulis
  * ber-auth baru (web maupun API v1) tidak boleh lolos tanpa pencatatan aksi. Satu-satunya
  * pengecualian adalah endpoint autentikasi di RecordWriteAction::EXCLUDED_ROUTES, yang sudah
  * dicatat sebagai kategori `auth`.

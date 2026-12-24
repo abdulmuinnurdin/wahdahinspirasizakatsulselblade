@@ -14,7 +14,7 @@ use Maatwebsite\Excel\Facades\Excel;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
 /**
- * Export Excel kedua tab Audit Trail (.prd/feature/09-audit-trail.md FR-ACT-07, §25 D-07):
+ * Export Excel kedua tab Audit Trail (docs/prd/feature/09-audit-trail.md FR-ACT-07, §25 D-07):
  * diproses langsung (tanpa queue), query dari service listing yang sama (scope unit + filter
  * aktif), lalu dicatat sebagai Aktivitas `download` / `audit.exported` dengan jumlah baris dan
  * NAMA filter saja (BR-ACT-04). Tidak ada transaction di sini, jadi pencatatan tidak ikut

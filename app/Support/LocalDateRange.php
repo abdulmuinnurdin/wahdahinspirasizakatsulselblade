@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
 /**
- * Filter tanggal Audit Trail (.prd/feature/09-audit-trail.md §25 D-15): tanggal `Y-m-d` dari user
+ * Filter tanggal Audit Trail (docs/prd/feature/09-audit-trail.md §25 D-15): tanggal `Y-m-d` dari user
  * dibaca sebagai tanggal lokal (config `api-format.timezone`, WITA, sama dengan
  * `created_at_formatted`), lalu diubah ke rentang waktu penyimpanan (`app.timezone`). Tanpa
  * whereDate(), supaya baris pukul 23:30 WITA masuk tanggal hari itu dan index kolom tetap terpakai.

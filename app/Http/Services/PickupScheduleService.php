@@ -20,7 +20,7 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\ValidationException;
 
 /**
- * Jadwal Penjemputan (.prd/feature/22-penghimpunan-transaksi.md §4.4, FR-PHM-05,
+ * Jadwal Penjemputan (docs/prd/feature/22-penghimpunan-transaksi.md §4.4, FR-PHM-05,
  * BR-PHM-07/09/11/12/13, notifikasi FR-PHM-10). Pencatatan hasil (BR-PHM-10/14/15) ada di
  * ticket 10 dan memakai createAutoSchedule() untuk jadwal berikutnya.
  *

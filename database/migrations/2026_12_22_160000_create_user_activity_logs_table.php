@@ -5,7 +5,7 @@ use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
 /**
- * Aktivitas user (.prd/feature/09-audit-trail.md §15, §15.1). APPEND-ONLY (BR-ACT-02):
+ * Aktivitas user (docs/prd/feature/09-audit-trail.md §15, §15.1). APPEND-ONLY (BR-ACT-02):
  * tidak ada kolom `updated_at`, tidak ada update/delete dari aplikasi. Satu-satunya
  * pengecualian adalah pemindahan arsip ke `user_activity_logs_completed` (BR-ACT-13).
  *

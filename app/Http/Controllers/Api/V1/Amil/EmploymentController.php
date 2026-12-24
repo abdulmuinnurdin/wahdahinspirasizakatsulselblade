@@ -11,7 +11,7 @@ use App\JsonApi\Serializers\AmilEmploymentSerializer;
 use App\Models\Amil\Amil;
 use App\Models\AmilEmployment\AmilEmployment;
 
-/** Nested di bawah Amil (.prd/feature/08-employment.md). */
+/** Nested di bawah Amil (docs/prd/feature/08-employment.md). */
 class EmploymentController extends Controller
 {
     /** FR-EMP-03: list riwayat employment milik satu Amil. */

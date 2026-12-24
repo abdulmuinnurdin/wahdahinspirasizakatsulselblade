@@ -7,7 +7,7 @@ use App\Models\Mustahik\Mustahik;
 use Illuminate\Contracts\View\View;
 
 /**
- * Halaman admin Mustahik (.prd/feature/15-master-mustahik.md §14). Data dimuat lewat
+ * Halaman admin Mustahik (docs/prd/feature/15-master-mustahik.md §14). Data dimuat lewat
  * JSON:API; controller ini hanya render view + cek Policy (scope wilayah, BR-MHK-09) agar
  * user di luar scope sudah ditolak di level halaman, bukan hanya saat API dipanggil.
  */

@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\Log;
 use RuntimeException;
 
 /**
- * Transaksi Zisco (.prd/feature/22-penghimpunan-transaksi.md §4.5, BR-PHM-02/16/29).
+ * Transaksi Zisco (docs/prd/feature/22-penghimpunan-transaksi.md §4.5, BR-PHM-02/16/29).
  * Dipakai pencatatan hasil Penjemputan (ticket 10) dan nantinya transaksi koreksi (BR-PHM-28).
  * Tidak ada update/delete (ADR 0003).
  */

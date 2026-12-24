@@ -12,7 +12,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
- * Campaign/Kegiatan di bawah Program (.prd/feature/16-program-management.md §3.8).
+ * Campaign/Kegiatan di bawah Program (docs/prd/feature/16-program-management.md §3.8).
  * Data finansial: mutasi lewat Service nanti WAJIB tercatat via
  * App\Http\Services\AuditService::log() (pola existing proyek ini).
  */

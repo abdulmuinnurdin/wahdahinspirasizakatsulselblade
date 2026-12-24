@@ -21,7 +21,7 @@ use App\Models\PickupSchedule\PickupSchedule;
 use Illuminate\Http\Request;
 
 /**
- * Jadwal Penjemputan (.prd/feature/22-penghimpunan-transaksi.md FR-PHM-05). Tanpa delete;
+ * Jadwal Penjemputan (docs/prd/feature/22-penghimpunan-transaksi.md FR-PHM-05). Tanpa delete;
  * jadwal ditutup lewat catat hasil (recordResult) atau saat Pundi/Kotak ditarik (BR-PHM-07).
  */
 class PickupScheduleController extends Controller

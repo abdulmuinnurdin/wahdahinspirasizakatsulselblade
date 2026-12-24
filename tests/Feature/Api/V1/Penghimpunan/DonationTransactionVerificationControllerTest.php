@@ -15,7 +15,7 @@ use Tests\Concerns\BuildsPenghimpunanScenario;
 use Tests\Concerns\BuildsRegionalScope;
 use Tests\TestCase;
 
-/** Verifikasi Keuangan (.prd/feature/22-penghimpunan-transaksi.md FR-PHM-09, BR-PHM-25/29, §12). */
+/** Verifikasi Keuangan (docs/prd/feature/22-penghimpunan-transaksi.md FR-PHM-09, BR-PHM-25/29, §12). */
 class DonationTransactionVerificationControllerTest extends TestCase
 {
     use BuildsPenghimpunanScenario, BuildsRegionalScope, RefreshDatabase;

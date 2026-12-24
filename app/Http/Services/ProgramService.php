@@ -12,7 +12,7 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 
 /**
- * Program (.prd/feature/16-program-management.md §3.7). list() menerapkan scoping wilayah
+ * Program (docs/prd/feature/16-program-management.md §3.7). list() menerapkan scoping wilayah
  * (BR-PRG-13) lewat OrganizationUnitAccessService — SELALU dipanggil dengan $user, sama
  * pola MustahikService/DonaturService. create()/update() WAJIB audit (data finansial)
  * lewat AuditService DI DALAM transaction yang sama (BR-AUD-03/04), pakai TransactionRetry.

@@ -15,7 +15,7 @@ use Maatwebsite\Excel\Concerns\WithMapping;
 use PhpOffice\PhpSpreadsheet\Cell\StringValueBinder;
 
 /**
- * Export Excel tab "Aktivitas User" (.prd/feature/09-audit-trail.md FR-ACT-07, §25 D-07).
+ * Export Excel tab "Aktivitas User" (docs/prd/feature/09-audit-trail.md FR-ACT-07, §25 D-07).
  * Query = UserActivityLogService::filteredQuery() yang sama dengan listing (scope unit +
  * filter aktif). Kolom memakai teks yang sama dengan halaman; `email_hash` dan `metadata`
  * tidak pernah ikut (BR-ACT-05). Semua sel ditulis sebagai teks (StringValueBinder), jadi

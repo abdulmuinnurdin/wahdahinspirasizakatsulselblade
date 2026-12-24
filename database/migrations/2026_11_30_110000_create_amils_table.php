@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * Profil Amil (.prd/feature/05-amil-profile-personal-data.md). BR-AMIL-01/02/03:
+     * Profil Amil (docs/prd/feature/05-amil-profile-personal-data.md). BR-AMIL-01/02/03:
      * satu user maksimal satu amils (unique user_id). `avatar_path` disk-nya SELALU
      * public (config upload.categories.image), terpisah dari storage dokumen privat
      * (BR-AMIL-08, keputusan diskusPRD3.txt topik 3).

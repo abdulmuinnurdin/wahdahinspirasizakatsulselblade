@@ -11,7 +11,7 @@ use App\JsonApi\Serializers\DonaturTypeSerializer;
 use App\Models\DonaturType\DonaturType;
 use Illuminate\Http\Request;
 
-/** Master jenis donatur (.prd/feature/14-master-donatur.md §3.1). Tanpa delete, hanya activate/deactivate. */
+/** Master jenis donatur (docs/prd/feature/14-master-donatur.md §3.1). Tanpa delete, hanya activate/deactivate. */
 class DonaturTypeController extends Controller
 {
     public function index(Request $request, DonaturTypeService $service)

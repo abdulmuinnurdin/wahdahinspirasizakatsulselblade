@@ -12,7 +12,7 @@ use App\JsonApi\Serializers\DocumentTypeSerializer;
 use App\Models\DocumentType\DocumentType;
 use Illuminate\Http\Request;
 
-/** Master jenis dokumen (.prd/feature/04-master-education-document.md). Tanpa delete, hanya activate/deactivate. */
+/** Master jenis dokumen (docs/prd/feature/04-master-education-document.md). Tanpa delete, hanya activate/deactivate. */
 class DocumentTypeController extends Controller
 {
     public function index(Request $request, DocumentTypeService $service)
@@ -45,7 +45,7 @@ class DocumentTypeController extends Controller
         ));
     }
 
-    /** Saran kode berikutnya untuk form "Tambah" (.prd/feature/18-master-data-code-auto-generate.md). */
+    /** Saran kode berikutnya untuk form "Tambah" (docs/prd/feature/18-master-data-code-auto-generate.md). */
     public function nextCode(DocumentTypeService $service, CodeGeneratorService $codeGenerator)
     {
         $this->authorize('create', DocumentType::class);

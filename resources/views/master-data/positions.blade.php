@@ -268,7 +268,7 @@ $i18n = [
         }
 
         /**
-         * Saran kode otomatis untuk form "Tambah" (.prd/feature/18-master-data-code-auto-generate.md
+         * Saran kode otomatis untuk form "Tambah" (docs/prd/feature/18-master-data-code-auto-generate.md
          * BR-CODE-04: flat, sequential polos). Field tetap bisa diedit manual — BR-CODE-05:
          * tidak menimpa kode yang sudah diketik ulang oleh user.
          */

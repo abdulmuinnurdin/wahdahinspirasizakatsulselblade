@@ -11,7 +11,7 @@ use App\JsonApi\Serializers\BusinessFieldSerializer;
 use App\Models\BusinessField\BusinessField;
 use Illuminate\Http\Request;
 
-/** Master Bidang Usaha Donatur (.prd/feature/14-master-donatur.md §3.1b). Tanpa delete, hanya activate/deactivate. */
+/** Master Bidang Usaha Donatur (docs/prd/feature/14-master-donatur.md §3.1b). Tanpa delete, hanya activate/deactivate. */
 class BusinessFieldController extends Controller
 {
     public function index(Request $request, BusinessFieldService $service)

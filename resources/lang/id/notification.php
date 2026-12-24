@@ -32,7 +32,7 @@ return [
         'rejected_body' => 'Pengajuan :type Anda pada :start s.d. :end ditolak oleh :approver. Alasan: :reason',
     ],
 
-    // Pengajuan Batal transaksi (.prd/feature/22-penghimpunan-transaksi.md FR-PHM-10).
+    // Pengajuan Batal transaksi (docs/prd/feature/22-penghimpunan-transaksi.md FR-PHM-10).
     'donation_transaction_cancellation' => [
         'requested_title' => 'Pengajuan Batal transaksi',
         'requested_body' => 'Transaksi :number sebesar :amount diajukan batal. Alasan: :text',

@@ -7,7 +7,7 @@ use App\Models\Amil\Amil;
 use App\Models\User;
 
 /**
- * Dua lapis (msd-laravel-authorization §4, .prd/feature/19 BR-SCP-05): permission umum
+ * Dua lapis (msd-laravel-authorization §4, docs/prd/feature/19 BR-SCP-05): permission umum
  * DAN Amil pemilik membership harus dalam scope Organization Unit viewer (membership
  * sendiri tidak punya organization_unit_id). Guard dipaksa 'web'.
  */

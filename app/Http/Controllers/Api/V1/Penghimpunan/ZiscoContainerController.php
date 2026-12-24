@@ -20,7 +20,7 @@ use Illuminate\Http\Request;
 use Illuminate\Pagination\LengthAwarePaginator;
 
 /**
- * Pundi Sedekah & Kotak Amal (.prd/feature/22-penghimpunan-transaksi.md FR-PHM-03/04).
+ * Pundi Sedekah & Kotak Amal (docs/prd/feature/22-penghimpunan-transaksi.md FR-PHM-03/04).
  * Tanpa delete (BR-PHM-06); status lewat withdraw / mark-lost (BR-PHM-07).
  */
 class ZiscoContainerController extends Controller

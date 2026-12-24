@@ -403,7 +403,7 @@ class AmilControllerTest extends TestCase
         $this->assertDatabaseHas('user_accesses', ['user_id' => $newUserId, 'access_level_id' => $accessLevel->id]);
     }
 
-    /** BR-AMIL-ROLE-01 (.prd/feature/17-amil-role-scope-access-create.md): role wajib saat buat User baru sekaligus. */
+    /** BR-AMIL-ROLE-01 (docs/prd/feature/17-amil-role-scope-access-create.md): role wajib saat buat User baru sekaligus. */
     public function test_create_amil_with_new_user_requires_role(): void
     {
         $user = $this->userWithPermissions(self::PERMISSIONS);
@@ -552,7 +552,7 @@ class AmilControllerTest extends TestCase
         $response->assertStatus(403);
     }
 
-    /** PRD 18 (.prd/feature/18-master-data-code-auto-generate.md) BR-CODE-06: tombol Generate manual, prefix AMIL-. */
+    /** PRD 18 (docs/prd/feature/18-master-data-code-auto-generate.md) BR-CODE-06: tombol Generate manual, prefix AMIL-. */
     public function test_next_code_endpoint_returns_amil_prefixed_sequential_code(): void
     {
         $user = $this->userWithPermissions(self::PERMISSIONS);

@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\Log;
 
 /**
- * Kebutuhan khusus aplikasi Android Amil (.prd/feature/22-penghimpunan-transaksi.md
+ * Kebutuhan khusus aplikasi Android Amil (docs/prd/feature/22-penghimpunan-transaksi.md
  * FR-PHM-11 butir 4–5) yang belum dipenuhi DonationTransactionService: "transaksi yang saya
  * catat" beserta filter + ringkasan FR-PHM-08, dan lookup Metode/Rekening yang sah untuk
  * unit pencatat tanpa permission master. Pencatatan, detail, dan Pengajuan Batal tetap lewat

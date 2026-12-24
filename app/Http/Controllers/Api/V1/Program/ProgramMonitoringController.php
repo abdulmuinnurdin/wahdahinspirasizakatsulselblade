@@ -9,7 +9,7 @@ use App\JsonApi\Serializers\ProgramMonitoringSerializer;
 use App\Models\Program\Program;
 use Illuminate\Http\Request;
 
-/** Dashboard Monitoring Program (.prd/feature/16-program-management.md FR-PRG-10). Hanya baca. */
+/** Dashboard Monitoring Program (docs/prd/feature/16-program-management.md FR-PRG-10). Hanya baca. */
 class ProgramMonitoringController extends Controller
 {
     public function index(Request $request, ProgramMonitoringService $service)

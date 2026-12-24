@@ -6,7 +6,7 @@ use App\JsonApi\JsonApi;
 use App\Models\DonationTransaction\DonationTransactionCancellation;
 use App\Support\ApiFormat;
 
-/** Pengajuan Batal (.prd/feature/22-penghimpunan-transaksi.md §4.6). */
+/** Pengajuan Batal (docs/prd/feature/22-penghimpunan-transaksi.md §4.6). */
 final class DonationTransactionCancellationSerializer
 {
     public static function resource(DonationTransactionCancellation $cancellation): array

@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /** Campaign/Kegiatan di bawah Program (.prd/feature/16-program-management.md §3.8). */
+    /** Campaign/Kegiatan di bawah Program (docs/prd/feature/16-program-management.md §3.8). */
     public function up(): void
     {
         Schema::create('program_campaigns', function (Blueprint $table) {

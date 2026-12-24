@@ -18,7 +18,7 @@ use Database\Seeders\DonaturCategorySeeder;
 use Spatie\Permission\Models\Permission;
 
 /**
- * Helper test Transaksi Penghimpunan (.prd/feature/22-penghimpunan-transaksi.md): hierarki
+ * Helper test Transaksi Penghimpunan (docs/prd/feature/22-penghimpunan-transaksi.md): hierarki
  * Pusat(Negara) → Provinsi → Kota → Gerai A, dan Gerai B sejajar di kota lain, plus user
  * Gerai dengan amanah aktif (BR-PHM-02) dan scope LOCAL ke Gerai-nya.
  *

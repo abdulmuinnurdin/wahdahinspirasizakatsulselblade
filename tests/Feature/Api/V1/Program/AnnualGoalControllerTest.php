@@ -9,7 +9,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\Concerns\GrantsFullAccess;
 use Tests\TestCase;
 
-/** .prd/feature/16-program-management.md §2.1 — Goals Tahunan, landing page pilih tahun. */
+/** docs/prd/feature/16-program-management.md §2.1 — Goals Tahunan, landing page pilih tahun. */
 class AnnualGoalControllerTest extends TestCase
 {
     use GrantsFullAccess, RefreshDatabase;

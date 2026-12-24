@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * Membership Amil (.prd/feature/06-membership.md). BR-MEM-01: satu amil maksimal
+     * Membership Amil (docs/prd/feature/06-membership.md). BR-MEM-01: satu amil maksimal
      * satu membership (unique amil_id). BR-MEM-02/03: TIDAK ADA organization_unit_id atau
      * position_id di sini — itu tanggung jawab Assignment (fitur 07), bukan Membership.
      */

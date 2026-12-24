@@ -19,7 +19,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
 /**
- * SPP & Approval (.prd/feature/16-program-management.md FR-PRG-05..08). Tanpa delete —
+ * SPP & Approval (docs/prd/feature/16-program-management.md FR-PRG-05..08). Tanpa delete —
  * SPP adalah jejak finansial; koreksi lewat reject + SPP baru.
  */
 class ProgramDisbursementController extends Controller

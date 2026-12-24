@@ -16,7 +16,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
- * .prd/feature/15-master-mustahik.md §3.1. `nik`/`no_kk`/`phone` Mode A (encrypt-only,
+ * docs/prd/feature/15-master-mustahik.md §3.1. `nik`/`no_kk`/`phone` Mode A (encrypt-only,
  * tanpa blind-index — BR-MHK-05/06). Beda dari `donaturs.phone` yang plaintext: Mustahik
  * tidak punya requirement search-by-phone, jadi `phone` di sini SENGAJA dienkripsi.
  * `total_family_income` read-only — hanya ditulis lewat MustahikService (BR-MHK-07).

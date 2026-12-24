@@ -13,7 +13,7 @@ use Illuminate\Http\Exceptions\HttpResponseException;
 use Illuminate\Support\Facades\Log;
 
 /**
- * "Catat koreksi" hasil Penjemputan (.prd/feature/22-penghimpunan-transaksi.md BR-PHM-28,
+ * "Catat koreksi" hasil Penjemputan (docs/prd/feature/22-penghimpunan-transaksi.md BR-PHM-28,
  * ADR 0003): Transaksi Zisco pengganti dengan `pickup_schedule_id` yang sama, tanpa membuat
  * jadwal baru dan tanpa membuka ulang jadwalnya. Transaksi lama dibatalkan lebih dulu lewat
  * Pengajuan Batal, sehingga setiap koreksi menyisakan dua baris yang bisa ditelusuri.

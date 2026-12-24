@@ -9,7 +9,7 @@ use App\Models\DonaturCategory\DonaturCategory;
 use App\Models\ProgramCampaign\ProgramCampaign;
 use App\Support\ApiFormat;
 
-/** Transaksi Penghimpunan (.prd/feature/22-penghimpunan-transaksi.md §4.5). */
+/** Transaksi Penghimpunan (docs/prd/feature/22-penghimpunan-transaksi.md §4.5). */
 final class DonationTransactionSerializer
 {
     public static function resource(DonationTransaction $transaction): array

@@ -11,7 +11,7 @@ use App\JsonApi\Serializers\AmilFamilyMemberSerializer;
 use App\Models\Amil\Amil;
 use App\Models\AmilFamilyMember\AmilFamilyMember;
 
-/** Nested di bawah Amil (.prd/feature/05). Otorisasi reuse AmilPolicy::update. */
+/** Nested di bawah Amil (docs/prd/feature/05). Otorisasi reuse AmilPolicy::update. */
 class AmilFamilyMemberController extends Controller
 {
     public function store(StoreAmilFamilyMemberRequest $request, Amil $amil, AmilFamilyMemberService $service)

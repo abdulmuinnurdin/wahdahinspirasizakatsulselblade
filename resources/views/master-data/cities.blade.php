@@ -336,7 +336,7 @@
 
             /**
              * Saran kode otomatis saat pilihan Provinsi (#md-parent) berubah
-             * (.prd/feature/18-master-data-code-auto-generate.md BR-CODE-03: `{province.code}-{seq}`).
+             * (docs/prd/feature/18-master-data-code-auto-generate.md BR-CODE-03: `{province.code}-{seq}`).
              * Field tetap bisa diedit manual — BR-CODE-05: tidak menimpa kode yang sudah
              * diketik ulang oleh user, dan tidak dipanggil saat sedang mengedit baris existing.
              */

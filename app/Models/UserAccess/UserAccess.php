@@ -19,7 +19,7 @@ class UserAccess extends Model
     use HasFactory;
 
     /**
-     * Invalidasi cache scope milik user pemilik access ini (.prd/feature/19 BR-SCP-06).
+     * Invalidasi cache scope milik user pemilik access ini (docs/prd/feature/19 BR-SCP-06).
      * Kalau user_id dipindah, user lama juga di-forget.
      */
     protected static function booted(): void

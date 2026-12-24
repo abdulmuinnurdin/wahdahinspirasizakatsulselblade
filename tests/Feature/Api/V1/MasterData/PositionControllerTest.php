@@ -328,7 +328,7 @@ class PositionControllerTest extends TestCase
             ->assertJsonPath('errors.0.source.pointer', '/data/attributes/eligible_unit_types/0');
     }
 
-    /** PRD 18 (.prd/feature/18-master-data-code-auto-generate.md) BR-CODE-04: flat, sequential polos. */
+    /** PRD 18 (docs/prd/feature/18-master-data-code-auto-generate.md) BR-CODE-04: flat, sequential polos. */
     public function test_next_code_endpoint_returns_sequential_code_without_prefix(): void
     {
         $user = $this->userWithPermissions(self::PERMISSIONS);

@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /** Master tingkat pendidikan (.prd/feature/04-master-education-document.md). Tanpa delete, hanya activate/deactivate. */
+    /** Master tingkat pendidikan (docs/prd/feature/04-master-education-document.md). Tanpa delete, hanya activate/deactivate. */
     public function up(): void
     {
         Schema::create('education_levels', function (Blueprint $table) {

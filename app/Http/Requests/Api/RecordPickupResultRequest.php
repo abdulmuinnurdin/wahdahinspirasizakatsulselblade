@@ -6,7 +6,7 @@ use App\Http\Services\PickupResultService;
 use Illuminate\Validation\Rule;
 
 /**
- * Catat hasil Penjemputan (.prd/feature/22-penghimpunan-transaksi.md FR-PHM-05/11, BR-PHM-14):
+ * Catat hasil Penjemputan (docs/prd/feature/22-penghimpunan-transaksi.md FR-PHM-05/11, BR-PHM-14):
  * `completed` (nominal ≥ 0, Rp0 tanpa transaksi) atau `postponed` (alasan + tanggal baru).
  * Status jadwal, petugas yang sah, dan pembuatan transaksi dicek di PickupResultService.
  */

@@ -19,7 +19,7 @@ use Tests\TestCase;
 
 /**
  * Scope cascade Organization Unit untuk listing & Policy User
- * (.prd/feature/19-scope-cascade-filtering-amil-user-backlog.md BR-SCP-02/03/05).
+ * (docs/prd/feature/19-scope-cascade-filtering-amil-user-backlog.md BR-SCP-02/03/05).
  */
 class UserScopeTest extends TestCase
 {

@@ -14,7 +14,7 @@ use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
 
 /**
- * Dashboard Monitoring Program (.prd/feature/16-program-management.md FR-PRG-10). Hanya baca.
+ * Dashboard Monitoring Program (docs/prd/feature/16-program-management.md FR-PRG-10). Hanya baca.
  *
  * Definisi angka:
  * - Diajukan    = semua SPP, apa pun statusnya (termasuk yang ditolak).

@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /** Kepemilikan dokumen oleh Amil (.prd/feature/05) — pivot amils <-> documents (fitur 04). */
+    /** Kepemilikan dokumen oleh Amil (docs/prd/feature/05) — pivot amils <-> documents (fitur 04). */
     public function up(): void
     {
         Schema::create('amil_documents', function (Blueprint $table) {

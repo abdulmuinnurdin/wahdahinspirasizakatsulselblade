@@ -16,7 +16,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
 /**
- * Transaksi Penghimpunan (.prd/feature/22-penghimpunan-transaksi.md FR-PHM-06/11).
+ * Transaksi Penghimpunan (docs/prd/feature/22-penghimpunan-transaksi.md FR-PHM-06/11).
  * Sengaja TANPA update/delete: transaksi tidak pernah diedit atau dihapus (ADR 0003).
  */
 class DonationTransactionController extends Controller
@@ -118,7 +118,7 @@ class DonationTransactionController extends Controller
 
     /**
      * File privat — lewat route + authorization, bukan URL publik (skill msd-laravel-upload §6).
-     * Unduhan wajib tercatat sebelum file dikirim (.prd/feature/09-audit-trail.md §25 D-04).
+     * Unduhan wajib tercatat sebelum file dikirim (docs/prd/feature/09-audit-trail.md §25 D-04).
      */
     public function downloadProof(Request $request, DonationTransaction $donationTransaction, FileDownloadRecorder $downloads)
     {
@@ -131,7 +131,7 @@ class DonationTransactionController extends Controller
     }
 
     /**
-     * Kwitansi PDF (.prd/feature/22-penghimpunan-transaksi.md §15): siapa pun yang boleh melihat
+     * Kwitansi PDF (docs/prd/feature/22-penghimpunan-transaksi.md §15): siapa pun yang boleh melihat
      * transaksi (CR-C-01), kecuali transaksi Dibatalkan (CR-C-02). Dipakai web dan Android (CR-C-04).
      * Berisi nama Donatur, jadi unduhan wajib tercatat sebelum dikirim (CR-C-08, PRD 09 §25 D-04).
      */

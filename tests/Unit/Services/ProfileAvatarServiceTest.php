@@ -12,7 +12,7 @@ use Illuminate\Support\Facades\Storage;
 use RuntimeException;
 use Tests\TestCase;
 
-/** Audit avatar akun (.prd/feature/09-audit-trail.md FR-ACT-05, §17.2 Profil). */
+/** Audit avatar akun (docs/prd/feature/09-audit-trail.md FR-ACT-05, §17.2 Profil). */
 class ProfileAvatarServiceTest extends TestCase
 {
     use RefreshDatabase;

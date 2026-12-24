@@ -7,7 +7,7 @@ use App\Support\ApiFormat;
 use InvalidArgumentException;
 
 /**
- * Notifikasi SPP (.prd/feature/21-notification-locale-web-android.md Q4):
+ * Notifikasi SPP (docs/prd/feature/21-notification-locale-web-android.md Q4):
  * - approval_requested → approver pending saat tier aktif (termasuk pengganti BR-PRG-10c)
  * - rejected / approved / disbursed → pengaju (`submitted_by`)
  * Data disalin saat dibuat, bukan model.

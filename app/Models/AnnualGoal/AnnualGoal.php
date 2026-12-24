@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
- * Goals Tahunan (.prd/feature/16-program-management.md §2.1, §3.6). Landing page grup
+ * Goals Tahunan (docs/prd/feature/16-program-management.md §2.1, §3.6). Landing page grup
  * sidebar Program meminta pilih `year` dulu sebelum CRUD (BR-PRG-04) — bukan master data
  * biasa. Data finansial (target_amount): mutasi lewat Service nanti WAJIB tercatat via
  * App\Http\Services\AuditService::log() (pola existing proyek ini, bukan trait otomatis).

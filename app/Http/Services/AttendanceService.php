@@ -13,7 +13,7 @@ use Illuminate\Http\Exceptions\HttpResponseException;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Log;
 
-/** Orkestrasi Attendance (.prd/feature/11-attendance.md). BR-ATT-02: input manual, tanpa hardware. */
+/** Orkestrasi Attendance (docs/prd/feature/11-attendance.md). BR-ATT-02: input manual, tanpa hardware. */
 class AttendanceService
 {
     protected $headerLog = '[AttendanceService] => ';

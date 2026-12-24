@@ -1,4 +1,4 @@
-{{-- Kwitansi Transaksi Penghimpunan (.prd/feature/22-penghimpunan-transaksi.md §15). Selalu locale `id` (CR-C-09). --}}
+{{-- Kwitansi Transaksi Penghimpunan (docs/prd/feature/22-penghimpunan-transaksi.md §15). Selalu locale `id` (CR-C-09). --}}
 @php($t = fn (string $key, array $replace = []) => __('penghimpunan.receipt.'.$key, $replace, $locale))
 <!DOCTYPE html>
 <html lang="{{ $locale }}">

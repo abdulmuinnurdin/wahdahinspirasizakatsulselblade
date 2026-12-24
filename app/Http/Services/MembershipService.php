@@ -12,7 +12,7 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\ValidationException;
 
 /**
- * Orkestrasi Membership (.prd/feature/06-membership.md). FR-MEM-02 SEKARANG LENGKAP
+ * Orkestrasi Membership (docs/prd/feature/06-membership.md). FR-MEM-02 SEKARANG LENGKAP
  * (2026-12-01): langkah 1 (auto-end assignment), 2 (auto-end employment), dan 3 (cabut
  * RBAC) semua jalan dalam satu transaction.
  */

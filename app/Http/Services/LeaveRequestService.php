@@ -21,7 +21,7 @@ use Illuminate\Validation\ValidationException;
 use Spatie\Permission\Models\Permission;
 
 /**
- * Orkestrasi Leave Request (.prd/feature/10-leave-management.md). BR-LEAVE-02: approver
+ * Orkestrasi Leave Request (docs/prd/feature/10-leave-management.md). BR-LEAVE-02: approver
  * adalah pemegang Assignment primary aktif di organization_unit yang sama dengan pemohon.
  *
  * ASUMSI (belum dikonfirmasi user, lihat section "Catatan Implementasi" PRD 10 — OQ-LEAVE-01):
@@ -173,7 +173,7 @@ class LeaveRequestService
     }
 
     /**
-     * §25 D-14 (.prd/feature/09-audit-trail.md): status dibaca ulang dengan lockForUpdate()
+     * §25 D-14 (docs/prd/feature/09-audit-trail.md): status dibaca ulang dengan lockForUpdate()
      * di dalam transaction, bukan dari model yang dimuat sebelumnya, supaya dua keputusan
      * bersamaan menghasilkan satu proses dan satu baris audit; yang kedua mendapat 409.
      * Wajib dipanggil di dalam TransactionRetry::run().

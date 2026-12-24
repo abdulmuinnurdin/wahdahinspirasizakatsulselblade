@@ -12,7 +12,7 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\ValidationException;
 
-/** Orkestrasi Assignment (.prd/feature/07-assignment-context-switching.md). */
+/** Orkestrasi Assignment (docs/prd/feature/07-assignment-context-switching.md). */
 class AssignmentService
 {
     /**

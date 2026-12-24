@@ -11,7 +11,7 @@ use App\JsonApi\Serializers\AmilAddressSerializer;
 use App\Models\Amil\Amil;
 use App\Models\AmilAddress\AmilAddress;
 
-/** Nested di bawah Amil (.prd/feature/05). Otorisasi reuse AmilPolicy::update. */
+/** Nested di bawah Amil (docs/prd/feature/05). Otorisasi reuse AmilPolicy::update. */
 class AmilAddressController extends Controller
 {
     public function store(StoreAmilAddressRequest $request, Amil $amil, AmilAddressService $service)

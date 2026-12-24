@@ -23,9 +23,9 @@ use Illuminate\Support\Facades\DB;
  * lolos BR-ACC-08/09), memakai closure table untuk COUNTRY/PROVINCE/LOCAL (BR-ACC-05–07).
  *
  * Satu-satunya mekanisme scoping Organization Unit di proyek ini — role (spatie) tetap
- * global, tidak membawa scope (lihat .prd/feature/03-master-access-rbac.md BR-RBAC-03).
+ * global, tidak membawa scope (lihat docs/prd/feature/03-master-access-rbac.md BR-RBAC-03).
  *
- * Hasil resolusi di-cache per user (.prd/feature/19-scope-cascade-filtering-amil-user-backlog.md
+ * Hasil resolusi di-cache per user (docs/prd/feature/19-scope-cascade-filtering-amil-user-backlog.md
  * BR-SCP-06, skill msd-laravel-caching): store default `database` tidak mendukung
  * Cache::tags(), jadi dipakai key eksplisit per user + versioned key global:
  * - perubahan `user_accesses` milik satu user  -> forgetScopeCache($userId)
@@ -54,7 +54,7 @@ class OrganizationUnitAccessService
     }
 
     /**
-     * Privilege-escalation guard (PEND dicatat di .prd/feature/03-master-access-rbac.md):
+     * Privilege-escalation guard (PEND dicatat di docs/prd/feature/03-master-access-rbac.md):
      * $grantor hanya boleh memberi access scope ke user lain sebatas scope yang dia
      * sendiri miliki — tidak boleh grant ALL kalau dirinya bukan ALL, dan tidak boleh
      * grant unit yang berada di luar accessibleUnitIds() miliknya sendiri.
@@ -83,7 +83,7 @@ class OrganizationUnitAccessService
     }
 
     /**
-     * Filter listing Amil (.prd/feature/19 BR-SCP-01/03): viewer ALL melihat semua; selain
+     * Filter listing Amil (docs/prd/feature/19 BR-SCP-01/03): viewer ALL melihat semua; selain
      * itu Amil tampil kalau minimal SATU assignment aktifnya berada di unit dalam scope
      * viewer, ATAU User terhubungnya punya UserAccess valid di unit dalam scope (supaya Amil
      * yang baru dibuat dengan access scope tapi belum punya assignment tidak "hilang" dari
@@ -118,7 +118,7 @@ class OrganizationUnitAccessService
     }
 
     /**
-     * Filter listing User (.prd/feature/19 BR-SCP-02/03): viewer ALL melihat semua; selain
+     * Filter listing User (docs/prd/feature/19 BR-SCP-02/03): viewer ALL melihat semua; selain
      * itu target tampil kalau punya UserAccess valid di unit dalam scope viewer, ATAU
      * profil Amil-nya punya assignment aktif di unit dalam scope. User tanpa UserAccess
      * (dan bukan Amil ber-assignment) hanya terlihat oleh viewer ALL.

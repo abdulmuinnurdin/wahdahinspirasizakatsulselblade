@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Route;
 use Tests\TestCase;
 
 /**
- * Test penjaga (.prd/feature/09-audit-trail.md §20, FR-ACT-03): halaman web ber-auth baru
+ * Test penjaga (docs/prd/feature/09-audit-trail.md §20, FR-ACT-03): halaman web ber-auth baru
  * tidak boleh lolos tanpa pencatatan akses menu, dan wajib punya label menu id + en di
  * `config('audit.menus')`.
  */

@@ -2,7 +2,7 @@
 
 namespace App\Http\Requests\Api;
 
-/** Jadwal manual (.prd/feature/22-penghimpunan-transaksi.md FR-PHM-05, BR-PHM-12). */
+/** Jadwal manual (docs/prd/feature/22-penghimpunan-transaksi.md FR-PHM-05, BR-PHM-12). */
 class StorePickupScheduleRequest extends JsonApiFormRequest
 {
     protected function type(): string

@@ -19,7 +19,7 @@ use App\Policies\Donatur\DonaturPolicy;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
-/** .prd/feature/14-master-donatur.md. Tanpa delete, hanya transisi status (BR-DNT-07/14). */
+/** docs/prd/feature/14-master-donatur.md. Tanpa delete, hanya transisi status (BR-DNT-07/14). */
 class DonaturController extends Controller
 {
     public function index(Request $request, DonaturService $service)
@@ -189,7 +189,7 @@ class DonaturController extends Controller
 
     /**
      * File privat — lewat route+authorization, bukan URL publik (skill msd-laravel-upload §6).
-     * Unduhan wajib tercatat sebelum file dikirim (.prd/feature/09-audit-trail.md §25 D-04).
+     * Unduhan wajib tercatat sebelum file dikirim (docs/prd/feature/09-audit-trail.md §25 D-04).
      */
     public function downloadKtpPhoto(Request $request, Donatur $donatur, FileDownloadRecorder $downloads)
     {

@@ -15,7 +15,7 @@ use Illuminate\Support\Facades\Log;
 
 /**
  * Kirim satu Notifikasi ringkasan pagi ke satu Petugas Penjemputan untuk satu tanggal
- * (.prd/feature/22-penghimpunan-transaksi.md FR-PHM-10).
+ * (docs/prd/feature/22-penghimpunan-transaksi.md FR-PHM-10).
  *
  * - ShouldBeUnique per (petugas, tanggal) mencegah dua job berjalan bersamaan.
  * - Penanda "sudah terkirim" di cache (TTL 2 hari) mencegah kirim ulang di hari yang sama

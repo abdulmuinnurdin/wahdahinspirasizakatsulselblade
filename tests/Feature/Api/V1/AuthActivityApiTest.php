@@ -13,7 +13,7 @@ use PragmaRX\Google2FA\Google2FA;
 use RuntimeException;
 use Tests\TestCase;
 
-/** .prd/feature/09-audit-trail.md FR-ACT-02, §17.1 `auth`, BR-ACT-03/05, AC-ACT-01/02 (API Sanctum). */
+/** docs/prd/feature/09-audit-trail.md FR-ACT-02, §17.1 `auth`, BR-ACT-03/05, AC-ACT-01/02 (API Sanctum). */
 class AuthActivityApiTest extends TestCase
 {
     use RefreshDatabase;

@@ -8,7 +8,7 @@ use App\Support\AuditSubjectLabel;
 use App\Support\UserActivityDescription;
 
 /**
- * Aktivitas user (.prd/feature/09-audit-trail.md FR-ACT-06/07). `email_hash` sengaja tidak
+ * Aktivitas user (docs/prd/feature/09-audit-trail.md FR-ACT-06/07). `email_hash` sengaja tidak
  * dikirim: hanya untuk mengelompokkan login gagal di sisi server (BR-ACT-05). Relasi `user`
  * dan `organizationUnit` wajib sudah di-eager load oleh pemanggil.
  */

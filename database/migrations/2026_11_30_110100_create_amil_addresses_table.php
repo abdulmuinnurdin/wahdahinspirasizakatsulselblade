@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * Alamat Amil, bisa lebih dari satu (.prd/feature/05). Keputusan diskusPRD3.txt
+     * Alamat Amil, bisa lebih dari satu (docs/prd/feature/05). Keputusan diskusPRD3.txt
      * topik 2: BEBAS TEKS PENUH (tanpa FK ke master geography), address_type bebas label.
      */
     public function up(): void

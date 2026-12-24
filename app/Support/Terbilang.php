@@ -3,7 +3,7 @@
 namespace App\Support;
 
 /**
- * Nominal rupiah dalam huruf bahasa Indonesia untuk kwitansi (.prd/feature/22-penghimpunan-transaksi.md
+ * Nominal rupiah dalam huruf bahasa Indonesia untuk kwitansi (docs/prd/feature/22-penghimpunan-transaksi.md
  * §15 CR-C-06/09). Sengaja selalu bahasa Indonesia: kwitansi adalah dokumen resmi, tidak mengikuti
  * bahasa user yang mencetak.
  *

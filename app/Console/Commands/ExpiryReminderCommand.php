@@ -7,7 +7,7 @@ use App\Support\TraceId;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Log;
 
-/** .prd/feature/12-expiry-reminder.md FR-EXP-01: scan harian via scheduler. */
+/** docs/prd/feature/12-expiry-reminder.md FR-EXP-01: scan harian via scheduler. */
 class ExpiryReminderCommand extends Command
 {
     protected $signature = 'simpeg:expiry-reminder';

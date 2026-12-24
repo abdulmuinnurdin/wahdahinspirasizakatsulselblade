@@ -14,7 +14,7 @@ use App\Policies\ProgramCampaign\ProgramCampaignPolicy;
 use Illuminate\Http\Request;
 
 /**
- * Campaign/Kegiatan (.prd/feature/16-program-management.md §3.8, FR-PRG-04). Tanpa delete
+ * Campaign/Kegiatan (docs/prd/feature/16-program-management.md §3.8, FR-PRG-04). Tanpa delete
  * (SPP akan terikat ke Campaign), status dikelola lewat update biasa.
  */
 class ProgramCampaignController extends Controller

@@ -19,7 +19,7 @@ use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
 /**
- * .prd/feature/15-master-mustahik.md. list() menerapkan scoping wilayah (BR-MHK-09) lewat
+ * docs/prd/feature/15-master-mustahik.md. list() menerapkan scoping wilayah (BR-MHK-09) lewat
  * OrganizationUnitAccessService — SELALU dipanggil dengan $user, sama pola DonaturService.
  * create()/update()/transitionStatus() WAJIB audit (data ekonomi/kerentanan Mustahik
  * sensitif, §7 PRD) lewat AuditService DI DALAM transaction yang sama (BR-AUD-03/04),

@@ -11,7 +11,7 @@ use Tests\Concerns\BuildsPenghimpunanScenario;
 use Tests\Concerns\BuildsRegionalScope;
 use Tests\TestCase;
 
-/** Halaman Penghimpunan › CRM › Donasi Program (.prd/feature/22-penghimpunan-transaksi.md FR-PHM-06). */
+/** Halaman Penghimpunan › CRM › Donasi Program (docs/prd/feature/22-penghimpunan-transaksi.md FR-PHM-06). */
 class ProgramTransactionControllerTest extends TestCase
 {
     use BuildsPenghimpunanScenario, BuildsRegionalScope, RefreshDatabase;

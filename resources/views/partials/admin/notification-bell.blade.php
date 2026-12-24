@@ -1,4 +1,4 @@
-{{-- Lonceng Notifikasi (.prd/feature/21-notification-locale-web-android.md Q11). Logic di public/assets/dist/js/notification-bell.js. --}}
+{{-- Lonceng Notifikasi (docs/prd/feature/21-notification-locale-web-android.md Q11). Logic di public/assets/dist/js/notification-bell.js. --}}
 @auth
 <li class="dropdown" id="notif-bell">
     <a class="dropdown-toggle" data-toggle="dropdown" href="#" title="{{ __('notification.inbox.bell_title') }}">

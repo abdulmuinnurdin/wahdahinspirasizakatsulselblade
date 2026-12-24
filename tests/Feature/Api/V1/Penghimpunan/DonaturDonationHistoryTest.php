@@ -15,7 +15,7 @@ use Tests\Concerns\BuildsRegionalScope;
 use Tests\TestCase;
 
 /**
- * Tab Donasi di Detail Donatur (.prd/feature/22-penghimpunan-transaksi.md FR-PHM-07,
+ * Tab Donasi di Detail Donatur (docs/prd/feature/22-penghimpunan-transaksi.md FR-PHM-07,
  * BR-PHM-16): list + ringkasan dengan filter donatur_id memuat Transaksi Program dan
  * Transaksi Zisco dari pundi milik Donatur, tanpa isi Kotak Amal yang dititipkan di Donatur itu.
  */

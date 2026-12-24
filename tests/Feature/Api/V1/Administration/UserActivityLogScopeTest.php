@@ -17,7 +17,7 @@ use Tests\Concerns\GrantsFullAccess;
 use Tests\TestCase;
 
 /**
- * AC-ACT-16 (.prd/feature/09-audit-trail.md, BR-ACT-15/16) untuk Aktivitas: admin unit melihat
+ * AC-ACT-16 (docs/prd/feature/09-audit-trail.md, BR-ACT-15/16) untuk Aktivitas: admin unit melihat
  * aktivitas unitnya dan turunannya lewat API langsung, tidak melihat aktivitas unit induk,
  * unit sejajar, atau baris tanpa unit (mis. login gagal akun tidak dikenal). Scope ALL
  * melihat semuanya. Aturannya sama persis dengan AuditLogScopeTest.

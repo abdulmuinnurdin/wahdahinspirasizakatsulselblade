@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * SPP — Surat Permintaan Pencairan (.prd/feature/16-program-management.md §3.9).
+     * SPP — Surat Permintaan Pencairan (docs/prd/feature/16-program-management.md §3.9).
      *
      * - `campaign_id` WAJIB (BR-PRG-05) — setiap SPP selalu di bawah satu Kegiatan/Campaign,
      *   beda dengan transaksi donasi (modul terpisah) yang boleh tanpa campaign (§2.3).

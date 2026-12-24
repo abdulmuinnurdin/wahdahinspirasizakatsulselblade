@@ -58,7 +58,7 @@ Route::get('/', function () {
     return redirect(route('login'));
 });
 
-// OQ-LGN-02/03 (.prd/Fix/PRD-Login.md): self-registration publik dimatikan (akun
+// OQ-LGN-02/03 (docs/prd/Fix/PRD-Login.md): self-registration publik dimatikan (akun
 // diprovisioning admin lewat UserService), verifikasi email diaktifkan.
 // `activity.action`: konfirmasi password dan kirim ulang email verifikasi (user login, belum
 // dicatat sebagai `auth`) jadi baris `action` (BR-ACT-07). Login/logout/reset password ada
@@ -86,7 +86,7 @@ Route::post('/locale/{locale}', [LocaleController::class, 'switch'])
     ->name('locale.switch');
 
 // `verified`: user dengan email belum terverifikasi diarahkan ke verification.notice.
-// `activity.page`: akses menu dicatat ke Audit Trail (.prd/feature/09-audit-trail.md FR-ACT-03).
+// `activity.page`: akses menu dicatat ke Audit Trail (docs/prd/feature/09-audit-trail.md FR-ACT-03).
 // `activity.action`: aksi tulis (POST/PUT/PATCH/DELETE) dicatat ke Audit Trail (FR-ACT-04).
 Route::middleware(['auth', 'verified', 'activity.page', 'activity.action'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
@@ -101,7 +101,7 @@ Route::middleware(['auth', 'verified', 'activity.page', 'activity.action'])->gro
             ->where('slug', '[a-z0-9-]+')
             ->name('pdf');
     });
-    // Daftar Notifikasi milik user (.prd/feature/21-notification-locale-web-android.md Q11).
+    // Daftar Notifikasi milik user (docs/prd/feature/21-notification-locale-web-android.md Q11).
     Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
@@ -166,11 +166,11 @@ Route::middleware(['auth', 'verified', 'activity.page', 'activity.action'])->gro
         Route::get('/distribution-types', [DistributionTypeController::class, 'index'])
             ->name('distribution-types');
         // Route 'programs' lama dihapus — Program kini entitas kaya (PRD
-        // .prd/feature/16-program-management.md), halamannya dibangun di sidebar group
+        // docs/prd/feature/16-program-management.md), halamannya dibangun di sidebar group
         // "Program" tersendiri (bukan Master Data), menyusul di sesi terpisah.
     });
 
-    // Program (.prd/feature/16-program-management.md) — sidebar sendiri "Program",
+    // Program (docs/prd/feature/16-program-management.md) — sidebar sendiri "Program",
     // terpisah dari "Master Data".
     Route::prefix('program')->name('program.')->group(function () {
         Route::get('/annual-goals', [AnnualGoalController::class, 'index'])
@@ -185,7 +185,7 @@ Route::middleware(['auth', 'verified', 'activity.page', 'activity.action'])->gro
             ->name('monitoring');
     });
 
-    // Penghimpunan (.prd/feature/22-penghimpunan-transaksi.md): CRM › Donasi Program (FR-PHM-06) dan Zisco (FR-PHM-03/04).
+    // Penghimpunan (docs/prd/feature/22-penghimpunan-transaksi.md): CRM › Donasi Program (FR-PHM-06) dan Zisco (FR-PHM-03/04).
     // Sengaja tanpa route edit/hapus: transaksi tidak pernah diedit atau dihapus (ADR 0003).
     Route::prefix('penghimpunan')->name('penghimpunan.')->group(function () {
         Route::prefix('program-transactions')->name('program-transactions.')->group(function () {
@@ -225,7 +225,7 @@ Route::middleware(['auth', 'verified', 'activity.page', 'activity.action'])->gro
         });
     });
 
-    // Donatur (.prd/feature/14-master-donatur.md) — sidebar sendiri "Donatur".
+    // Donatur (docs/prd/feature/14-master-donatur.md) — sidebar sendiri "Donatur".
     Route::prefix('donatur')->name('donatur.')->group(function () {
         Route::get('/', [DonaturController::class, 'index'])->name('index');
         // /create didaftar SEBELUM /{donatur:encrypted} supaya tidak tertangkap wildcard-nya.
@@ -236,7 +236,7 @@ Route::middleware(['auth', 'verified', 'activity.page', 'activity.action'])->gro
         Route::get('/{donatur:encrypted}', [DonaturController::class, 'show'])->middleware(RecordDetailView::class)->name('show');
     });
 
-    // Mustahik (.prd/feature/15-master-mustahik.md) — submenu di grup sidebar yang sama
+    // Mustahik (docs/prd/feature/15-master-mustahik.md) — submenu di grup sidebar yang sama
     // dengan Amil/Donatur.
     Route::prefix('mustahik')->name('mustahik.')->group(function () {
         Route::get('/', [MustahikController::class, 'index'])->name('index');
@@ -247,7 +247,7 @@ Route::middleware(['auth', 'verified', 'activity.page', 'activity.action'])->gro
         Route::get('/{mustahik:encrypted}/edit', [MustahikController::class, 'edit'])->name('edit');
     });
 
-    // Amil (.prd/feature/05-amil-profile-personal-data.md) — submenu "Amil" di bawah
+    // Amil (docs/prd/feature/05-amil-profile-personal-data.md) — submenu "Amil" di bawah
     // grup sidebar "Data" (terpisah dari grup "Master Data"), sesuai permintaan user.
     Route::prefix('amil')->name('amil.')->group(function () {
         Route::get('/', [AmilController::class, 'index'])->name('index');
@@ -258,7 +258,7 @@ Route::middleware(['auth', 'verified', 'activity.page', 'activity.action'])->gro
         Route::get('/{amil:encrypted}/edit', [AmilController::class, 'edit'])->name('edit');
     });
 
-    // Administration (.prd/feature/09-audit-trail.md FR-AUD-03): menu "Administration -> Audit Trail".
+    // Administration (docs/prd/feature/09-audit-trail.md FR-AUD-03): menu "Administration -> Audit Trail".
     Route::prefix('administration')->name('administration.')->group(function () {
         Route::get('/audit-logs', [AuditLogController::class, 'index'])->name('audit-logs');
         // Export Excel (FR-ACT-07, §25 D-07): sinkron, dibatasi per user (rate-limit.audit_export).
@@ -270,7 +270,7 @@ Route::middleware(['auth', 'verified', 'activity.page', 'activity.action'])->gro
         });
     });
 
-    // Access (.prd/feature/03-master-access-rbac.md) — sidebar sendiri "Access":
+    // Access (docs/prd/feature/03-master-access-rbac.md) — sidebar sendiri "Access":
     // User, Role, User Access. Dipindah dari Master Data supaya folder controller/view
     // konsisten dengan grouping sidebar (msd-laravel-folder §6).
     Route::prefix('access')->name('access.')->group(function () {
@@ -282,7 +282,7 @@ Route::middleware(['auth', 'verified', 'activity.page', 'activity.action'])->gro
             ->name('user-accesses');
     });
 
-    // HR (.prd/feature/10-leave-management.md, 11-attendance.md) — sidebar sendiri "HR".
+    // HR (docs/prd/feature/10-leave-management.md, 11-attendance.md) — sidebar sendiri "HR".
     Route::prefix('hr')->name('hr.')->group(function () {
         Route::get('/leave-types', [LeaveTypeController::class, 'index'])->name('leave-types');
         Route::get('/leave-requests', [LeaveRequestController::class, 'index'])->name('leave-requests');

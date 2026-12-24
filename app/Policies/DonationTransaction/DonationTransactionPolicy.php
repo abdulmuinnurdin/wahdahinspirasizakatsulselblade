@@ -8,7 +8,7 @@ use App\Models\User;
 
 /**
  * Dua lapis (msd-laravel-authorization §4): permission umum DAN scoping unit pemilik
- * transaksi (.prd/feature/22-penghimpunan-transaksi.md BR-PHM-01). Sengaja TIDAK ada
+ * transaksi (docs/prd/feature/22-penghimpunan-transaksi.md BR-PHM-01). Sengaja TIDAK ada
  * ability update/delete: transaksi tidak pernah diedit atau dihapus (ADR 0003).
  */
 class DonationTransactionPolicy
@@ -28,7 +28,7 @@ class DonationTransactionPolicy
     }
 
     /**
-     * Export Excel List/History transaksi (.prd/feature/22-penghimpunan-transaksi.md §15 CR-E-02).
+     * Export Excel List/History transaksi (docs/prd/feature/22-penghimpunan-transaksi.md §15 CR-E-02).
      * Isi file tetap dibatasi scope unit lewat DonationTransactionService::filteredQuery().
      * checkPermissionTo: dipakai juga untuk menampilkan tombol di halaman.
      */

@@ -10,7 +10,7 @@ use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Support\Facades\Log;
 
 /**
- * Link verifikasi email (OQ-LGN-03, .prd/Fix/PRD-Login.md). Extend VerifyEmail bawaan
+ * Link verifikasi email (OQ-LGN-03, docs/prd/Fix/PRD-Login.md). Extend VerifyEmail bawaan
  * supaya signed URL (verificationUrl()) tetap memakai logic framework, hanya tampilan
  * email dan antrian yang disesuaikan proyek.
  *

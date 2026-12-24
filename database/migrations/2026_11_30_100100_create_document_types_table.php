@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /** Master jenis dokumen (.prd/feature/04-master-education-document.md). Tanpa delete, hanya activate/deactivate. */
+    /** Master jenis dokumen (docs/prd/feature/04-master-education-document.md). Tanpa delete, hanya activate/deactivate. */
     public function up(): void
     {
         Schema::create('document_types', function (Blueprint $table) {

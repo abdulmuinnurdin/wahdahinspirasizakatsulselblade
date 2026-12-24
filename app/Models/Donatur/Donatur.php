@@ -20,7 +20,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 /**
- * .prd/feature/14-master-donatur.md §3.2. `nik`/`npwp` Mode A (encrypt-only, tanpa
+ * docs/prd/feature/14-master-donatur.md §3.2. `nik`/`npwp` Mode A (encrypt-only, tanpa
  * blind-index — dikonfirmasi). `phone`/`email` SENGAJA plaintext (butuh LIKE search,
  * lihat §9 PRD) — JANGAN tambahkan cast encrypted ke keduanya tanpa diskusi ulang.
  */

@@ -8,7 +8,7 @@ use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
 
-/** Nomor Transaksi Penghimpunan TRX-YYYYMM-000001 (.prd/feature/22-penghimpunan-transaksi.md BR-PHM-20). */
+/** Nomor Transaksi Penghimpunan TRX-YYYYMM-000001 (docs/prd/feature/22-penghimpunan-transaksi.md BR-PHM-20). */
 class DonationTransactionNumberServiceTest extends TestCase
 {
     use RefreshDatabase;

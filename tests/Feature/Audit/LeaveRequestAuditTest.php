@@ -19,7 +19,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use RuntimeException;
 use Tests\TestCase;
 
-/** FR-ACT-05 / §17.2 HR (.prd/feature/09-audit-trail.md): audit Leave Request. */
+/** FR-ACT-05 / §17.2 HR (docs/prd/feature/09-audit-trail.md): audit Leave Request. */
 class LeaveRequestAuditTest extends TestCase
 {
     use RefreshDatabase;

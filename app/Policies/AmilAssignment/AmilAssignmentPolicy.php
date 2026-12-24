@@ -8,7 +8,7 @@ use App\Models\AmilAssignment\AmilAssignment;
 use App\Models\User;
 
 /**
- * Dua lapis (msd-laravel-authorization §4, .prd/feature/19 BR-SCP-05): permission umum
+ * Dua lapis (msd-laravel-authorization §4, docs/prd/feature/19 BR-SCP-05): permission umum
  * DAN scoping Organization Unit lewat OrganizationUnitAccessService (closure table).
  * - view   : Amil pemilik assignment harus dalam scope viewer.
  * - create : Amil dalam scope DAN unit tujuan assignment baru dalam scope viewer

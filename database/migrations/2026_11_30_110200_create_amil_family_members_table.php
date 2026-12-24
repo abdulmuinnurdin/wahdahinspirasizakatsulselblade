@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * Anggota keluarga Amil (.prd/feature/05). Keputusan diskusPRD3.txt topik 2:
+     * Anggota keluarga Amil (docs/prd/feature/05). Keputusan diskusPRD3.txt topik 2:
      * relationship_type minimal 4 kategori. Istri BOLEH poligami — TIDAK ADA unique
      * constraint yang membatasi satu amil hanya boleh punya satu record istri.
      */

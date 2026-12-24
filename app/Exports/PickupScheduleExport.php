@@ -14,7 +14,7 @@ use Maatwebsite\Excel\Concerns\WithHeadings;
 use Maatwebsite\Excel\Concerns\WithMapping;
 
 /**
- * Export Excel list Jadwal Penjemputan (.prd/feature/22-penghimpunan-transaksi.md §15 CR-E-01),
+ * Export Excel list Jadwal Penjemputan (docs/prd/feature/22-penghimpunan-transaksi.md §15 CR-E-01),
  * sesuai filter aktif. Query = PickupScheduleService::filteredQuery() yang sama dengan list
  * (scope unit pemilik Pundi/Kotak). Status Terlambat dihitung sama dengan halaman.
  */

@@ -4,7 +4,7 @@ namespace App\Http\Services;
 
 /**
  * Saran nomor urut berikutnya untuk field `code` master data hierarkis/flat
- * (.prd/feature/18-master-data-code-auto-generate.md BR-CODE-01/02). Dipanggil dari
+ * (docs/prd/feature/18-master-data-code-auto-generate.md BR-CODE-01/02). Dipanggil dari
  * masing-masing Service master data (Province, City, Outlet, OrganizationUnit, Position,
  * dll.), bukan langsung dari Controller.
  */

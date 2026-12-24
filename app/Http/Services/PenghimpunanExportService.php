@@ -16,7 +16,7 @@ use Maatwebsite\Excel\Facades\Excel;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
 /**
- * Export Excel List/History Penghimpunan (.prd/feature/22-penghimpunan-transaksi.md §15
+ * Export Excel List/History Penghimpunan (docs/prd/feature/22-penghimpunan-transaksi.md §15
  * CR-E-01..05): sinkron seperti export Audit Trail, query dari service listing yang sama
  * (scope unit + filter aktif), lalu dicatat sebagai Aktivitas `download` /
  * `penghimpunan.exported` dengan jumlah baris dan NAMA filter saja (tanpa nilai pencarian).

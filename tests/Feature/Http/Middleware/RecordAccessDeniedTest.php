@@ -19,7 +19,7 @@ use Spatie\Permission\Models\Permission;
 use Tests\Concerns\CapturesLogChannels;
 use Tests\TestCase;
 
-/** .prd/feature/09-audit-trail.md §17.1 `security`, AC-ACT-11: 403 halaman/request baca. */
+/** docs/prd/feature/09-audit-trail.md §17.1 `security`, AC-ACT-11: 403 halaman/request baca. */
 class RecordAccessDeniedTest extends TestCase
 {
     use CapturesLogChannels, RefreshDatabase;

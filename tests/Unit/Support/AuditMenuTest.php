@@ -5,7 +5,7 @@ namespace Tests\Unit\Support;
 use App\Support\AuditMenu;
 use Tests\TestCase;
 
-/** .prd/feature/09-audit-trail.md FR-ACT-03: pemetaan route → menu_key + label id/en. */
+/** docs/prd/feature/09-audit-trail.md FR-ACT-03: pemetaan route → menu_key + label id/en. */
 class AuditMenuTest extends TestCase
 {
     private AuditMenu $menus;

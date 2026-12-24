@@ -14,7 +14,7 @@ use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
 /**
- * Tombol "Export Excel" di List/History Penghimpunan (.prd/feature/22-penghimpunan-transaksi.md
+ * Tombol "Export Excel" di List/History Penghimpunan (docs/prd/feature/22-penghimpunan-transaksi.md
  * §15 CR-E-01..05). Route web (session), bukan /api/v1: file biner bukan dokumen JSON:API.
  * Query `filter[...]` sama persis dengan list API halaman itu (trait parser bersama), jadi file
  * berisi baris yang sama dengan tabel. Permission `donation-transaction.export` dicek Policy

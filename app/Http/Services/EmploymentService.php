@@ -10,7 +10,7 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\ValidationException;
 
-/** Orkestrasi Employment (.prd/feature/08-employment.md). */
+/** Orkestrasi Employment (docs/prd/feature/08-employment.md). */
 class EmploymentService
 {
     /**

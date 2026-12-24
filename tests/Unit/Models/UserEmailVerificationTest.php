@@ -12,7 +12,7 @@ use Illuminate\Support\Facades\Notification;
 use Tests\TestCase;
 
 /**
- * OQ-LGN-03 (.prd/Fix/PRD-Login.md): link verifikasi dikirim oleh model event User,
+ * OQ-LGN-03 (docs/prd/Fix/PRD-Login.md): link verifikasi dikirim oleh model event User,
  * bukan event Registered (self-registration dimatikan).
  */
 class UserEmailVerificationTest extends TestCase

@@ -15,7 +15,7 @@ use App\Models\ReceivingAccount\ReceivingAccount;
 use Illuminate\Http\Request;
 
 /**
- * Endpoint khusus aplikasi Android Amil (.prd/feature/22-penghimpunan-transaksi.md FR-PHM-11
+ * Endpoint khusus aplikasi Android Amil (docs/prd/feature/22-penghimpunan-transaksi.md FR-PHM-11
  * butir 4–5) yang belum ada di DonationTransactionController: "transaksi saya" + ringkasan,
  * dan lookup Metode/Rekening untuk form. Catat (POST), detail, Campaign/Jenis Dana, Tambah
  * Donatur cepat, dan Pengajuan Batal memakai endpoint yang sudah ada. Sengaja tanpa

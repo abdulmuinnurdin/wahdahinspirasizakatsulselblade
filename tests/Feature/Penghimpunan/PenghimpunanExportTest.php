@@ -22,7 +22,7 @@ use Tests\Concerns\BuildsPenghimpunanScenario;
 use Tests\Concerns\BuildsRegionalScope;
 use Tests\TestCase;
 
-/** Export Excel List/History Penghimpunan (.prd/feature/22-penghimpunan-transaksi.md §15 CR-E-01..05). */
+/** Export Excel List/History Penghimpunan (docs/prd/feature/22-penghimpunan-transaksi.md §15 CR-E-01..05). */
 class PenghimpunanExportTest extends TestCase
 {
     use BuildsPenghimpunanScenario, BuildsRegionalScope, RefreshDatabase;

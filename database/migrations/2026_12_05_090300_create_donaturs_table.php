@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * Data Donatur (.prd/feature/14-master-donatur.md §3.2).
+     * Data Donatur (docs/prd/feature/14-master-donatur.md §3.2).
      *
      * - `nik`/`npwp` kolom `text` (ciphertext, cast `encrypted` Mode A — skill msd-laravel-encrypt),
      *   TANPA kolom hash/blind-index (dikonfirmasi user: cukup enkripsi, tidak perlu exact-search/unique).

@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Log;
 
 /**
  * HMAC-SHA256 email ternormalisasi (trim + lowercase) — pengganti alamat email di log dan
- * audit (BR-ACT-05 revisi, .prd/feature/09-audit-trail.md §25 D-01). Percobaan ke alamat
+ * audit (BR-ACT-05 revisi, docs/prd/feature/09-audit-trail.md §25 D-01). Percobaan ke alamat
  * yang sama tetap bisa dikelompokkan tanpa alamatnya tersimpan.
  *
  * Kunci dari config('audit.hash_key') ← env AUDIT_HASH_KEY, sengaja BUKAN APP_KEY. Kalau

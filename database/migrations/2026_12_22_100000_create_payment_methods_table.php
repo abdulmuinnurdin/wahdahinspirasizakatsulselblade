@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * Master Metode Pembayaran (.prd/feature/22-penghimpunan-transaksi.md §4.1, FR-PHM-01).
+     * Master Metode Pembayaran (docs/prd/feature/22-penghimpunan-transaksi.md §4.1, FR-PHM-01).
      * Grup: cash | ewallet_qris | bank_transfer. Tanpa delete, hanya is_active (BR-PHM-03).
      */
     public function up(): void

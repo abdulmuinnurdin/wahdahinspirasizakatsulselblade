@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 /**
- * Independen terhadap ProgramField (.prd/feature/16-program-management.md §2.2,
+ * Independen terhadap ProgramField (docs/prd/feature/16-program-management.md §2.2,
  * dikonfirmasi) — tidak ada lagi relasi `programFields()`, beda dari implementasi awal.
  */
 #[Fillable(['name', 'is_active'])]

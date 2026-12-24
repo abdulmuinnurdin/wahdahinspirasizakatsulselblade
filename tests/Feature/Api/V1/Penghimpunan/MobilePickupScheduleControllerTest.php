@@ -20,7 +20,7 @@ use Tests\Concerns\RecordsApiExamples;
 use Tests\TestCase;
 
 /**
- * API Android Petugas Penjemputan (.prd/feature/22-penghimpunan-transaksi.md FR-PHM-11
+ * API Android Petugas Penjemputan (docs/prd/feature/22-penghimpunan-transaksi.md FR-PHM-11
  * butir 1–3): Jadwal saya, ringkasan, detail + History ringkas, dan catat hasil/tunda lewat
  * endpoint result yang sudah ada.
  */

@@ -15,7 +15,7 @@ use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
 /**
- * Endpoint khusus aplikasi Android Petugas Penjemputan (.prd/feature/22-penghimpunan-transaksi.md
+ * Endpoint khusus aplikasi Android Petugas Penjemputan (docs/prd/feature/22-penghimpunan-transaksi.md
  * FR-PHM-11 butir 1–3) yang belum ada di PickupScheduleController: "Jadwal saya", ringkasan
  * jumlah, dan detail jadwal dengan lokasi + History ringkas. Catat hasil/tunda memakai
  * `POST /pickup-schedules/{id}/result` (Idempotency-Key wajib, BR-PHM-14/15). Sengaja tanpa

@@ -17,7 +17,7 @@ use Tests\Concerns\BuildsRegionalScope;
 use Tests\Concerns\RecordsApiExamples;
 use Tests\TestCase;
 
-/** API Android Transaksi Program (.prd/feature/22-penghimpunan-transaksi.md FR-PHM-11 butir 4–5). */
+/** API Android Transaksi Program (docs/prd/feature/22-penghimpunan-transaksi.md FR-PHM-11 butir 4–5). */
 class MobileDonationTransactionControllerTest extends TestCase
 {
     use BuildsPenghimpunanScenario, BuildsRegionalScope, RecordsApiExamples, RefreshDatabase;

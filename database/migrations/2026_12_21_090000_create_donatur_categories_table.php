@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * Master Kategori Donatur (.prd/feature/14-master-donatur.md §16.3): Zakat, Infaq Tidak
+     * Master Kategori Donatur (docs/prd/feature/14-master-donatur.md §16.3): Zakat, Infaq Tidak
      * Terikat, Infaq Terikat (DonaturCategorySeeder). Tanpa delete, hanya is_active (BR-DNT-15).
      */
     public function up(): void

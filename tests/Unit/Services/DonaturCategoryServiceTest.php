@@ -12,7 +12,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
 
-/** Auto-add Kategori Donatur dari transaksi (.prd/feature/14-master-donatur.md FR-DNT-14, AC-DNT-21..23). */
+/** Auto-add Kategori Donatur dari transaksi (docs/prd/feature/14-master-donatur.md FR-DNT-14, AC-DNT-21..23). */
 class DonaturCategoryServiceTest extends TestCase
 {
     use RefreshDatabase;

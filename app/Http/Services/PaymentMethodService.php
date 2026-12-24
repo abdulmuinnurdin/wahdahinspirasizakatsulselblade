@@ -11,7 +11,7 @@ use Illuminate\Http\Exceptions\HttpResponseException;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Log;
 
-/** Master Metode Pembayaran (.prd/feature/22-penghimpunan-transaksi.md FR-PHM-01, BR-PHM-03). */
+/** Master Metode Pembayaran (docs/prd/feature/22-penghimpunan-transaksi.md FR-PHM-01, BR-PHM-03). */
 class PaymentMethodService
 {
     use AuditsMasterDataChanges;

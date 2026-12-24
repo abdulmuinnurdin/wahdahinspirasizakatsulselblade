@@ -252,7 +252,7 @@
                 </ul>
             </li>
             @endif
-            {{-- Penghimpunan (.prd/feature/22-penghimpunan-transaksi.md §2): menu top-level, grup Zisco dan CRM. --}}
+            {{-- Penghimpunan (docs/prd/feature/22-penghimpunan-transaksi.md §2): menu top-level, grup Zisco dan CRM. --}}
             @if ($menu->any('penghimpunan.*'))
             <li class="{{ request()->routeIs('penghimpunan.*') ? 'active' : '' }}">
                 <a href="#" class="material-ripple"><i class="material-icons">account_balance_wallet</i>

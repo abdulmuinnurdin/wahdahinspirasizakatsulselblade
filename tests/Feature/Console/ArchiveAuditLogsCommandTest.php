@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\DB;
 use Tests\Concerns\CapturesLogChannels;
 use Tests\TestCase;
 
-/** FR-ACT-08, BR-ACT-13/14, AC-ACT-14/15 (.prd/feature/09-audit-trail.md). */
+/** FR-ACT-08, BR-ACT-13/14, AC-ACT-14/15 (docs/prd/feature/09-audit-trail.md). */
 class ArchiveAuditLogsCommandTest extends TestCase
 {
     use CapturesLogChannels, RefreshDatabase;

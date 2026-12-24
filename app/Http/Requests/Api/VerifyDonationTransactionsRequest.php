@@ -3,7 +3,7 @@
 namespace App\Http\Requests\Api;
 
 /**
- * Verifikasi Keuangan massal (.prd/feature/22-penghimpunan-transaksi.md FR-PHM-09). Hanya
+ * Verifikasi Keuangan massal (docs/prd/feature/22-penghimpunan-transaksi.md FR-PHM-09). Hanya
  * bentuk data; hak akses dan status per transaksi dicek DonationTransactionVerificationService.
  */
 class VerifyDonationTransactionsRequest extends JsonApiFormRequest

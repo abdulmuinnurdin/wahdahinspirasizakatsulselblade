@@ -26,7 +26,7 @@ use Tests\TestCase;
 
 /**
  * FR-AUD-02: memverifikasi event katalog benar-benar terpanggil saat operasi terkait
- * dilakukan (.prd/feature/09-audit-trail.md §10 test scenario terakhir).
+ * dilakukan (docs/prd/feature/09-audit-trail.md §10 test scenario terakhir).
  */
 class AuditTrailIntegrationTest extends TestCase
 {

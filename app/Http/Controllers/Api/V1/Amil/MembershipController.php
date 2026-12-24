@@ -11,7 +11,7 @@ use App\JsonApi\Serializers\MembershipSerializer;
 use App\Models\Amil\Amil;
 use App\Models\OrganizationMember\OrganizationMember;
 
-/** Nested di bawah Amil (.prd/feature/06-membership.md). */
+/** Nested di bawah Amil (docs/prd/feature/06-membership.md). */
 class MembershipController extends Controller
 {
     public function store(StoreMembershipRequest $request, Amil $amil, MembershipService $service)

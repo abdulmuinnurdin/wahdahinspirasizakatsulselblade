@@ -15,7 +15,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
- * Jadwal Penjemputan (GLOSSARY.md, .prd/feature/22-penghimpunan-transaksi.md §4.4). Semua
+ * Jadwal Penjemputan (GLOSSARY.md, docs/prd/feature/22-penghimpunan-transaksi.md §4.4). Semua
  * kolom hanya diisi PickupScheduleService (FormRequest tidak menerima status/origin).
  * Status Terlambat tidak disimpan: `scheduled` + `scheduled_date < hari ini` (isOverdue()).
  */

@@ -4,7 +4,7 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Notifikasi in-app (.prd/feature/21-notification-locale-web-android.md)
+    | Notifikasi in-app (docs/prd/feature/21-notification-locale-web-android.md)
     |--------------------------------------------------------------------------
     |
     | - retention_days: umur maksimal baris `notifications`, sudah maupun belum

@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Log;
 use InvalidArgumentException;
 
 /**
- * FR-ACT-08 / BR-ACT-13 (.prd/feature/09-audit-trail.md): dijadwalkan harian di
+ * FR-ACT-08 / BR-ACT-13 (docs/prd/feature/09-audit-trail.md): dijadwalkan harian di
  * routes/console.php. Memindahkan log yang melewati masa simpan ke tabel `_completed`.
  * Aman dijalankan ulang; batch yang gagal rollback utuh dan diulang oleh run berikutnya.
  */

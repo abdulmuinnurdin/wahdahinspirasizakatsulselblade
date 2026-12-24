@@ -21,7 +21,7 @@ use Tests\Concerns\CapturesLogChannels;
 use Tests\Concerns\GrantsFullAccess;
 use Tests\TestCase;
 
-/** .prd/feature/09-audit-trail.md FR-ACT-03, BR-ACT-03/04/06, AC-ACT-03. */
+/** docs/prd/feature/09-audit-trail.md FR-ACT-03, BR-ACT-03/04/06, AC-ACT-03. */
 class RecordPageViewTest extends TestCase
 {
     use CapturesLogChannels, GrantsFullAccess, RefreshDatabase;

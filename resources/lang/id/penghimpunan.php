@@ -1,6 +1,6 @@
 <?php
 
-// Modul Penghimpunan (.prd/feature/22-penghimpunan-transaksi.md).
+// Modul Penghimpunan (docs/prd/feature/22-penghimpunan-transaksi.md).
 return [
     'menu' => 'Penghimpunan',
     'crm_menu' => 'CRM',
@@ -347,7 +347,7 @@ return [
         'recorded_with_transaction' => 'Hasil penjemputan dicatat sebagai transaksi :number.',
         'recorded_postponed' => 'Jadwal ditunda dan jadwal baru dibuat.',
     ],
-    // Kwitansi PDF (.prd/feature/22-penghimpunan-transaksi.md §15 CR-C-06/09). Template selalu
+    // Kwitansi PDF (docs/prd/feature/22-penghimpunan-transaksi.md §15 CR-C-06/09). Template selalu
     // memakai locale `id` (dokumen resmi); versi en hanya menjaga key tetap 1:1.
     'receipt' => [
         'title' => 'KWITANSI',
@@ -369,7 +369,7 @@ return [
         'filename' => 'kwitansi-:number.pdf',
         'download_label' => 'Unduh Kwitansi',
     ],
-    // Export Excel Penghimpunan (.prd/feature/22-penghimpunan-transaksi.md §15 CR-E-01..05).
+    // Export Excel Penghimpunan (docs/prd/feature/22-penghimpunan-transaksi.md §15 CR-E-01..05).
     'exports' => [
         'button_label' => 'Export Excel',
         'exporting' => 'Mengekspor...',

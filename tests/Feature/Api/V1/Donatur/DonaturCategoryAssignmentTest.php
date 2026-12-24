@@ -16,7 +16,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\Concerns\GrantsFullAccess;
 use Tests\TestCase;
 
-/** Kategori Donatur di Add/Edit/List Donatur (.prd/feature/14-master-donatur.md §16, FR-DNT-13). */
+/** Kategori Donatur di Add/Edit/List Donatur (docs/prd/feature/14-master-donatur.md §16, FR-DNT-13). */
 class DonaturCategoryAssignmentTest extends TestCase
 {
     use GrantsFullAccess, RefreshDatabase;

@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\DB;
 use RuntimeException;
 use Tests\TestCase;
 
-/** Audit User (FR-ACT-05) dan soft delete User (.prd/feature/09-audit-trail.md §25 D-03, ADR 0001). */
+/** Audit User (FR-ACT-05) dan soft delete User (docs/prd/feature/09-audit-trail.md §25 D-03, ADR 0001). */
 class UserServiceTest extends TestCase
 {
     use RefreshDatabase;

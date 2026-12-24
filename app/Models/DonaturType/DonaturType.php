@@ -17,7 +17,7 @@ class DonaturType extends Model implements GlobalMasterData
     /** Jenis perorangan. Kotak Amal hanya boleh dititipkan ke jenis selain ini (PRD 22 BR-PHM-05). */
     public const NAME_INDIVIDUAL = 'Individu';
 
-    /** Seed awal (.prd/feature/14-master-donatur.md §3.1 + §17). */
+    /** Seed awal (docs/prd/feature/14-master-donatur.md §3.1 + §17). */
     public const SEEDED_NAMES = [self::NAME_INDIVIDUAL, 'Institusi', 'Masjid', 'Toko/Warung'];
 
     protected function casts(): array

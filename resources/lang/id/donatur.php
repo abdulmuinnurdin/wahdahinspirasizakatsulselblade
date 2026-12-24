@@ -86,7 +86,7 @@ return [
     'photo_uploaded' => 'Berkas berhasil diunggah.',
     'photo_upload_failed' => 'Gagal mengunggah berkas.',
 
-    // Tab Detail Donatur (.prd/feature/22-penghimpunan-transaksi.md FR-PHM-07).
+    // Tab Detail Donatur (docs/prd/feature/22-penghimpunan-transaksi.md FR-PHM-07).
     'profile_tab' => 'Profil',
     'donations_tab' => 'Donasi',
     'donations_title' => 'Riwayat Donasi',

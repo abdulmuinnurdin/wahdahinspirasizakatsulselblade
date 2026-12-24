@@ -8,7 +8,7 @@ use App\Models\Province\Province;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
-/** PRD 18 (.prd/feature/18-master-data-code-auto-generate.md) BR-CODE-01/02. */
+/** PRD 18 (docs/prd/feature/18-master-data-code-auto-generate.md) BR-CODE-01/02. */
 class CodeGeneratorServiceTest extends TestCase
 {
     use RefreshDatabase;

@@ -9,7 +9,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\Concerns\GrantsFullAccess;
 use Tests\TestCase;
 
-/** Independen terhadap ProgramCluster (.prd/feature/16-program-management.md §2.2, dikonfirmasi). */
+/** Independen terhadap ProgramCluster (docs/prd/feature/16-program-management.md §2.2, dikonfirmasi). */
 class ProgramFieldControllerTest extends TestCase
 {
     use GrantsFullAccess, RefreshDatabase;

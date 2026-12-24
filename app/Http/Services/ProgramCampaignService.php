@@ -10,7 +10,7 @@ use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Log;
 
 /**
- * Campaign/Kegiatan (.prd/feature/16-program-management.md §3.8, FR-PRG-04). list()
+ * Campaign/Kegiatan (docs/prd/feature/16-program-management.md §3.8, FR-PRG-04). list()
  * di-scope lewat Program induk (BR-PRG-13). create()/update() diaudit di dalam
  * transaction yang sama (data finansial: target_amount), pola ProgramService.
  */

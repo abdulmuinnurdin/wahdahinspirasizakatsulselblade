@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-/** Metode Pembayaran (GLOSSARY.md, .prd/feature/22-penghimpunan-transaksi.md §4.1). */
+/** Metode Pembayaran (GLOSSARY.md, docs/prd/feature/22-penghimpunan-transaksi.md §4.1). */
 #[Fillable(['group', 'name', 'is_active'])]
 class PaymentMethod extends Model implements GlobalMasterData
 {

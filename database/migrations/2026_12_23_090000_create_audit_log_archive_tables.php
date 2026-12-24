@@ -5,7 +5,7 @@ use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
 /**
- * Arsip log (.prd/feature/09-audit-trail.md FR-ACT-08, BR-ACT-13): baris yang melewati masa
+ * Arsip log (docs/prd/feature/09-audit-trail.md FR-ACT-08, BR-ACT-13): baris yang melewati masa
  * simpan dipindah dari `audit_logs` / `user_activity_logs` ke tabel `_completed` ini oleh
  * `php artisan audit:archive`.
  *

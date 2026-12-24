@@ -11,7 +11,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 
 /**
- * Halaman admin Donatur (.prd/feature/done/14-master-donatur.md). Data dimuat lewat
+ * Halaman admin Donatur (docs/prd/feature/done/14-master-donatur.md). Data dimuat lewat
  * JSON:API; create/edit/show dicek DonaturPolicy (scope wilayah, BR-DNT-13) agar user di
  * luar scope sudah ditolak di level halaman, bukan hanya saat API dipanggil.
  */
@@ -50,7 +50,7 @@ class DonaturController extends Controller
 
         return view('donatur.show', [
             'donatur' => $donatur,
-            // Tab Donasi (.prd/feature/22-penghimpunan-transaksi.md FR-PHM-07) hanya untuk pemegang
+            // Tab Donasi (docs/prd/feature/22-penghimpunan-transaksi.md FR-PHM-07) hanya untuk pemegang
             // donation-transaction.view; datanya tetap diiris scope unit oleh API (BR-PHM-01).
             'canViewDonations' => $gate->allows('viewAny', DonationTransaction::class),
             // Daftar Pundi/Kotak milik Donatur ini hanya untuk pemegang zisco-container.view.

@@ -19,7 +19,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
 /**
- * .prd/feature/15-master-mustahik.md FR-MHK-07: endpoint ini juga dipakai mobile app
+ * docs/prd/feature/15-master-mustahik.md FR-MHK-07: endpoint ini juga dipakai mobile app
  * untuk survey/verifikasi lapangan (create/update penuh, upload foto multipart, koordinat
  * GPS). Tanpa delete, hanya transisi status (BR-MHK-04/13).
  */
@@ -159,7 +159,7 @@ class MustahikController extends Controller
 
     /**
      * File privat — lewat route+authorization, bukan URL publik (skill msd-laravel-upload §6).
-     * Unduhan wajib tercatat sebelum file dikirim (.prd/feature/09-audit-trail.md §25 D-04).
+     * Unduhan wajib tercatat sebelum file dikirim (docs/prd/feature/09-audit-trail.md §25 D-04).
      */
     public function downloadHomePhoto(Request $request, Mustahik $mustahik, FileDownloadRecorder $downloads)
     {

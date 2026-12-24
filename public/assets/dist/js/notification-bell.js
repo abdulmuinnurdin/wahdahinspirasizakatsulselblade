@@ -1,5 +1,5 @@
 /**
- * Lonceng Notifikasi di navbar (.prd/feature/21-notification-locale-web-android.md Q11).
+ * Lonceng Notifikasi di navbar (docs/prd/feature/21-notification-locale-web-android.md Q11).
  *
  * Konfigurasi dari partials/admin/notification-bell.blade.php lewat window.NOTIFICATION_BELL:
  * { userId, dropdownSize, i18n, realtime: { enabled, key, host, port, scheme } }.

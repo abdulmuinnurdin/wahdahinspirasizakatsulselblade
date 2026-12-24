@@ -16,7 +16,7 @@ use Tests\Concerns\BuildsRegionalScope;
 use Tests\TestCase;
 
 /**
- * "Catat koreksi" hasil Penjemputan (.prd/feature/22-penghimpunan-transaksi.md BR-PHM-28,
+ * "Catat koreksi" hasil Penjemputan (docs/prd/feature/22-penghimpunan-transaksi.md BR-PHM-28,
  * ADR 0003): Transaksi Zisco pengganti dengan pickup_schedule_id sama, tanpa jadwal baru.
  */
 class PickupCorrectionControllerTest extends TestCase

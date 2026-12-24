@@ -273,7 +273,7 @@ class ProvinceControllerTest extends TestCase
             ->assertJsonPath('data.0.attributes.code', 'SB');
     }
 
-    /** PRD 18 (.prd/feature/18-master-data-code-auto-generate.md) BR-CODE-03: basis dari Country.code. */
+    /** PRD 18 (docs/prd/feature/18-master-data-code-auto-generate.md) BR-CODE-03: basis dari Country.code. */
     public function test_next_code_endpoint_suggests_code_based_on_country(): void
     {
         $user = $this->userWithPermissions(self::PERMISSIONS);

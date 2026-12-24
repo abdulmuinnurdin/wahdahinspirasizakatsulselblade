@@ -67,7 +67,7 @@ class CityService
         return $city;
     }
 
-    /** Saran kode berikutnya (.prd/feature/18-master-data-code-auto-generate.md BR-CODE-03: `{province.code}-{seq}`). */
+    /** Saran kode berikutnya (docs/prd/feature/18-master-data-code-auto-generate.md BR-CODE-03: `{province.code}-{seq}`). */
     public function suggestCode(?int $provinceId, CodeGeneratorService $codeGenerator): ?string
     {
         if ($provinceId === null) {

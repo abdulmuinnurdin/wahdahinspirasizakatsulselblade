@@ -10,7 +10,7 @@ use LogicException;
 use Throwable;
 
 /**
- * FR-WA-03 (.prd/feature/13-whatsapp-notification-infrastructure.md): custom notification
+ * FR-WA-03 (docs/prd/feature/13-whatsapp-notification-infrastructure.md): custom notification
  * channel WhatsApp. Memanggil WhatsappGatewayContract — TIDAK ada HTTP call langsung di sini
  * (AC-WA-01) — dan mencatat sukses/gagal ke channel `api` dengan trace_id (AC-WA-02).
  *

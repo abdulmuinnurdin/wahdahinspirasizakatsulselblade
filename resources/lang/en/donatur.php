@@ -86,7 +86,7 @@ return [
     'photo_uploaded' => 'File uploaded successfully.',
     'photo_upload_failed' => 'Failed to upload file.',
 
-    // Donor Detail tabs (.prd/feature/22-penghimpunan-transaksi.md FR-PHM-07).
+    // Donor Detail tabs (docs/prd/feature/22-penghimpunan-transaksi.md FR-PHM-07).
     'profile_tab' => 'Profile',
     'donations_tab' => 'Donations',
     'donations_title' => 'Donation History',

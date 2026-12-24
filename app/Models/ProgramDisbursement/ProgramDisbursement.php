@@ -17,7 +17,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
- * SPP — Surat Permintaan Pencairan (.prd/feature/16-program-management.md §3.9).
+ * SPP — Surat Permintaan Pencairan (docs/prd/feature/16-program-management.md §3.9).
  *
  * - `campaign_id` WAJIB (BR-PRG-05) — tidak ada SPP tanpa Kegiatan.
  * - `organization_unit_id` diisi dari unit user login saat submit (BR-PRG-06), bukan input

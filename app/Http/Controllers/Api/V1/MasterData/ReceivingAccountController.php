@@ -11,7 +11,7 @@ use App\JsonApi\Serializers\ReceivingAccountSerializer;
 use App\Models\ReceivingAccount\ReceivingAccount;
 use Illuminate\Http\Request;
 
-/** Master Rekening Penerimaan (.prd/feature/22-penghimpunan-transaksi.md FR-PHM-02). Tanpa delete (BR-PHM-03). */
+/** Master Rekening Penerimaan (docs/prd/feature/22-penghimpunan-transaksi.md FR-PHM-02). Tanpa delete (BR-PHM-03). */
 class ReceivingAccountController extends Controller
 {
     public function index(Request $request, ReceivingAccountService $service)

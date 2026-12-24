@@ -96,7 +96,7 @@ class TutorialControllerTest extends TestCase
             ->assertHeader('Content-Disposition', 'attachment; filename="tutorial-donatur.pdf"');
     }
 
-    /** .prd/feature/09-audit-trail.md §17.1 `download`: PDF tutorial dicatat best-effort. */
+    /** docs/prd/feature/09-audit-trail.md §17.1 `download`: PDF tutorial dicatat best-effort. */
     public function test_pdf_download_records_download_activity(): void
     {
         $user = User::factory()->create();

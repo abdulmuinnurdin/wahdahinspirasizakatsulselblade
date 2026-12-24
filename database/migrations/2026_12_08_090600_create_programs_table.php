@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * Program (.prd/feature/16-program-management.md §3.7).
+     * Program (docs/prd/feature/16-program-management.md §3.7).
      *
      * - `cluster_id`/`field_id` dipilih INDEPENDEN satu sama lain (dikonfirmasi §2.2, BR-PRG-01)
      *   — tidak ada validasi hierarki/cascading antar keduanya.

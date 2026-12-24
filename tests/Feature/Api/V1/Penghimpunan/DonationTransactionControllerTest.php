@@ -22,7 +22,7 @@ use Tests\Concerns\BuildsPenghimpunanScenario;
 use Tests\Concerns\BuildsRegionalScope;
 use Tests\TestCase;
 
-/** Transaksi Program (.prd/feature/22-penghimpunan-transaksi.md FR-PHM-06, §12). */
+/** Transaksi Program (docs/prd/feature/22-penghimpunan-transaksi.md FR-PHM-06, §12). */
 class DonationTransactionControllerTest extends TestCase
 {
     use BuildsPenghimpunanScenario, BuildsRegionalScope, RefreshDatabase;

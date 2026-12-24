@@ -462,7 +462,7 @@ class OrganizationUnitControllerTest extends TestCase
         ]);
     }
 
-    /** PRD 18 (.prd/feature/18-master-data-code-auto-generate.md) BR-CODE-03: basis dari parent_id sendiri. */
+    /** PRD 18 (docs/prd/feature/18-master-data-code-auto-generate.md) BR-CODE-03: basis dari parent_id sendiri. */
     public function test_next_code_endpoint_suggests_code_based_on_parent(): void
     {
         $user = $this->userWithPermissions([

@@ -9,7 +9,7 @@ use App\JsonApi\Serializers\NotificationSerializer;
 use Illuminate\Http\Request;
 
 /**
- * Notifikasi milik user yang login (.prd/feature/21-notification-locale-web-android.md Q13).
+ * Notifikasi milik user yang login (docs/prd/feature/21-notification-locale-web-android.md Q13).
  * Tidak ada Policy: setiap query sudah dibatasi ke $request->user()->notifications().
  */
 class NotificationController extends Controller

@@ -14,7 +14,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\Concerns\GrantsFullAccess;
 use Tests\TestCase;
 
-/** .prd/feature/16-program-management.md §3.7 — skema baru, menggantikan modul 'programs' lama. */
+/** docs/prd/feature/16-program-management.md §3.7 — skema baru, menggantikan modul 'programs' lama. */
 class ProgramControllerTest extends TestCase
 {
     use GrantsFullAccess, RefreshDatabase;

@@ -15,9 +15,9 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\ValidationException;
 
 /**
- * Master Rekening Penerimaan (.prd/feature/22-penghimpunan-transaksi.md FR-PHM-02, BR-PHM-01/03/04).
+ * Master Rekening Penerimaan (docs/prd/feature/22-penghimpunan-transaksi.md FR-PHM-02, BR-PHM-01/03/04).
  *
- * Audit (.prd/feature/09-audit-trail.md §25 D-11): event `receiving_account.created|updated|
+ * Audit (docs/prd/feature/09-audit-trail.md §25 D-11): event `receiving_account.created|updated|
  * activated|deactivated`, ditulis di TransactionRetry::run() yang sama dengan mutasinya.
  * Unit Pemilik Log = unit rekening (AuditOwnerUnitResolver, kolom organization_unit_id).
  * Nomor rekening disamarkan 4 digit terakhir oleh AuditSensitiveData (config audit.last_four_fields).

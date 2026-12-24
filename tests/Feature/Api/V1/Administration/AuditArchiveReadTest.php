@@ -18,7 +18,7 @@ use Tests\Concerns\GrantsFullAccess;
 use Tests\TestCase;
 
 /**
- * FR-ACT-08/09 (.prd/feature/09-audit-trail.md): pilihan Arsip (`filter[source]=archive`) di
+ * FR-ACT-08/09 (docs/prd/feature/09-audit-trail.md): pilihan Arsip (`filter[source]=archive`) di
  * API Audit membaca tabel `_completed` dengan scope unit (BR-ACT-15/16) dan penyembunyian
  * data sensitif (BR-ACT-09) yang sama dengan tabel aktif.
  */

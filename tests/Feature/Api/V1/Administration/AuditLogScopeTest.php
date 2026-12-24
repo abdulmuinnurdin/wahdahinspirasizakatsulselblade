@@ -17,7 +17,7 @@ use Tests\Concerns\GrantsFullAccess;
 use Tests\TestCase;
 
 /**
- * AC-ACT-16 (.prd/feature/09-audit-trail.md, BR-ACT-15/16): admin unit melihat log unitnya
+ * AC-ACT-16 (docs/prd/feature/09-audit-trail.md, BR-ACT-15/16): admin unit melihat log unitnya
  * dan turunannya lewat API langsung, tidak melihat log unit induk, unit sejajar, atau baris
  * tanpa unit. Scope ALL melihat semuanya.
  */

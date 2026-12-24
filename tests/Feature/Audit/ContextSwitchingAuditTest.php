@@ -13,7 +13,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use RuntimeException;
 use Tests\TestCase;
 
-/** FR-ACT-05 / §17.2 Konteks kerja (.prd/feature/09-audit-trail.md): audit ganti assignment aktif. */
+/** FR-ACT-05 / §17.2 Konteks kerja (docs/prd/feature/09-audit-trail.md): audit ganti assignment aktif. */
 class ContextSwitchingAuditTest extends TestCase
 {
     use RefreshDatabase;

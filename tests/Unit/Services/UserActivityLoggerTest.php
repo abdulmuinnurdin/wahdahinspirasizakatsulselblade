@@ -18,7 +18,7 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Schema;
 use Tests\TestCase;
 
-/** .prd/feature/09-audit-trail.md §15.1, BR-ACT-02..04, 11, 12, AC-ACT-08, §25 D-04. */
+/** docs/prd/feature/09-audit-trail.md §15.1, BR-ACT-02..04, 11, 12, AC-ACT-08, §25 D-04. */
 class UserActivityLoggerTest extends TestCase
 {
     use RefreshDatabase;

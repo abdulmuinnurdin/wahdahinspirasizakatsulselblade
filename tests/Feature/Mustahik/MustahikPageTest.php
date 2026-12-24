@@ -10,7 +10,7 @@ use Tests\Concerns\BuildsRegionalScope;
 use Tests\TestCase;
 
 /**
- * Halaman admin Mustahik (.prd/feature/15-master-mustahik.md FR-MHK-10..13, AC-MHK-18..23):
+ * Halaman admin Mustahik (docs/prd/feature/15-master-mustahik.md FR-MHK-10..13, AC-MHK-18..23):
  * show/edit memakai token URL terenkripsi (msd-laravel-url) dan dicek scope wilayah lewat
  * MustahikPolicy di level halaman (BR-MHK-09).
  */

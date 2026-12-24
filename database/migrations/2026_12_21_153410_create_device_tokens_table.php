@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * Perangkat Terdaftar (.prd/feature/21-notification-locale-web-android.md Q8): token FCM per
+     * Perangkat Terdaftar (docs/prd/feature/21-notification-locale-web-android.md Q8): token FCM per
      * HP. Satu token hanya milik satu user (unique), satu user boleh banyak token. Token bukan
      * PII, jadi tidak dienkripsi (dan harus bisa dicari untuk upsert).
      */

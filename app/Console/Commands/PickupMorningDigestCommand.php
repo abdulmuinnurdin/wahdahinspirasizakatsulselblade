@@ -9,7 +9,7 @@ use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Log;
 use Throwable;
 
-/** .prd/feature/22-penghimpunan-transaksi.md FR-PHM-10: ringkasan pagi Petugas Penjemputan via scheduler. */
+/** docs/prd/feature/22-penghimpunan-transaksi.md FR-PHM-10: ringkasan pagi Petugas Penjemputan via scheduler. */
 class PickupMorningDigestCommand extends Command
 {
     protected $signature = 'penghimpunan:pickup-morning-digest {--date= : Tanggal "hari ini" (Y-m-d); default hari ini di zona waktu config pickup-digest.timezone}';

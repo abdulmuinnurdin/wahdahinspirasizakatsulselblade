@@ -14,7 +14,7 @@ use Tests\Concerns\GrantsFullAccess;
 use Tests\TestCase;
 
 /**
- * Penjaga BR-ACT-05 revisi (.prd/feature/09-audit-trail.md §25 D-01): alamat email akun
+ * Penjaga BR-ACT-05 revisi (docs/prd/feature/09-audit-trail.md §25 D-01): alamat email akun
  * tidak boleh tertulis di log mana pun. Login gagal / lupa password hanya mencatat
  * email_hash (HMAC, App\Support\EmailHash), sisanya user_id.
  */

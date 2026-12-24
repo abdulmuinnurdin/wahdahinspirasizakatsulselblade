@@ -390,7 +390,7 @@ $i18n = [
         /* ---------- Role select ---------- */
 
         function loadRoleOptions() {
-            // BR-AMIL-ROLE-02 (.prd/feature/17-amil-role-scope-access-create.md): super-admin
+            // BR-AMIL-ROLE-02 (docs/prd/feature/17-amil-role-scope-access-create.md): super-admin
             // disembunyikan dari pilihan — dijamin juga di backend lewat StoreAmilRequest,
             // filter ini hanya mencegah tampil di UI.
             return apiRequest('GET', '/roles?filter[exclude_name]=super-admin&page[size]=100').then(function(result) {
@@ -524,7 +524,7 @@ $i18n = [
                 });
         });
 
-        /* ---------- Kode Amil: tombol Generate manual (.prd/feature/18-master-data-code-auto-generate.md BR-CODE-06) ---------- */
+        /* ---------- Kode Amil: tombol Generate manual (docs/prd/feature/18-master-data-code-auto-generate.md BR-CODE-06) ---------- */
 
         $('#md-generate-code').on('click', function () {
             var $button = $(this);

@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * Pundi Sedekah & Kotak Amal (.prd/feature/22-penghimpunan-transaksi.md §4.3, BR-PHM-05–08).
+     * Pundi Sedekah & Kotak Amal (docs/prd/feature/22-penghimpunan-transaksi.md §4.3, BR-PHM-05–08).
      * Tanpa delete: record lama ditarik (`withdrawn`) lalu dibuat record baru (BR-PHM-06).
      *
      * `zisco_container_counters` menyimpan nomor terakhir per type (PS-/KA-), dikunci

@@ -5,7 +5,7 @@ use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
 /**
- * Target penerima notifikasi WhatsApp (.prd/feature/13-whatsapp-notification-infrastructure.md
+ * Target penerima notifikasi WhatsApp (docs/prd/feature/13-whatsapp-notification-infrastructure.md
  * §2, OQ-WA-04). Disimpan ternormalisasi `62xxx` lalu dienkripsi (msd-laravel-encrypt Mode A,
  * cast `encrypted`) — kolom ciphertext WAJIB `text`. Tanpa kolom hash blind-index karena nomor
  * ini tidak pernah dicari/di-UNIQUE, hanya dibaca saat kirim notifikasi. Nullable: Amil lama

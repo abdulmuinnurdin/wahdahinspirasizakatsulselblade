@@ -487,7 +487,7 @@
 
         /**
          * Saran kode otomatis saat pilihan Parent (#ou-parent) berubah
-         * (.prd/feature/18-master-data-code-auto-generate.md BR-CODE-03: basis `parent_id`
+         * (docs/prd/feature/18-master-data-code-auto-generate.md BR-CODE-03: basis `parent_id`
          * milik unit ini sendiri — berlaku untuk semua unit_type termasuk global/root).
          * Field tetap bisa diedit manual — BR-CODE-05: tidak menimpa kode yang sudah
          * diketik ulang oleh user, dan tidak dipanggil saat sedang mengedit baris existing.

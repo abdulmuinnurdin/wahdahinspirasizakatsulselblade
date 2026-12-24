@@ -16,7 +16,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
- * Program (.prd/feature/16-program-management.md §3.7) — menggantikan total skema lama
+ * Program (docs/prd/feature/16-program-management.md §3.7) — menggantikan total skema lama
  * (master data nama saja, `program_field_id` + `name`). Entitas baru ini kaya: terikat
  * Goals Tahunan, Klaster & Bidang independen, Unit Organisasi level manapun, dan beranak
  * Campaign -> SPP -> Approval.

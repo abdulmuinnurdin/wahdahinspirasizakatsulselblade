@@ -195,7 +195,7 @@ class CountryControllerTest extends TestCase
         $response->assertStatus(403);
     }
 
-    /** PRD 18 (.prd/feature/18-master-data-code-auto-generate.md) BR-CODE-04: root, sequential polos. */
+    /** PRD 18 (docs/prd/feature/18-master-data-code-auto-generate.md) BR-CODE-04: root, sequential polos. */
     public function test_next_code_endpoint_returns_sequential_code_without_prefix(): void
     {
         $user = $this->userWithPermissions(self::PERMISSIONS);

@@ -18,7 +18,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
-/** BR-ACT-10 / AC-ACT-06 (.prd/feature/09-audit-trail.md): old_values berisi nilai SEBELUM update. */
+/** BR-ACT-10 / AC-ACT-06 (docs/prd/feature/09-audit-trail.md): old_values berisi nilai SEBELUM update. */
 class AuditOldValuesTest extends TestCase
 {
     use RefreshDatabase;

@@ -12,7 +12,7 @@ use Illuminate\Support\Facades\Hash;
 use RuntimeException;
 use Tests\TestCase;
 
-/** Audit ubah profil sendiri (.prd/feature/09-audit-trail.md FR-ACT-05, §17.2 Profil). */
+/** Audit ubah profil sendiri (docs/prd/feature/09-audit-trail.md FR-ACT-05, §17.2 Profil). */
 class ProfileServiceTest extends TestCase
 {
     use RefreshDatabase;

@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /** Master Identifikasi/Jenis Penyaluran (.prd/feature/16-program-management.md §3.5). */
+    /** Master Identifikasi/Jenis Penyaluran (docs/prd/feature/16-program-management.md §3.5). */
     public function up(): void
     {
         Schema::create('distribution_types', function (Blueprint $table) {

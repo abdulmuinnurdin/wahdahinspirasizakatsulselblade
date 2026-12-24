@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Notification;
 use Tests\TestCase;
 
 /**
- * Audit rate limit (.prd/Fix/PRD-Login.md §11): POST /password/email mengirim email,
+ * Audit rate limit (docs/prd/Fix/PRD-Login.md §11): POST /password/email mengirim email,
  * wajib dibatasi limiter `password-reset` (config rate-limit.password_reset).
  */
 class ForgotPasswordControllerTest extends TestCase

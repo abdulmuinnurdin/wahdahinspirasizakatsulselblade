@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * Sertifikasi Amil (.prd/feature/05). Keputusan diskusPRD3.txt topik 2: expires_at
+     * Sertifikasi Amil (docs/prd/feature/05). Keputusan diskusPRD3.txt topik 2: expires_at
      * nullable (mendukung expiry reminder fitur 12), document_id nullable (lampiran scan,
      * reuse mekanisme dokumen fitur 04).
      */

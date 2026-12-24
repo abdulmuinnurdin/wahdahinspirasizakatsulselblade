@@ -6,7 +6,7 @@ use App\Support\ApiFormat;
 use Illuminate\Notifications\Messages\MailMessage;
 
 /**
- * BR-EXP-03: wajib queue. Dikirim ke Amil pemilik data (.prd/feature/12-expiry-reminder.md),
+ * BR-EXP-03: wajib queue. Dikirim ke Amil pemilik data (docs/prd/feature/12-expiry-reminder.md),
  * lewat mail dan in-app (PRD 21 Q5).
  */
 class ExpiryReminderNotification extends InAppNotification

@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * .prd/feature/09-audit-trail.md §25 D-09: halaman Audit Trail memakai rentang
+     * docs/prd/feature/09-audit-trail.md §25 D-09: halaman Audit Trail memakai rentang
      * tanggal default 7 hari dan selalu diurutkan terbaru dulu.
      */
     public function up(): void

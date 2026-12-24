@@ -17,7 +17,7 @@ use App\Models\UserAccess\UserAccess;
 use Illuminate\Http\Request;
 
 /**
- * Role assignment per user + Access Scope management (.prd/feature/03-master-access-rbac.md
+ * Role assignment per user + Access Scope management (docs/prd/feature/03-master-access-rbac.md
  * FR-RBAC-01, FR-ACC-01). CRUD User sendiri ada di UserController (menu "Access -> User") —
  * lookupUsers() di sini hanya untuk autocomplete di halaman "User Access".
  */

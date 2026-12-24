@@ -3,7 +3,7 @@
 namespace App\Http\Requests\Api;
 
 /**
- * Catat Transaksi Program (.prd/feature/22-penghimpunan-transaksi.md FR-PHM-06). Validasi
+ * Catat Transaksi Program (docs/prd/feature/22-penghimpunan-transaksi.md FR-PHM-06). Validasi
  * bentuk data di sini; aturan bisnis (scope unit, Campaign per hierarki BR-PHM-18, Jenis
  * Dana BR-PHM-19, rekening BR-PHM-04/22) dicek di DonationTransactionService.
  */

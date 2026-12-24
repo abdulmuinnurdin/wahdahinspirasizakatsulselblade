@@ -37,7 +37,7 @@ class RoleService
     /**
      * @param  array{search?: string|null, exclude_name?: string|null}  $filters
      *
-     * `exclude_name` dipakai dropdown Role di halaman amil.create (.prd/feature/17-amil-role-scope-access-create.md)
+     * `exclude_name` dipakai dropdown Role di halaman amil.create (docs/prd/feature/17-amil-role-scope-access-create.md)
      * untuk menyembunyikan role `super-admin` dari pilihan — TIDAK mengubah default GET /roles
      * untuk menu manajemen Role sendiri, karena filter ini hanya aktif kalau eksplisit dikirim.
      */

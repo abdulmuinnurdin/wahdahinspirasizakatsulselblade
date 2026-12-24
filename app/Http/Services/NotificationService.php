@@ -12,7 +12,7 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Route;
 
 /**
- * Membaca & menandai Notifikasi milik user sendiri (.prd/feature/21-notification-locale-web-android.md),
+ * Membaca & menandai Notifikasi milik user sendiri (docs/prd/feature/21-notification-locale-web-android.md),
  * dan merender payload Notifikasi (translation key + params, ADR-0002) jadi teks dalam
  * bahasa yang aktif saat ini.
  */

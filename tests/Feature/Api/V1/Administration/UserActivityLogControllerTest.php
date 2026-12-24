@@ -11,7 +11,7 @@ use Illuminate\Testing\TestResponse;
 use Tests\Concerns\GrantsFullAccess;
 use Tests\TestCase;
 
-/** GET /api/v1/user-activity-logs (.prd/issues/09-audit-trail/13-halaman-audit-dua-tab-dan-api.md). */
+/** GET /api/v1/user-activity-logs (docs/prd/issues/09-audit-trail/13-halaman-audit-dua-tab-dan-api.md). */
 class UserActivityLogControllerTest extends TestCase
 {
     use GrantsFullAccess, RefreshDatabase;

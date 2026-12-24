@@ -391,7 +391,7 @@ class ScenarioSeeder extends Seeder
         $this->requestLeave('program_gerai', $types['CUTI-TAHUNAN'], -1, 10, 12, 'Mendampingi orang tua');
 
         // Jam masuk/pulang sengaja tidak dibuat: jam absensi masih tersimpan UTC
-        // (.prd/issues/fix-jam-absensi-wita/01).
+        // (docs/prd/issues/fix-jam-absensi-wita/01).
         $this->at(-7);
         $this->actAs($this->users['admin']);
         $attendance = app(AttendanceService::class);

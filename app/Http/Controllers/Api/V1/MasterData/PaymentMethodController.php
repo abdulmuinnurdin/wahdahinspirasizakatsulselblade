@@ -11,7 +11,7 @@ use App\JsonApi\Serializers\PaymentMethodSerializer;
 use App\Models\PaymentMethod\PaymentMethod;
 use Illuminate\Http\Request;
 
-/** Master Metode Pembayaran (.prd/feature/22-penghimpunan-transaksi.md FR-PHM-01). Tanpa delete, hanya activate/deactivate (BR-PHM-03). */
+/** Master Metode Pembayaran (docs/prd/feature/22-penghimpunan-transaksi.md FR-PHM-01). Tanpa delete, hanya activate/deactivate (BR-PHM-03). */
 class PaymentMethodController extends Controller
 {
     public function index(Request $request, PaymentMethodService $service)

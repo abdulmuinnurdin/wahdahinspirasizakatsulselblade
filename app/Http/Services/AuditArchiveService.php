@@ -12,7 +12,7 @@ use RuntimeException;
 use Throwable;
 
 /**
- * Arsip log (.prd/feature/09-audit-trail.md FR-ACT-08, BR-ACT-13/14): memindahkan baris
+ * Arsip log (docs/prd/feature/09-audit-trail.md FR-ACT-08, BR-ACT-13/14): memindahkan baris
  * `audit_logs` dan `user_activity_logs` yang created_at-nya lebih tua dari
  * config('audit.retention_days') ke `{table}_completed`, config('audit.archive_chunk_size')
  * baris per batch.

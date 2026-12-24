@@ -6,7 +6,7 @@ use App\Exceptions\InvalidPushTokenException;
 use App\Exceptions\PushGatewayException;
 
 /**
- * Pengirim Push ke Perangkat Terdaftar (.prd/feature/21-notification-locale-web-android.md).
+ * Pengirim Push ke Perangkat Terdaftar (docs/prd/feature/21-notification-locale-web-android.md).
  * Implementasi: FcmPushGatewayService (FCM) atau NullPushGatewayService (lokal/test),
  * dipilih lewat config('notification.push.driver').
  */

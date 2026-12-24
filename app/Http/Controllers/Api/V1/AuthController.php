@@ -122,7 +122,7 @@ class AuthController extends Controller
     }
 
     /**
-     * OQ-LGN-04 (.prd/Fix/PRD-Login.md): cabut seluruh personal access token milik user,
+     * OQ-LGN-04 (docs/prd/Fix/PRD-Login.md): cabut seluruh personal access token milik user,
      * termasuk token yang dipakai request ini — untuk kasus device hilang/dicuri.
      */
     public function logoutAll(Request $request, AuthActivityRecorder $authActivityRecorder)

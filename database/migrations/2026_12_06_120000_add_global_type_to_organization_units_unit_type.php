@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * BR-ORG-12 (lihat .prd/feature/done/01-master-organization.md): tambah unit_type
+     * BR-ORG-12 (lihat docs/prd/feature/done/01-master-organization.md): tambah unit_type
      * `global` sebagai root opsional di atas `country` — merepresentasikan organisasi
      * pusat (misal "WIZ Pusat") yang menaungi beberapa country-level branch (misal
      * "WIZ Indonesia", "WIZ Saudi Arabia"). Memakai `Blueprint::enum()->change()` bawaan

@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /** Master jenis hubungan kerja (.prd/feature/08-employment.md). Tanpa delete, hanya activate/deactivate. */
+    /** Master jenis hubungan kerja (docs/prd/feature/08-employment.md). Tanpa delete, hanya activate/deactivate. */
     public function up(): void
     {
         Schema::create('employment_types', function (Blueprint $table) {

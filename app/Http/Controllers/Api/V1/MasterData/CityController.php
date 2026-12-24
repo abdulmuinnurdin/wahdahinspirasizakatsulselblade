@@ -46,7 +46,7 @@ class CityController extends Controller
         ));
     }
 
-    /** Saran kode berikutnya untuk form "Tambah" (.prd/feature/18-master-data-code-auto-generate.md). */
+    /** Saran kode berikutnya untuk form "Tambah" (docs/prd/feature/18-master-data-code-auto-generate.md). */
     public function nextCode(Request $request, CityService $service, CodeGeneratorService $codeGenerator)
     {
         $this->authorize('create', City::class);

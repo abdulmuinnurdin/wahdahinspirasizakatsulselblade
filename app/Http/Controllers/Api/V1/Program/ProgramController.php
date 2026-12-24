@@ -13,7 +13,7 @@ use App\Policies\Program\ProgramPolicy;
 use Illuminate\Http\Request;
 
 /**
- * Program (.prd/feature/16-program-management.md §3.7) — menggantikan total modul
+ * Program (docs/prd/feature/16-program-management.md §3.7) — menggantikan total modul
  * 'programs' lama (master data nama saja). Tanpa delete, status dikelola lewat update
  * biasa (draft/active/closed).
  */

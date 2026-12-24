@@ -45,7 +45,7 @@ class OrganizationUnitService
     ];
 
     /**
-     * PEND-ACC-01 (FR-AUTH-01, .prd/feature/03-master-access-rbac.md): hasil list WAJIB
+     * PEND-ACC-01 (FR-AUTH-01, docs/prd/feature/03-master-access-rbac.md): hasil list WAJIB
      * difilter ke accessibleUnitIds($user) milik user — single-resource (show/update/
      * activate/deactivate) sudah ditangani OrganizationUnitPolicy::canAccessUnit(), tapi
      * collection ini belum sebelum perbaikan ini.
@@ -73,7 +73,7 @@ class OrganizationUnitService
     }
 
     /**
-     * Saran kode berikutnya untuk form "Tambah" (.prd/feature/18-master-data-code-auto-generate.md
+     * Saran kode berikutnya untuk form "Tambah" (docs/prd/feature/18-master-data-code-auto-generate.md
      * BR-CODE-03: basis `parent_id` milik unit ini sendiri, bukan FK geografis — berlaku
      * untuk semua `unit_type` termasuk `global`/root). Null parent = root, sequential polos.
      */

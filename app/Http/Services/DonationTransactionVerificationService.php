@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Log;
 
 /**
- * Verifikasi Keuangan (.prd/feature/22-penghimpunan-transaksi.md FR-PHM-09, BR-PHM-25/29):
+ * Verifikasi Keuangan (docs/prd/feature/22-penghimpunan-transaksi.md FR-PHM-09, BR-PHM-25/29):
  * penanda terpisah dari status, diberikan pemegang `donation-transaction.verify` di unit
  * pemilik atau unit di atasnya, bukan oleh pencatatnya sendiri, tidak untuk transaksi
  * `cancelled`, dan tidak bisa dicabut. Baris transaksi di-lock (msd-laravel-row-locking)

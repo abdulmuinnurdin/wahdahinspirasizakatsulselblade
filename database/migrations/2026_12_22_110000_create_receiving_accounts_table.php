@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * Master Rekening Penerimaan (.prd/feature/22-penghimpunan-transaksi.md §4.2, FR-PHM-02):
+     * Master Rekening Penerimaan (docs/prd/feature/22-penghimpunan-transaksi.md §4.2, FR-PHM-02):
      * rekening bank / akun merchant milik satu Organization Unit. Tanpa delete (BR-PHM-03).
      */
     public function up(): void

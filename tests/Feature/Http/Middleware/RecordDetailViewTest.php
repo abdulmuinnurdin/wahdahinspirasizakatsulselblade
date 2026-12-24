@@ -24,7 +24,7 @@ use Tests\Concerns\CapturesLogChannels;
 use Tests\Concerns\GrantsFullAccess;
 use Tests\TestCase;
 
-/** .prd/feature/09-audit-trail.md §17.1 `record`, §25 D-05: buka detail Amil/Donatur/Mustahik. */
+/** docs/prd/feature/09-audit-trail.md §17.1 `record`, §25 D-05: buka detail Amil/Donatur/Mustahik. */
 class RecordDetailViewTest extends TestCase
 {
     use CapturesLogChannels, GrantsFullAccess, RefreshDatabase;

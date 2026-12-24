@@ -14,7 +14,7 @@ use Illuminate\Support\Carbon;
 use RuntimeException;
 use Tests\TestCase;
 
-/** FR-ACT-05 / §17.2 HR (.prd/feature/09-audit-trail.md): audit Attendance. */
+/** FR-ACT-05 / §17.2 HR (docs/prd/feature/09-audit-trail.md): audit Attendance. */
 class AttendanceAuditTest extends TestCase
 {
     use RefreshDatabase;

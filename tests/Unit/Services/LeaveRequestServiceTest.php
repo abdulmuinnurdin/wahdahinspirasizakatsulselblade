@@ -18,7 +18,7 @@ use Illuminate\Support\Facades\Notification;
 use Tests\Concerns\GrantsFullAccess;
 use Tests\TestCase;
 
-/** Notifikasi cuti (.prd/feature/21-notification-locale-web-android.md Q3, Q7). */
+/** Notifikasi cuti (docs/prd/feature/21-notification-locale-web-android.md Q3, Q7). */
 class LeaveRequestServiceTest extends TestCase
 {
     use GrantsFullAccess, RefreshDatabase;

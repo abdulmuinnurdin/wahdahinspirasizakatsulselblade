@@ -14,7 +14,7 @@ use Maatwebsite\Excel\Concerns\WithHeadings;
 use Maatwebsite\Excel\Concerns\WithMapping;
 
 /**
- * Export Excel list Pundi Sedekah / Kotak Amal (.prd/feature/22-penghimpunan-transaksi.md §15
+ * Export Excel list Pundi Sedekah / Kotak Amal (docs/prd/feature/22-penghimpunan-transaksi.md §15
  * CR-E-01), sesuai filter aktif. Query = ZiscoContainerService::filteredQuery() yang sama
  * dengan list (scope unit + Total Terhimpun).
  */

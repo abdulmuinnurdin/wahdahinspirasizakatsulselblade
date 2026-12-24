@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * Master Kategori Asnaf (.prd/feature/16-program-management.md §3.3).
+     * Master Kategori Asnaf (docs/prd/feature/16-program-management.md §3.3).
      * Diseed 8 asnaf lewat AsnafCategorySeeder, tapi tetap bisa dikelola admin (is_active).
      */
     public function up(): void

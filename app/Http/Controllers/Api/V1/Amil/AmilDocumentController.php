@@ -15,7 +15,7 @@ use App\Models\DocumentType\DocumentType;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
-/** Upload & kepemilikan dokumen Amil (.prd/feature/05 FR-AMIL-07/07a). */
+/** Upload & kepemilikan dokumen Amil (docs/prd/feature/05 FR-AMIL-07/07a). */
 class AmilDocumentController extends Controller
 {
     public function store(StoreAmilDocumentRequest $request, Amil $amil, AmilDocumentService $service)

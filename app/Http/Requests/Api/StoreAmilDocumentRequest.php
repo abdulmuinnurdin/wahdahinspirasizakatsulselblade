@@ -22,7 +22,7 @@ class StoreAmilDocumentRequest extends FormRequest
 
         return [
             'document' => ['required', 'file', 'mimes:'.implode(',', $category['mimes']), 'max:'.$category['max_kb']],
-            // FR-DOC-02 (.prd/feature/04): document_type nonaktif tidak boleh dipilih untuk upload baru.
+            // FR-DOC-02 (docs/prd/feature/04): document_type nonaktif tidak boleh dipilih untuk upload baru.
             'document_type_id' => [
                 'required', 'integer',
                 Rule::exists('document_types', 'id')->where('is_active', true),

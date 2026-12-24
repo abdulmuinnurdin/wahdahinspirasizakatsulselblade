@@ -1,4 +1,4 @@
-{{-- Filter + ringkasan total transaksi (.prd/feature/22-penghimpunan-transaksi.md FR-PHM-08). Lihat App\View\Components\Penghimpunan\TransactionFilters. --}}
+{{-- Filter + ringkasan total transaksi (docs/prd/feature/22-penghimpunan-transaksi.md FR-PHM-08). Lihat App\View\Components\Penghimpunan\TransactionFilters. --}}
 <div id="{{ $prefix }}-filters" data-fixed="{{ json_encode((object) $fixed) }}">
     <div class="row">
         @if ($shows('date_from'))

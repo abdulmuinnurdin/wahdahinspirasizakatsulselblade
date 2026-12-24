@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * Entitas file (.prd/feature/04-master-education-document.md). Kepemilikan oleh Amil
+     * Entitas file (docs/prd/feature/04-master-education-document.md). Kepemilikan oleh Amil
      * (amil_documents) dan mekanisme upload/validasi ditangani fitur 05 — migration ini
      * hanya skema dasar. `expires_at` nullable (BR-DOC-07, topik 8e diskusPRD3.txt) — hanya
      * relevan untuk document_type yang punya tanggal kadaluarsa (mis. KTP).

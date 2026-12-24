@@ -26,7 +26,7 @@ use Tests\Concerns\GrantsFullAccess;
 use Tests\TestCase;
 
 /**
- * Unduhan file privat (.prd/feature/09-audit-trail.md FR-ACT-04, §25 D-04, AC-ACT-12):
+ * Unduhan file privat (docs/prd/feature/09-audit-trail.md FR-ACT-04, §25 D-04, AC-ACT-12):
  * siapa mengunduh file milik siapa, dicatat sebelum file dikirim; gagal dicatat = ditolak.
  */
 class FileDownloadActivityTest extends TestCase

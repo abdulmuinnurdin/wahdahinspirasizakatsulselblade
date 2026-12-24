@@ -13,7 +13,7 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
 use LogicException;
 
 /**
- * Aktivitas user (.prd/feature/09-audit-trail.md §15.1). BR-ACT-02: append-only — update
+ * Aktivitas user (docs/prd/feature/09-audit-trail.md §15.1). BR-ACT-02: append-only — update
  * dan delete lewat model ditolak. Tulis baris baru hanya lewat
  * App\Http\Services\UserActivityLogger, jangan create() langsung.
  */

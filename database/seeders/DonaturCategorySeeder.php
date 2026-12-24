@@ -7,7 +7,7 @@ use Illuminate\Database\Seeder;
 
 class DonaturCategorySeeder extends Seeder
 {
-    /** .prd/feature/14-master-donatur.md §16.3 + §17 — kategori awal beserta fund_type. Idempotent. */
+    /** docs/prd/feature/14-master-donatur.md §16.3 + §17 — kategori awal beserta fund_type. Idempotent. */
     public function run(): void
     {
         foreach (DonaturCategory::SEEDED as $name => $fundType) {

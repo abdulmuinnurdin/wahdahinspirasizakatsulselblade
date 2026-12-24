@@ -5,7 +5,7 @@ namespace App\Contracts;
 use App\Exceptions\WhatsappGatewayException;
 
 /**
- * FR-WA-01 (.prd/feature/13-whatsapp-notification-infrastructure.md): kontrak pengiriman
+ * FR-WA-01 (docs/prd/feature/13-whatsapp-notification-infrastructure.md): kontrak pengiriman
  * pesan WhatsApp. Notification/Channel HANYA bergantung ke kontrak ini, supaya provider
  * (saat ini whatsapp-web.js self-hosted, BR-WA-01) bisa diganti tanpa mengubah
  * Notification class mana pun. Binding ada di AppServiceProvider::register().

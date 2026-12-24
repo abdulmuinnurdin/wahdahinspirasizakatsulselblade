@@ -11,7 +11,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Pagination\LengthAwarePaginator;
 
 /**
- * Listing + filter tab "Aktivitas User" di menu Audit Trail (.prd/feature/09-audit-trail.md
+ * Listing + filter tab "Aktivitas User" di menu Audit Trail (docs/prd/feature/09-audit-trail.md
  * FR-ACT-06/07). Read-only: tidak ada method tulis (BR-ACT-02, AC-ACT-10).
  */
 class UserActivityLogService

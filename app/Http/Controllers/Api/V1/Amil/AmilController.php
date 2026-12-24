@@ -12,7 +12,7 @@ use App\JsonApi\Serializers\AmilSerializer;
 use App\Models\Amil\Amil;
 use Illuminate\Http\Request;
 
-/** Profil Amil inti (.prd/feature/05-amil-profile-personal-data.md). */
+/** Profil Amil inti (docs/prd/feature/05-amil-profile-personal-data.md). */
 class AmilController extends Controller
 {
     public function index(Request $request, AmilService $service)
@@ -48,7 +48,7 @@ class AmilController extends Controller
         ));
     }
 
-    /** Saran kode untuk tombol "Generate" di amil.create (.prd/feature/18-master-data-code-auto-generate.md BR-CODE-06). */
+    /** Saran kode untuk tombol "Generate" di amil.create (docs/prd/feature/18-master-data-code-auto-generate.md BR-CODE-06). */
     public function nextCode(AmilService $service, CodeGeneratorService $codeGenerator)
     {
         $this->authorize('create', Amil::class);

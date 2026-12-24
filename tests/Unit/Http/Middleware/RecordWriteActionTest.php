@@ -14,7 +14,7 @@ use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Tests\TestCase;
 use Throwable;
 
-/** .prd/feature/09-audit-trail.md BR-ACT-07: pemetaan status/exception ke `result`. */
+/** docs/prd/feature/09-audit-trail.md BR-ACT-07: pemetaan status/exception ke `result`. */
 class RecordWriteActionTest extends TestCase
 {
     public static function statusProvider(): array

@@ -8,7 +8,7 @@ use App\Models\DonationTransaction\DonationTransaction;
 use Illuminate\Contracts\View\View;
 
 /**
- * Halaman Penghimpunan › Verifikasi Keuangan (.prd/feature/22-penghimpunan-transaksi.md
+ * Halaman Penghimpunan › Verifikasi Keuangan (docs/prd/feature/22-penghimpunan-transaksi.md
  * FR-PHM-09): transaksi Belum Diverifikasi dalam scope, centang massal → Verifikasi. Data
  * dan aksi lewat JSON:API /api/v1/donation-transactions(/verifications).
  */

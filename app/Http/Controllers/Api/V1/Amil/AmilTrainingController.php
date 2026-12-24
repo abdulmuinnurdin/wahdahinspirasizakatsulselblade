@@ -11,7 +11,7 @@ use App\JsonApi\Serializers\AmilTrainingSerializer;
 use App\Models\Amil\Amil;
 use App\Models\AmilTraining\AmilTraining;
 
-/** Nested di bawah Amil (.prd/feature/05). Otorisasi reuse AmilPolicy::update. */
+/** Nested di bawah Amil (docs/prd/feature/05). Otorisasi reuse AmilPolicy::update. */
 class AmilTrainingController extends Controller
 {
     public function store(StoreAmilTrainingRequest $request, Amil $amil, AmilTrainingService $service)

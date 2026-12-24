@@ -14,7 +14,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 
 /**
- * Halaman Penghimpunan › Zisco › Pundi Sedekah / Kotak Amal (.prd/feature/22-penghimpunan-transaksi.md
+ * Halaman Penghimpunan › Zisco › Pundi Sedekah / Kotak Amal (docs/prd/feature/22-penghimpunan-transaksi.md
  * FR-PHM-03/04). Satu controller dan view yang sama untuk kedua menu; jenisnya dari route default
  * `containerType`. Data dimuat lewat JSON:API; create/edit dicek ZiscoContainerPolicy di level halaman.
  */

@@ -16,7 +16,7 @@ use Tests\Concerns\GrantsFullAccess;
 use Tests\TestCase;
 
 /**
- * Halaman Administration -> Audit Trail (.prd/issues/09-audit-trail/01-scope-unit-audit.md,
+ * Halaman Administration -> Audit Trail (docs/prd/issues/09-audit-trail/01-scope-unit-audit.md,
  * 13-halaman-audit-dua-tab-dan-api.md).
  */
 class AuditLogControllerTest extends TestCase

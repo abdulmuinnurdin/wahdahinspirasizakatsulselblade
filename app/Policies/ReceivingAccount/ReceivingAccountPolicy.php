@@ -8,7 +8,7 @@ use App\Models\User;
 
 /**
  * Dua lapis (msd-laravel-authorization §4): permission umum DAN scoping unit pemilik
- * rekening (.prd/feature/22-penghimpunan-transaksi.md BR-PHM-01).
+ * rekening (docs/prd/feature/22-penghimpunan-transaksi.md BR-PHM-01).
  */
 class ReceivingAccountPolicy
 {

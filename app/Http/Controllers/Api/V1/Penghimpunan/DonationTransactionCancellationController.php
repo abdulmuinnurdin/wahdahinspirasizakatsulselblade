@@ -14,7 +14,7 @@ use App\Models\DonationTransaction\DonationTransactionCancellation;
 use Illuminate\Http\Request;
 
 /**
- * Pengajuan Batal & keputusannya (.prd/feature/22-penghimpunan-transaksi.md BR-PHM-26/27,
+ * Pengajuan Batal & keputusannya (docs/prd/feature/22-penghimpunan-transaksi.md BR-PHM-26/27,
  * FR-PHM-09/11). Pengajuan tidak bisa diedit/dihapus; keputusan lewat endpoint aksi
  * (row-locked di service). Transaksinya sendiri tidak pernah dihapus (ADR 0003).
  */

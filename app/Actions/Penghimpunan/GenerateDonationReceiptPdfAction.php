@@ -9,7 +9,7 @@ use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Support\Facades\Storage;
 
 /**
- * Kwitansi PDF satu Transaksi Penghimpunan (.prd/feature/22-penghimpunan-transaksi.md §15 CR-C-01..09).
+ * Kwitansi PDF satu Transaksi Penghimpunan (docs/prd/feature/22-penghimpunan-transaksi.md §15 CR-C-01..09).
  *
  * On-demand, tidak disimpan ke disk: transaksi tidak pernah diedit (ADR 0003), jadi PDF yang
  * dibuat ulang selalu sama isinya. Nomor kwitansi = nomor transaksi (Q32), tidak ada penomoran

@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /** Pelatihan yang diikuti Amil (.prd/feature/05). Sama pola dengan amil_certifications. */
+    /** Pelatihan yang diikuti Amil (docs/prd/feature/05). Sama pola dengan amil_certifications. */
     public function up(): void
     {
         Schema::create('amil_trainings', function (Blueprint $table) {

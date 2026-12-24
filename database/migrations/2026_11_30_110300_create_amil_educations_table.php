@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /** Riwayat pendidikan Amil (.prd/feature/05), diklasifikasi education_levels (fitur 04). */
+    /** Riwayat pendidikan Amil (docs/prd/feature/05), diklasifikasi education_levels (fitur 04). */
     public function up(): void
     {
         Schema::create('amil_educations', function (Blueprint $table) {

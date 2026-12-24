@@ -18,7 +18,7 @@ use Illuminate\Support\Facades\Log;
 use Spatie\Permission\Models\Permission;
 
 /**
- * Scan harian 4 sumber tanggal kadaluarsa (.prd/feature/12-expiry-reminder.md FR-EXP-01/02).
+ * Scan harian 4 sumber tanggal kadaluarsa (docs/prd/feature/12-expiry-reminder.md FR-EXP-01/02).
  * BR-EXP-01: H-30 saja. BR-EXP-04: idempotent via expiry_reminder_logs (unique source).
  *
  * ASUMSI belum dikonfirmasi user (OQ-EXP-02): penerima digest admin HR = seluruh user

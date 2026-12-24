@@ -14,4 +14,4 @@ When a skill mentions a role (e.g. "apply the AFK-ready triage label"), use the 
 
 Edit the "Label in our tracker" column to match whatever vocabulary you actually use.
 
-Our tracker is local markdown in `.prd/` (see `issue-tracker.md`): apply a label by writing it on the ticket's `Status:` line, e.g. `Status: ready-for-agent`. A finished ticket gets `Status: done`.
+Our tracker is local markdown in `docs/prd/` (see `issue-tracker.md`): apply a label by writing it on the ticket's `Status:` line, e.g. `Status: ready-for-agent`. A finished ticket gets `Status: done`.

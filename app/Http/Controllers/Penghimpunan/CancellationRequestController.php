@@ -7,7 +7,7 @@ use App\Models\DonationTransaction\DonationTransaction;
 use Illuminate\Contracts\View\View;
 
 /**
- * Halaman Penghimpunan › Pengajuan Batal (.prd/feature/22-penghimpunan-transaksi.md FR-PHM-09):
+ * Halaman Penghimpunan › Pengajuan Batal (docs/prd/feature/22-penghimpunan-transaksi.md FR-PHM-09):
  * antrean pengajuan terbuka untuk pemegang `donation-transaction.cancel-decide`. Data dan
  * keputusan lewat JSON:API /api/v1/donation-transaction-cancellations.
  */

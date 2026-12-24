@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * Pengajuan cuti Amil (.prd/feature/10-leave-management.md §3). BR-LEAVE-01: status
+     * Pengajuan cuti Amil (docs/prd/feature/10-leave-management.md §3). BR-LEAVE-01: status
      * awal selalu 'pending'. BR-LEAVE-05: record yang sudah diproses tidak dihapus.
      */
     public function up(): void

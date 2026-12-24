@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\URL;
 use PragmaRX\Google2FA\Google2FA;
 use Tests\TestCase;
 
-/** .prd/feature/09-audit-trail.md FR-ACT-02, §17.1 `auth`, BR-ACT-03/05, AC-ACT-01/02 (web). */
+/** docs/prd/feature/09-audit-trail.md FR-ACT-02, §17.1 `auth`, BR-ACT-03/05, AC-ACT-01/02 (web). */
 class AuthActivityWebTest extends TestCase
 {
     use RefreshDatabase;

@@ -5,7 +5,7 @@ namespace App\Notifications;
 use App\Models\PickupSchedule\PickupSchedule;
 
 /**
- * Petugas ditugaskan ke Jadwal Penjemputan (.prd/feature/22-penghimpunan-transaksi.md
+ * Petugas ditugaskan ke Jadwal Penjemputan (docs/prd/feature/22-penghimpunan-transaksi.md
  * FR-PHM-10): bagi tugas, ganti petugas, jadwal manual, atau otomatis dari Petugas Langganan.
  * Penerima = user milik Amil petugas. Data disalin saat dibuat, bukan model; teks disimpan
  * sebagai translation key (ADR 0002). Pelaku tidak menerima Notifikasi dari aksinya sendiri

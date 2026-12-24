@@ -38,7 +38,7 @@
 
 ### Issue tracker
 
-Spec dan ticket berupa file markdown lokal di `.prd/` (privat, di-gitignore), bukan GitHub Issues. See `docs/agents/issue-tracker.md`.
+Spec dan ticket berupa file markdown lokal di `docs/prd/` (privat, di-gitignore), bukan GitHub Issues. See `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 

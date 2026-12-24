@@ -3,7 +3,7 @@
 namespace App\Contracts;
 
 /**
- * Penanda model master data global (.prd/feature/09-audit-trail.md BR-ACT-16): datanya
+ * Penanda model master data global (docs/prd/feature/09-audit-trail.md BR-ACT-16): datanya
  * dipakai semua unit, jadi log perubahannya tidak dimiliki unit Pelaku.
  *
  * AuditOwnerUnitResolver tidak jatuh ke assignment aktif Pelaku untuk model ini, sehingga

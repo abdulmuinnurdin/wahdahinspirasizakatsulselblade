@@ -268,7 +268,7 @@
             }
 
             /**
-             * Saran kode otomatis saat pilihan parent berubah (.prd/feature/18-master-data-code-auto-generate.md
+             * Saran kode otomatis saat pilihan parent berubah (docs/prd/feature/18-master-data-code-auto-generate.md
              * BR-CODE-03: `{parent.code}-{seq}`). Field tetap bisa diedit manual — BR-CODE-05:
              * tidak menimpa kode yang sudah diketik ulang oleh user, dan tidak dipanggil saat
              * sedang mengedit baris existing (lihat binding 'change' di bawah).

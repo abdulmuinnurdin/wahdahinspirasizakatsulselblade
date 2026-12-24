@@ -26,7 +26,7 @@ use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
 
 /**
- * Unit Pemilik Log (.prd/feature/09-audit-trail.md BR-ACT-15, FR-ACT-09): unit Data Terkait
+ * Unit Pemilik Log (docs/prd/feature/09-audit-trail.md BR-ACT-15, FR-ACT-09): unit Data Terkait
  * SAAT kejadian, atau unit assignment aktif Pelaku bila Data Terkait tidak punya unit.
  * Hasilnya disimpan sebagai snapshot di `audit_logs.organization_unit_id` dan tidak pernah
  * dihitung ulang, jadi log tidak ikut pindah bila datanya pindah unit.

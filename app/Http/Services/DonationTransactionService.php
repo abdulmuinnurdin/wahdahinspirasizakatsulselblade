@@ -26,7 +26,7 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\ValidationException;
 
 /**
- * Transaksi Penghimpunan (.prd/feature/22-penghimpunan-transaksi.md §4.5, BR-PHM-01/02/17–24/29–31).
+ * Transaksi Penghimpunan (docs/prd/feature/22-penghimpunan-transaksi.md §4.5, BR-PHM-01/02/17–24/29–31).
  * Tidak ada update/delete (ADR 0003).
  */
 class DonationTransactionService
@@ -249,7 +249,7 @@ class DonationTransactionService
     }
 
     /**
-     * Syarat cetak kwitansi (.prd/feature/22-penghimpunan-transaksi.md §15 CR-C-02): `success` dan
+     * Syarat cetak kwitansi (docs/prd/feature/22-penghimpunan-transaksi.md §15 CR-C-02): `success` dan
      * `cancel_requested` boleh, terverifikasi atau belum; `cancelled` ditolak 409. Tidak perlu lock:
      * cetak tidak mengubah data, dan status yang berubah sesudahnya tidak membuat kwitansi salah isi.
      */

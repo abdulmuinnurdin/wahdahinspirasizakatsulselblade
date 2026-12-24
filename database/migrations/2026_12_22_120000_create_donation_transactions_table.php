@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * Transaksi Penghimpunan (.prd/feature/22-penghimpunan-transaksi.md §4.5/§4.6, kontrak
+     * Transaksi Penghimpunan (docs/prd/feature/22-penghimpunan-transaksi.md §4.5/§4.6, kontrak
      * PRD 16 §2.3). Tidak ada soft delete dan tidak pernah di-update selain status/verifikasi
      * (ADR 0003). Kolom Zisco (zisco_container_id, pickup_schedule_id) ditambah migration
      * Zisco (ticket 08/10).

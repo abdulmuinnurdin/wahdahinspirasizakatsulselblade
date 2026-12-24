@@ -36,7 +36,7 @@ class UserService
     ) {}
 
     /**
-     * Listing di-scope ke Organization Unit milik $viewer (.prd/feature/19 BR-SCP-02/03/04).
+     * Listing di-scope ke Organization Unit milik $viewer (docs/prd/feature/19 BR-SCP-02/03/04).
      *
      * @param  array{search?: string|null}  $filters
      */
@@ -138,7 +138,7 @@ class UserService
     }
 
     /**
-     * Soft delete (.prd/feature/09-audit-trail.md §25 D-03, ADR 0001): baris user tetap ada
+     * Soft delete (docs/prd/feature/09-audit-trail.md §25 D-03, ADR 0001): baris user tetap ada
      * supaya Audit Trail tetap menunjuk ke Pelaku/Subjek yang jelas. Token Sanctum dan session
      * database ikut dicabut, dan `user.deleted` dicatat, semuanya dalam satu transaction.
      * Tidak ada restore.

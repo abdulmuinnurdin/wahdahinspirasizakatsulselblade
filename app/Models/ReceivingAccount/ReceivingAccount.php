@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-/** Rekening Penerimaan (GLOSSARY.md, .prd/feature/22-penghimpunan-transaksi.md §4.2). */
+/** Rekening Penerimaan (GLOSSARY.md, docs/prd/feature/22-penghimpunan-transaksi.md §4.2). */
 #[Fillable(['payment_method_id', 'account_number', 'account_name', 'organization_unit_id', 'is_active'])]
 class ReceivingAccount extends Model
 {

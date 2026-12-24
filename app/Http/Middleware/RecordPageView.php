@@ -15,7 +15,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Throwable;
 
 /**
- * Akses menu (.prd/feature/09-audit-trail.md FR-ACT-03, BR-ACT-06): satu baris `page.viewed`
+ * Akses menu (docs/prd/feature/09-audit-trail.md FR-ACT-03, BR-ACT-06): satu baris `page.viewed`
  * per kunjungan halaman HTML web ber-auth. Dicatat di terminate(), setelah response terkirim
  * dan di luar transaction apa pun, sehingga tidak bisa menggagalkan halaman (BR-ACT-03).
  *

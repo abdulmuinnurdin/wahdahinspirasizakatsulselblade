@@ -21,7 +21,7 @@ use Tests\Concerns\BuildsRegionalScope;
 use Tests\TestCase;
 
 /**
- * Pengajuan Batal & keputusan Keuangan (.prd/feature/22-penghimpunan-transaksi.md
+ * Pengajuan Batal & keputusan Keuangan (docs/prd/feature/22-penghimpunan-transaksi.md
  * BR-PHM-26/27/29, FR-PHM-09/10, §12 bagian Pengajuan Batal dan Notifikasi).
  */
 class DonationTransactionCancellationControllerTest extends TestCase

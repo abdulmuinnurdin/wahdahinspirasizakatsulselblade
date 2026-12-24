@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * Audit Trail (.prd/feature/09-audit-trail.md). APPEND-ONLY — tidak ada
+     * Audit Trail (docs/prd/feature/09-audit-trail.md). APPEND-ONLY — tidak ada
      * update/delete dari aplikasi (BR-AUD-01/02), karenanya TIDAK ADA kolom updated_at.
      * `trace_id` memakai penamaan yang sama dengan App\Support\TraceId (dipakai konsisten
      * di seluruh codebase ini) — secara konsep sama dengan "request_id" di skill

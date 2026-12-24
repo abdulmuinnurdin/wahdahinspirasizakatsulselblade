@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * Kategori milik Donatur (.prd/feature/14-master-donatur.md §16.3), many-to-many.
+     * Kategori milik Donatur (docs/prd/feature/14-master-donatur.md §16.3), many-to-many.
      * Primary key komposit = satu kategori hanya sekali per Donatur (BR-DNT-18); auto-add
      * dari transaksi memakai insertOrIgnore di atas key ini (BR-DNT-20).
      * restrictOnDelete pada kategori: master tidak punya hard-delete (BR-DNT-15).

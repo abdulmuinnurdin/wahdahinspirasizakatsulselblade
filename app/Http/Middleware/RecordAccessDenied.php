@@ -15,7 +15,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Throwable;
 
 /**
- * `access.denied` (.prd/feature/09-audit-trail.md §17.1 `security`, AC-ACT-11): 403 pada
+ * `access.denied` (docs/prd/feature/09-audit-trail.md §17.1 `security`, AC-ACT-11): 403 pada
  * halaman atau request baca (GET/HEAD) oleh user login, web maupun API.
  *
  * Middleware global dengan terminate(), bukan hook exception: melihat status akhir response,

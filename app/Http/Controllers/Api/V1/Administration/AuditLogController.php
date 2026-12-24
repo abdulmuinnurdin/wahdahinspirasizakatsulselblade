@@ -9,7 +9,7 @@ use App\JsonApi\JsonApi;
 use App\JsonApi\Serializers\AuditLogSerializer;
 
 /**
- * FR-AUD-03/04 (.prd/feature/09-audit-trail.md): read-only, tidak ada store/update/destroy.
+ * FR-AUD-03/04 (docs/prd/feature/09-audit-trail.md): read-only, tidak ada store/update/destroy.
  * Permission dan semua filter (400 jika tidak valid, §25 D-15) dicek di ListAuditLogsRequest.
  */
 class AuditLogController extends Controller

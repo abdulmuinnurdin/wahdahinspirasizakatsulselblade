@@ -12,7 +12,7 @@ use App\JsonApi\Serializers\EducationLevelSerializer;
 use App\Models\EducationLevel\EducationLevel;
 use Illuminate\Http\Request;
 
-/** Master tingkat pendidikan (.prd/feature/04-master-education-document.md). Tanpa delete, hanya activate/deactivate. */
+/** Master tingkat pendidikan (docs/prd/feature/04-master-education-document.md). Tanpa delete, hanya activate/deactivate. */
 class EducationLevelController extends Controller
 {
     public function index(Request $request, EducationLevelService $service)
@@ -45,7 +45,7 @@ class EducationLevelController extends Controller
         ));
     }
 
-    /** Saran kode berikutnya untuk form "Tambah" (.prd/feature/18-master-data-code-auto-generate.md). */
+    /** Saran kode berikutnya untuk form "Tambah" (docs/prd/feature/18-master-data-code-auto-generate.md). */
     public function nextCode(EducationLevelService $service, CodeGeneratorService $codeGenerator)
     {
         $this->authorize('create', EducationLevel::class);

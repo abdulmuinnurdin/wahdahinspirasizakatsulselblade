@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Support\Facades\DB;
 
 /**
- * OQ-LGN-03 (.prd/Fix/PRD-Login.md): User kini implements MustVerifyEmail dan route
+ * OQ-LGN-03 (docs/prd/Fix/PRD-Login.md): User kini implements MustVerifyEmail dan route
  * portal memakai middleware `verified`. Akun yang sudah ada sebelum aturan ini dibuat
  * oleh admin (bukan self-register) dan sudah dipakai di produksi — tanpa backfill,
  * SEMUA user lama langsung terkunci di halaman verification.notice.

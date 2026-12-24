@@ -10,7 +10,7 @@ use Tests\Concerns\BuildsPenghimpunanScenario;
 use Tests\Concerns\BuildsRegionalScope;
 use Tests\TestCase;
 
-/** Halaman Pengajuan Batal dan blok aksinya di Detail transaksi (.prd/feature/22-penghimpunan-transaksi.md FR-PHM-09). */
+/** Halaman Pengajuan Batal dan blok aksinya di Detail transaksi (docs/prd/feature/22-penghimpunan-transaksi.md FR-PHM-09). */
 class CancellationRequestPagesTest extends TestCase
 {
     use BuildsPenghimpunanScenario, BuildsRegionalScope, RefreshDatabase;

@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * Kolom Transaksi Zisco (.prd/feature/22-penghimpunan-transaksi.md §4.5, BR-PHM-14/16/28):
+     * Kolom Transaksi Zisco (docs/prd/feature/22-penghimpunan-transaksi.md §4.5, BR-PHM-14/16/28):
      * Pundi/Kotak sumber dan jadwal penjemputannya. Hanya diisi untuk `source = zisco`.
      * `pickup_schedule_id` sengaja tidak unique: transaksi koreksi (BR-PHM-28) memakai jadwal
      * yang sama. Kolom nullable baru tanpa default, aman untuk tabel yang sudah berisi.

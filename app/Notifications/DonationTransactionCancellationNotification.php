@@ -8,7 +8,7 @@ use App\Support\ApiFormat;
 use InvalidArgumentException;
 
 /**
- * Notifikasi Pengajuan Batal (.prd/feature/22-penghimpunan-transaksi.md FR-PHM-10):
+ * Notifikasi Pengajuan Batal (docs/prd/feature/22-penghimpunan-transaksi.md FR-PHM-10):
  * - requested → pemegang `donation-transaction.cancel-decide` di unit pemilik + ancestor
  * - approved / rejected → pengaju (`requested_by`)
  * Pelaku tidak menerima Notifikasi aksinya sendiri (dicek InAppNotification::via()).

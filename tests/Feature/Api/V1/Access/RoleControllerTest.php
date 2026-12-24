@@ -173,7 +173,7 @@ class RoleControllerTest extends TestCase
         $this->assertDatabaseHas('roles', ['id' => $role->id]);
     }
 
-    /** PRD 17 (.prd/feature/17-amil-role-scope-access-create.md) — dipakai dropdown amil.create. */
+    /** PRD 17 (docs/prd/feature/17-amil-role-scope-access-create.md) — dipakai dropdown amil.create. */
     public function test_roles_list_can_exclude_a_role_by_name(): void
     {
         $user = $this->userWithPermissions(self::PERMISSIONS);

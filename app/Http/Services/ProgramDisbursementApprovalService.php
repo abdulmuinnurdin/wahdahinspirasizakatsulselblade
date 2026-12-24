@@ -16,7 +16,7 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
 
 /**
- * Alur approval SPP berjenjang (.prd/feature/16-program-management.md BR-PRG-07..11).
+ * Alur approval SPP berjenjang (docs/prd/feature/16-program-management.md BR-PRG-07..11).
  *
  * - Tier = unit pengaju lalu ancestor-nya ke atas (closure table, urut `depth`),
  *   `tier_order` = depth + 1. Selalu naik sampai root (default OQ-PRG-03).

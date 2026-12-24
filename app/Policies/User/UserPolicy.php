@@ -8,7 +8,7 @@ use App\Models\User;
 /**
  * Manajemen User (menu "Access -> User"). Dua lapis (msd-laravel-authorization §4):
  * permission umum DAN target user harus dalam scope Organization Unit viewer
- * (.prd/feature/19-scope-cascade-filtering-amil-user-backlog.md BR-SCP-02/05) — target
+ * (docs/prd/feature/19-scope-cascade-filtering-amil-user-backlog.md BR-SCP-02/05) — target
  * di luar scope (termasuk user tanpa UserAccess bagi viewer non-ALL) -> 403.
  * Guard dipaksa 'web' (msd-laravel-authorization §1).
  */

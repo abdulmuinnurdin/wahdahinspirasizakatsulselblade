@@ -21,7 +21,7 @@ use Tests\Concerns\GrantsFullAccess;
 use Tests\TestCase;
 
 /**
- * .prd/feature/22-penghimpunan-transaksi.md FR-PHM-05 (tanpa catat hasil), §4.4,
+ * docs/prd/feature/22-penghimpunan-transaksi.md FR-PHM-05 (tanpa catat hasil), §4.4,
  * BR-PHM-07/09/11/12/13, notifikasi penugasan FR-PHM-10, FR-PHM-12.
  */
 class PickupScheduleControllerTest extends TestCase

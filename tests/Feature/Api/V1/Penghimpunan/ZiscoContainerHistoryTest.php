@@ -14,7 +14,7 @@ use Tests\Concerns\BuildsRegionalScope;
 use Tests\TestCase;
 
 /**
- * Detail/History Pundi Sedekah & Kotak Amal (.prd/feature/22-penghimpunan-transaksi.md
+ * Detail/History Pundi Sedekah & Kotak Amal (docs/prd/feature/22-penghimpunan-transaksi.md
  * FR-PHM-03/04/11 no. 3): total terhimpun, riwayat jadwal semua status, dan History Android.
  */
 class ZiscoContainerHistoryTest extends TestCase

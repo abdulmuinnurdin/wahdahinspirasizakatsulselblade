@@ -12,7 +12,7 @@ use App\JsonApi\Serializers\LeaveTypeSerializer;
 use App\Models\LeaveType\LeaveType;
 use Illuminate\Http\Request;
 
-/** Master jenis cuti (.prd/feature/10-leave-management.md FR-LEAVE-04). Tanpa delete, hanya activate/deactivate. */
+/** Master jenis cuti (docs/prd/feature/10-leave-management.md FR-LEAVE-04). Tanpa delete, hanya activate/deactivate. */
 class LeaveTypeController extends Controller
 {
     public function index(Request $request, LeaveTypeService $service)
@@ -45,7 +45,7 @@ class LeaveTypeController extends Controller
         ));
     }
 
-    /** Saran kode berikutnya untuk form "Tambah" (.prd/feature/18-master-data-code-auto-generate.md). */
+    /** Saran kode berikutnya untuk form "Tambah" (docs/prd/feature/18-master-data-code-auto-generate.md). */
     public function nextCode(LeaveTypeService $service, CodeGeneratorService $codeGenerator)
     {
         $this->authorize('create', LeaveType::class);

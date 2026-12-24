@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * Penempatan/amanah Amil (.prd/feature/07-assignment-context-switching.md). BR-ASG-01:
+     * Penempatan/amanah Amil (docs/prd/feature/07-assignment-context-switching.md). BR-ASG-01:
      * satu amil boleh punya banyak assignment aktif sekaligus. `amil_employment_id`
      * SENGAJA BELUM ADA di migration ini — fitur 08 (Employment) belum dibangun, akan
      * ditambahkan via migration ALTER TABLE terpisah begitu fitur 08 selesai (OQ-ASG-04

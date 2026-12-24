@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-/** Pengajuan Batal (GLOSSARY.md, .prd/feature/22-penghimpunan-transaksi.md §4.6). */
+/** Pengajuan Batal (GLOSSARY.md, docs/prd/feature/22-penghimpunan-transaksi.md §4.6). */
 #[Fillable([
     'donation_transaction_id', 'requested_by', 'reason', 'requested_at',
     'decision', 'decided_by', 'decision_note', 'decided_at',

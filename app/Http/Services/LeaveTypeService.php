@@ -8,7 +8,7 @@ use App\Support\TraceId;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Log;
 
-/** CRUD master jenis cuti (.prd/feature/10-leave-management.md FR-LEAVE-04). */
+/** CRUD master jenis cuti (docs/prd/feature/10-leave-management.md FR-LEAVE-04). */
 class LeaveTypeService
 {
     use AuditsMasterDataChanges;
@@ -48,7 +48,7 @@ class LeaveTypeService
         return $leaveType;
     }
 
-    /** Saran kode berikutnya untuk form "Tambah" (.prd/feature/18-master-data-code-auto-generate.md BR-CODE-04 — flat, sequential polos). */
+    /** Saran kode berikutnya untuk form "Tambah" (docs/prd/feature/18-master-data-code-auto-generate.md BR-CODE-04 — flat, sequential polos). */
     public function suggestCode(CodeGeneratorService $codeGenerator): string
     {
         return $codeGenerator->nextSequential(LeaveType::class);

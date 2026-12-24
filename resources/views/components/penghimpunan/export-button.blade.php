@@ -1,5 +1,5 @@
 @props(['id', 'route', 'model', 'size' => 'btn-sm'])
-{{-- Tombol Export Excel Penghimpunan (.prd/feature/22-penghimpunan-transaksi.md §15 CR-E-01..05). Tampil hanya untuk pemegang ability `export` pada $model. Pasang di JS: `PenghimpunanExport.bind('{id}', function () { return '&filter[..]=..'; });` --}}
+{{-- Tombol Export Excel Penghimpunan (docs/prd/feature/22-penghimpunan-transaksi.md §15 CR-E-01..05). Tampil hanya untuk pemegang ability `export` pada $model. Pasang di JS: `PenghimpunanExport.bind('{id}', function () { return '&filter[..]=..'; });` --}}
 @can('export', $model)
 <button type="button" {{ $attributes->merge(['class' => trim('btn '.$size.' btn-success')]) }} id="{{ $id }}" data-url="{{ route($route) }}"><i class="fa fa-file-excel-o m-r-5"></i>{{ __('penghimpunan.exports.button_label') }}</button>
 @endcan

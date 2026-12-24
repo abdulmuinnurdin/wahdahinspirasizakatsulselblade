@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * Master Pekerjaan Donatur (.prd/feature/14-master-donatur.md §3.1b, OQ-DNT-11).
+     * Master Pekerjaan Donatur (docs/prd/feature/14-master-donatur.md §3.1b, OQ-DNT-11).
      * `is_entrepreneur` dipakai BR-DNT-09 untuk mewajibkan `business_field_id` di form Donatur.
      */
     public function up(): void

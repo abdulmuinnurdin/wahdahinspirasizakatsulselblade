@@ -1,5 +1,5 @@
 {{--
-    Blok aksi Pengajuan Batal di Detail transaksi (.prd/feature/22-penghimpunan-transaksi.md
+    Blok aksi Pengajuan Batal di Detail transaksi (docs/prd/feature/22-penghimpunan-transaksi.md
     BR-PHM-26/27). Partial terpisah: merender dari event `donation-transaction:loaded` yang
     dipicu halaman Detail, dan memicu `donation-transaction:reload` setelah aksi sukses.
     Transaksi tidak dihapus (ADR 0003); hanya statusnya yang berubah.

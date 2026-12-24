@@ -7,7 +7,7 @@ use Illuminate\Database\Seeder;
 
 class AsnafCategorySeeder extends Seeder
 {
-    /** .prd/feature/16-program-management.md §3.3 — 8 asnaf. firstOrCreate supaya idempotent. */
+    /** docs/prd/feature/16-program-management.md §3.3 — 8 asnaf. firstOrCreate supaya idempotent. */
     public function run(): void
     {
         $names = [

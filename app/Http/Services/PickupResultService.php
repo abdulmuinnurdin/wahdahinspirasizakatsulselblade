@@ -16,7 +16,7 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\ValidationException;
 
 /**
- * Catat hasil Penjemputan (.prd/feature/22-penghimpunan-transaksi.md FR-PHM-05, BR-PHM-10/14/15/16):
+ * Catat hasil Penjemputan (docs/prd/feature/22-penghimpunan-transaksi.md FR-PHM-05, BR-PHM-10/14/15/16):
  * (1) nominal > 0 → jadwal `completed` + satu Transaksi Zisco, (2) Rp0 → `completed` tanpa
  * transaksi, (3) gagal dijemput → `postponed` + jadwal `manual` baru dengan petugas yang sama.
  * Jadwal otomatis berikutnya untuk (1)/(2) = tanggal penjemputan + periode (BR-PHM-10).

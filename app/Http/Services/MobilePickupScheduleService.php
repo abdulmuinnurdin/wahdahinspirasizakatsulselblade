@@ -10,7 +10,7 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
 
 /**
- * Kebutuhan khusus aplikasi Android Petugas Penjemputan (.prd/feature/22-penghimpunan-transaksi.md
+ * Kebutuhan khusus aplikasi Android Petugas Penjemputan (docs/prd/feature/22-penghimpunan-transaksi.md
  * FR-PHM-11 butir 1–3) yang belum dipenuhi PickupScheduleService: "Jadwal saya" (jadwal yang
  * petugasnya Amil milik user, tanpa scope unit selain penugasan, BR-PHM-13), ringkasan jumlah,
  * dan detail jadwal dengan lokasi + History ringkas Pundi/Kotak. Catat hasil/tunda tetap lewat

@@ -17,7 +17,7 @@ use Illuminate\Support\Facades\Notification;
 use Spatie\Permission\Models\Permission;
 
 /**
- * Pengajuan Batal & keputusan Keuangan (.prd/feature/22-penghimpunan-transaksi.md §4.6,
+ * Pengajuan Batal & keputusan Keuangan (docs/prd/feature/22-penghimpunan-transaksi.md §4.6,
  * BR-PHM-26/27/29, FR-PHM-09/10). Transaksi tidak pernah dihapus (ADR 0003): yang berubah
  * hanya `status`, riwayat pengajuan tersimpan di `donation_transaction_cancellations`.
  *

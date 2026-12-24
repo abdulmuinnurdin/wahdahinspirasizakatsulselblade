@@ -2,7 +2,7 @@
 
 namespace App\Http\Requests\Api;
 
-/** Pengajuan Batal (.prd/feature/22-penghimpunan-transaksi.md BR-PHM-26): alasan wajib. */
+/** Pengajuan Batal (docs/prd/feature/22-penghimpunan-transaksi.md BR-PHM-26): alasan wajib. */
 class StoreDonationTransactionCancellationRequest extends JsonApiFormRequest
 {
     protected function type(): string

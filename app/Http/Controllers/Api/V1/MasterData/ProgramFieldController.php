@@ -12,7 +12,7 @@ use App\Models\ProgramField\ProgramField;
 use Illuminate\Http\Request;
 
 /**
- * Master Bidang Program (.prd/feature/16-program-management.md §2.2) — independen
+ * Master Bidang Program (docs/prd/feature/16-program-management.md §2.2) — independen
  * terhadap Klaster Program (dikonfirmasi), tanpa relasi/include ke program-clusters lagi.
  * Tanpa delete, hanya activate/deactivate.
  */

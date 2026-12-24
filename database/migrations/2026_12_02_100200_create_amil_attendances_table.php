@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * Catatan kehadiran harian (.prd/feature/11-attendance.md §3), tertaut ke
+     * Catatan kehadiran harian (docs/prd/feature/11-attendance.md §3), tertaut ke
      * amil_assignments (bukan langsung amil) karena satu amil bisa punya >1 assignment
      * aktif. BR-ATT-04: maksimal 1 record per assignment per tanggal.
      */

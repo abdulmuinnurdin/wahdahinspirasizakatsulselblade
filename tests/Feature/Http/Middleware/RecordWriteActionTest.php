@@ -19,7 +19,7 @@ use Tests\Concerns\CapturesLogChannels;
 use Tests\Concerns\GrantsFullAccess;
 use Tests\TestCase;
 
-/** .prd/feature/09-audit-trail.md FR-ACT-04, BR-ACT-03/04/07/08, AC-ACT-04/08/09, §17.1. */
+/** docs/prd/feature/09-audit-trail.md FR-ACT-04, BR-ACT-03/04/07/08, AC-ACT-04/08/09, §17.1. */
 class RecordWriteActionTest extends TestCase
 {
     use CapturesLogChannels, GrantsFullAccess, RefreshDatabase;

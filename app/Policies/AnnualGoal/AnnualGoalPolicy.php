@@ -5,7 +5,7 @@ namespace App\Policies\AnnualGoal;
 use App\Models\User;
 
 /**
- * Goals Tahunan: 1 target nasional per tahun (dikonfirmasi, .prd/feature/16-program-management.md
+ * Goals Tahunan: 1 target nasional per tahun (dikonfirmasi, docs/prd/feature/16-program-management.md
  * §2.1) — bukan per Organization Unit, jadi cukup permission, tanpa scope (konsisten pola
  * ProgramClusterPolicy/ProgramFieldPolicy). Guard dipaksa 'web' (msd-laravel-authorization §1).
  */

@@ -13,7 +13,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use RuntimeException;
 use Tests\TestCase;
 
-/** FR-ACT-05 / §17.2 Program (.prd/feature/09-audit-trail.md): audit Goals Tahunan. */
+/** FR-ACT-05 / §17.2 Program (docs/prd/feature/09-audit-trail.md): audit Goals Tahunan. */
 class AnnualGoalAuditTest extends TestCase
 {
     use RefreshDatabase;

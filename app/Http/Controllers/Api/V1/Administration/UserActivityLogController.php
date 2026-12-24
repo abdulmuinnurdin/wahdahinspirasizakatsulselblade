@@ -9,7 +9,7 @@ use App\JsonApi\JsonApi;
 use App\JsonApi\Serializers\UserActivityLogSerializer;
 
 /**
- * Tab "Aktivitas User" menu Audit Trail (.prd/feature/09-audit-trail.md FR-ACT-07). Read-only:
+ * Tab "Aktivitas User" menu Audit Trail (docs/prd/feature/09-audit-trail.md FR-ACT-07). Read-only:
  * tidak ada store/update/destroy, termasuk untuk super-admin (AC-ACT-10). Permission dicek di
  * ListUserActivityLogsRequest::authorize(), scope unit di UserActivityLogService.
  */

@@ -92,7 +92,7 @@ class ProvinceController extends Controller
         return array_values($included);
     }
 
-    /** Saran kode berikutnya untuk form "Tambah" (.prd/feature/18-master-data-code-auto-generate.md). */
+    /** Saran kode berikutnya untuk form "Tambah" (docs/prd/feature/18-master-data-code-auto-generate.md). */
     public function nextCode(Request $request, ProvinceService $service, CodeGeneratorService $codeGenerator)
     {
         $this->authorize('create', Province::class);

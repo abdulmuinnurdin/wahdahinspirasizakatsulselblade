@@ -196,7 +196,7 @@ class CityControllerTest extends TestCase
             ->assertJsonPath('data.0.attributes.code', 'PLP');
     }
 
-    /** PRD 18 (.prd/feature/18-master-data-code-auto-generate.md) BR-CODE-03: basis dari Province.code. */
+    /** PRD 18 (docs/prd/feature/18-master-data-code-auto-generate.md) BR-CODE-03: basis dari Province.code. */
     public function test_next_code_endpoint_suggests_code_based_on_province(): void
     {
         $user = $this->userWithPermissions(self::PERMISSIONS);

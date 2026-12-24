@@ -9,7 +9,7 @@ use App\JsonApi\JsonApi;
 use App\JsonApi\Serializers\AmilAssignmentSerializer;
 use Illuminate\Http\Request;
 
-/** Context Switching (.prd/feature/07-assignment-context-switching.md FR-CTX-01/02/03). */
+/** Context Switching (docs/prd/feature/07-assignment-context-switching.md FR-CTX-01/02/03). */
 class ContextController extends Controller
 {
     public function assignments(Request $request, ContextSwitchingService $service)

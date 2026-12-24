@@ -39,7 +39,7 @@ class StoreAmilRequest extends JsonApiFormRequest
             // BR-AMIL-04/BR-MEM-07: opsional, sekaligus buat membership dalam transaction yang sama.
             'data.attributes.create_membership' => ['sometimes', 'boolean'],
             'data.attributes.membership_starts_at' => ['sometimes', 'nullable', 'date'],
-            // BR-AMIL-ROLE-01/02 (.prd/feature/17-amil-role-scope-access-create.md): wajib hanya
+            // BR-AMIL-ROLE-01/02 (docs/prd/feature/17-amil-role-scope-access-create.md): wajib hanya
             // saat 'user' (akun baru) dikirim — jalur user_id (existing) tetap opsional seperti
             // sebelumnya. `super-admin` dikecualikan dari pilihan yang valid di kedua jalur.
             'data.attributes.role' => [

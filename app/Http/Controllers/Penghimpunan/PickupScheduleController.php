@@ -10,7 +10,7 @@ use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
 
 /**
- * Halaman Penghimpunan › Zisco › Jadwal Penjemputan (.prd/feature/22-penghimpunan-transaksi.md
+ * Halaman Penghimpunan › Zisco › Jadwal Penjemputan (docs/prd/feature/22-penghimpunan-transaksi.md
  * FR-PHM-05). Data dan aksi lewat JSON:API; panel bagi tugas, ubah jadwal, dan jadwal manual
  * hanya dirender untuk pemegang `pickup-schedule.assign`; modal Catat hasil untuk pemegang
  * `pickup-schedule.record` / `record-on-behalf`. Tanpa ID di URL (tidak ada halaman

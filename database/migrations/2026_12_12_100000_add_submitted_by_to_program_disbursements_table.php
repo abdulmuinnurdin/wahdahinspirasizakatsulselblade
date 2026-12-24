@@ -5,7 +5,7 @@ use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
 /**
- * Pengaju SPP (.prd/feature/16-program-management.md §3.9): dibutuhkan untuk jejak audit
+ * Pengaju SPP (docs/prd/feature/16-program-management.md §3.9): dibutuhkan untuk jejak audit
  * dan untuk mengecualikan pengaju dari snapshot approver (tidak menyetujui SPP sendiri).
  * Nullable: tabel sudah ada, baris lama (jika ada) tidak punya pengaju tercatat.
  */

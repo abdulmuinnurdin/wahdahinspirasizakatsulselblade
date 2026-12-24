@@ -12,7 +12,7 @@ use App\JsonApi\Serializers\PositionSerializer;
 use App\Models\Position\Position;
 use Illuminate\Http\Request;
 
-/** Master jabatan/amanah (.prd/feature/02-master-position.md). Tanpa delete, hanya activate/deactivate. */
+/** Master jabatan/amanah (docs/prd/feature/02-master-position.md). Tanpa delete, hanya activate/deactivate. */
 class PositionController extends Controller
 {
     public function index(Request $request, PositionService $service)
@@ -45,7 +45,7 @@ class PositionController extends Controller
         ));
     }
 
-    /** Saran kode berikutnya untuk form "Tambah" (.prd/feature/18-master-data-code-auto-generate.md). */
+    /** Saran kode berikutnya untuk form "Tambah" (docs/prd/feature/18-master-data-code-auto-generate.md). */
     public function nextCode(PositionService $service, CodeGeneratorService $codeGenerator)
     {
         $this->authorize('create', Position::class);

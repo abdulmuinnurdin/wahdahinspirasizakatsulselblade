@@ -9,7 +9,7 @@ use App\Models\ProgramCampaign\ProgramCampaign;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
-/** Total donasi per Campaign untuk dashboard Program (.prd/feature/22-penghimpunan-transaksi.md BR-PHM-31). */
+/** Total donasi per Campaign untuk dashboard Program (docs/prd/feature/22-penghimpunan-transaksi.md BR-PHM-31). */
 class DonationTransactionCampaignDonationSourceTest extends TestCase
 {
     use RefreshDatabase;

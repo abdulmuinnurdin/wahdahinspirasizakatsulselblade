@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Arr;
 
 /**
- * Perubahan Data master data (.prd/feature/09-audit-trail.md FR-ACT-05, §17.2): event
+ * Perubahan Data master data (docs/prd/feature/09-audit-trail.md FR-ACT-05, §17.2): event
  * `master.{entity}.created|updated|activated|deactivated`, ditulis di dalam
  * TransactionRetry::run() yang sama dengan mutasinya, jadi rollback ikut membatalkan log.
  *

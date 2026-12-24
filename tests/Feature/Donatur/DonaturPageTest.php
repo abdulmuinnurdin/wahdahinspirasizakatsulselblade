@@ -16,7 +16,7 @@ use Tests\Concerns\GrantsFullAccess;
 use Tests\TestCase;
 
 /**
- * Halaman admin Donatur (.prd/feature/done/14-master-donatur.md): show/edit memakai token URL
+ * Halaman admin Donatur (docs/prd/feature/done/14-master-donatur.md): show/edit memakai token URL
  * terenkripsi (msd-laravel-url) — primary key tidak pernah tampil mentah di address bar.
  */
 class DonaturPageTest extends TestCase

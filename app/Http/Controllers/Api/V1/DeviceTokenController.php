@@ -10,7 +10,7 @@ use App\JsonApi\Serializers\DeviceTokenSerializer;
 use Illuminate\Http\Request;
 
 /**
- * Perangkat Terdaftar milik user yang login (.prd/feature/21-notification-locale-web-android.md Q8).
+ * Perangkat Terdaftar milik user yang login (docs/prd/feature/21-notification-locale-web-android.md Q8).
  * Aplikasi Android memanggil store setelah login / saat FCM memberi token baru, dan destroy
  * sebelum logout. Tidak ada Policy: semua operasi dibatasi ke $request->user().
  */

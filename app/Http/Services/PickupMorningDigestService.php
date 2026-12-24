@@ -12,7 +12,7 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
 
 /**
- * Ringkasan pagi Petugas Penjemputan (.prd/feature/22-penghimpunan-transaksi.md FR-PHM-10).
+ * Ringkasan pagi Petugas Penjemputan (docs/prd/feature/22-penghimpunan-transaksi.md FR-PHM-10).
  * Read-only terhadap `pickup_schedules`: hanya menghitung jadwal `scheduled` per petugas,
  * dipisah "hari ini" (`scheduled_date` = $date) dan Terlambat (`scheduled_date` < $date,
  * definisi sama dengan PickupSchedule::isOverdue()). Akun Terhapus dilewati di query.

@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * Tracking idempotency pengiriman reminder (.prd/feature/12-expiry-reminder.md
+     * Tracking idempotency pengiriman reminder (docs/prd/feature/12-expiry-reminder.md
      * OQ-EXP-01, BR-EXP-01/04): reminder hanya dikirim sekali seumur record di H-30,
      * unique(source_type, source_id) menegakkan itu.
      */

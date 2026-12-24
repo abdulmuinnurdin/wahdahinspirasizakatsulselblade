@@ -7,7 +7,7 @@ use App\Models\DonationTransaction\DonationTransaction;
 
 /**
  * "Total Donasi Diterima" per Campaign untuk dashboard Program (PRD 16 FR-PRG-10), dibaca dari
- * Transaksi Penghimpunan (.prd/feature/22-penghimpunan-transaksi.md BR-PHM-31): status
+ * Transaksi Penghimpunan (docs/prd/feature/22-penghimpunan-transaksi.md BR-PHM-31): status
  * `success` dan `cancel_requested`, terverifikasi maupun belum. Yang `cancelled` dan Dana
  * Tidak Terikat (`campaign_id` kosong) tidak dihitung.
  */

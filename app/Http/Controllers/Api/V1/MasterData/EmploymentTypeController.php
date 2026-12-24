@@ -12,7 +12,7 @@ use App\JsonApi\Serializers\EmploymentTypeSerializer;
 use App\Models\EmploymentType\EmploymentType;
 use Illuminate\Http\Request;
 
-/** Master jenis hubungan kerja (.prd/feature/08-employment.md). Tanpa delete, hanya activate/deactivate. */
+/** Master jenis hubungan kerja (docs/prd/feature/08-employment.md). Tanpa delete, hanya activate/deactivate. */
 class EmploymentTypeController extends Controller
 {
     public function index(Request $request, EmploymentTypeService $service)
@@ -45,7 +45,7 @@ class EmploymentTypeController extends Controller
         ));
     }
 
-    /** Saran kode berikutnya untuk form "Tambah" (.prd/feature/18-master-data-code-auto-generate.md). */
+    /** Saran kode berikutnya untuk form "Tambah" (docs/prd/feature/18-master-data-code-auto-generate.md). */
     public function nextCode(EmploymentTypeService $service, CodeGeneratorService $codeGenerator)
     {
         $this->authorize('create', EmploymentType::class);

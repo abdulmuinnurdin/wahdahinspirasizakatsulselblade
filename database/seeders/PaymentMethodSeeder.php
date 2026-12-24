@@ -7,7 +7,7 @@ use Illuminate\Database\Seeder;
 
 class PaymentMethodSeeder extends Seeder
 {
-    /** .prd/feature/22-penghimpunan-transaksi.md §4.1 — firstOrCreate supaya idempotent. */
+    /** docs/prd/feature/22-penghimpunan-transaksi.md §4.1 — firstOrCreate supaya idempotent. */
     public function run(): void
     {
         foreach (PaymentMethod::SEEDED as $group => $names) {

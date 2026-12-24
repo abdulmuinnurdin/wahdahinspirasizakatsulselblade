@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * Jejak approval berjenjang per SPP (.prd/feature/16-program-management.md §3.10).
+     * Jejak approval berjenjang per SPP (docs/prd/feature/16-program-management.md §3.10).
      *
      * 1 BARIS PER APPROVER PER TIER (bukan 1 baris per tier) — unanimous per tier
      * dikonfirmasi user: tier dianggap approved hanya setelah SEMUA baris tier tsb

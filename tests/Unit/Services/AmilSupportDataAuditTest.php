@@ -25,7 +25,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use RuntimeException;
 use Tests\TestCase;
 
-/** FR-ACT-05 §17.2 (.prd/feature/09-audit-trail.md): Perubahan Data pada data pendukung Amil. */
+/** FR-ACT-05 §17.2 (docs/prd/feature/09-audit-trail.md): Perubahan Data pada data pendukung Amil. */
 class AmilSupportDataAuditTest extends TestCase
 {
     use RefreshDatabase;
